@@ -1,3 +1,5 @@
+# Links
+
 * [Wiki for developers and packagers](http://en.opensuse.org//Portal:Build_Service)
 * [User forum](http://forums.opensuse.org/english/other-forums/development/open-build-service-obs/)
 * [openSUSE instance](https://build.opensuse.org/)
