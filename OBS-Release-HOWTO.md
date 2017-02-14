@@ -31,12 +31,12 @@
     * (If you use VirtualBox, use vdi format from OBS 2.7 on!)
 1. `osc getbinaries images`
 1. Start the .vmdk / .vdi file in Virtual box
-1. Test that apache & buildservice starts automatically
-1. Test your changes work and have not introduced any regression
-    * e.g. create an Interconnect to openSUSE.org, 
-1. Create `Admin:home` project, 
-1. Branch from Interconnect openSUSE.org: openSUSE:Tools/build package
-1. Add build targets to the project and watch package build
+    * Test that apache & buildservice starts automatically
+    * Test your changes work and have not introduced any regression
+        * e.g. create an Interconnect to openSUSE.org, 
+        * Create `Admin:home` project, 
+        * Branch from Interconnect openSUSE.org: openSUSE:Tools/build package
+        * Add build targets to the project and watch package build
 
 ### On the OBS project OBS:Server:$VERSION
 
