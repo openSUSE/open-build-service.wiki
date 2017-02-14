@@ -44,5 +44,5 @@
 
 ### In the public mailing list / on the blog
 
-1. At least write a mail ([http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html like this]) to our [http://lists.opensuse.org/opensuse-buildservice/ public mailing list].
-1. For bigger release we also publish an announcement on our [http://openbuildservice.org/blog/ blog]
+1. At least write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
+1. For bigger release we also publish an announcement on our [blog](http://openbuildservice.org/blog/).
