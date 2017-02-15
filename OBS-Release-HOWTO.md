@@ -7,19 +7,155 @@
 1. git tag -a $VERSION
 1. git push upstream $VERSION --tags
 
-### On the OBS project OBS:Server:$VERSION
+### Create the project OBS:Server:$VERSION and modify meta file
+1. Create the project 
 
+    ```osc meta prj -e OBS:Server:$VERSION```
+
+1. Modify the meta file adding the current version
+
+    ```xml 
+    <project name="OBS:Server:$VERSION">
+      <title>$VERSION version of the Open Build Service Server</title>
+      <description>This is the maintained version $VERSION of OBS.</description>
+      <person userid="$OBS_USER" role="bugowner"/>
+      <person userid="$OBS_USER" role="maintainer"/>
+      ...
+    </project>
+    ```
 1. Disable publishing for the whole project
+    ```xml
+    <project name="OBS:Server:$VERSION">
+      <title>$VERSION version of the Open Build Service Server</title>
+      <description>This is the maintained version $VERSION of OBS.</description>
+      <person userid="$OBS_USER" role="bugowner"/>
+      <person userid="$OBS_USER" role="maintainer"/>
+      ...
+      <publish>
+        <disable/>
+      </publish>
+      ...
+    </project>
+    ```
+
+1. Template of meta file
+    ```xml
+    <project name="OBS:Server:$VERSION">                                                                                                                                                                             
+      <title>$VERSION version of the Open Build Service Server</title>                                                                                                                                               
+      <description>This is the maintained version $VERSION of OBS.</description>                                                                                                                                     
+      <person userid="$OBS_USER" role="bugowner"/>                                                                                                                                                                   
+      <person userid="$OBS_USER" role="maintainer"/>                                                                                                                                                                 
+      <build>                                                                                                                                                                                                        
+        <enable/>                                                                                                                                                                                                    
+      </build>                                                                                                                                                                                                       
+      <publish>                                                                                                                                                                                                      
+        <disable/>                                                                                                                                                                                                   
+      </publish>                                                                                                                                                                                                     
+      <debuginfo>                                                                                                                                                                                                    
+        <enable/>                                                                                                                                                                                                    
+      </debuginfo>                                                                                                                                                                                                   
+      <repository name="xUbuntu_12.04">                                                                                                                                                                              
+        <path project="Ubuntu:12.04" repository="standard"/>                                                                                                                                                         
+        <arch>i586</arch>                                                                                                                                                                                            
+        <arch>x86_64</arch>                                                                                                                                                                                          
+      </repository>                                                                                                                                                                                                  
+      <repository name="openSUSE_42.2">                                                                                                                                                                              
+        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>                                                                                                                                            
+        <arch>x86_64</arch>                                                                                                                                                                                          
+      </repository>                                                                                                                                                                                                  
+      <repository name="openSUSE_42.1">                                                                                                                                                                              
+        <path project="openSUSE:Leap:42.1:Update" repository="standard"/>                                                                                                                                            
+        <arch>x86_64</arch>                                                                                                                                                                                          
+      </repository>                                                                                                                                                                                                  
+      <repository name="images" block="local">                                                                                                                                                                       
+        <path project="OBS:Server:2.8" repository="openSUSE_42.2"/>                                                                                                                                                  
+        <path project="openSUSE:Tools" repository="openSUSE_42.2"/>                                                                                                                                                  
+        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>                                                                                                                                            
+        <arch>x86_64</arch>                                                                                                                                                                                          
+      </repository>                                                                                                                                                                                                  
+      <repository name="containment" block="local">                                                                                                                                                                  
+        <path project="OBS:Server:2.8" repository="openSUSE_42.2"/>                                                                                                                                                  
+        <path project="openSUSE:Tools" repository="openSUSE_42.2"/>                                                                                                                                                  
+        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>                                                                                                                                            
+        <path project="openSUSE:Leap:42.2:NonFree" repository="standard"/>                                                                                                                                           
+        <arch>x86_64</arch>                                                                                                                                                                                          
+      </repository>                                                                                                                                                                                                  
+      <repository name="SLE_12_SP2">                                                                                                                                                                                 
+        <path project="openSUSE:Tools" repository="SLE_12_SP2"/>                                                                                                                                                     
+        <path project="SUSE:SLE-12-SP2:Update" repository="standard"/>                                                                                                                                               
+        <arch>x86_64</arch>                                                                                                                                                                                          
+      </repository>                                                                                                                                                                                                  
+    </project>    
+    ```
+
+
+### On the OBS project OBS:Server:$VERSION
+1. Copy the prjconf file from OBS:Server:Unstable and apply the needed modification
+
+    ``` osc meta prjconf OBS:Server:Unstable > prjconf_$VERSION```
+
+1. Apply the current prjconf
+
+    ``` osc meta prjconf OBS:Server:$VERSION -F prjconf_$VERSION ```
+
+1. Copy obs-server from OBS:Server:Unstable
+
+    ```osc copypac OBS:Server:Unstable obs-server OBS:Server:$VERSION```
+
+1. Make a checkout of OBS:Server:$VERSION to have obs-server in your local
+
+    ```osc co OBS:Server:$VERSION```
 
 ### Inside the OBS package OBS:Server:$VERSION/obs-server
 
-1. Change the versionformat inside the _service file to $VERSION
+Change the `versionformat` and `revision` inside the _service file to $VERSION
+```xml
+<service name="obs_scm" mode="disabled">
+  <param name="versionformat">$VERSION~pre.git%cd.%h</param>
+  <param name="revision">$VERSION</param>
+  ...
+</service>
+```
 1. `osc service disabledrun`
 1. delete the old tarball
 1. `osc vc obs-server.changes` and paste the ReleaseNotes-$VERSION file
 1. `osc addremove`
 1. `osc ci`
 1. Watch the package obs-server to succeed for all distributions
+1. To verify if you need some other package to build obs-server you could run
+
+    ``` osc r -v OBS:Server:$VERSION obs-server```
+1. At least we will need those packages in OBS:Server:$VERSION to build obs-server correctly
+
+  ```
+  deb 
+  deltarpm 
+  libarchive
+  libmemcached
+  memcached
+  perl-BSSolv
+  perl-Devel-Cover
+  perl-common-sense
+  perl-Diff-LibXDiff
+  perl-File-Sync
+  perl-GD
+  perl-JSON-XS
+  perl-Socket-MsgHdr
+  phantomjs
+  containment-rpm-docker
+  obs-signd
+  createrepo
+  build
+  ruby-common
+  ruby2.4
+  yum
+  sphinx
+  travis-deps
+  nodejs
+  ```
+1. Copy the previous packages
+
+    ``` osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERISON```
 
 ### Inside the OBS package OBS:Server:$VERSION/OBS-Appliance
 
