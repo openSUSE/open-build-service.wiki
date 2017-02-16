@@ -168,13 +168,12 @@
 1. Set the version in the repository section inside the config.sh file with the correct $VERSION
 
     ```
-    #======================================
-    # Add Default Repositories
-    #--------------------------------------
-    zypper ar http://download.opensuse.org/distribution/leap/42.2/repo/oss/                  openSUSE:Leap:42.2
-    ...
-    zypper ar http://download.opensuse.org/repositories/OBS:/Server:/$VERSION/openSUSE_42.2/ OBS:Server:$VERSION
-
+      #======================================
+      # Add Default Repositories
+      #--------------------------------------
+      zypper ar http://download.opensuse.org/distribution/leap/42.2/repo/oss/                  openSUSE:Leap:42.2
+      ...
+      zypper ar http://download.opensuse.org/repositories/OBS:/Server:/$VERSION/openSUSE_42.2/ OBS:Server:$VERSION
     ```
 
 ### Test!!!
