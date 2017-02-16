@@ -167,7 +167,7 @@
 
 1. Set the version in the repository section inside the config.sh file with the correct $VERSION
 
-    ```xml
+    ```
     #======================================
     # Add Default Repositories
     #--------------------------------------
