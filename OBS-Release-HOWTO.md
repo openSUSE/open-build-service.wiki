@@ -184,6 +184,7 @@
     * (If you use VirtualBox, use vdi format from OBS 2.7 on!)
 1. `osc getbinaries images`
 1. Start the .vmdk / .vdi file in Virtual box
+    * NOTE: if you use `VirtualBox` remember to configure your network as `Bridged Adapter`
     * Test that apache & buildservice starts automatically
     * Test your changes work and have not introduced any regression
         * e.g. create an Interconnect to openSUSE.org, 
