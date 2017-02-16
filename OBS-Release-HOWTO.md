@@ -108,14 +108,15 @@
 
 ### Inside the OBS package OBS:Server:$VERSION/obs-server
 
-Change the `versionformat` and `revision` inside the _service file to $VERSION
-```xml
-<service name="obs_scm" mode="disabled">
-  <param name="versionformat">$VERSION~pre.git%cd.%h</param>
-  <param name="revision">$VERSION</param>
-  ...
-</service>
-```
+1. Change the `versionformat` and `revision` inside the _service file to $VERSION
+
+    ```xml
+    <service name="obs_scm" mode="disabled">
+      <param name="versionformat">$VERSION~pre.git%cd.%h</param>
+      <param name="revision">$VERSION</param>
+      ...
+    </service>
+    ```
 1. `osc service disabledrun`
 1. delete the old tarball
 1. `osc vc obs-server.changes` and paste the ReleaseNotes-$VERSION file
@@ -160,6 +161,20 @@ Change the `versionformat` and `revision` inside the _service file to $VERSION
 ### Inside the OBS package OBS:Server:$VERSION/OBS-Appliance
 
 1. Set the version tag inside the OBS-Appliance.kiwi file to $VERSION
+
+    ``` <version>$VERSION</version>```
+
+1. Set the version in the repository section inside the config.sh file with the correct $VERSION
+
+    ```xml
+    #======================================
+    # Add Default Repositories
+    #--------------------------------------
+    zypper ar http://download.opensuse.org/distribution/leap/42.2/repo/oss/                  openSUSE:Leap:42.2
+    ...
+    zypper ar http://download.opensuse.org/repositories/OBS:/Server:/$VERSION/openSUSE_42.2/ OBS:Server:$VERSION
+
+    ```
 
 ### Test!!!
 
