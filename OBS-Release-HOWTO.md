@@ -163,7 +163,7 @@
 
 1. Set the version tag inside the OBS-Appliance.kiwi file to $VERSION
 
-    ``` <version>$VERSION</version>```
+    ```<version>$VERSION</version>```
 
 1. Set the version in the repository section inside the config.sh file with the correct $VERSION
 
