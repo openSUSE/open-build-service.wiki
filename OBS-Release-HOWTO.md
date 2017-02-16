@@ -126,6 +126,7 @@
 1. To verify if you need some other package to build obs-server you could run
 
     ``` osc r -v OBS:Server:$VERSION obs-server```
+
 1. At least we will need those packages in OBS:Server:$VERSION to build obs-server correctly
 
   ```
