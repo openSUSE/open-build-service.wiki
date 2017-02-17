@@ -189,7 +189,7 @@
     * Test your changes work and have not introduced any regression
         * e.g. create an Interconnect to openSUSE.org, 
         * Create `Admin:home` project, 
-        * Branch from Interconnect openSUSE.org: openSUSE:Tools/build package
+        * Branch from Interconnect `openSUSE.org:openSUSE:Tools/build` package
         * Add build targets to the project and watch package build
 
 ### On the OBS project OBS:Server:$VERSION
