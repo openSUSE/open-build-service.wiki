@@ -7,7 +7,7 @@
 1. git tag -a $VERSION
 1. git push upstream $VERSION --tags
 
-### Create the project OBS:Server:$VERSION and modify meta file
+### Create the project OBS:Server:$VERSION and modify meta file (Major release X.Y only)
 1. Create the project 
 
     ```osc meta prj -e OBS:Server:$VERSION```
@@ -87,9 +87,7 @@
       </repository>                                                                                                                                                                                                  
     </project>    
     ```
-
-
-### On the OBS project OBS:Server:$VERSION
+### On the OBS project OBS:Server:$VERSION (Major release X.Y only)
 1. Copy the prjconf file from OBS:Server:Unstable and apply the needed modification
 
     ``` osc meta prjconf OBS:Server:Unstable > prjconf_$VERSION```
@@ -167,7 +165,7 @@
     <version>$VERSION</version>
     ```
 
-1. Set the version in the repository section inside the config.sh file with the correct $VERSION
+1. Set the version in the repository section inside the config.sh file with the correct $VERSION (Major release X.Y only)
 
     ```xml
     #======================================
