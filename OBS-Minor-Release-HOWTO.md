@@ -10,6 +10,7 @@
 
 1. Disable publishing for the whole project
 
+```xml
 <project name="OBS:Server:$VERSION">
   <title>$VERSION version of the Open Build Service Server</title>
   <description>This is the maintained version $VERSION of OBS.</description>
@@ -21,6 +22,7 @@
   </publish>
   ...
 </project>
+```
 
 1. Make a checkout of OBS:Server:$VERSION to have obs-server in your local
 
