@@ -83,8 +83,8 @@
 1. Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
 1. Tag the released code
 
-  ```bash
-  git tag -a $VERSION
-  git push upstream $VERSION --tags
-  ```
+    ```bash
+    git tag -a $VERSION
+    git push upstream $VERSION --tags
+    ```
 
