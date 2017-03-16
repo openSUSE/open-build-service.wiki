@@ -48,7 +48,7 @@
 
 1. Set the version tag inside the OBS-Appliance.kiwi file to $VERSION
 
-    ``` 
+    ```
     <version>$VERSION</version>
     ```
 
@@ -72,8 +72,8 @@
     * NOTE: if you use `VirtualBox` remember to configure your network as `Bridged Adapter`
     * Test that apache & buildservice starts automatically
     * Test your changes work and have not introduced any regression
-        * e.g. create an Interconnect to openSUSE.org, 
-        * Create `Admin:home` project, 
+        * e.g. create an Interconnect to openSUSE.org,
+        * Create `Admin:home` project,
         * Branch from Interconnect `openSUSE.org:openSUSE:Tools/build` package
         * Add build targets to the project and watch package build
 

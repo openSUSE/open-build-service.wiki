@@ -8,13 +8,13 @@
 1. git push upstream $VERSION --tags
 
 ### Create the project OBS:Server:$VERSION and modify meta file (Major release X.Y only)
-1. Create the project 
+1. Create the project
 
     ```osc meta prj -e OBS:Server:$VERSION```
 
 1. Modify the meta file adding the current version
 
-    ```xml 
+    ```xml
     <project name="OBS:Server:$VERSION">
       <title>$VERSION version of the Open Build Service Server</title>
       <description>This is the maintained version $VERSION of OBS.</description>
@@ -40,52 +40,52 @@
 
 1. Template of meta file
     ```xml
-    <project name="OBS:Server:$VERSION">                                                                                                                                                                             
-      <title>$VERSION version of the Open Build Service Server</title>                                                                                                                                               
-      <description>This is the maintained version $VERSION of OBS.</description>                                                                                                                                     
-      <person userid="$OBS_USER" role="bugowner"/>                                                                                                                                                                   
-      <person userid="$OBS_USER" role="maintainer"/>                                                                                                                                                                 
-      <build>                                                                                                                                                                                                        
-        <enable/>                                                                                                                                                                                                    
-      </build>                                                                                                                                                                                                       
-      <publish>                                                                                                                                                                                                      
-        <disable/>                                                                                                                                                                                                   
-      </publish>                                                                                                                                                                                                     
-      <debuginfo>                                                                                                                                                                                                    
-        <enable/>                                                                                                                                                                                                    
-      </debuginfo>                                                                                                                                                                                                   
-      <repository name="xUbuntu_12.04">                                                                                                                                                                              
-        <path project="Ubuntu:12.04" repository="standard"/>                                                                                                                                                         
-        <arch>i586</arch>                                                                                                                                                                                            
-        <arch>x86_64</arch>                                                                                                                                                                                          
-      </repository>                                                                                                                                                                                                  
-      <repository name="openSUSE_42.2">                                                                                                                                                                              
-        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>                                                                                                                                            
-        <arch>x86_64</arch>                                                                                                                                                                                          
-      </repository>                                                                                                                                                                                                  
-      <repository name="openSUSE_42.1">                                                                                                                                                                              
-        <path project="openSUSE:Leap:42.1:Update" repository="standard"/>                                                                                                                                            
-        <arch>x86_64</arch>                                                                                                                                                                                          
-      </repository>                                                                                                                                                                                                  
-      <repository name="images" block="local">                                                                                                                                                                       
-        <path project="OBS:Server:2.8" repository="openSUSE_42.2"/>                                                                                                                                                  
-        <path project="openSUSE:Tools" repository="openSUSE_42.2"/>                                                                                                                                                  
-        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>                                                                                                                                            
-        <arch>x86_64</arch>                                                                                                                                                                                          
-      </repository>                                                                                                                                                                                                  
-      <repository name="containment" block="local">                                                                                                                                                                  
-        <path project="OBS:Server:2.8" repository="openSUSE_42.2"/>                                                                                                                                                  
-        <path project="openSUSE:Tools" repository="openSUSE_42.2"/>                                                                                                                                                  
-        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>                                                                                                                                            
-        <path project="openSUSE:Leap:42.2:NonFree" repository="standard"/>                                                                                                                                           
-        <arch>x86_64</arch>                                                                                                                                                                                          
-      </repository>                                                                                                                                                                                                  
-      <repository name="SLE_12_SP2">                                                                                                                                                                                 
-        <path project="openSUSE:Tools" repository="SLE_12_SP2"/>                                                                                                                                                     
-        <path project="SUSE:SLE-12-SP2:Update" repository="standard"/>                                                                                                                                               
-        <arch>x86_64</arch>                                                                                                                                                                                          
-      </repository>                                                                                                                                                                                                  
-    </project>    
+    <project name="OBS:Server:$VERSION">
+      <title>$VERSION version of the Open Build Service Server</title>
+      <description>This is the maintained version $VERSION of OBS.</description>
+      <person userid="$OBS_USER" role="bugowner"/>
+      <person userid="$OBS_USER" role="maintainer"/>
+      <build>
+        <enable/>
+      </build>
+      <publish>
+        <disable/>
+      </publish>
+      <debuginfo>
+        <enable/>
+      </debuginfo>
+      <repository name="xUbuntu_12.04">
+        <path project="Ubuntu:12.04" repository="standard"/>
+        <arch>i586</arch>
+        <arch>x86_64</arch>
+      </repository>
+      <repository name="openSUSE_42.2">
+        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>
+        <arch>x86_64</arch>
+      </repository>
+      <repository name="openSUSE_42.1">
+        <path project="openSUSE:Leap:42.1:Update" repository="standard"/>
+        <arch>x86_64</arch>
+      </repository>
+      <repository name="images" block="local">
+        <path project="OBS:Server:2.8" repository="openSUSE_42.2"/>
+        <path project="openSUSE:Tools" repository="openSUSE_42.2"/>
+        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>
+        <arch>x86_64</arch>
+      </repository>
+      <repository name="containment" block="local">
+        <path project="OBS:Server:2.8" repository="openSUSE_42.2"/>
+        <path project="openSUSE:Tools" repository="openSUSE_42.2"/>
+        <path project="openSUSE:Leap:42.2:Update" repository="standard"/>
+        <path project="openSUSE:Leap:42.2:NonFree" repository="standard"/>
+        <arch>x86_64</arch>
+      </repository>
+      <repository name="SLE_12_SP2">
+        <path project="openSUSE:Tools" repository="SLE_12_SP2"/>
+        <path project="SUSE:SLE-12-SP2:Update" repository="standard"/>
+        <arch>x86_64</arch>
+      </repository>
+    </project>
     ```
 ### On the OBS project OBS:Server:$VERSION (Major release X.Y only)
 1. Copy the prjconf file from OBS:Server:Unstable and apply the needed modification
@@ -128,8 +128,8 @@
 1. At least we will need those packages in OBS:Server:$VERSION to build obs-server correctly
 
   ```
-  deb 
-  deltarpm 
+  deb
+  deltarpm
   libarchive
   libmemcached
   memcached
@@ -161,7 +161,7 @@
 
 1. Set the version tag inside the OBS-Appliance.kiwi file to $VERSION
 
-    ``` 
+    ```
     <version>$VERSION</version>
     ```
 
@@ -185,8 +185,8 @@
     * NOTE: if you use `VirtualBox` remember to configure your network as `Bridged Adapter`
     * Test that apache & buildservice starts automatically
     * Test your changes work and have not introduced any regression
-        * e.g. create an Interconnect to openSUSE.org, 
-        * Create `Admin:home` project, 
+        * e.g. create an Interconnect to openSUSE.org,
+        * Create `Admin:home` project,
         * Branch from Interconnect `openSUSE.org:openSUSE:Tools/build` package
         * Add build targets to the project and watch package build
 
