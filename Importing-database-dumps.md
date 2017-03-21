@@ -40,3 +40,18 @@ done
 rm head foot table*
 ```
 
+1. Create a dedicated directory and move the dump into this directory
+2. Copy the script to ``split_dump.sh`` and run ``./split_dump.sh DUMP.sql`` inside this directory
+3. The script will create a file for every database table
+
+# Importing the files 
+
+```bash
+#!/bin/bash
+for filename in /path/to/dump/directory/*.sql; do
+  echo $filename
+  vagrant exec bundle exec mysql -u root -popensuse api_development < $filename
+done
+```
+
+1. Copy the script to ``import.sh`` in your open-build-service clone directory and execute it ``./import.sh``
