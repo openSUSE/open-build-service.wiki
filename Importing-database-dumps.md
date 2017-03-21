@@ -1,5 +1,5 @@
 # Splitting the dump
-As the dump is sometimes very large, you should split it into several files
+As the dump is sometimes very large, you should split it into several files.
 
 ```bash
 #!/bin/bash
