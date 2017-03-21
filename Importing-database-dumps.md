@@ -43,6 +43,7 @@ rm head foot table*
 1. Create a dedicated directory and move the dump into this directory
 2. Copy the script to ``split_dump.sh`` and run ``./split_dump.sh DUMP.sql`` inside this directory
 3. The script will create a file for every database table
+4. Delete the file ``cache_lines.sql`` to speed up the import
 
 # Importing the files 
 
