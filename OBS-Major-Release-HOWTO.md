@@ -4,8 +4,6 @@
 
 1. Commit the changes to the git version branch
 1. Add a new ReleaseNotes-$VERSION file in the root of the git version branch
-1. git tag -a $VERSION
-1. git push upstream $VERSION
 
 ### Create the project OBS:Server:$VERSION and modify meta file (Major release X.Y only)
 1. Create the project
@@ -193,6 +191,11 @@
 ### On the OBS project OBS:Server:$VERSION
 
 1. Enable publishing for the whole project
+
+### Tag the released code
+
+1. git tag -a $VERSION
+1. git push upstream $VERSION
 
 ### In the public mailing list / on the blog
 
