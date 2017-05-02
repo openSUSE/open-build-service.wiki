@@ -18,7 +18,7 @@ This is a documentation about updating OBS from X.X.X to X.X.Y (so let's say fro
 
     ```xml
     <service name="obs_scm" mode="disabled">
-      <param name="versionformat">$VERSION~pre.git%cd.%h</param>
+      <param name="versionformat">$VERSION</param>
       <param name="revision">$VERSION</param>
       ...
     </service>
