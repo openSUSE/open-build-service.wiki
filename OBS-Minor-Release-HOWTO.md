@@ -41,7 +41,7 @@ This is a documentation about updating OBS from X.X.X to X.X.Y (so let's say fro
 
 OBS:Server:$VERSION:Staging appliances are automatically tested by [openQA](https://openqa.opensuse.org/group_overview/17). Make sure the tests succeed!
 
-### Test the new release manually (optional)
+### Test the new release manually (optional as it is already done in the openQA tests)
 
 1. `osc co OBS-Appliance-vmdk`
     * (If you use VirtualBox, use vdi format from OBS 2.7 on!)
