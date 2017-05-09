@@ -14,12 +14,12 @@ This is a documentation about updating OBS from X.X.X to X.X.Y (so let's say fro
     osc co OBS:Server:$VERSION:Staging obs-server
     ```
 
-1. Change the `versionformat` and `revision` inside the _service file to $VERSION
+1. Change the `versionformat` inside the _service file to $VERSION (e.g. 2.8.1). Leave the `revision` value as the branch name (e.g. 2.8) 
 
     ```xml
     <service name="obs_scm" mode="disabled">
       <param name="versionformat">$VERSION</param>
-      <param name="revision">$VERSION</param>
+      <param name="revision">2.8</param>
       ...
     </service>
     ```
