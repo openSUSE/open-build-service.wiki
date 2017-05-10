@@ -1,6 +1,6 @@
 1. Put apache into maintenance mode in `/etc/sysconfig/apache2`
 ```
-APACHE_SERVER_FLAGS="MAINTENANCE"
+APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
 ```
 2. Restart apache
 ```
