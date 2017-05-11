@@ -1,3 +1,20 @@
+# Disabling OBS integration in GitHub
+
+OBS packages are build whenever a PR get's merged to master. This might delay publishing of built packages.
+
+To prevent this, disable the OBS integration in GitHub:
+
+1. Go to settings of the OBS GitHub project
+
+2. Select the 'Integration & services' tab and click on 'Edit' in the OBS column
+
+3. Uncheck the 'Activate' checkbox and 'Update services'
+
+4. Once the deployment is done activate the checkbox again;-)
+
+
+# Running the deployment
+
 1. Put apache into maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
