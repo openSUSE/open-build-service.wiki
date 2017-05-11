@@ -20,7 +20,7 @@ APACHE_SERVER_FLAGS="STATUS"
 ```
 6. Restart apache
 ```
-rcapache2 start
+rcapache2 restart
 ```
 7. Tell errbit that we have deployed
 ```
