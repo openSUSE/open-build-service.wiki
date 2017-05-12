@@ -58,6 +58,7 @@ OBS:Server:$VERSION:Staging appliances are automatically tested by [openQA](http
 ### Release the packages
 
 1. Release the staging project with `osc release OBS:Server:$VERSION:Staging`
+   * Wait until the staging project gets released.
 1. Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
 1. Tag the released code
 
