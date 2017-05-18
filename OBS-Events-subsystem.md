@@ -1,19 +1,19 @@
 This is an explanation of the current *Events* sub-system in the OBS.
 
-There are many sub-classes of `Event` like `Event::CommentForProject` or `Event::RequestStatechange`. Event classes basically implement
+In the frontend there are many sub-classes of `Event` like `Event::CommentForProject` or `Event::RequestStatechange`. Event classes basically implement:
 
-* the `payload` which is basically a serialized set of attributes they receive and carry around
-* the `receivers` which are basically subscribers to this event (users, groups, roles or all)
+* the `payload` which is basically a serialized set of attributes that you can query
+* the `subscribers` which are the `User` receiving this event (users, groups, roles or all)
 
-Events can be created in two ways: 
+All of these different `Event` can be created in two ways: 
 
 * the frontend saves an instance of `Event` to the database
-* the frontend queries the backend (via its API e.g. /lastnotifications) and saves instances of `Event` to the database
+* the frontend queries the backend (via its API e.g. /lastnotifications) and saves instances of `Event` to the database (happens every 17 seconds by a clockwork job)
 
-Then there are two types of things that happen for Events
+Then there are three things that happen for Events after they are saved to the database.
 
-* Email Notifications for all events that have subscribers (other than the originator)
-* The OBS backend gets notified (it currently has some notification plugins for rabbitmq and hermes)
+* Emails get sent for all `Event`s that have subscribers through the `SendEventEmails` delayed job that is triggered by clockwork every 30 seconds.
+* The OBS backend gets notified (via it's API e.g. /notify_plugins) through the ``Event::NotifyBackends`` delayed job that is triggered by clockwork every 30 seconds. The backend currently has some notification plugins for rabbitmq and hermes that need to be fed.
+* `ProjectLogEntry`s get created for all `Event::Package` and `Event::Project` `Event`s through the `ProjectLogRotate` delayed job that is triggered by clockwork every 10 minutes. They are used to assemble an [RSS feed](https://build.opensuse.org/main/latest_updates.rss). This is triggered by a 
 
-
-
+`Event`s where all 3 things are done, get destroyed by the `CleanupEvents` delayed job that is triggered by clockwork every 24 hours.
