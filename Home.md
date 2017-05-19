@@ -17,4 +17,4 @@ A collection of documentation aimed at OBS developers.
 
 ## Deployments
 
-* [[Deployment-of-build.opensuse.org]]
+* [[Deployment of the Reference Server|Deployment-of-build.opensuse.org]]
