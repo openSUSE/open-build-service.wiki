@@ -1,9 +1,20 @@
-# Links
+# Open Build Service Development WIKI
 
-* [Wiki for developers and packagers](https://en.opensuse.org/Build_Service)
-* [User forum](https://forums.opensuse.org/forumdisplay.php/692-Open-Build-Service-(OBS))
-* [openSUSE instance](https://build.opensuse.org/)
-* [Ohloh page](https://www.ohloh.net/p/obs)
-* [Twitter (commit messages)](https://twitter.com/#!/OpenBuildServic)
-* [Mailinglist](opensuse-buildservice+subscribe@opensuse.org)
-* [IRC channel #opensuse-buildservice](irc://irc.opensuse.org/opensuse-buildservice)
+A collection of documentation aimed at OBS developers.
+
+*Documentation and support for using/installing/administering the OBS you can get on* http://openbuildservice.org/
+
+## Development
+
+* [[OBS-Events-subsystem]]
+* [[Importing-database-dumps]]
+
+## Releases
+
+* [[Adding-or-Updating-GEMs-in-OBS:Server:Unstable]]
+* [[OBS-Major-Release-HOWTO]]
+* [[OBS-Minor-Release-HOWTO]]
+
+## Deployments
+
+* [[Deployment-of-build.opensuse.org]]
