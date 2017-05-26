@@ -43,3 +43,4 @@ rcapache2 restart
 ```
 run_in_api rake hoptoad:deploy TO=production USER=$YOU
 ```
+8. Check the state of OBS. Especially the areas that have been touched by code you just deployed
