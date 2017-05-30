@@ -2,6 +2,12 @@
 
 ### On github
 
+1. Create a new branch for the release, eg. '2.8'
+1. Protect the git version branch
+   * Go to the 'Settings' tab
+   * Select 'Branches' from the list menu
+   * Choose the newly created branch
+   * Enable the 'Protect this branch' checkbox and save
 1. Commit the changes to the git version branch
 1. Add a new ReleaseNotes-$VERSION file in the root of the git version branch
 
