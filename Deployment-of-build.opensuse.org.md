@@ -15,11 +15,13 @@ To prevent this, disable the OBS integration in GitHub:
 
 # Running the deployment
 
-1. Put apache into maintenance mode in `/etc/sysconfig/apache2`
+NOTE: Some steps of the deployment are only needed when the code you are about to deploy contains database migrations. Such steps are marked as [migration only] and can be skipped otherwise.
+
+1. [migration only] Put apache into maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
 ```
-2. Restart apache
+2. [migration only] Restart apache
 ```
 rcapache2 restart
 ```
@@ -27,11 +29,11 @@ rcapache2 restart
 ```
 zypper up obs-api obs-common obs-factory-engine
 ```
-4. Migrate the database
+4. [migration only] Migrate the database
 ```
 run_in_api rails.ruby2.4 db:migrate
 ```
-5. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
+5. [migration only] Put apache out of maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS"
 ```
