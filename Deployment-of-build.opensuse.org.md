@@ -37,8 +37,9 @@ run_in_api rails.ruby2.4 db:migrate
 ```
 APACHE_SERVER_FLAGS="STATUS"
 ```
-6. Restart apache
+6. [migration only] Restart apache and delayed jobs
 ```
+rcobsapidelayed restart
 rcapache2 restart
 ```
 7. Tell errbit that we have deployed
