@@ -15,13 +15,36 @@ To prevent this, disable the OBS integration in GitHub:
 
 # Running the deployment
 
-NOTE: Some steps of the deployment are only needed when the code you are about to deploy contains database migrations. Such steps are marked as [migration only] and can be skipped otherwise.
+1. Check get the commit id of the currently deployed code
+```
+  osc api /about
+```
 
-1. [migration only] Put apache into maintenance mode in `/etc/sysconfig/apache2`
+2. Get the commit id of the currently available (published) packages
+
+   NOTE: If new packages don't get published due to running builds, you might want to disable the GitHub / OBS integration.
+
+3. Inspect the code (diff) migrations and other changes that require attention
+
+## When there is no migration
+
+1. Update the packages
+```
+zypper up obs-api obs-common obs-factory-engine
+```
+2. Tell errbit that we have deployed
+```
+run_in_api rake hoptoad:deploy TO=production USER=$YOU
+```
+3. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+
+## When there are migrations
+
+1. Put apache into maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
 ```
-2. [migration only] Restart apache
+2. Restart apache
 ```
 rcapache2 restart
 ```
@@ -29,15 +52,15 @@ rcapache2 restart
 ```
 zypper up obs-api obs-common obs-factory-engine
 ```
-4. [migration only] Migrate the database
+4. Migrate the database
 ```
 run_in_api rails.ruby2.4 db:migrate
 ```
-5. [migration only] Put apache out of maintenance mode in `/etc/sysconfig/apache2`
+5. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS"
 ```
-6. [migration only] Restart apache and delayed jobs
+6. Restart apache and delayed jobs
 ```
 rcobsapidelayed restart
 rcapache2 restart
