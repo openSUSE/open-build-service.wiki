@@ -1,3 +1,10 @@
+# Communication about the deployment
+If you are going to deploy please at least do the following:
+
+* At least 15 minutes before you deploy send a mail to the [OBS mailing list](mailto:opensuse-buildservice@opensuse.org) stating that you are going to deploy.
+* At least 15 minutes before you deploy inform the [#opensuse-buildservice](irc://irc.freenode.net/openSUSE-buildservice) channel, stating that you are going to deploy.
+* After you have finished the deployment inform the mailing lists and the IRC channel that you are done
+
 # Disabling OBS integration in GitHub
 
 OBS packages are build whenever a PR get's merged to master. This might delay publishing of built packages.
@@ -10,7 +17,7 @@ To prevent this, disable the OBS integration in GitHub:
 
 3. Uncheck the 'Activate' checkbox and 'Update services'
 
-4. Once the deployment is done activate the checkbox again;-)
+4. Once the deployment is done activate the checkbox again ;-)
 
 
 # Running the deployment
