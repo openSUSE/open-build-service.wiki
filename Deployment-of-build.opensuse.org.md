@@ -72,8 +72,8 @@ APACHE_SERVER_FLAGS="STATUS"
 rcobsapidelayed restart
 rcapache2 restart
 ```
-7. Tell errbit that we have deployed
-```
-run_in_api rake hoptoad:deploy TO=production USER=$YOU
-```
+7. ~Tell errbit that we have deployed~
+
+    Currently only possible via manual deletes
+
 8. Check the state of OBS. Especially the areas that have been touched by code you just deployed
