@@ -72,6 +72,9 @@ APACHE_SERVER_FLAGS="STATUS"
 rcobsapidelayed restart
 rcapache2 restart
 ```
+
+    Note: It might happen that sphinx needs to be updated after an deployment. To do that run 'rake ts:rebuild'.
+
 7. ~Tell errbit that we have deployed~
 
     Currently only possible via manual deletes
