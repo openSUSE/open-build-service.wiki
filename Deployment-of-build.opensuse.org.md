@@ -35,11 +35,13 @@ To prevent this, disable the OBS integration in GitHub:
 
 ## When there is no migration
 
-1. Update the packages
+1. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
+
+2. Update the packages
 ```
 zypper up obs-api obs-common obs-factory-engine
 ```
-2. Tell errbit that we have deployed
+3. Tell errbit that we have deployed
 ```
 run_in_api rake hoptoad:deploy TO=production USER=$YOU
 ```
@@ -47,27 +49,29 @@ run_in_api rake hoptoad:deploy TO=production USER=$YOU
 
 ## When there are migrations
 
-1. Put apache into maintenance mode in `/etc/sysconfig/apache2`
+1. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
+
+2. Put apache into maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
 ```
-2. Restart apache
+3. Restart apache
 ```
 rcapache2 restart
 ```
-3. Update the packages
+4. Update the packages
 ```
 zypper up obs-api obs-common obs-factory-engine
 ```
-4. Migrate the database
+5. Migrate the database
 ```
 run_in_api rails.ruby2.4 db:migrate
 ```
-5. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
+6. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS"
 ```
-6. Restart apache and delayed jobs
+7. Restart apache and delayed jobs
 ```
 rcobsapidelayed restart
 rcapache2 restart
@@ -75,8 +79,8 @@ rcapache2 restart
 
     Note: It might happen that sphinx needs to be updated after an deployment. To do that run 'rake ts:rebuild'.
 
-7. ~Tell errbit that we have deployed~
+8. ~Tell errbit that we have deployed~
 
     Currently only possible via manual deletes
 
-8. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+9. Check the state of OBS. Especially the areas that have been touched by code you just deployed
