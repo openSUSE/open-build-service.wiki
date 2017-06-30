@@ -84,3 +84,5 @@ rcapache2 restart
     Currently only possible via manual deletes
 
 9. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+
+10. Clear the Monkey Patch section of /etc/motd
