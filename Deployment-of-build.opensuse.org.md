@@ -73,16 +73,9 @@ APACHE_SERVER_FLAGS="STATUS"
 ```
 7. Restart apache and delayed jobs
 ```
-rcobsapidelayed restart
 rcapache2 restart
 ```
 
-    Note: It might happen that sphinx needs to be updated after an deployment. To do that run 'rake ts:rebuild'.
+8. Check the state of OBS. Especially the areas that have been touched by code you just deployed
 
-8. ~Tell errbit that we have deployed~
-
-    Currently only possible via manual deletes
-
-9. Check the state of OBS. Especially the areas that have been touched by code you just deployed
-
-10. Clear the Monkey Patch section of /etc/motd
+9. Clear the Monkey Patch section of /etc/motd
