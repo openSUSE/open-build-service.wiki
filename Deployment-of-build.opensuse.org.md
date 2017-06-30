@@ -75,7 +75,10 @@ APACHE_SERVER_FLAGS="STATUS"
 ```
 rcapache2 restart
 ```
+8. Start the search daemon again (it was stopped by the obs-api package Issue#3338)
+```
+run_in_api rake ts:start
+```
+9. Check the state of OBS. Especially the areas that have been touched by code you just deployed
 
-8. Check the state of OBS. Especially the areas that have been touched by code you just deployed
-
-9. Clear the Monkey Patch section of /etc/motd
+10. Clear the Monkey Patch section of /etc/motd
