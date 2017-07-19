@@ -1,58 +1,10 @@
-# Splitting the dump
-As the dump is sometimes very large, you should split it into several files.
+We now have a dedicated script to import database dumps for testing purpose. It is located in ``open-build-service/src/api/script/import_database.rb``.
 
-```bash
-#!/bin/bash
+# Download and import db dump 
 
-####
-# Split MySQL dump SQL file into one file per table
-# based on http://blog.tty.nl/2011/12/28/splitting-a-database-dump
-####
+1) To download and import a dump from a remote host you need to specify the remote server in ``src/api/config/options.yml``, (backup_server, backup_user, backup_location, backup_filename)
+2) ``./open-build-service/src/api/script/import_database.rb --all`` will download the database dump from the remote server and stores it in ``src/api/db/data/``. Finally it will import it into your ``api_development`` MySQL database.
+3) If you don't want to download the dump from a remote server, you place the dump in ``src/api/db/data/`` and run ``./open-build-service/src/api/script/import_database.rb --import``
+4) For more options see ``./open-build-service/src/api/script/import_database.rb --help``
 
-if [ $# -lt 1 ] ; then
-  echo "USAGE $0 DUMP_FILE [TABLE]"
-  exit
-fi
-
-if [ $# -ge 2 ] ; then
-  csplit -s -ftable $1 "/-- Table structure for table/" "%-- Table structure for table \`$2\`%" "/-- Table structure for table/" "%40103 SET TIME_ZONE=@OLD_TIME_ZONE%1"
-else
-  csplit -s -ftable $1 "/-- Table structure for table/" {*}
-fi
-
-[ $? -eq 0 ] || exit
-
-mv table00 head
-
-FILE=`ls -1 table* | tail -n 1`
-if [ $# -ge 2 ] ; then
-  mv $FILE foot
-else
-  csplit -b '%d' -s -f$FILE $FILE "/40103 SET TIME_ZONE=@OLD_TIME_ZONE/" {*}
-  mv ${FILE}1 foot
-fi
-
-for FILE in `ls -1 table*`; do
-  NAME=`head -n1 $FILE | cut -d$'\x60' -f2`
-  cat head $FILE foot > "$NAME.sql"
-done
-
-rm head foot table*
-```
-
-1. Create a dedicated directory and move the dump into this directory
-2. Copy the script to ``split_dump.sh`` and run ``./split_dump.sh DUMP.sql`` inside this directory
-3. The script will create a file for every database table
-4. Delete the file ``cache_lines.sql`` to speed up the import
-
-# Importing the files 
-
-```bash
-#!/bin/bash
-for filename in /path/to/dump/directory/*.sql; do
-  echo $filename
-  vagrant exec bundle exec mysql -u root -popensuse api_development < $filename
-done
-```
-
-1. Copy the script to ``import.sh`` in your open-build-service clone directory and execute it ``./import.sh``
+Depending on the size of the dump it can last 10-15 minutes to download and import.
