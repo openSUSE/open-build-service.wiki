@@ -14,17 +14,16 @@ Possible dimensions for options:
 * Table to store data in between (events or delayed\_jobs)    
 
 #### Option #1: without events
-Remove the `Events` table and queue jobs for things that need to be processed. So let's say a package build fails, instead of
+Remove the `Events` table and queue jobs for things that need to be processed. So let's say a package build fails, instead of creating an Event::BuildFail \+ create an Event::NotifyBackends job \+ create an ProjectLogRotate job (\+ copy of Event) \+ create a SendEventMail job (\+ copy of Event)
 
-* Creating an Event::BuildFail + create an Event::NotifyBackends job + create an ProjectLogRotate job (+ copy of Event) + create a SendEventMail job (+ copy of Event)
-** a ) we create an BuildFailJob that notifies the backend, creates a ProjectLogEntry and sends an email
-** b) we create BuildFailBackend job + BuildFailLogEntryJob + BuildFailEmail job
+* we either create an BuildFailJob that notifies the backend, creates a ProjectLogEntry and sends an email
+* or we create BuildFailBackend job + BuildFailLogEntryJob + BuildFailEmail job
 
 #### Option #2: events are processed in individual jobs
 At Event creation we create individual jobs to send the event email, create the RSS entry, project log entry etc.
 
-* a) Data is stored in delayed job payload
-* b) Data is stored in events table and keeping track of jobs not finished yet (through associations? check if this is possible)
+* either Data is stored in delayed job payload
+* or Data is stored in events table and keeping track of jobs not finished yet (through associations? check if this is possible)
 
 #### Option #3: batched events are processed in multipurpose jobs
 Everything stays as it is and we make sure each class of job runs in its own queue and never concurrently
