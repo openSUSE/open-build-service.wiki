@@ -1,20 +1,6 @@
 This review of `Events` / notifications and the respective delayed jobs was conducted in July 2017 by @hennevogel, @mdeniz and @evanrolfe.
 
-## General Notes
-
-* The relationship between events and subscriptions is a complex service class and the logic only works one way. You can only find subscriptions for an event, not the other way round)
-* Event's data is duplicated for Notifications and ProjecLogEntry instances as the payload
-
-## JOBS
-
-### General Notes
-
-* None of these jobs can track failures. 
-* Its assumed that every job will succeed. 
-* ActiveJob and DelayedJob use different default queues
-* Jobs shouldn't expose methods beside `perform`
-
-### Requirements for the new delayed job system:
+## Proposals for improvement
 
 * Jobs of the same type do not run concurrently
 * Failed procedures notify errbit and can be retried
@@ -44,6 +30,14 @@ At Event creation we create individual jobs to send the event email, create the 
 Everything stays as it is and we make sure each class of job runs in its own queue and never concurrently
 
 ## Jobs
+An overview of the things we have noticed about the different jobs
+
+### General Notes
+
+* None of these jobs can track failures. 
+* Its assumed that every job will succeed. 
+* ActiveJob and DelayedJob use different default queues
+* Jobs shouldn't expose methods beside `perform`
 
 ### Event::NotifyBackends
 
@@ -148,3 +142,8 @@ Everything stays as it is and we make sure each class of job runs in its own que
 **Concurrency control:**
 * cannot run simultaneously with another instance of itself.
 * [PROBLEM] we prevent this by using a semaphore/Mutex.
+
+## General Notes
+
+* The relationship between events and subscriptions is a complex service class and the logic only works one way. You can only find subscriptions for an event, not the other way round)
+* Event's data is duplicated for Notifications and ProjecLogEntry instances as the payload
