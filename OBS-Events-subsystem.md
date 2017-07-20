@@ -16,7 +16,6 @@ Then there are a couple of things that happen for Events after they are saved to
 * `Notification::RssFeedItem` get created through the `SendEventEmails` delayed job. This is for `User` notifications via RSS.
 * The OBS backend gets notified (via it's API e.g. /notify_plugins) through the ``Event::NotifyBackends`` delayed job. The backend currently has some notification plugins for rabbitmq and hermes that need to be fed.
 * `ProjectLogEntry`s get created for all `Event::Package` and `Event::Project` `Event`s through the `ProjectLogRotate` delayed job that is triggered by clockwork every 10 minutes. They are used to assemble an [RSS feed](https://build.opensuse.org/project/latest_commits/home:hennevogel) per project. 
-* 
 * `Event`s where all the things above are done, get destroyed by the `CleanupEvents` delayed job.
 
 In July 2017 we have conducted an architecture review for all of this. 
