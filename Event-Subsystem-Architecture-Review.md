@@ -6,27 +6,49 @@ This review of `Events` / notifications and the respective delayed jobs was cond
 * Failed procedures notify errbit and can be retried
 * Jobs distinguish between procedures which have not yet started, completed or failed
 
-### Options for going forward:
-Possible dimensions for options:
+### Options for going forward
+After analyzing the `Event` architecture we have come up with 3 possible options for an overhaul.
 
-* \# of units of work (1 or many)
-* \# of purposes job (1 or many)
-* Table to store data in between (events or delayed\_jobs)    
+#### Overall options
 
-#### Option #1: without events
-Remove the `Events` table and queue jobs for things that need to be processed. So let's say a package build fails, instead of creating an Event::BuildFail \+ create an Event::NotifyBackends job \+ create an ProjectLogRotate job (\+ copy of Event) \+ create a SendEventMail job (\+ copy of Event)
+##### Option 1 - Remove `Event`, single purpose jobs
 
-* we either create an BuildFailJob that notifies the backend, creates a ProjectLogEntry and sends an email
-* or we create BuildFailBackend job + BuildFailLogEntryJob + BuildFailEmail job
+No more `Event` classes, no `events` table in the database. We will store the data we need for processing a job inside
+the `DelayedJob` table (payload). Whenever the event happens (like a package fails to build), jobs are created accordingly.
 
-#### Option #2: events are processed in individual jobs
-At Event creation we create individual jobs to send the event email, create the RSS entry, project log entry etc.
+##### Option 2 – Keep `Event`, use single purpose jobs
+Same as option 1, but the event related data is still stored in the `Event` model. Data get's duplicated to the `DelayedJob`
+payload.
 
-* either Data is stored in delayed job payload
-* or Data is stored in events table and keeping track of jobs not finished yet (through associations? check if this is possible)
+##### Option 3 - Keep `Event`, use single/multi purpose jobs in queues
+Basically keeping everything as it is. Events get stored into the `Event` model. Batches of `Events` get processed by many
+multi purpose & single purpose jobs. `Event` data get's duplicated to the `DelayedJob` payload. The only change would be
+to run each type of job in an independent queue to avoid concurrency.
 
-#### Option #3: batched events are processed in multipurpose jobs
-Everything stays as it is and we make sure each class of job runs in its own queue and never concurrently
+### Job options
+- **Multipurpose Jobs**: One job that does every task (send mail, notify backend) related to the event that happened
+- **Single purpose Jobs**: One job per task (send mail, notify backend) related to the event that happened
+
+### Data storage options
+- **Store data in the Event’s table**: We need to keep the `Event` instances around as long as there are jobs to be processed (state & cleanup)
+- **Store data in the DJ payload**: Job related data gets duplicated into the DJ payload
+
+### Comparison
+
+Summary per option:
+
+| Option                                | 1     | 2     | 3                     |
+|:---                                   |:---:  |:---:  |:---:                  |
+| **events processed per job**        | One   | One   | Many                  |
+| **task per job**    | One   | One   | One/Many              |
+| **jobs per event**  | Many  | Many  | None/Many (CreateJob) |
+| **Table to store data in between**    | DJ    |  DJ   | Event                 |
+| **Concurrency**           | Yes | Yes | No      |
+| **Failures handler**      | DJ            | DJ            | Events  |
+| **Individual Queues**     | No            | No            | Yes     |
+| **Copies of event data**  | Duplicated    | Duplicated    | Normalized |
+| **Event representation**  | No  | Yes | Yes     |
+| **Cleanup of Events**     | No  | Yes | Yes     |
 
 ## Jobs
 An overview of the things we have noticed about the different jobs
