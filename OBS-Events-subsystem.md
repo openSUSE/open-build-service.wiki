@@ -10,10 +10,13 @@ All of these different `Event` can be created in two ways:
 * the frontend saves an instance of `Event` to the database
 * the frontend queries the backend (via its API e.g. /lastnotifications) and saves instances of `Event` to the database (happens every 17 seconds by a clockwork job)
 
-Then there are three things that happen for Events after they are saved to the database.
+Then there are a couple of things that happen for Events after they are saved to the database.
 
-* Emails get sent for all `Event`s that have subscribers through the `SendEventEmails` delayed job that is triggered by clockwork every 30 seconds.
-* The OBS backend gets notified (via it's API e.g. /notify_plugins) through the ``Event::NotifyBackends`` delayed job that is triggered by clockwork every 30 seconds. The backend currently has some notification plugins for rabbitmq and hermes that need to be fed.
-* `ProjectLogEntry`s get created for all `Event::Package` and `Event::Project` `Event`s through the `ProjectLogRotate` delayed job that is triggered by clockwork every 10 minutes. They are used to assemble an [RSS feed](https://build.opensuse.org/main/latest_updates.rss). This is triggered by a 
+* Emails get sent for all `Event`s that have subscribers through the `SendEventEmails` delayed job. This is for `User` notifications via email.
+* `Notification::RssFeedItem` get created through the `SendEventEmails` delayed job. This is for `User` notifications via RSS.
+* The OBS backend gets notified (via it's API e.g. /notify_plugins) through the ``Event::NotifyBackends`` delayed job. The backend currently has some notification plugins for rabbitmq and hermes that need to be fed.
+* `ProjectLogEntry`s get created for all `Event::Package` and `Event::Project` `Event`s through the `ProjectLogRotate` delayed job that is triggered by clockwork every 10 minutes. They are used to assemble an [RSS feed](https://build.opensuse.org/project/latest_commits/home:hennevogel) per project. 
+* 
+* `Event`s where all the things above are done, get destroyed by the `CleanupEvents` delayed job.
 
-`Event`s where all 3 things are done, get destroyed by the `CleanupEvents` delayed job that is triggered by clockwork every 24 hours.
+In July 2017 we have conducted an architecture review for all of this. 
