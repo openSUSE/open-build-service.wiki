@@ -2,6 +2,7 @@
 ## Development
 
 * [[OBS-Events-subsystem]]
+* [[LDAP configuration]]
 * [[Importing-database-dumps]]
 
 ## Releases
