@@ -18,4 +18,12 @@ Then there are a couple of things that happen for Events after they are saved to
 * `ProjectLogEntry`s get created for all `Event::Package` and `Event::Project` `Event`s through the `ProjectLogRotate` delayed job that is triggered by clockwork every 10 minutes. They are used to assemble an [RSS feed](https://build.opensuse.org/project/latest_commits/home:hennevogel) per project. 
 * `Event`s where all the things above are done, get destroyed by the `CleanupEvents` delayed job.
 
+## Jobs
+
+| Job                                | queue     | priority   | triggered by | frequency |
+|:---                                |:---:      |:---:       |:---:         | :---:     |
+| CleanupEvents                      | default   | -          | clockworkd    | once per day  |
+| CleanupNotifications               | default   | -          | clockworkd   |every hour |
+|ConfigurationWriteToBackendJob| default |- | Configuration | after_save|
+
 In July 2017 we have conducted an [[architecture review|Event-Subsystem-Architecture-Review]] for all of this. 
