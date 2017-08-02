@@ -20,10 +20,16 @@ Then there are a couple of things that happen for Events after they are saved to
 
 ## Jobs
 
-| Job                                | queue     | priority   | triggered by | frequency |
-|:---                                |:---:      |:---:       |:---:         | :---:     |
-| CleanupEvents                      | default   | -          | clockworkd    | once per day  |
-| CleanupNotifications               | default   | -          | clockworkd   |every hour |
-|ConfigurationWriteToBackendJob| default |- | Configuration | after_save|
+| Job                            | queue         | priority   | triggered by  | schedule frequency |
+|:---                            |:---:          |:---:       |:---:          | :---:              |
+| CleanupEvents                  | default       | -          | clockworkd    | once per day       |
+| CleanupNotifications           | default       | -          | clockworkd    |every hour          |
+| ConfigurationWriteToBackendJob | default       | -          | Configuration | after_save         |
+| ConsistencyCheckJob            | default       | -          | clockworkd    | once per week      |
+| EventNotifyBackendJob          | default       | -          | clockworkd    | every 30 seconds   |
+| IssueTrackerFetchIssuesJob     | issuetracking | -          | Issue         | after_create       |
+| IssueTrackerUpdateIssuesJob    | issuetracking | -          | clockword     | every hour         |
+| IssueTrackerWriteToBackendJob  | default       | -          | IssueTracker  | after_save         |
+
 
 In July 2017 we have conducted an [[architecture review|Event-Subsystem-Architecture-Review]] for all of this. 
