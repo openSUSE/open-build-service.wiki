@@ -20,16 +20,21 @@ Then there are a couple of things that happen for Events after they are saved to
 
 ## Jobs
 
-| Job                            | queue         | priority   | triggered by  | schedule frequency |
-|:---                            |:---:          |:---:       |:---:          | :---:              |
-| CleanupEvents                  | default       | -          | clockworkd    | once per day       |
-| CleanupNotifications           | default       | -          | clockworkd    |every hour          |
-| ConfigurationWriteToBackendJob | default       | -          | Configuration | after_save         |
-| ConsistencyCheckJob            | default       | -          | clockworkd    | once per week      |
-| EventNotifyBackendJob          | default       | -          | clockworkd    | every 30 seconds   |
-| IssueTrackerFetchIssuesJob     | issuetracking | -          | Issue         | after_create       |
-| IssueTrackerUpdateIssuesJob    | issuetracking | -          | clockword     | every hour         |
-| IssueTrackerWriteToBackendJob  | default       | -          | IssueTracker  | after_save         |
-
+| Job                            | queue         | priority | triggered by  | schedule frequency |
+|:---                            |:---:          |:---:     |:---:          | :---:              |
+| CleanupEvents                  | default       | -        | clockworkd    | once per day       |
+| CleanupNotifications           | default       | -        | clockworkd    |every hour          |
+| ConfigurationWriteToBackendJob | default       | -        | Configuration | after_save         |
+| ConsistencyCheckJob            | default       | -        | clockworkd    | once per week      |
+| EventNotifyBackendJob          | default       | -        | clockworkd    | every 30 seconds   |
+| IssueTrackerFetchIssuesJob     | issuetracking | -        | Issue         | after_create       |
+| IssueTrackerUpdateIssuesJob    | issuetracking | -        | clockword     | every hour         |
+| IssueTrackerWriteToBackendJob  | default       | -        | IssueTracker  | after_save         |
+| PackageUpdateIfDirtyJob        | default       | -        | Package.sources_changed | manually |
+| ProjectCreateAutoCleanupRequests | default | - | clockword | once per day |
+| ProjectLogRotateJob | project_log_rotate | - | clockword | every 10 minutes |
+| SendEventEmailsJob |mailers | - | clockword | every 30 seconds |
+| StatusHistoryRescalerJob | quick | clockword | every 49 minutes |
+| UpdateBackendInfos | default | Event::Package::ServiceSuccess, ::ServiceFail, ::UndeletePackage, ::Commit | manually |
 
 In July 2017 we have conducted an [[architecture review|Event-Subsystem-Architecture-Review]] for all of this. 
