@@ -35,7 +35,7 @@ Then there are a couple of things that happen for Events after they are saved to
 | ProjectCreateAutoCleanupRequests | default | - | clockword | once per day |
 | ProjectLogRotateJob | project_log_rotate | - | clockword | every 10 minutes |
 | SendEventEmailsJob |mailers | - | clockword | every 30 seconds |
-| StatusHistoryRescalerJob | quick | clockword | every 49 minutes |
+| StatusHistoryRescalerJob | quick | - | clockword | every 49 minutes |
 | UpdateBackendInfos | default | - | various Event::Package classes | after_create |
 | UpdatePackagesIfDirtyJob | default | 10 | clockworkd | once per day |
 | UpdateReleasedBinaries | releasetracking | - | clockwork | Event::Packtrack | after_create |
