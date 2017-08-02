@@ -35,6 +35,6 @@ Then there are a couple of things that happen for Events after they are saved to
 | ProjectLogRotateJob | project_log_rotate | - | clockword | every 10 minutes |
 | SendEventEmailsJob |mailers | - | clockword | every 30 seconds |
 | StatusHistoryRescalerJob | quick | clockword | every 49 minutes |
-| UpdateBackendInfos | default | Event::Package::ServiceSuccess, ::ServiceFail, ::UndeletePackage, ::Commit | manually |
+| UpdateBackendInfos | default | - | various Event::Package classes | manually |
 
 In July 2017 we have conducted an [[architecture review|Event-Subsystem-Architecture-Review]] for all of this. 
