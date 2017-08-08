@@ -5,7 +5,7 @@
 - Install phpldapserver with ``zypper in phpldapadmin``
 - Enable php5 for apache with ``a2enmod php`` and start apache with ``systemctl start apache2``
 - Create a user in phpldapadmin ``localhost/phpldapadmin`` (you need to forward port 80 in Vagrant). Your login should be ``cn=Administrator,dc=local``
-- Install ldap client with ``sudo zypper in openldap2-client``
+- Install ldap client with ``zypper in openldap2-client``
 - Setting password for this user with ``ldappasswd -xD "cn=Administrator,dc=local" -w 123456789 -S "cn=Christian Bruckmayer,ou=people,dc=local"``
 - Use ldapsearch for testing e.g. ``ldapsearch -D cn=Administrator,dc=local -w 123456789 -b "OU=people,DC=local" -s sub "uid=cbruckmayer"``
 
