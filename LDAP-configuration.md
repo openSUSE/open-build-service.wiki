@@ -3,7 +3,7 @@
 - Install yast ldap module with ``zypper in yast2-ldap-server``
 - Open Yast and enable ``Network Services`` -> ``Authentication Server`` (use ``dc=local``)
 - Install phpldapserver with ``zypper in phpldapadmin``
-- Enable php5 for apache with ``e2enmod php`` and start apache with ``systemctl start apache2``
+- Enable php5 for apache with ``a2enmod php`` and start apache with ``systemctl start apache2``
 - Create a user in phpldapadmin ``localhost/phpldapadmin`` (you need to forward port 80 in Vagrant). Your login should be ``cn=Administrator,dc=local``
 - Setting password for this user with ``ldappasswd -xD "cn=Administrator,dc=local" -w 123456789 -S "cn=Christian Bruckmayer,ou=people,dc=local"``
 - Use ldapsearch for testing e.g. ``ldapsearch -D cn=Administrator,dc=local -w 123456789 -b "OU=people,DC=local" -s sub "uid=cbruckmayer"``
