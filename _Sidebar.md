@@ -4,6 +4,7 @@
 * [[OBS-Events-subsystem]]
 * [[LDAP configuration]]
 * [[Importing-database-dumps]]
+* [[Debugging-Travis-Builds]]
 
 ## Releases
 
