@@ -4,8 +4,8 @@ Each `Package` has one `BackendPackage` which serves as cache for additional bac
 If an `IssueTracker` is saved:
 
 * Creates `BackendPackage` if it does not exist for all `Package` that are links
-* Deletes `BackendPackage` of all `Package` that are *not* links
-* Schedules an `UpdatePackagesIfDirtyJob` for all `Project`s that contain `Package`s without `BackendPackage`s
+* Deletes `BackendPackage` of all `Package`s that are *not* links
+* Schedules an `UpdatePackagesIfDirtyJob` for all `Project`s that contain `Package`s without `BackendPackage`
 
 ## PackageUpdateIfDirtyJob(package)
 Creates `BackendPackage` if it does not exist for `Package` if sources changed (`Package.sources_changed` is called manually)
