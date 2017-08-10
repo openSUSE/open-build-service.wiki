@@ -12,4 +12,4 @@ Creates a `BackendPackage` if the frontend changed the `Package` sources (`Packa
 Refreshes `BackendPackage` everytime the Backend changed the sources (new revision is created, service ran, undelete).
 
 ## UpdatePackagesIfDirtyJob(project)
-Calls `Package.update_if_dirty` for all Packages without BackendPackages
+Creates a `BackendPackage` for all `Package`s that have none in `Project`
