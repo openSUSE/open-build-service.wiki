@@ -6,10 +6,10 @@ Each `Package` has one `BackendPackage` which serves as cache for additional bac
 * Schedules an `UpdatePackagesIfDirtyJob` for all `Project`s that contain `Package`s without `BackendPackage`s
 
 ## PackageUpdateIfDirtyJob(package)
-Creates `BackendPackage` if the frontend changed the `Package` sources (`Package.sources_changed` is called manually)
+Creates `BackendPackage` if it does not exist for `Package` if sources changed (`Package.sources_changed` is called manually)
 
 ## UpdateBackendInfosJob(package)
-Refreshes (deletes/creates) `BackendPackage` everytime the Backend changed the sources (new revision is created, service ran, undelete).
+Refreshes (deletes/creates) `BackendPackage` everytime the Backend changed the sources (New `Event` for new revision, service run, undelete).
 
 ## UpdatePackagesIfDirtyJob(project)
 Creates `BackendPackage` if it does not exist for all `Package`s in `Project`
