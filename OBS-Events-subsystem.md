@@ -30,14 +30,14 @@ Then there are a couple of things that happen for Events after they are saved to
 | IssueTrackerFetchIssuesJob       | issuetracking      | Issue                   | after_create       |
 | IssueTrackerUpdateIssuesJob      | issuetracking      | clockword               | every hour         |
 | IssueTrackerWriteToBackendJob    | default            | IssueTracker            | after_save         |
-| UpdatePackageMetaJob             | default            | IssueTracker            | after_save         |
-| PackageUpdateIfDirtyJob          | default            | Package.sources_changed | manually |
+| [[UpdatePackageMetaJob|The-BackendPackage-Cache]]             | default            | IssueTracker            | after_save         |
+| [[PackageUpdateIfDirtyJob|The-BackendPackage-Cache]]          | default            | Package.sources_changed | manually |
 | ProjectCreateAutoCleanupRequests | default            | clockword               | once per day       |
 | ProjectLogRotateJob              | project_log_rotate | clockword               | every 10 minutes |
 | SendEventEmailsJob               | mailers            | clockword               | every 30 seconds |
 | StatusHistoryRescalerJob         | quick              | clockword               | every 49 minutes |
-| UpdateBackendInfos               | default            | Event::Package classes  | after_create |
-| UpdatePackagesIfDirtyJob         | default(prio:10)   | clockworkd              | once per day |
+| [[UpdateBackendInfosJob|The-BackendPackage-Cache]]               | default            | Event::Package classes  | after_create |
+| [[UpdatePackagesIfDirtyJob|The-BackendPackage-Cache]]         | default(prio:10)   | clockworkd              | once per day |
 | UpdateReleasedBinaries           | releasetracking    | Event::Packtrack        | after_create |
 
 In July 2017 we have conducted an [[architecture review|Event-Subsystem-Architecture-Review]] for all of this. 
