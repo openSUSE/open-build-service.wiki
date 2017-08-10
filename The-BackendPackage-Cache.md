@@ -1,6 +1,8 @@
 Each `Package` has one `BackendPackage` which serves as cache for additional backend `Package` data (srcmd5, verifymd5 etc.). For invalidating/refreshing this cache there are several jobs
 
 ## UpdatePackageMetaJob
+If an `IssueTracker` is saved:
+
 * Creates `BackendPackage` if it does not exist for all `Package` that are links
 * Deletes `BackendPackage` of all `Package` that are *not* links
 * Schedules an `UpdatePackagesIfDirtyJob` for all `Project`s that contain `Package`s without `BackendPackage`s
