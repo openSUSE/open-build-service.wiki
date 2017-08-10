@@ -1,4 +1,4 @@
-Each `Package` has one `BackendPackage` which serves as cache for additional backend `Package` data (srcmd5, verifymd5 etc.). For this cache there are 
+Each `Package` has one `BackendPackage` which serves as cache for additional backend `Package` data (srcmd5, verifymd5 etc.). For invalidating/refreshing this cache there are several jobs
 
 ## UpdatePackageMetaJob
 * Refreshes BackendPackages of all Packages that are links
