@@ -1,20 +1,50 @@
-# Installation
-## LDAP server
-- Install yast ldap module with ``zypper in yast2-ldap-server``
-- Open Yast and enable ``Network Services`` -> ``Authentication Server`` (use ``dc=local``)
-- Install phpldapserver with ``zypper in phpldapadmin``
-- Enable php5 for apache with ``a2enmod php`` and start apache with ``systemctl start apache2``
-- Create a user in phpldapadmin ``localhost/phpldapadmin`` (you need to forward port 80 in Vagrant). Your login should be ``cn=Administrator,dc=local``
-- Install ldap client with ``zypper in openldap2-client``
-- Setting password for this user with ``ldappasswd -xD "cn=Administrator,dc=local" -w 123456789 -S "cn=Christian Bruckmayer,ou=people,dc=local"``
-- Use ldapsearch for testing e.g. ``ldapsearch -D cn=Administrator,dc=local -w 123456789 -b "OU=people,DC=local" -s sub "uid=cbruckmayer"``
+# Installing a local LDAP server
 
-## OBS
-- set in options.yml
-  - ldap_search_user: "cn=Administrator,dc=local"
-  - ldap_search_auth: "123456789"
-  - ldap_search_base: OU=people,DC=local
-  - ldap_search_attr: uid
-  - ldap_ssl: :off (because we're in development)
+It can be useful to run your local OBS instance on a locally installed LDAP server for testing and feature development.
 
-Restart OBS and try to login
+1. Install required packages:
+```
+sudo zypper in yast2-ldap-server openldap2-client
+```
+
+2. sudo yast
+  2.1 Network Services -> Authentication Server
+  2.2 Basic Database Settings:
+    Base DN: dc=local
+    Enter LDAP Administrator Password
+
+3. Create an ldiff file for admin: admin.ldif
+```
+dn: cn=John Smith,dc=local
+objectClass: inetOrgPerson
+cn: John Smith
+sn: John
+```
+
+4. Create the admin user account: (Enter the password from step 2)
+```
+ldapadd -x -W -D "cn=Administrator,dc=local" -f admin.ldif
+```
+
+5. Set a password for the admin user: (Enter John's password twice then enter the password from step 2)
+```
+ldappasswd -xD "cn=Administrator,dc=local" -W -S "cn=John Smith,dc=local"
+```
+
+6. Update your `config/options.yml` file to include these options:
+```
+ldap_mode: :on
+ldap_authenticate: :ldap
+ldap_servers: localhost
+ldap_ssl: :off
+ldap_start_tls: :off
+ldap_referrals: :off
+ldap_search_base: dc=local
+ldap_search_attr: sn
+ldap_name_attr: cn
+ldap_mail_attr: mail
+ldap_search_user: "cn=Administrator,dc=local"
+ldap_search_auth: "pass"
+```
+
+7. Start the server and try logging in with username "John" and the password you set in step 5
