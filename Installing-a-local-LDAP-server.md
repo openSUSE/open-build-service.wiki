@@ -1,5 +1,3 @@
-# Installing a local LDAP server
-
 It can be useful to run your local OBS instance on a locally installed LDAP server for testing and feature development.
 
 1. Install required packages:
