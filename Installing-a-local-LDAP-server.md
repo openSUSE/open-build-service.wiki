@@ -21,6 +21,7 @@ dn: cn=John Smith,dc=local
 objectClass: inetOrgPerson
 cn: John Smith
 sn: John
+mail: jsmith@suse.de
 ```
 
 4. Create the admin user account: (Enter the password from step 2)
