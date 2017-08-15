@@ -2,7 +2,7 @@
 ## Development
 
 * [[OBS-Events-subsystem]]
-* [[LDAP configuration]]
+* [[Installing-a-local-LDAP-server]]
 * [[Importing-database-dumps]]
 * [[Debugging-Travis-Builds]]
 * [[Delayed-Jobs]]
