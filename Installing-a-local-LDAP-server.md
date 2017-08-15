@@ -6,7 +6,9 @@ sudo zypper in yast2-ldap-server openldap2-client
 ```
 
 2. sudo yast
+
   2.1 Network Services -> Authentication Server
+
   2.2 Basic Database Settings:
     Base DN: dc=local
     Enter LDAP Administrator Password
