@@ -5,15 +5,18 @@ It can be useful to run your local OBS instance on a locally installed LDAP serv
 sudo zypper in yast2-ldap-server openldap2-client
 ```
 
-2. sudo yast
+2. Configure LDAP in yast:
+```
+sudo yast
+```
 
-   Network Services -> Authentication Server
+  * Go to Network Services -> Authentication Server
 
-   Basic Database Settings:
+  * Configure Basic Database Settings:
 
-    Base DN: dc=local
+    - Base DN: dc=local
 
-    Enter LDAP Administrator Password
+    - Enter LDAP Administrator Password
 
 3. Create an ldiff file for admin: admin.ldif
 ```
