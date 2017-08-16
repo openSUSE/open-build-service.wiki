@@ -45,7 +45,9 @@ zypper up obs-api obs-common obs-factory-engine
 ```
 run_in_api rake hoptoad:deploy TO=production USER=$YOU
 ```
-3. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+4. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
+
+5. Check the state of OBS. Especially the areas that have been touched by code you just deployed
 
 ## When there are migrations
 
@@ -79,6 +81,8 @@ rcapache2 restart
 ```
 run_in_api rake ts:start
 ```
-9. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+9. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
 
-10. Clear the Monkey Patch section of /etc/motd
+10. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+
+11. Clear the Monkey Patch section of /etc/motd
