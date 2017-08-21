@@ -50,6 +50,8 @@ zypper up obs-api obs-common obs-factory-engine
 
 4. Check the state of OBS. Especially the areas that have been touched by code you just deployed
 
+5. Clear the Monkey Patch section of /etc/motd
+
 ## When there are migrations
 
 1. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
