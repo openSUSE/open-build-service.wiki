@@ -41,13 +41,9 @@ To prevent this, disable the OBS integration in GitHub:
 ```
 zypper up obs-api obs-common obs-factory-engine
 ```
-3. Tell errbit that we have deployed
-```
-run_in_api rake hoptoad:deploy TO=production USER=$YOU
-```
-4. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
+3. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
 
-5. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+4. Check the state of OBS. Especially the areas that have been touched by code you just deployed
 
 ## When there are migrations
 
