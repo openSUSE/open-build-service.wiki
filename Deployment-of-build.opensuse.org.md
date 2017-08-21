@@ -33,6 +33,11 @@ To prevent this, disable the OBS integration in GitHub:
 
 3. Inspect the code (diff) migrations and other changes that require attention
 
+4. Verify that newly built packages are available on the OBS instance by checking the versions:
+```
+zypper se --details obs-api
+```
+
 ## When there is no migration
 
 1. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
