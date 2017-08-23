@@ -48,9 +48,9 @@ zypper up obs-api obs-common obs-factory-engine
 ```
 3. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
 
-4. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+4. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
 
-5. Clear the Monkey Patch section of /etc/motd
+5. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
 ## When there are migrations
 
@@ -86,6 +86,6 @@ run_in_api rake ts:start
 ```
 9. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
 
-10. Check the state of OBS. Especially the areas that have been touched by code you just deployed
+10. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
 
-11. Clear the Monkey Patch section of /etc/motd
+11. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
