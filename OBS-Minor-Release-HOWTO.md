@@ -63,7 +63,9 @@ OBS:Server:$VERSION:Staging appliances are automatically tested by [openQA](http
 1. Tag the released code
 
     ```bash
-    git tag -a $VERSION
+    git fetch upstream
+    git checkout upstream/$VERSION
+    git tag -a $NEW_VERSION
     git push upstream $VERSION --tags
     ```
 
