@@ -51,7 +51,7 @@ Attach to the *frontend* service and run the command you want to run.
 3. bundle exec rails server
 
 ### Changes to static containers
-If you need to change one static Dockerfiles you can rebuild your local containers with
+If you need to change one of the static Dockerfiles you can rebuild your local containers with
 
 ```
 rake docker:rebuild
@@ -63,9 +63,13 @@ rake docker:rebuild
 rake docker:publish
 ```
 
+to publish the containers to the docker hub (you need access to the *openbuildservice* organization).
+
 ### Changes to the frontend container
 If you need to change the *frontend* Dockerfile you can rebuild your local container with
 
 ```
 rake docker:build
 ```
+
+in your pull request let the other developers (@openSUSE/open-build-service) know that they need to rebuild their *frontend* container...
