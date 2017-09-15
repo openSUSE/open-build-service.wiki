@@ -15,7 +15,7 @@ Where it makes sense they expose their service also to your host machine so you 
 The services also have their dependencies defined so they will bring up everything they need (for instance the worker will start a backend if it isn't running).
 
 ## Tips & Tricks
-A collection of ways you can achieve what you want to do with our development environment.
+A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace docker and docker-compose documentation. You are strongly encouraged to read those and get familiar with those tools!
 
 ### Manage containers
 ```docker-compose stop```
