@@ -17,10 +17,16 @@ The services also have their dependencies defined so they will bring up everythi
 ## Tips & Tricks
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
-### Manage containers
-Stop all containers: `docker-compose stop`
+### Stop containers
+* Stop all containers: `docker-compose stop`
+* Stop a single container: `docker-compose stop backend`
 
-### Start a single container
+### Start containers
+* Start all containers: `docker-compose up`
+* Start a single container: `docker-compose up cache`
+
+### Check running containers
+`docker-compose ps`
 
 ### Attach to a running container
 
