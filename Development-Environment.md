@@ -17,12 +17,6 @@ The services also have their dependencies defined so they will bring up everythi
 ## Tips & Tricks
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
-### Stop all services
-`docker-compose stop`
-
-### Stop a single service
-`docker-compose stop backend`
-
 ### Start all services
 `docker-compose up`
 
@@ -32,8 +26,20 @@ A collection of ways you can achieve what you want to do with our development en
 ### Check running services
 `docker-compose ps`
 
+### Stop all services
+`docker-compose stop`
+
+### Stop a single service
+`docker-compose stop backend`
+
 ### Attach to a running service
 `docker-compose exec frontend /bin/bash -l`
+
+### Run the frontend test suite (only rspec so far)
+`rake docker:test:frontend`
+
+### Run the backend test suite
+`rake docker:test:backend`
 
 ### Run a test/rake command/script
 Attach to the *frontend* service and run the command you want to run.
@@ -44,15 +50,22 @@ Attach to the *frontend* service and run the command you want to run.
 2. `docker-compose run --rm --service-ports frontend /bin/bash -l`
 3. bundle exec rails server
 
-### Update our static containers
-If you need to change one of the Dockerfiles you can rebuild your local containers with
+### Changes to static containers
+If you need to change one static Dockerfiles you can rebuild your local containers with
 
 ```
 rake docker:rebuild
 ```
 
-**after** your pull request with the changes is merged please run
+**after**(!!!) your pull request with the changes is merged please run
 
 ```
 rake docker:publish
+```
+
+### Changes to the frontend container
+If you need to change the *frontend* Dockerfile you can rebuild your local container with
+
+```
+rake docker:build
 ```
