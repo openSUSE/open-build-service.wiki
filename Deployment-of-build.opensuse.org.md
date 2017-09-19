@@ -1,9 +1,8 @@
 # Communication about the deployment
 If you are going to deploy please tell people about it so they know what's going on and have the chance to say something about it.
 
-* At least 15 minutes before you deploy send a mail to the [OBS mailing list](mailto:opensuse-buildservice@opensuse.org) stating that you are going to deploy.
 * At least 15 minutes before you deploy inform the [#opensuse-buildservice](irc://irc.freenode.net/openSUSE-buildservice) channel, stating that you are going to deploy.
-* After you have finished the deployment inform the mailing lists and the IRC channel that you are done
+* After you have finished the deployment inform the IRC channel that you are done
 
 # Disabling OBS integration in GitHub
 
