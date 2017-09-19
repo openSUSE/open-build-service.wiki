@@ -1,7 +1,7 @@
 This page is a detailed description of our development environment. For a general introduction check out our [contribution guide](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md).
 
 ## Containers (docker)
-There is one base container (base), 4 daemon containers (backend, worker, memcached, mariadb) and one dynamic container (frontend) in our development environment.
+There is one base container (base), 3 daemon containers (backend, memcached, mariadb) and one dynamic container (frontend) in our development environment.
 
 The [base and daemon containers](https://hub.docker.com/u/openbuildservice/) change seldom, only if there are new software or configuration requirements for the service (e.g. you change the Dockerfile).
 
