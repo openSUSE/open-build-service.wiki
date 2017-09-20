@@ -1,6 +1,6 @@
 Details about the email notifications the OBS sends
 
-| Event                            | Possible Receivers |
+| Event                            | Possible Receivers | Default Receivers¹ |
 |:---                              |:---                |
 | Event::RequestCreate             | source_maintainer, target_maintainer |
 | Event::RequestStatechange        | source_maintainer, target_maintainer, creator, reviewer |
@@ -10,3 +10,5 @@ Details about the email notifications the OBS sends
 | Event::ReviewWanted              | reviewer |
 | Event::Package::ServiceFail      | maintainer, bugowner |
 | Event::BuildFail                 | maintainer, bugowner, reader |
+
+¹: This is not defined in the code base but determined by `EventSubscription`s present that are not specific to a `User` or `Group`
