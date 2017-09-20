@@ -1,14 +1,14 @@
 Details about the email notifications the OBS sends
 
-| Event                            | Possible Receivers | Default Receivers¹ |
-|:---                              |:---                |
-| Event::RequestCreate             | source_maintainer, target_maintainer |
-| Event::RequestStatechange        | source_maintainer, target_maintainer, creator, reviewer |
-| Event::CommentForProject         | maintainer |
-| Event::CommentForPackage         | maintainer |
-| Event::CommentForRequest         | source_maintainer, target_maintainer, creator, reviewer |
-| Event::ReviewWanted              | reviewer |
-| Event::Package::ServiceFail      | maintainer, bugowner |
-| Event::BuildFail                 | maintainer, bugowner, reader |
+| Event                            | Possible Receivers                                      | Default Receivers¹ |
+|:---                              |:---                                                     |:---                |
+| Event::RequestCreate             | source_maintainer, target_maintainer                    ||
+| Event::RequestStatechange        | source_maintainer, target_maintainer, creator, reviewer |creator, target_maintainer|
+| Event::CommentForProject         | maintainer                                              ||
+| Event::CommentForPackage         | maintainer                                              ||
+| Event::CommentForRequest         | source_maintainer, target_maintainer, creator, reviewer ||
+| Event::ReviewWanted              | reviewer                                                ||
+| Event::Package::ServiceFail      | maintainer, bugowner                                    ||
+| Event::BuildFail                 | maintainer, bugowner, reader                            ||
 
-¹: This is not defined in the code base but determined by `EventSubscription`s present that are not specific to a `User` or `Group`
+¹: This is not defined in the code base but determined by `EventSubscription`s present that are not specific to a `User` or `Group`. Values here are taken from the reference server...
