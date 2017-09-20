@@ -6,8 +6,8 @@ Details about the email notifications the OBS sends
 | Event::RequestStatechange        | source_maintainer, target_maintainer, creator, reviewer | creator, target_maintainer |
 | Event::CommentForProject         | maintainer, commenter                                   | maintainer, commenter |
 | Event::CommentForPackage         | maintainer, commenter                                   | maintainer, commenter |
-| Event::CommentForRequest         | source_maintainer, target_maintainer, creator, reviewer ||
-| Event::ReviewWanted              | reviewer                                                ||
+| Event::CommentForRequest         | source_maintainer, target_maintainer, creator, reviewer, commenter | reviewer, commenter, creator  |
+| Event::ReviewWanted              | reviewer                                                | reviewer |
 | Event::Package::ServiceFail      | maintainer, bugowner                                    ||
 | Event::BuildFail                 | maintainer, bugowner, reader                            ||
 
