@@ -2,7 +2,7 @@ This is an explanation of the current *Events* sub-system in the OBS.
 
 In the frontend there are many sub-classes of `Event` like `Event::CommentForProject` or `Event::RequestStatechange`. Event classes basically implement:
 
-* the `payload` which is basically a serialized set of attributes that you can query
+* the `payload` which is a serialized set of attributes that you can query
 * the `subscribers` which are the `User` receiving this event (users, groups, roles or all)
 
 All of these different `Event` can be created in two ways: 
