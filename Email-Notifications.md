@@ -2,10 +2,10 @@ Details about the email notifications the OBS sends
 
 | Event                            | Possible Receivers                                      | Default Receivers¹ |
 |:---                              |:---                                                     |:---                |
-| Event::RequestCreate             | source_maintainer, target_maintainer                    ||
-| Event::RequestStatechange        | source_maintainer, target_maintainer, creator, reviewer |creator, target_maintainer|
-| Event::CommentForProject         | maintainer                                              ||
-| Event::CommentForPackage         | maintainer                                              ||
+| Event::RequestCreate             | source_maintainer, target_maintainer                    | target_maintainer  |
+| Event::RequestStatechange        | source_maintainer, target_maintainer, creator, reviewer | creator, target_maintainer |
+| Event::CommentForProject         | maintainer, commenter                                   | maintainer, commenter |
+| Event::CommentForPackage         | maintainer, commenter                                   | maintainer, commenter |
 | Event::CommentForRequest         | source_maintainer, target_maintainer, creator, reviewer ||
 | Event::ReviewWanted              | reviewer                                                ||
 | Event::Package::ServiceFail      | maintainer, bugowner                                    ||
