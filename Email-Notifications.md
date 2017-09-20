@@ -1,5 +1,7 @@
 Details about the email notifications the OBS sends
 
+## Overview
+
 | Event                            | Possible Receivers                                      | Default Receivers¹ |
 |:---                              |:---                                                     |:---                |
 | Event::RequestCreate             | source_maintainer, target_maintainer                    | target_maintainer  |
@@ -13,7 +15,7 @@ Details about the email notifications the OBS sends
 
 ¹: This is not defined in the code base but determined by `EventSubscription`s present that are not specific to a `User` or `Group`. Values here are taken from the reference server...
 
-# Individual subscriptions
+### Individual subscriptions
 `User`s can create `EventSubscription`s via the UI.
 
 **Note**: There is theoretically also the possibility for `EventSubscription`s related to `Group`s. However there is no interface for this.
