@@ -17,8 +17,8 @@ Details about the email notifications the OBS sends
 There can be the following subscriptions (ordered by priority)
 
 1. Default Receivers¹
-2. Possible Receivers
+2. Possible Receivers²
 3. `User`s can create `EventSubscription`s via the UI
 
-¹: This is not defined in the code base but determined by `EventSubscription`s present that are not specific to a `User` or `Group`. Values here are taken from the reference server...
-²: There is theoretically also the possibility for `EventSubscription`s related to `Group`s. However there is no interface for this.
+* ¹: This is not defined in the code base but determined by `EventSubscription`s present that are not specific to a `User` or `Group`. Values here are taken from the reference server...
+* ²: There is theoretically also the possibility for `EventSubscription`s related to `Group`s. However there is no interface for this.
