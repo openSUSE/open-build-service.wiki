@@ -6,6 +6,7 @@
 * [[Importing-database-dumps]]
 * [[Debugging-Travis-Builds]]
 * [[Delayed-Jobs]]
+* [[Email-Notifications]]
 * [[Development-Environment]]
 
 ## Releases
