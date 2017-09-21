@@ -2,28 +2,26 @@
 
 In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) installed, you can find an up to date version in [devel:languages:ruby](https://build.opensuse.org/package/show/devel:languages:ruby/rubygem-gem2rpm).
 
-## Patching an existing package
+## Update an existing package
 
-1. Branch the package you want to patch and check it out via [osc](https://github.com/openSUSE/osc).
+1. Branch the package you want to update and check it out via [osc](https://github.com/openSUSE/osc).
    ```
-     osc branch devel:languages:ruby:extensions rubygem-foo my_private_project
-     osc co my_private_project rubygem-foo
+     osc bco devel:languages:ruby:extensions rubygem-foo
    ```
 
 2. Fetch the new gem from [rubygems.org](https://rubygems.org/). If you want to get the newest version, you can run this command:
    ```
-     gem2rpm fetch foo
+     gem2rpm -o rubygem-foo.spec --fetch foo
    ```
 
 3. Add the new gem and remove the old one.
    ```
-     osc add foo-1.2.3.gem
-     osc rm foo-1.2.2.gem
+     osc addremove
    ```
 
-4. Update the spec file.
+4. Try a local build to see if it works
    ```
-     gem2rpm foo-1.2.3.gem --config gem2rpm.yml > rubygem-foo.spec
+     osc build
    ```
 
 5. Update the changelog. The upstream changelog can usually be found in the gem sources ('Source Code' link in rubygems.org).
