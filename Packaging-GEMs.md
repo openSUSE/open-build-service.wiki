@@ -16,6 +16,7 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
 3. Add the new gem and remove the old one.
    ```
+     rm foo-OLDVERSION.gem
      osc addremove
    ```
 
