@@ -35,7 +35,7 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
      osc commit
    ```
 
-7. Submit the patched package to devel:languages:ruby:extensions.
+7. Submit the updated package to devel:languages:ruby:extensions.
    ```
      osc sr
    ```
