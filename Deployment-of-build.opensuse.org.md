@@ -18,6 +18,9 @@ To prevent this, disable the OBS integration in GitHub:
 
 4. Once the deployment is done activate the checkbox again ;-)
 
+## Merging Pull Requests With Migrations
+
+Pull Requests which introduce migrations (which are expected to raise a downtime) are required to get merged on Wednesday morning (Those pull requests are labeled as `Merge on Wednesday`) to make sure the migrations can be run in the maintenance window.
 
 ## Running the deployment
 
