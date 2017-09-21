@@ -22,3 +22,4 @@
 
 * [[Adding-or-Updating-GEMs-in-OBS:Server:Unstable]]
 * [[Packaging-GEMs]]
+* [[gem2rpm.yml template]]
