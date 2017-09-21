@@ -10,6 +10,21 @@ Our OBS releases are packaged in [OBS:Server:2.8:Staging](https://build.opensuse
 
 All our packaged GEMs are branched from [devel:languages:ruby:extensions](https://build.opensuse.org/project/show/devel:languages:ruby:extensions).
 
+## Depfu
+
+[Depfu](https://depfu.com/) is an application that continuously checks for
+new GEM releases for the GEMs we use in OBS. Whenever it finds a new GEM
+version it creates a Pull Request for it.
+
+We then have to:
+
+* Verify the new GEM doesn't cause any regressions in OBS, eg. look through the
+  changelog for the new GEM version.
+
+* Update our OBS:Server:Unstable project so that it provides the new GEM version.
+
+* Merge the depfu PR.
+
 ## Branching new GEMs
 
   To branch an existing GEM from a devel:languages:ruby:extensions run.
