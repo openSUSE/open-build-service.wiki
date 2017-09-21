@@ -30,7 +30,7 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
      osc vc
    ```
 
-6. Commit the changes to build.opensuse.org.
+6. Commit/push the changes to the server
    ```
      osc commit
    ```
