@@ -1,10 +1,10 @@
-# Communication about the deployment
+## Announcing deployments
 If you are going to deploy please tell people about it so they know what's going on and have the chance to say something about it.
 
 * At least 15 minutes before you deploy inform the [#opensuse-buildservice](irc://irc.freenode.net/openSUSE-buildservice) channel, stating that you are going to deploy.
 * After you have finished the deployment inform the IRC channel that you are done
 
-# Disabling OBS integration in GitHub
+## Disabling OBS integration in GitHub
 
 OBS packages are build whenever a PR get's merged to master. This might delay publishing of built packages.
 
@@ -19,7 +19,7 @@ To prevent this, disable the OBS integration in GitHub:
 4. Once the deployment is done activate the checkbox again ;-)
 
 
-# Running the deployment
+## Running the deployment
 
 1. Check get the commit id of the currently deployed code
    ```
@@ -37,7 +37,7 @@ To prevent this, disable the OBS integration in GitHub:
      zypper se --details obs-api
    ```
 
-## When there is no migration
+### When there is no migration
 
 1. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
 
@@ -52,7 +52,7 @@ To prevent this, disable the OBS integration in GitHub:
 
 5. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
-## When there are migrations
+### When there are migrations
 
 1. Check if the migrations require a server downtime. If not, continue with the 'no migration' checklist.
 
