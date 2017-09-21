@@ -1,8 +1,8 @@
-# Installing gem2rpm
+## Installing gem2rpm
 
 In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) installed, you can find an up to date version in [devel:languages:ruby](https://build.opensuse.org/package/show/devel:languages:ruby/rubygem-gem2rpm).
 
-# Patching an existing package
+## Patching an existing package
 
 1. Branch the package you want to patch and check it out via [osc](https://github.com/openSUSE/osc).
    ```
@@ -43,7 +43,7 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
    This can also be done in the webui by clicking the 'Submit package' link.
 
-# Creating a new package
+## Creating a new package
 
 1. Create a package in your local OBS project. The name should be rubygem-$gem_name.
 
