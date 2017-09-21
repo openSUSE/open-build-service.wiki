@@ -4,7 +4,6 @@ Our deployed OBS instance as well as our OBS releases are based on the [RPM](htt
 
 For [build.opensuse.org](https://build.opensuse.org/) and our Unstable release this happens in [OBS:Server:Unstable](https://build.opensuse.org/project/show/OBS:Server:Unstable).
 
-Our OBS releases are packaged in [OBS:Server:2.8:Staging](https://build.opensuse.org/project/show/OBS:Server:2.8:Staging).
 
 ## The general setup
 
