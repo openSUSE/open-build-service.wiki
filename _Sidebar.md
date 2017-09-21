@@ -1,14 +1,19 @@
 ## [[Home]]
 ## Development
 
-* [[OBS-Events-subsystem]]
-* [[Installing-a-local-LDAP-server]]
-* [[Importing-database-dumps]]
-* [[Debugging-Travis-Builds]]
-* [[Delayed-Jobs]]
-* [[Email-Notifications]]
+#### HOWTOs & Guides
+
 * [[Development-Environment]]
 * [[Packaging-GEMs]]
+* [[Importing-database-dumps]]
+* [[Debugging-Travis-Builds]]
+* [[Installing-a-local-LDAP-server]]
+
+#### OBS subsystems
+
+* [[OBS-Events-subsystem]]
+* [[Delayed-Jobs]]
+* [[Email-Notifications]]
 
 ## Releases
 
@@ -23,4 +28,5 @@
 * [[Deployment of the Reference Server|Deployment-of-build.opensuse.org]]
 
 ## Resources
+
 * [[gem2rpm.yml template]]
