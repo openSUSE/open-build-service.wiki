@@ -1,3 +1,4 @@
+```yaml
 # ---
 # ## used by gem2rpm
 # :summary: this is a custom summary
@@ -68,3 +69,4 @@
 #     :post: |-
 #       /bin/echo foo
 #
+```
