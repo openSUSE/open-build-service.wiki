@@ -3,7 +3,7 @@
 [OBS:Server:Unstable](https://build.opensuse.org/project/show/OBS:Server:Unstable) is the project where we package everything that is needed to build our OBS packages, obs-server, as well as our OBS Appliances.
 
 All this is based on [RPM](http://rpm.org/) package format.
-That means that any GEM we need (**development and production env**) in our app has to be packaged here as RPM.
+That means that any GEM we need (*development* and *production* env) in our app has to be packaged here as RPM.
 
 ## The general setup
 
