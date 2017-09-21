@@ -58,8 +58,4 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
 3. Follow the 'Patching an existing package' guide.
 
-4. Copy the standard gem2rpm.yml file from the template. You will need to enable at least of the sections, eg. :sources:. Otherwhise the gem2rpm call would fail.
-   ```
-     cp /usr/share/doc/packages/ruby$VERSION-rubygem-gem2rpm/gem2rpm.yml .
-   ```
-5. Ensure that the license of the GEM allows us to package and distribute the gem. Also make sure the license and all relevant metadata (eg. project url) appear in the spec file.
+4. Ensure that the license of the GEM allows us to package and distribute the gem. Also make sure the license and all relevant metadata (eg. project url) appear in the spec file.
