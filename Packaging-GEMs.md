@@ -62,3 +62,6 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 2. Follow the 'Patching an existing package' guide.
 
    Before you generate the spec file in step 4, create a gem2rpm.yml file from our [gem2rpm template](https://github.com/openSUSE/open-build-service/wiki/gem2rpm.yml-template).
+
+3. Ensure that the license of the GEM allows us to package and distribute the gem. Also make sure the 
+ license and all relevant metadata (eg. project url) appear in the spec file.
