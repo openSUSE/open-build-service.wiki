@@ -43,11 +43,22 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
 ## Creating a new package
 
-1. Create a package in your local OBS project. The name should be rubygem-$gem_name.
+1. Branch an existing package from devel:languages:ruby:extensions to have a branch project with the
+   right setup.
+   ```
+     osc bco devel:languages:ruby:extensions rubygem-aasm
+   ```
 
-2. Follow the 'Patching an existing package' guide.
+2. Create a new package in your branch project checkout
+   ```
+     cd home:YOU:branches:devel:languages:ruby:extensions
+     osc mkpac rubygem-foo
+   ```
 
-   Before you generate the spec file in step 4, create a gem2rpm.yml file from our [gem2rpm template](https://github.com/openSUSE/open-build-service/wiki/gem2rpm.yml-template).
+3. Follow the 'Patching an existing package' guide.
 
-3. Ensure that the license of the GEM allows us to package and distribute the gem. Also make sure the 
- license and all relevant metadata (eg. project url) appear in the spec file.
+4. Copy the standard gem2rpm.yml file from the template
+   ```
+     cp /usr/share/doc/packages/ruby$VERSION-rubygem-gem2rpm/gem2rpm.yml .
+   ```
+5. Ensure that the license of the GEM allows us to package and distribute the gem. Also make sure the license and all relevant metadata (eg. project url) appear in the spec file.
