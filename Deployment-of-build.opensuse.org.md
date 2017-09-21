@@ -53,38 +53,44 @@ zypper up obs-api obs-common obs-factory-engine
 
 ## When there are migrations
 
-1. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
+1. Check if the migrations require a server downtime. If not, continue with the 'no migration' checklist.
 
-2. Put apache into maintenance mode in `/etc/sysconfig/apache2`
+2. Wait for our maintenance window
+
+   Thursday, 8am to 10am CET / CEST
+
+3. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
+
+4. Put apache into maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
 ```
-3. Restart apache
+5. Restart apache
 ```
 rcapache2 restart
 ```
-4. Update the packages
+6. Update the packages
 ```
 zypper up obs-api obs-common obs-factory-engine
 ```
-5. Migrate the database
+7. Migrate the database
 ```
 run_in_api rails.ruby2.4 db:migrate
 ```
-6. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
+8. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
 ```
 APACHE_SERVER_FLAGS="STATUS"
 ```
-7. Restart apache and delayed jobs
+9. Restart apache and delayed jobs
 ```
 rcapache2 restart
 ```
-8. Start the search daemon again (it was stopped by the obs-api package Issue#3338)
+10. Start the search daemon again (it was stopped by the obs-api package Issue#3338)
 ```
 run_in_api rake ts:start
 ```
-9. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
+11. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
 
-10. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
+12. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
 
-11. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
+13. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
