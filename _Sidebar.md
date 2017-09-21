@@ -1,5 +1,4 @@
-## [[Home]]
-## Development
+## [[Home|Development]]
 
 #### HOWTOs & Guides
 
