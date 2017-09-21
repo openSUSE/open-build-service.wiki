@@ -22,9 +22,9 @@ To prevent this, disable the OBS integration in GitHub:
 # Running the deployment
 
 1. Check get the commit id of the currently deployed code
-```
-  osc api /about
-```
+   ```
+     osc api /about
+   ```
 
 2. Get the commit id of the currently available (published) packages
 
@@ -33,18 +33,19 @@ To prevent this, disable the OBS integration in GitHub:
 3. Inspect the code (diff) migrations and other changes that require attention
 
 4. Verify that newly built packages are available on the OBS instance by checking the versions:
-```
-zypper se --details obs-api
-```
+   ```
+     zypper se --details obs-api
+   ```
 
 ## When there is no migration
 
 1. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
 
 2. Update the packages
-```
-zypper up obs-api obs-common obs-factory-engine
-```
+   ```
+     zypper up obs-api obs-common obs-factory-engine
+   ```
+
 3. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
 
 4. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
@@ -57,38 +58,45 @@ zypper up obs-api obs-common obs-factory-engine
 
 2. Wait for our maintenance window
 
-   Thursday, 8am to 10am CET / CEST
+     Thursday, 8am to 10am CET / CEST
 
 3. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
 
 4. Put apache into maintenance mode in `/etc/sysconfig/apache2`
-```
-APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
-```
+   ```
+     APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
+   ```
+
 5. Restart apache
-```
-rcapache2 restart
-```
+   ```
+     rcapache2 restart
+   ```
+
 6. Update the packages
-```
-zypper up obs-api obs-common obs-factory-engine
-```
+   ```
+     zypper up obs-api obs-common obs-factory-engine
+   ```
+
 7. Migrate the database
-```
-run_in_api rails.ruby2.4 db:migrate
-```
+   ```
+     run_in_api rails.ruby2.4 db:migrate
+   ```
+
 8. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
-```
-APACHE_SERVER_FLAGS="STATUS"
-```
+   ```
+     APACHE_SERVER_FLAGS="STATUS"
+   ```
+
 9. Restart apache and delayed jobs
-```
-rcapache2 restart
-```
+   ```
+     rcapache2 restart
+   ```
+
 10. Start the search daemon again (it was stopped by the obs-api package Issue#3338)
-```
-run_in_api rake ts:start
-```
+    ```
+      run_in_api rake ts:start
+    ```
+
 11. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
 
 12. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
