@@ -54,3 +54,11 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
    ```
 
    This can also be done in the webui by clicking the 'Submit package' link.
+
+# Creating a new package
+
+1. Create a package in your local OBS project. The name should be rubygem-$gem_name.
+
+2. Follow the 'Patching an existing package' guide.
+
+   Before you generate the spec file in step 4, create a gem2rpm.yml file from our [gem2rpm template](https://github.com/openSUSE/open-build-service/wiki/gem2rpm.yml-template).
