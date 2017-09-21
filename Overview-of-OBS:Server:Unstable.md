@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 Our deployed OBS instance as well as our OBS releases are based on the [RPM](http://rpm.org/) package format. For that to work we re-package all our GEMs via RPM.
 
@@ -6,11 +6,11 @@ For [build.opensuse.org](https://build.opensuse.org/) and our Unstable release t
 
 Our OBS releases are packaged in [OBS:Server:2.8:Staging](https://build.opensuse.org/project/show/OBS:Server:2.8:Staging).
 
-# The general setup
+## The general setup
 
 All our packaged GEMs are branched from [devel:languages:ruby:extensions](https://build.opensuse.org/project/show/devel:languages:ruby:extensions).
 
-# Branching new GEMs
+## Branching new GEMs
 
   To branch an existing GEM from a devel:languages:ruby:extensions run.
   ```
@@ -24,7 +24,7 @@ All our packaged GEMs are branched from [devel:languages:ruby:extensions](https:
     osc setlinkrev OBS:Server:Unstable $package
   ```
 
-# Updating GEMs in our projects
+## Updating GEMs in our projects
 
     There are two possible scenarios:
 
