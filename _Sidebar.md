@@ -11,6 +11,7 @@
 
 ## Releases
 
+* [[Adding-or-Updating-GEMs-in-OBS:Server:Unstable]]
 * [[OBS-Major-Release-HOWTO]]
 * [[OBS-Minor-Release-HOWTO]]
 
@@ -20,6 +21,5 @@
 
 ## Maintaining OBS:Server:Unstable
 
-* [[Adding-or-Updating-GEMs-in-OBS:Server:Unstable]]
 * [[Packaging-GEMs]]
 * [[gem2rpm.yml template]]
