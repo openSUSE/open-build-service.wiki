@@ -26,7 +26,3 @@
 
 * [[Overview of OBS:Server:Unstable]]
 * [[Deployment of the Reference Server|Deployment-of-build.opensuse.org]]
-
-## Resources
-
-* [[gem2rpm.yml template]]
