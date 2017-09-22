@@ -21,7 +21,7 @@
 * [[OBS-Major-Release-HOWTO]]
 * [[OBS-Minor-Release-HOWTO]]
 
-## Maintaining Online
+## Maintaining build.o.o
 
 * [[Overview of OBS:Server:Unstable]]
 * [[Deployment of the Reference Server|Deployment-of-build.opensuse.org]]
