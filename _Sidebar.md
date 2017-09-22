@@ -24,4 +24,5 @@
 ## Maintaining build.o.o
 
 * [[Overview of OBS:Server:Unstable]]
+* [[Demolition Squad]]
 * [[Deployment of the Reference Server|Deployment-of-build.opensuse.org]]
