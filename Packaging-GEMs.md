@@ -11,7 +11,7 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
 2. Fetch the new gem from [rubygems.org](https://rubygems.org/). If you want to get the newest version, you can run this command:
    ```
-     gem2rpm -o rubygem-foo.spec --fetch foo
+     gem2rpm --fetch foo
    ```
 
 3. Add the new gem and remove the old one.
@@ -20,22 +20,27 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
      osc addremove
    ```
 
-4. Try a local build to see if it works
+4. Update the spec file.
+   ```
+     gem2rpm foo-1.2.3.gem --config gem2rpm.yml > rubygem-foo.spec
+   ```
+
+5. Try a local build to see if it works
    ```
      osc build
    ```
 
-5. Update the changelog. The upstream changelog can usually be found in the gem sources ('Source Code' link in rubygems.org).
+6. Update the changelog. The upstream changelog can usually be found in the gem sources ('Source Code' link in rubygems.org).
    ```
      osc vc
    ```
 
-6. Commit/push the changes to the server
+7. Submit the changes to the server
    ```
      osc commit
    ```
 
-7. Submit the updated package to devel:languages:ruby:extensions.
+8. Submit the updated package to devel:languages:ruby:extensions.
    ```
      osc sr
    ```
