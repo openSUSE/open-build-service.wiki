@@ -6,7 +6,7 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
 1. Branch the package you want to update and check it out via [osc](https://github.com/openSUSE/osc).
    ```
-     osc bco devel:languages:ruby:extensions rubygem-foo
+     osc branch devel:languages:ruby:extensions rubygem-foo
    ```
 
 2. Fetch the new gem from [rubygems.org](https://rubygems.org/). If you want to get the newest version, you can run this command:
@@ -42,7 +42,7 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
 8. Submit the updated package to devel:languages:ruby:extensions.
    ```
-     osc sr
+     osc submitrequest
    ```
 
    This can also be done in the webui by clicking the 'Submit package' link.
@@ -55,7 +55,7 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
    the right project conf, we need to branch from devel:languages:ruby:extensions first.
    This can be done with any existing package.
    ```
-     osc bco devel:languages:ruby:extensions rubygem-aasm
+     osc branch devel:languages:ruby:extensions rubygem-aasm
    ```
 
 2. Create a new package. The name should be rubygem-$gem_name.
