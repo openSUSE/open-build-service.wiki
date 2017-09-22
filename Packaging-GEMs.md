@@ -49,13 +49,16 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
 ## Creating a new package
 
-1. Branch an existing package from devel:languages:ruby:extensions to have a branch project with the
-   right setup.
+1. Setup a project branch of devel:languages:ruby:extensions.
+
+   Each OBS project has it's own project configuration. To build our package against
+   the right project conf, we need to branch from devel:languages:ruby:extensions first.
+   This can be done with any existing package.
    ```
      osc bco devel:languages:ruby:extensions rubygem-aasm
    ```
 
-2. Create a new package in your branch project checkout
+2. Create a new package. The name should be rubygem-$gem_name.
    ```
      cd home:YOU:branches:devel:languages:ruby:extensions
      osc mkpac rubygem-foo
