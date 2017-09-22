@@ -2,27 +2,27 @@
 
 #### HOWTOs & Guides
 
-* [[Development-Environment]]
-* [[Packaging-GEMs]]
-* [[Importing-database-dumps]]
-* [[Debugging-Travis-Builds]]
-* [[Installing-a-local-LDAP-server]]
+* [[Development Environment]]
+* [[Packaging GEMs]]
+* [[Importing database dumps]]
+* [[Debugging Travis Builds]]
+* [[Installing a local LDAP-server]]
 
 #### OBS subsystems
 
-* [[OBS-Events-subsystem]]
-* [[Delayed-Jobs]]
-* [[Email-Notifications]]
+* [[OBS Events subsystem]]
+* [[Delayed Jobs]]
+* [[Email Notifications]]
 
 ## Releases
 
 * [[Overview of OBS:Server:2.8]]
-* [[Adding-or-Updating-GEMs-in-OBS:Server:Unstable]]
-* [[OBS-Major-Release-HOWTO]]
-* [[OBS-Minor-Release-HOWTO]]
+* [[Adding or Updating GEMs in OBS:Server:Unstable]]
+* [[OBS Major Release HOWTO]]
+* [[OBS Minor Release HOWTO]]
 
 ## Maintaining build.o.o
 
 * [[Overview of OBS:Server:Unstable]]
 * [[Demolition Squad]]
-* [[Deployment of the Reference Server|Deployment-of-build.opensuse.org]]
+* [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
