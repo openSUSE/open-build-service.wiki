@@ -59,3 +59,30 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 3. Follow the 'Patching an existing package' guide.
 
 4. Ensure that the license of the GEM allows us to package and distribute the gem. Also make sure the license and all relevant metadata (eg. project url) appear in the spec file.
+
+## Editing the spec file through gem2rpm
+
+When working with gem2rpm, all changes of the spec file should be done via the gem2rpm configuration file. Usually this file is named gem2rpm.yml.
+
+When packaging GEMs it might happen that you need to adjust the spec file, eg. to add missing dependencies or update the license. This short guide will show you how to do this.
+
+1. Make sure there is a gem2rpm configuration file.
+
+   Check the sources of your package. If there isn't a configuration file yet, copy it over:
+
+   ```
+     cp /usr/share/doc/packages/ruby$VERSION-rubygem-gem2rpm/gem2rpm.yml .
+   ```
+
+2. Enable the section you want to adjust and edit it.
+
+   ```yaml
+     :license:
+       Apache
+   ```
+
+3. Update the spec file.
+
+   ```
+     gem2rpm foo-1.2.3.gem --config gem2rpm.yml > rubygem-foo.spec
+   ```
