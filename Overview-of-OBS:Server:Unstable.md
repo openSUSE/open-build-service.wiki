@@ -29,27 +29,18 @@ We then have to:
 
 * Merge the depfu PR.
 
-## Branching new GEMs
-
-  To branch an existing GEM from a devel:languages:ruby:extensions run.
-  ```
-    osc branch devel:languages:ruby:extensions $package OBS:Server:Unstable
-  ```
-
-  Afterwards you need to lock the package revision to avoid automatic updates
-  caused by package changes in the linked package.
-
-  ```
-    osc setlinkrev OBS:Server:Unstable $package
-  ```
-
 ## Updating GEMs in our projects
 
   There are two possible scenarios:
 
 * The new package version is available in devel:languages:ruby:extensions.
 
-  In that case you just have to update the locked package revision.
+  Branch the GEM from there, if it doesn't exist in our project.
+  ```
+    osc branch devel:languages:ruby:extensions $package OBS:Server:Unstable
+  ```
+
+  Lock the current version to avoid automatic version updates made in the linked package.
   ```
     osc setlinkrev OBS:Server:Unstable $package
   ```
