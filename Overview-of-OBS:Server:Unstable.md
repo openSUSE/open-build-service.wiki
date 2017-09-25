@@ -45,7 +45,7 @@ We then have to:
 
 ## Updating GEMs in our projects
 
-    There are two possible scenarios:
+  There are two possible scenarios:
 
 * The new package version is available in devel:languages:ruby:extensions.
 
