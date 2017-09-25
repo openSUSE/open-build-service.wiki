@@ -10,8 +10,8 @@
 - Take care of failures in [openQA](https://openqa.opensuse.org/group_overview/17)
 - Triage [new github issues](https://github.com/openSUSE/open-build-service/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Alabel)
 - [Errbit](https://errbit-opensuse.herokuapp.com/apps/5620ca2bdc71fa00b1000000)
- - Triage new issues
- - Merge similar issues
+  - Triage new issues
+  - Merge similar issues
 - Triage new mails to obs-mailinglist and opensuse-buildservice IRC channel
 - Answer questions through [Twitter](https://twitter.com/obshq)
 - [Deployments](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org)
