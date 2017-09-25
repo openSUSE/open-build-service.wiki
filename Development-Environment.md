@@ -41,7 +41,7 @@ A collection of ways you can achieve what you want to do with our development en
 ### Run the backend test suite
 `rake docker:test:backend`
 
-### Run any rake command, script or rspec
+### Run any other rake, script or rspec command
 Attach to the *frontend* service and run the command you want to run.
 
 ### Run a single test
