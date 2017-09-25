@@ -48,3 +48,4 @@ We then have to:
 * The new package version is not available in devel:languages:ruby:extensions.
 
   You will need to package the gem yourself. Please refer to [our packaging guide](https://github.com/openSUSE/open-build-service/wiki/Packaging-GEMs) to do so.
+  Once this is done you can branch the package and lock it's version (see above).
