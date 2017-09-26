@@ -4,9 +4,10 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 
 ## Update an existing package
 
-1. Branch the package you want to update and check it out via [osc](https://github.com/openSUSE/osc).
+1. Branch the package you want to update and check it out via [osc](https://github.com/openSUSE/osc) and check it out.
    ```
      osc branch devel:languages:ruby:extensions rubygem-foo
+     osc co home:YOU:branches:devel:languages:ruby:extensions/rubygem-foo
    ```
 
 2. Fetch the new gem from [rubygems.org](https://rubygems.org/). If you want to get the newest version, you can run this command:
