@@ -48,11 +48,18 @@ The creator of the pull request is responsible to merge those changes.
      zypper up obs-api obs-common obs-factory-engine
    ```
 
-3. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
+3. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
 
-4. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
+   If you notice that the CSS is broken, verify that there are no additional files in api/public/assets/
+   that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should
+   be unique.
 
-5. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
+   To find out which manifest file belongs to our packages run
+   ```
+     rpm -qf api/public/assets/.sprockets-manifest*
+   ```
+
+4. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
 ### When there are migrations
 
@@ -99,8 +106,15 @@ The creator of the pull request is responsible to merge those changes.
       run_in_api rake ts:start
     ```
 
-11. Verify that there are no additional files in api/public/assets/ that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should be unique.
+11. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
 
-12. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
+   If you notice that the CSS is broken, verify that there are no additional files in api/public/assets/
+   that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should
+   be unique.
 
-13. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
+   To find out which manifest file belongs to our packages run
+   ```
+     rpm -qf api/public/assets/.sprockets-manifest*
+   ```
+
+12. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
