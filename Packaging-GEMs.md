@@ -95,3 +95,7 @@ When packaging GEMs it might happen that you need to adjust the spec file, eg. t
    ```
      gem2rpm foo-1.2.3.gem --config gem2rpm.yml > rubygem-foo.spec
    ```
+
+## Upstream packaging guide
+
+Further guides and in-depth information about anything around packaging can be found in the [openSUSE WIKI](https://en.opensuse.org/openSUSE:Packaging_Ruby#How_to_package_Ruby_gems_into_rpms).
