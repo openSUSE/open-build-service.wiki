@@ -17,37 +17,43 @@ The services also have their dependencies defined so they will bring up everythi
 ## Tips & Tricks
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
-### Start all services
+### Services
+
+#### Start all services
 `docker-compose up`
 
-### Start a single service
+#### Start a single service
 `docker-compose up cache`
 
-### Check running services
-`docker-compose ps`
-
-### Stop all services
+#### Stop all services
 `docker-compose stop`
 
-### Stop a single service
+#### Stop a single service
 `docker-compose stop backend`
 
-### Attach to a running service
+#### Check running services
+`docker-compose ps`
+
+#### Attach to a running service
 `docker-compose exec frontend /bin/bash -l`
 
-### Run the frontend test suite (only rspec so far)
+### Rake tasks
+
+#### Run the frontend test suite (only rspec so far)
 `rake docker:test:frontend`
 
-### Run the backend test suite
+#### Run the backend test suite
 `rake docker:test:backend`
 
-### Run any other rake, script or rspec command
+### Running commands in docker
+
+#### Run any other rake, script or rspec command
 Attach to the *frontend* service and run the command you want to run.
 
-### Run a single test
+#### Run a single test
 Attach to the *frontend* service and run the command you want to run.
 
-### Debugging with pry
+#### Debugging with pry
 0. Add binding.pry to some code path
 1. `docker-compose up worker backend cache db`
 2. `docker-compose run --rm --service-ports frontend /bin/bash -l`
