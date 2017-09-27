@@ -47,17 +47,11 @@ A collection of ways you can achieve what you want to do with our development en
 
 ### Running commands in docker
 
-#### Run any other rake, script or rspec command
-Attach to the *frontend* service and run the command you want to run.
+You can run any command via docker by calling `docker-compose exec`. This
+command needs two parameters, the service you want to use and the command you
+want to execute.
 
-#### Run a single test
-Attach to the *frontend* service and run the command you want to run.
-
-#### Debugging with pry
-0. Add binding.pry to some code path
-1. `docker-compose up worker backend cache db`
-2. `docker-compose run --rm --service-ports frontend /bin/bash -l`
-3. bundle exec rails server
+For example, to run a single test call `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
 ### Changes to static containers
 If you need to change one of the static Dockerfiles you can rebuild your local containers with
