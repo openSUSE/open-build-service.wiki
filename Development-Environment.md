@@ -68,16 +68,17 @@ A collection of ways you can achieve what you want to do with our development en
 `rake docker:test:backend`
 
 ### Running commands in docker
-
 You can run any command via docker by calling `docker-compose exec`. This
 command needs two parameters, the service you want to use and the command you
 want to execute.
 
-For example, to run a single test call `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
+For example, to run a single test call
+
+`docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
 #### Debugging an rspec spec with pry
 0. `docker-compose up`
-1. Add binding.pry to some code path
+1. Add binding.pry to some spec
 2. `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
 #### Debugging with the rails app with pry
