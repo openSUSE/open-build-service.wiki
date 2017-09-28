@@ -24,14 +24,17 @@ A collection of ways you can achieve what you want to do with our development en
 
 ### Containers 
 #### Remove all containers
-`docker container prune`
+`docker-compose rm -a`
+
+#### Remove a single container
+`docker-compose rm frontend`
 
 #### Remove all images
 `docker image prune -a`
 
 #### Reset everything and start from scratch
 1. `docker-compose stop`
-2. `docker container prune`
+2. `docker-compose rm -a`
 3. `docker image prune -a`
 
 ### Services
