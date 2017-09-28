@@ -1,11 +1,13 @@
 This page is a detailed description of our development environment. For a general introduction check out our [contribution guide](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md).
 
 ## Containers (docker)
-There is one base container (base), 3 daemon containers (backend, memcached, mariadb) and one dynamic container (frontend) in our development environment.
+There is one distro container everything else is built upon (`base`), 3 daemon containers (`backend`, `memcached`, `mariadb`), one *cache* container (`frontend-base`) and one dynamic container (`frontend`) in our development environment.
 
-The [base and daemon containers](https://hub.docker.com/u/openbuildservice/) change seldom, only if there are new software or configuration requirements for the service (e.g. you change the Dockerfile).
+The [distro and daemon containers](https://hub.docker.com/u/openbuildservice/) change seldom, only if there are new software or configuration requirements for the service. e.g. if we change the Dockerfile to install new rpms, change a configuration file etc.
 
-The frontend container for the Ruby on Rails app often writes files to the git checkout, so it depends on running with a user with the same ID as your own user. That's the reason it has to be build by you. If there are new software or configuration requirements (e.g. you change the Dockerfile) you have to let the other developers know to rebuild their container (best to do in the pull-request you change the Dockerfile with). Changes to the Gemfiles are picked up automatically. 
+The `frontend` container for the Ruby on Rails app often writes files to the git checkout, so it depends on running with a user with the same ID as your own user. That's the reason it has to be build by you. If there are new software or configuration requirements (e.g. you change the Dockerfile) you have to let the other developers know to rebuild their container (best to do in the pull-request you change the Dockerfile with). Changes to the gem bundle are picked up automatically!
+
+The `frontend-base` container is providing the ruby installation for the rails app and serves as a kind of *cache* for the gem bundle. Every time the gem bundle changes it get's rebuilt and pushed to the docker hub (by travis-ci) so the next build of the `frontend` container has already all the gem installed. 
 
 ## Services (docker-compose)
 Available services in our development environment are:
