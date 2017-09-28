@@ -30,9 +30,9 @@ A collection of ways you can achieve what you want to do with our development en
 `docker image prune -a`
 
 #### Reset everything and start from scratch
-`docker-compose stop`
-`docker container prune`
-`docker image prune -a`
+1. `docker-compose stop`
+2. `docker container prune`
+3. `docker image prune -a`
 
 ### Services
 
