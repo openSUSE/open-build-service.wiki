@@ -22,6 +22,18 @@ The services also have their dependencies defined so they will bring up everythi
 ## Tips & Tricks
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
+### Containers 
+#### Remove all containers
+`docker container prune`
+
+#### Remove all images
+`docker image prune -a`
+
+#### Reset everything and start from scratch
+`docker-compose stop`
+`docker container prune`
+`docker image prune -a`
+
 ### Services
 
 #### Start all services
