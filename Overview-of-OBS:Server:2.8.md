@@ -16,7 +16,7 @@ The full release process is documented in our [minor](https://github.com/openSUS
 
 ## OBS-Appliance
 
-We are building Appliances of official releases for a couple of platforms. Among the images we build are Hybrid ISOs and images for VMware, docker and LXC. Our appliances are based on openSUSE LEAP 42.2
+We are building Appliances of official releases for a couple of platforms. Among the images we build are Hybrid ISOs and images for VMware, docker and LXC. Our appliances are based on openSUSE LEAP 42.2.
 
 All these images are build and configured via KIWI. We have one main [OBS-Appliance](https://build.opensuse.org/package/show/OBS:Server:2.8:Staging/OBS-Appliance) and a couple
 of **OBS-Appliance-\*** that are branched from OBS-Appliance.
