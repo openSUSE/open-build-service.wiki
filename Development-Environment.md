@@ -32,7 +32,7 @@ A collection of ways you can achieve what you want to do with our development en
 `docker-compose rm frontend`
 
 #### Remove all images
-`docker image prune -a`
+`docker image prune`
 
 #### Reset everything and start from scratch
 1. `docker-compose stop`
@@ -81,7 +81,7 @@ For example, to run a single test call
 1. Add binding.pry to some spec
 2. `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
-#### Debugging with the rails app with pry
+#### Debugging the rails app with pry
 0. Add binding.pry to some code path
 1. `docker-compose up worker backend cache db`
 2. `docker-compose run --rm --service-ports frontend /bin/bash -l`
@@ -92,22 +92,22 @@ For example, to run a single test call
 If you need to change one of the static Dockerfiles you can rebuild your local containers with
 
 ```
-rake docker:rebuild
+rake docker:maintainer:rebuild
 ```
 
 **after**(!!!) your pull request with the changes is merged please run
 
 ```
-rake docker:publish
+rake docker:maintainer:publish
 ```
 
-to publish the containers to the docker hub (you need access to the *openbuildservice* organization).
+to publish the containers to the docker hub (you need access to the [openbuildservice organization](https://hub.docker.com/u/openbuildservice/)).
 
 ### Changes to the frontend container
 If you need to change the *frontend* Dockerfile you can rebuild your local container with
 
 ```
-rake docker:build
+docker-compose build frontend
 ```
 
 in your pull request let the other developers (@openSUSE/open-build-service) know that they need to rebuild their *frontend* container...
