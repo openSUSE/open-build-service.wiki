@@ -6,7 +6,7 @@ Some notes from the meeting with the openSUSE review team at the openSUSE Confer
 - The diff should be limited 
   - ~~for better scrolling (https://github.com/openSUSE/open-build-service/issues/3186)~~ - fixed
   - faster page loading, often results in time out for big projects (e.g. kernel). Idead: skip the diff or e.g. load it only if required (like GitHub does it for big files) or link to the upstream code if it is identical
-- The review should indicate if it is a new package (review is more complex and takes longer) or e.g. just a version bump
+- ~~The review should indicate if it is a new package (review is more complex and takes longer) or e.g. just a version bump~~ done in https://github.com/openSUSE/open-build-service/pull/3960
 - OSC misses the rpmlint result completely
 - For superseded reviews it should be possible to show the diff between the reviews
 - ~~For superseded reviews it should show the comments of the superseded review too~~ (fixed in https://github.com/openSUSE/open-build-service/pull/3919)
