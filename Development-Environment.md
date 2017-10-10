@@ -46,7 +46,7 @@ A collection of ways you can achieve what you want to do with our development en
 #### Attach to a running service
 `docker-compose exec frontend /bin/bash -l`
 
-### Running commands in services
+#### Running commands in services
 You can run any command in running services by calling `docker-compose exec`. This
 command needs two parameters, the service you want to use and the command you
 want to execute.
