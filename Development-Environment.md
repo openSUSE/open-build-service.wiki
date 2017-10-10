@@ -25,17 +25,15 @@ The services also have their dependencies defined so they will bring up everythi
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
 ### Services
-#### Start all services
-`docker-compose up`
+#### Start/Stop/Restart all services
+* `docker-compose up`
+* `docker-compose stop`
+* `docker-compose restart`
 
-#### Start a single service
-`docker-compose up cache`
-
-#### Stop all services
-`docker-compose stop`
-
-#### Stop a single service
-`docker-compose stop backend`
+#### Start/Stop/Restart a single service
+* `docker-compose up cache`
+* `docker-compose stop backend`
+* `docker-compose restart db`
 
 #### Check running services
 `docker-compose ps`
@@ -43,8 +41,8 @@ A collection of ways you can achieve what you want to do with our development en
 #### Attach to a running service
 `docker-compose exec frontend /bin/bash -l`
 
-### Running commands in docker
-You can run any command via docker by calling `docker-compose exec`. This
+### Running commands in services
+You can run any command in running services by calling `docker-compose exec`. This
 command needs two parameters, the service you want to use and the command you
 want to execute.
 
@@ -58,11 +56,14 @@ For example, to run a single test call
 2. `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
 #### Debugging the rails app with pry
+Debugging the running rails application will start the `pry` session in the `rails` output.
+Sadly docker-compose is not really equipped to handle this. So you need to start the `rails
+server` on it's own.
+
 0. Add binding.pry to some code path
 1. `docker-compose up -d worker backend cache db`
-2. `docker-compose run --rm --service-ports frontend /bin/bash -l`
-3. bundle exec rails server
-4. Access your code path and pry will run
+2. `docker-compose run --rm --service-ports frontend rails server`
+3. Access your code path and pry will run
 
 ### (Re)create your database
 `docker-compose run --rm frontend rake db:drop dev:bootstrap`
