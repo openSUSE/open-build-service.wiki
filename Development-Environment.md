@@ -24,11 +24,6 @@ The services also have their dependencies defined so they will bring up everythi
 ## Tips & Tricks
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
-### Reset everything and start from scratch
-1. `docker-compose stop`
-2. `docker-compose rm`
-3. `docker image prune -a`
-
 ### Services
 #### Start/Stop/Restart all services
 * `docker-compose up`
@@ -120,3 +115,12 @@ used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds
 
 #### Run the backend test suite
 `rake docker:test:backend`
+
+### Reset everything and start from scratch 💣
+Sometimes you just have to go back to where you have started....
+
+1. `docker-compose stop`
+2. `docker-compose rm`
+3. `docker image prune -a`
+4. `docker-compose run --rm frontend rake dev:bootstrap RAILS_ENV=development`
+5. `docker-compose up`
