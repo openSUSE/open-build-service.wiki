@@ -116,6 +116,9 @@ used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds
 #### Run the backend test suite
 `rake docker:test:backend`
 
+#### Lint the code-base
+`rake docker:test:lint`
+
 ### Reset everything and start from scratch 💣
 Sometimes you just have to go back to where you have started....
 
