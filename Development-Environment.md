@@ -24,23 +24,7 @@ The services also have their dependencies defined so they will bring up everythi
 ## Tips & Tricks
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
-### Containers 
-#### Remove all containers
-`docker-compose rm -a`
-
-#### Remove a single container
-`docker-compose rm frontend`
-
-#### Remove all images
-`docker image prune`
-
-#### Reset everything and start from scratch
-1. `docker-compose stop`
-2. `docker-compose rm -a`
-3. `docker image prune -a`
-
 ### Services
-
 #### Start all services
 `docker-compose up`
 
@@ -88,8 +72,27 @@ For example, to run a single test call
 3. bundle exec rails server
 4. Access your code path and pry will run
 
-### Changes to static containers
-If you need to change one of the static Dockerfiles you can rebuild your local containers with
+### (Re)create your database
+`docker-compose run --rm frontend rake db:drop dev:bootstrap`
+
+### Containers 
+#### Remove all containers
+`docker-compose rm -a`
+
+#### Remove a single container
+`docker-compose rm frontend`
+
+#### Reset everything and start from scratch
+1. `docker-compose stop`
+2. `docker-compose rm -a`
+3. `docker image prune -a`
+
+## Images
+#### Remove all images
+`docker image prune`
+
+### Changes to static images
+If you need to change one of the static images/Dockerfiles you can rebuild your local images with
 
 ```
 rake docker:maintainer:rebuild
@@ -103,11 +106,11 @@ rake docker:maintainer:publish
 
 to publish the containers to the docker hub (you need access to the [openbuildservice organization](https://hub.docker.com/u/openbuildservice/)).
 
-### Changes to the frontend container
-If you need to change the *frontend* Dockerfile you can rebuild your local container with
+### Changes to the frontend image
+If you need to change the *frontend* Dockerfile you can rebuild your local image with
 
 ```
 docker-compose build frontend
 ```
 
-in your pull request let the other developers (@openSUSE/open-build-service) know that they need to rebuild their *frontend* container...
+in your pull request that changed the Dockerfile let the other developers (@openSUSE/open-build-service) know that they need to rebuild their *frontend* container...
