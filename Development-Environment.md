@@ -24,6 +24,11 @@ The services also have their dependencies defined so they will bring up everythi
 ## Tips & Tricks
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
+### Reset everything and start from scratch
+1. `docker-compose stop`
+2. `docker-compose rm`
+3. `docker image prune -a`
+
 ### Services
 #### Start/Stop/Restart all services
 * `docker-compose up`
@@ -56,35 +61,33 @@ For example, to run a single test call
 2. `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
 #### Debugging the rails app with pry
-Debugging the running rails application will start the `pry` session in the `rails` output.
-Sadly docker-compose is not really equipped to handle this. So you need to start the `rails
-server` on it's own.
+Debugging the running rails application will start the `pry` session in the `rails` output so you need to start the `rails server` on it's own.
 
 0. Add binding.pry to some code path
 1. `docker-compose up -d worker backend cache db`
 2. `docker-compose run --rm --service-ports frontend rails server`
 3. Access your code path and pry will run
 
-### (Re)create your database
+#### (Re)create your database
 `docker-compose run --rm frontend rake db:drop dev:bootstrap`
 
 ### Containers 
 #### Remove all containers
-`docker-compose rm -a`
+0. `docker-compose stop`
+1. `docker-compose rm`
 
 #### Remove a single container
-`docker-compose rm frontend`
+0. `docker-compose stop frontend`
+1. `docker-compose rm frontend`
 
-#### Reset everything and start from scratch
-1. `docker-compose stop`
-2. `docker-compose rm -a`
-3. `docker image prune -a`
-
-## Images
+### Images
 #### Remove all images
 `docker image prune`
 
-### Changes to static images
+#### Remove a single image
+`docker image rm openbuildservice/frontend-base`
+
+#### Change a static image
 If you need to change one of the static images/Dockerfiles you can rebuild your local images with
 
 ```
@@ -99,7 +102,7 @@ rake docker:maintainer:publish
 
 to publish the containers to the docker hub (you need access to the [openbuildservice organization](https://hub.docker.com/u/openbuildservice/)).
 
-### Changes to the frontend image
+#### Change the frontend image
 If you need to change the *frontend* Dockerfile you can rebuild your local image with
 
 ```
@@ -108,8 +111,9 @@ docker-compose build frontend
 
 in your pull request that changed the Dockerfile let the other developers (@openSUSE/open-build-service) know that they need to rebuild their *frontend* container...
 
-
 ### Rake tasks
+There are a couple of rake tasks that you can run from the root of your git checkout. They are mainly
+used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds) but of course you can run them also on your machine. 
 
 #### Run the frontend test suite (only rspec so far)
 `rake docker:test:frontend`
