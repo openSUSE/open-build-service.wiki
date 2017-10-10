@@ -43,14 +43,6 @@ A collection of ways you can achieve what you want to do with our development en
 #### Attach to a running service
 `docker-compose exec frontend /bin/bash -l`
 
-### Rake tasks
-
-#### Run the frontend test suite (only rspec so far)
-`rake docker:test:frontend`
-
-#### Run the backend test suite
-`rake docker:test:backend`
-
 ### Running commands in docker
 You can run any command via docker by calling `docker-compose exec`. This
 command needs two parameters, the service you want to use and the command you
@@ -114,3 +106,12 @@ docker-compose build frontend
 ```
 
 in your pull request that changed the Dockerfile let the other developers (@openSUSE/open-build-service) know that they need to rebuild their *frontend* container...
+
+
+### Rake tasks
+
+#### Run the frontend test suite (only rspec so far)
+`rake docker:test:frontend`
+
+#### Run the backend test suite
+`rake docker:test:backend`
