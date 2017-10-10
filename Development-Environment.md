@@ -122,5 +122,5 @@ Sometimes you just have to go back to where you have started....
 1. `docker-compose stop`
 2. `docker-compose rm`
 3. `docker image prune -a`
-4. `docker-compose run --rm frontend rake dev:bootstrap RAILS_ENV=development`
+4. `docker-compose run --rm frontend rake dev:bootstrap`
 5. `docker-compose up`
