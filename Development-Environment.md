@@ -127,3 +127,24 @@ Sometimes you just have to go back to where you have started....
 3. `docker image prune -a`
 4. `docker-compose run --rm frontend rake dev:bootstrap`
 5. `docker-compose up`
+
+## Troubleshooting
+
+### Problem
+
+The fronend fails to start and you see a message like
+
+```
+frontend_1  | 09:25:14 web.1     | A server is already running. Check /obs/src/api/tmp/pids/server.pid.
+...
+openbuildservice_frontend_1 exited with code 1
+```
+
+### Solution
+
+It can happen that a docker instance get's shut down to quick and thus doesn't clean up properly. 
+To solve this delete the pid file of a previous docker run.
+
+```
+rm  tmp/pids/server.pid
+```
