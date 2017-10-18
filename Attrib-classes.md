@@ -1,6 +1,6 @@
 ## What are Attributes in OBS?
 
-Attributes are used to store meta information about projects and packages in a systematic way.
+Attributes are used to store meta information about projects and packages in a systematic way. Users create an Attrib which belongs to an AttribType, the user then adds AttribValues to the Attrib.
 
 ## What does each class represent?
 
