@@ -1,6 +1,6 @@
 ## What are Attributes in OBS?
 
-Attributes are used to store meta information about projects and packages in a systematic way. Users create an Attrib which belongs to an AttribType, the user then adds AttribValues to the Attrib.
+Users can create an attribute (`Attrib`) of specific type (`AttribType`) with a value (`AttribValue`) on projects/packages. Some attributes are used to store meta information, others to influence behavior of OBS workflows.
 
 ## What does each class represent?
 
@@ -25,3 +25,14 @@ Attributes are used to store meta information about projects and packages in a s
 ## How do the models relate to each other?
 
 [![](https://raw.githubusercontent.com/openSUSE/open-build-service/master/docs/dev/attrib_domain_model.png)](https://raw.githubusercontent.com/openSUSE/open-build-service/master/docs/dev/attrib_domain_model.png)
+
+## The grand secret of how you can understand this
+
+Every AttribNamespace is basically a database on top of our database. Say what? Look at this:
+
+![Database vs. AttribNamespace](http://paste.opensuse.org/view/raw/40060112)
+
+Now as we expose this to via our api we need to configure who is able to CRUD the `database` (AttribNamespaceModifiableBy) and the `table` (AttribTypeModifiableBy). There you go, a database on top of a database...
+
+
+
