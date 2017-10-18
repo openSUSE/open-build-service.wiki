@@ -10,6 +10,7 @@
 
 #### OBS subsystems
 
+* [[Attrib classes]]
 * [[OBS Events subsystem]]
 * [[Delayed Jobs]]
 * [[Email Notifications]]
