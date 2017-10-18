@@ -32,7 +32,7 @@ Every AttribNamespace is basically a database on top of our database. Say what? 
 
 ![Database vs. AttribNamespace](http://paste.opensuse.org/view/raw/40060112)
 
-Now as we expose this to via our api we need to configure who is able to CRUD the `database` (AttribNamespaceModifiableBy) and the `table` (AttribTypeModifiableBy). There you go, a database on top of a database...
+Now as we expose this to via our api we need to configure who is able to CRUD the **database** (`AttribNamespaceModifiableBy`) and the **table** (`AttribTypeModifiableBy`). There you go, a database on top of a database...
 
 
 
