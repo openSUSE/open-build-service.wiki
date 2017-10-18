@@ -24,4 +24,4 @@ Attributes are used to store meta information about projects and packages in a s
 
 ## How do the models relate to each other?
 
-![https://raw.githubusercontent.com/openSUSE/open-build-service/master/docs/dev/attrib_domain_model.png](https://raw.githubusercontent.com/openSUSE/open-build-service/master/docs/dev/attrib_domain_model.png)
+[![](https://raw.githubusercontent.com/openSUSE/open-build-service/master/docs/dev/attrib_domain_model.png)](https://raw.githubusercontent.com/openSUSE/open-build-service/master/docs/dev/attrib_domain_model.png)
