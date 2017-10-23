@@ -1,5 +1,5 @@
 ## Announcing deployments
-If you are going to deploy please tell your team mates about it so they know what's going on and have the chance to say something about it. At least 15 minutes before you deploy inform the [opensuse-buildservice-dev@opensuse.org](mailto:obs-devel@opensuse.org). When the deployment is done, tell the list again.
+If you are going to deploy please tell your team mates about it so they know what's going on and have the chance to say something about it. At least 15 minutes before you deploy inform the [obs-devel@opensuse.org](mailto:obs-devel@opensuse.org). When the deployment is done, tell the list again.
 
 ## Running the deployment
 
