@@ -1,12 +1,6 @@
 ## Announcing deployments
 If you are going to deploy please tell your team mates about it so they know what's going on and have the chance to say something about it. At least 15 minutes before you deploy inform the [opensuse-buildservice-dev@opensuse.org](mailto:obs-devel@opensuse.org). When the deployment is done, tell the list again.
 
-## Merging Pull Requests With Migrations
-
-Pull Requests which introduce migrations (which are expected to raise a downtime) are required to get merged on Wednesday morning (Those pull requests are labeled as `Merge on Wednesday`) to make sure the migrations can be run in the maintenance window.
-
-The creator of the pull request is responsible to merge those changes.
-
 ## Running the deployment
 
 1. Check get the commit id of the currently deployed code
@@ -104,6 +98,12 @@ The creator of the pull request is responsible to merge those changes.
    ```
 
 12. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
+
+## Merging Pull Requests With Migrations
+
+Pull Requests which introduce migrations (which are expected to raise a downtime) are required to get merged on Wednesday morning (Those pull requests are labeled as `Merge on Wednesday`) to make sure the migrations can be run in the maintenance window.
+
+The creator of the pull request is responsible to merge those changes.
 
 ## Disabling OBS integration in GitHub
 OBS packages are build whenever a PR get's merged to master. This might delay publishing of built packages.
