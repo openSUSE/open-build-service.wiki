@@ -12,7 +12,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
    NOTE: If new packages don't get published due to running builds, you might want to [disable the GitHub / OBS integration](#disabling-obs-integration-in-github).
 
-3. Inspect the code (diff) migrations and other changes that require attention
+3. Inspect the code (diff) [migrations](#merging-pull-requests-with-migrations) and other changes that require attention
 
 4. Verify that newly built packages are available on the OBS instance by checking the versions:
    ```
@@ -21,7 +21,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 ### When there is no migration
 
-1. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
+1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again.
 
 2. Update the packages
    ```
@@ -29,15 +29,6 @@ If you are going to deploy please tell your team mates about it so they know wha
    ```
 
 3. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
-
-   If you notice that the CSS is broken, verify that there are no additional files in api/public/assets/
-   that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should
-   be unique.
-
-   To find out which manifest file belongs to our packages run
-   ```
-     rpm -qf api/public/assets/.sprockets-manifest*
-   ```
 
 4. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
@@ -49,7 +40,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
      Thursday, 8am to 10am CET / CEST
 
-3. Check that all Pull Requests with label 'monkey-patched'. These are changes that already got applied to OBS. Either merge them and wait for new packages or manually apply the changes after deployment.
+3. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again.
 
 4. Put apache into maintenance mode in `/etc/sysconfig/apache2`
    ```
@@ -68,7 +59,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 7. Migrate the database
    ```
-     run_in_api rails.ruby2.4 db:migrate
+     run_in_api rails.ruby2.4 db:migrate:with_data
    ```
 
 8. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
@@ -81,23 +72,9 @@ If you are going to deploy please tell your team mates about it so they know wha
      rcapache2 restart
    ```
 
-10. Start the search daemon again (it was stopped by the obs-api package Issue#3338)
-    ```
-      run_in_api rake ts:start
-    ```
+10. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
 
-11. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
-
-   If you notice that the CSS is broken, verify that there are no additional files in api/public/assets/
-   that don't belong to our packages. Especially the sprockets manifest (.sprockets-manifest-*) should
-   be unique.
-
-   To find out which manifest file belongs to our packages run
-   ```
-     rpm -qf api/public/assets/.sprockets-manifest*
-   ```
-
-12. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
+11. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
 ## Merging Pull Requests With Migrations
 
