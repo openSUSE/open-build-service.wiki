@@ -16,7 +16,7 @@ The creator of the pull request is responsible to merge those changes.
 
 2. Get the commit id of the currently available (published) packages
 
-   NOTE: If new packages don't get published due to running builds, you might want to disable the GitHub / OBS integration.
+   NOTE: If new packages don't get published due to running builds, you might want to [disable the GitHub / OBS integration](#disabling-obs-integration-in-github).
 
 3. Inspect the code (diff) migrations and other changes that require attention
 
