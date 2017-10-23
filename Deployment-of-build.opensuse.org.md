@@ -1,19 +1,5 @@
 ## Announcing deployments
-If you are going to deploy please tell your team mates about it so they know what's going on and have the chance to say something about it. At least 15 minutes before you deploy inform the [opensuse-buildservice-dev@opensuse.org](mailto:opensuse-buildservice-dev@opensuse.org) (FIXME: this list doesn't exist yet). When the deployment is done, tell the list again.
-
-## Disabling OBS integration in GitHub
-
-OBS packages are build whenever a PR get's merged to master. This might delay publishing of built packages.
-
-To prevent this, disable the OBS integration in GitHub:
-
-1. Go to settings of the OBS GitHub project
-
-2. Select the 'Integration & services' tab and click on 'Edit' in the OBS column
-
-3. Uncheck the 'Activate' checkbox and 'Update services'
-
-4. Once the deployment is done activate the checkbox again ;-)
+If you are going to deploy please tell your team mates about it so they know what's going on and have the chance to say something about it. At least 15 minutes before you deploy inform the [opensuse-buildservice-dev@opensuse.org](mailto:obs-devel@opensuse.org). When the deployment is done, tell the list again.
 
 ## Merging Pull Requests With Migrations
 
@@ -118,3 +104,12 @@ The creator of the pull request is responsible to merge those changes.
    ```
 
 12. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
+
+## Disabling OBS integration in GitHub
+OBS packages are build whenever a PR get's merged to master. This might delay publishing of built packages.
+To prevent this, disable the OBS integration in GitHub:
+
+1. Go to settings of the OBS GitHub project
+2. Select the 'Integration & services' tab and click on 'Edit' in the OBS column
+3. Uncheck the 'Activate' checkbox and 'Update services'
+4. Once the deployment is done activate the checkbox again ;-)
