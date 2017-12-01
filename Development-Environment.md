@@ -130,9 +130,9 @@ Sometimes you just have to go back to where you have started....
 
 ## Troubleshooting
 
-### Problem
+### Stale Rails server pid file
 
-The fronend fails to start and you see a message like
+The frontend fails to start and you see a message like
 
 ```
 frontend_1  | 09:25:14 web.1     | A server is already running. Check /obs/src/api/tmp/pids/server.pid.
@@ -140,11 +140,28 @@ frontend_1  | 09:25:14 web.1     | A server is already running. Check /obs/src/a
 openbuildservice_frontend_1 exited with code 1
 ```
 
-### Solution
-
-It can happen that a docker instance get's shut down to quick and thus doesn't clean up properly. 
-To solve this delete the pid file of a previous docker run.
+That can happen if a docker instance forcefully get's shut down and thus doesn't clean up properly. To solve this delete the pid file with
 
 ```
 rm  tmp/pids/server.pid
 ```
+
+### The bundle is outdated
+The frontend fails to start and you see a message like
+
+```
+frontend_1  | 10:53:17 web.1     | /usr/lib64/ruby/gems/2.4.0/gems/bundler-1.13.6/lib/bundler/definition.rb:179:in
+`rescue in specs': Your bundle is locked to mail (2.7.0), but that version could not be found in any of the sources
+listed in your Gemfile. If you haven't changed sources, that means the author of mail (2.7.0) has removed it. You'll 
+need to update your bundle to a different version of mail (2.7.0) that hasn't been removed in order to install. 
+(Bundler::GemNotFound)
+...
+openbuildservice_frontend_1 exited with code 1
+```
+
+That can happen if you or someone else changed our bundle by updating a gem version or introducing a new gem. You have to `bundle install` again in your frontend container. You can do this simply by 
+
+```
+docker-compose up --build
+```
+
