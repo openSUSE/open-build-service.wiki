@@ -14,7 +14,7 @@
 * [[OBS Events subsystem]]
 * [[Delayed Jobs]]
 * [[Email Notifications]]
-* [[The-BackendPackage-Cache]]
+* [[The BackendPackage Cache]]
 * [[BS Requests]]
 
 ## Maintaining build.o.o
