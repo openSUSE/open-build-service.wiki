@@ -47,6 +47,6 @@ Mappings:
 
 This model holds always only one record in which it stores the number for the next request which will be created. When a new request gets created, the `counter` column gets increased by `+1`. This is required for a database setup with multiple servers where it can happen that there a gaps between the incrementing `id`'s. To avoid those gaps, we increment the `bs_request_counter.counter` table column.
 
-### BsRequestPermissionCheck
+## BsRequestPermissionCheck
 
 The `BsRequestPermissionCheck` model is being used for permission checks before a submit request can get accepted or  a request state can be changed.
