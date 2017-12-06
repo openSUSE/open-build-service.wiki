@@ -4,7 +4,7 @@ An instance of `BSRequest` represents one request in OBS.
 
 ## BsRequestAction
 
-A request can have multiple actions (BsRequestAction). An action defines what will happen, when the request gets accepted. Every action is described in it's own sub-class for example if a request has a BsRequestAction of the type (string) `submit`, it will perform the code in `BsRequestActionSubmit`.
+A request can have multiple actions (BsRequestAction). An action defines what will happen, when the request gets accepted. Every action is described in it's own sub-class. For example, if a request has a BsRequestAction of the type (string) `submit`, it will perform the code in `BsRequestActionSubmit`.
 
 ### Target project and package relation
 
