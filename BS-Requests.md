@@ -14,13 +14,13 @@ Things you should be aware of:
 
 **When the target project gets deleted:**
 
-When the target package gets deleted, the request gets declined and the `target_project_object` is `nil`. If you still want to find out the target project name, you can access the attribute `target_project` which holds the name as a string. Note that the foreign keys (pointing to the target project and package) will not get set to `nil`! (Issue: #4187)
+When the target package gets deleted, the request gets declined and the `target_project_object` is `nil`. If you still want to find out the target project name, you can access the attribute `target_project` which holds the name as a string. Note that the foreign keys (pointing to the target project and package) will not get set to `nil`! (Issue: [#4187](https://github.com/openSUSE/open-build-service/issues/4187))
 
 This also applies to the package. If the project was deleted, the package also no longer exists.
 
 **When the target package gets deleted:**
 
-When the target package gets deleted, the request gets declined and the `target_package_object` is `nil`. If you still want to find out the target package name, you can access the attribute `target_package` which holds the name as a string. Note that the foreign keys pointing to the target package, will not get set to `nil`! (Issue: #4187)
+When the target package gets deleted, the request gets declined and the `target_package_object` is `nil`. If you still want to find out the target package name, you can access the attribute `target_package` which holds the name as a string. Note that the foreign keys pointing to the target package, will not get set to `nil`! (Issue: [#4187](https://github.com/openSUSE/open-build-service/issues/4187))
 
 **When the target_package_id is nil (for submit requests only):**
 
