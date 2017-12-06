@@ -1,26 +1,42 @@
+# General
+
+Requests are always at least against one local project. It's not possible to have a remote project as target, but the source can be a remote package.
+
+Requests cannot get deleted at all, they only can be `declined` or `revoked`, so they even exists when their targets or one of their targets was deleted.
+
+# Database Layer
+
+This section explains more about over database layer for requests. It only covers parts, which are not obvious.
+
+## Foreign Keys and Names (bs_request_actions)
+
+[...]
+
+# Models
+
 ## BSRequest
 
-An instance of `BSRequest` represents one request in OBS.
+An instance of `BSRequest` represents one request in OBS. When working on requests (for example: in urls), we use request numbers which are stored in the `number` column of every request. Read more [here](#bsrequestcounter).
 
 ## BsRequestAction
 
-A request can have multiple actions (BsRequestAction). An action defines what will happen, when the request gets accepted. Every action is described in it's own sub-class. For example, if a request has a BsRequestAction of the type (string) `submit`, it will perform the code in `BsRequestActionSubmit`.
+A request can have multiple actions (BsRequestAction). An action defines what will happen, when the request gets accepted. Every action is described in it's own sub-class. For example if a request has a BsRequestAction of the type (string) `submit`, it will perform the code in `BsRequestActionSubmit`.
 
 ### Target project and package relation
 
-An action can have a project and a package as a target (depending on the action type). The foreign keys for the target project and package are stored in `target_project_id` and `target_package_id`. To act on these relations, you can access the attributes `target_project_object` and `target_package_object`.
+An action must have a project and can have a package as a target (depending on the action type). The foreign keys for the target project and package are stored in `target_project_id` and `target_package_id`. To act on these relations, you can access the attributes `target_project_object` and `target_package_object`, as long as the source where a request comes from is not a remote project. Remote projects are always string and don't have an object. 
 
 Things you should be aware of:
 
 **When the target project gets deleted:**
 
-When the target package gets deleted, the request gets declined and the `target_project_object` is `nil`. If you still want to find out the target project name, you can access the attribute `target_project` which holds the name as a string. Note that the foreign keys (pointing to the target project and package) will not get set to `nil`! (Issue: [#4187](https://github.com/openSUSE/open-build-service/issues/4187))
+When the target package gets deleted, the request gets declined and the `target_project_object` is `nil`. If you still want to find out the target project name, you can access the attribute `target_project` which holds the name as a string. Note that the foreign keys (pointing to the target project and package) will not get set to `nil`!
 
 This also applies to the package. If the project was deleted, the package also no longer exists.
 
 **When the target package gets deleted:**
 
-When the target package gets deleted, the request gets declined and the `target_package_object` is `nil`. If you still want to find out the target package name, you can access the attribute `target_package` which holds the name as a string. Note that the foreign keys pointing to the target package, will not get set to `nil`! (Issue: [#4187](https://github.com/openSUSE/open-build-service/issues/4187))
+When the target package gets deleted, the request gets declined and the `target_package_object` is `nil`. If you still want to find out the target package name, you can access the attribute `target_package` which holds the name as a string. Note that the foreign keys pointing to the target package, will not get set to `nil`!
 
 **When the target_package_id is nil (for submit requests only):**
 
