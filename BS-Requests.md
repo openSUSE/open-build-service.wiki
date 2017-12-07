@@ -2,15 +2,17 @@
 
 Requests are always at least against one local project. It's not possible to have a remote project as target, but the source can be a remote package.
 
-Requests cannot get deleted at all, they only can be `declined` or `revoked`, so they even exists when their targets or one of their targets was deleted.
+Requests cannot get deleted, they only can be `declined` or `revoked` and superseded, so they even exist when their targets or sources were deleted.
 
 # Database Layer
 
-This section explains more about over database layer for requests. It only covers parts, which are not obvious.
+This section explains more about our database layer for requests. It only covers parts, which are not obvious at a first glance.
 
 ## Foreign Keys and Names (bs_request_actions)
 
-[...]
+Requests always have a relation to the target project (as far as it doesn't get deleted) via the `target_project_id` attribute. The `target_package_id` attribute is only set, if the request action is `submit` and if a package exists in the target project with the name of `target_package`.
+
+Since requests never get deleted (even if their sources/targets get deleted), it's necessary to store the source project and package, and the target project and package names in a separate column.
 
 # Models
 
@@ -24,7 +26,7 @@ A request can have multiple actions (BsRequestAction). An action defines what wi
 
 ### Target project and package relation
 
-An action must have a project and can have a package as a target (depending on the action type). The foreign keys for the target project and package are stored in `target_project_id` and `target_package_id`. To act on these relations, you can access the attributes `target_project_object` and `target_package_object`, as long as the source where a request comes from is not a remote project. Remote projects are always string and don't have an object. 
+An action must have a project and can have a package as a target (depending on the action type). The foreign keys for the target project and package are stored in `target_project_id` and `target_package_id`. To act on these relations, you can access the attributes `target_project_object` and `target_package_object`. Remote projects are always string and don't have an object. 
 
 Things you should be aware of:
 
