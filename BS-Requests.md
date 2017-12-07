@@ -18,7 +18,7 @@ Since requests never get deleted (even if their sources/targets get deleted), it
 
 ## BSRequest
 
-An instance of `BSRequest` represents one request in OBS. In addition the `id` attribute that any model has, the BsRequest class has a `number` attribute, which is the actual identifier for requests in OBS. For example, when you go to `/request/show/1`, your request will be routed to the request with its `number` attribute being 1, not its id. Read more [here](#bsrequestcounter).
+An instance of `BSRequest` represents one request in OBS. In addition to the `id` attribute that any model has, the BsRequest class has a `number` attribute, which is the actual identifier for requests in OBS. For example, when you go to `/request/show/1`, your request will be routed to the request with its `number` attribute being 1, not its id. Read more [here](#bsrequestcounter).
 
 ## BsRequestAction
 
