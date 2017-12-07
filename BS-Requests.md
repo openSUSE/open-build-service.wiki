@@ -10,7 +10,7 @@ This section explains more about our database layer for requests. It only covers
 
 ## Foreign Keys and Names (bs_request_actions)
 
-Requests always have a relation to the target project (as far as it doesn't get deleted) via the `target_project_id` attribute. The `target_package_id` attribute is only set, if the request action is `submit` and if a package exists in the target project with the name of `target_package`.
+Requests always have a relation to the target project (as far as it doesn't get deleted) via the `target_project_id` attribute. The `target_package_id` attribute is only set, if a package exists in the target project with the name of `target_package`.
 
 Since requests never get deleted (even if their sources/targets get deleted), it's necessary to store the source project and package, and the target project and package names in a separate column.
 
@@ -18,15 +18,15 @@ Since requests never get deleted (even if their sources/targets get deleted), it
 
 ## BSRequest
 
-An instance of `BSRequest` represents one request in OBS. When working on requests (for example: in urls), we use request numbers which are stored in the `number` column of every request. Read more [here](#bsrequestcounter).
+An instance of `BSRequest` represents one request in OBS. In addition the `id` attribute that any model has, the BsRequest class has a `number` attribute, which is the actual identifier for requests in OBS. For example, when you go to `/request/show/1`, your request will be routed to the request with its `number` attribute being 1, not its id. Read more [here](#bsrequestcounter).
 
 ## BsRequestAction
 
-A request can have multiple actions (BsRequestAction). An action defines what will happen, when the request gets accepted. Every action is described in it's own sub-class. For example if a request has a BsRequestAction of the type (string) `submit`, it will perform the code in `BsRequestActionSubmit`.
+A request can have multiple actions (BsRequestAction). An action defines what will happen, when the request gets accepted. Every action is described in it's own sub-class. For example, if a request has a BsRequestAction of the type (string) `submit`, it will perform the code in `BsRequestActionSubmit`.
 
 ### Target project and package relation
 
-An action must have a project and can have a package as a target (depending on the action type). The foreign keys for the target project and package are stored in `target_project_id` and `target_package_id`. To act on these relations, you can access the attributes `target_project_object` and `target_package_object`. Remote projects are always string and don't have an object. 
+An action must have a project and can have a package as a target (depending on the action type). The foreign keys for the target project and package are stored in `target_project_id` and `target_package_id`. You can access the relations `target_project_object` and `target_package_object` to act on them. Remote projects are always string and don't have an object. 
 
 Things you should be aware of:
 
