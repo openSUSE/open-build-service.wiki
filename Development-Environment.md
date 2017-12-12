@@ -35,9 +35,6 @@ A collection of ways you can achieve what you want to do with our development en
 * `docker-compose stop backend`
 * `docker-compose restart db`
 
-#### Start the test backend
-See [here](https://github.com/openSUSE/open-build-service/tree/master/src/api/spec#backend-responses)
-
 #### Check running services
 `docker-compose ps`
 
