@@ -31,7 +31,7 @@ To grant a third party (OBS) access, the user has to create a role and add the p
 - Upload the image using the temporary credentials with ec2uploadimg
 
 ## Uploader
-```
+```ruby
 require 'json'
 require 'ostruct'
 
