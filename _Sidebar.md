@@ -29,3 +29,7 @@
 * [[Adding or Updating GEMs in OBS:Server:Unstable]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
+
+## Cloud
+* [[EC2-image-upload]]
+* [[Image-uploads-to-the-SUSE-Cloud]]
