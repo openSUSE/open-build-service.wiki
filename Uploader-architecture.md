@@ -1,0 +1,102 @@
+# Cloud uploader
+The backend has a cloud uploader service which provides the following routes:
+
+# Routes
+```
+POST /cloudupload?
+  project=project_name&
+  package=package_name&
+  repository=repository_name&
+  arch=architecture_name&
+  user=user_name&
+  target=target_name
+```
+
+The target is the target platform, valid values are: ``ec2``.
+As body it will accept JSON data which will be provided to the upload script. 
+
+For EC2 it is:
+```
+{
+  'arn': 'amazon resource name', # stored in Cloud::Ec2::Configuration
+  'external_id': 'external_id', # stored in Cloud::Ec2::Configuration
+  'region': 'us-east-1'
+}
+```
+The body data will be available to the uploader script as a file input.
+
+The return of the POST is a <clouduploadjob> xml data, like this:
+```
+<clouduploadjob name="6">
+  <state>created</state>
+  <details>waiting to receive image</details>
+  <created>1513604055</created>
+  <user>mlschroe</user>
+  <target>ec2</target>
+  <project>Base:System</project>
+  <repository>openSUSE_Factory</repository>
+  <package>rpm</package>
+  <arch>x86_64</arch>
+  <filename>rpm-4.14.0-504.2.x86_64.rpm</filename>
+  <size>1690860</size>
+</clouduploadjob>
+```
+
+The job id is returned in the ``name`` attribute and will be stored in ``Cloud::User::UploadJob``.
+
+The UploadJob can have the following states:
+```
+  created          # job was just created
+  receiving        # the image is transfered to the upload server
+  scheduled        # ready for upload, waiting for free slot
+  uploading        # upload in progress
+  succeeded        # upload is done
+  failed           # upload did not work
+```
+
+The upload scripts are currently called with the following arguments:
+
+```
+<user> <target> <upload_file> <targetdata> <logfile>
+```
+The <targetdata> file contains the body of the POST. The upload script is located here: ``/usr/lib/obs/server/clouduploader``. To get to know how these scripts work, please have a look at the according wiki pages.
+
+```
+GET /cloudupload?name=job_id&name=job_id...
+```
+which will response with:
+```
+<clouduploadjoblist>
+  <clouduploadjob name="2">
+    <state>uploading</state>
+    <created>1513603428</created>
+    <user>mlschroe</user>
+    <target>ec2</target>
+    <project>Base:System</project>
+    <repository>openSUSE_Factory</repository>
+    <package>rpm</package>
+    <arch>x86_64</arch>
+    <filename>rpm-4.14.0-504.2.x86_64.rpm</filename>
+    <size>1690860</size>
+    <pid>18788</pid>
+  </clouduploadjob>
+  <clouduploadjob name="3">
+    <state>uploading</state>
+    <created>1513603663</created>
+    <user>mlschroe</user>
+    <target>ec2</target>
+    <project>Base:System</project>
+    <repository>openSUSE_Factory</repository>
+    <package>rpm</package>
+    <arch>x86_64</arch>
+    <filename>rpm-4.14.0-504.2.x86_64.rpm</filename>
+    <size>1690860</size>
+    <pid>18790</pid>
+  </clouduploadjob>
+</clouduploadjoblist>
+```
+
+```
+GET /cloudupload/<job>/_log
+```
+Which will response with the log file of the upload job.
