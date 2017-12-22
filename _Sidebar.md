@@ -7,7 +7,7 @@
 * [[Importing database dumps]]
 * [[Debugging Travis Builds]]
 * [[Installing a local LDAP-server]]
-* [[Debugging-Travis-Builds]]
+* [[Debugging Travis Builds]]
 
 #### OBS subsystems
 
