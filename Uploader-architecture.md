@@ -1,6 +1,12 @@
 # Cloud uploader
 The backend has a cloud uploader service which provides the following routes:
 
+# Job
+The job triggers ```/root/bs/clouduploader```, the the next section for the parameters etc.
+
+# Dependencies
+The job depends on the ``aws`` CLI and ``ec2uploadimg``. Both programs require configuration files which are stored in ```/etc/obs/cloudupload``` (we set this as home in ```/root/bs/clouduploader```).
+
 # Routes
 ```
 POST /cloudupload?
