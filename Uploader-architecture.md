@@ -2,7 +2,7 @@
 The backend has a cloud uploader service which provides the following routes:
 
 # Job
-The job triggers ```/root/bs/clouduploader```, the the next section for the parameters etc.
+The job triggers the [/root/bs/clouduploader](https://github.com/openSUSE/open-build-service/blob/master/dist/clouduploader.rb) script, see the next section for the parameters etc.
 
 # Dependencies
 The job depends on the ``aws`` CLI and ``ec2uploadimg``. Both programs require configuration files which are stored in ```/etc/obs/cloudupload``` (we set this as home in ```/root/bs/clouduploader```).
