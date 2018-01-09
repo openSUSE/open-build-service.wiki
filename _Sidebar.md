@@ -31,6 +31,6 @@
 * [[OBS Minor Release HOWTO]]
 
 ## Cloud
-* [[Uploader-architecture]]
-* [[EC2-image-upload]]
-* [[Image-uploads-to-the-SUSE-Cloud]]
+* [[Uploader architecture]]
+* [[EC2 image upload]]
+* [[Image uploads to the SUSE Cloud]]
