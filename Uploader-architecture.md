@@ -106,3 +106,12 @@ which will response with:
 GET /cloudupload/<job>/_log
 ```
 Which will response with the log file of the upload job.
+
+```
+POST /cloudupload/<job>
+```
+with the POST data
+```
+command=kill
+```
+Which will kill the upload job and return the status xml of the job (see ```GET /cloudupload?name=job_id```). Note that for now the backend will only kill the running job, there will be no cleanup in the cloud (e.g. stopping of running helper instances) neither will the backend delete the files on the backend. The frontend will also store the Cloud::User::UploadJobs as history in the database.
