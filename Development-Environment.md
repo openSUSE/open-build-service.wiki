@@ -122,7 +122,6 @@ used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds
 #### Run the api old test suite
 `rake docker:test:old:api`
 
-
 ### Reset everything and start from scratch 💣
 Sometimes you just have to go back to where you have started....
 
