@@ -119,8 +119,11 @@ used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds
 #### Lint the code-base
 `rake docker:test:lint`
 
-#### Run the api old test suite
+#### Run the api old test suite, all tests
 `rake docker:test:old:api`
+
+#### Run the api old test suite, only one test
+`rake docker:test:old:api[test/models/full_text_search_test.rb]`
 
 ### Reset everything and start from scratch 💣
 Sometimes you just have to go back to where you have started....
