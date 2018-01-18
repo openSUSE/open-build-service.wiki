@@ -82,7 +82,19 @@ Pull Requests which introduce migrations (which are expected to raise a downtime
 
 The creator of the pull request is responsible to merge those changes.
 
-## Disabling OBS integration in GitHub
+## Troubleshooting
+
+### Disabling the rpm test suite
+
+In case that the deployment caused some breakage and you might need to build some new packages quickly. In that case you might want to temporarily disable the test suite in our rpm spec. To do that add ` disable_obs_test_suite=true `to the project config of OBS:Server:Unstable.
+
+### Downgrading packages
+
+It might happen that a deployment breaks OBS badly and you need to get it to work again quickly. In that case you can check if zypper still has the old packages in it's cache. Just run ` zypper se --details ` and verify that the package version you want is still available.
+If that's the case, run ` zypper in --oldpackage obs-api-$VERSION.$ARCH ` to downgrade the package.
+
+### Disabling OBS integration in GitHub
+
 OBS packages are build whenever a PR get's merged to master. This might delay publishing of built packages.
 To prevent this, disable the OBS integration in GitHub:
 
