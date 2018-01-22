@@ -117,7 +117,7 @@
 
 ### Enable openQA for the appliance
 
-1. Add a new "Medium type" in openqa.opensuse.org with the name of the new version. You need admin rigths in openqa. For example, for version 2.9:
+1. Add a new "Medium type" in openqa.opensuse.org with the name of the new version. You need admin rigths in openQA. For example, for version 2.9:
    ```
    Distri	Version	Flavor	  Arch	Settings	Actions
    obs	2.9	Appliance  	x86_64	
