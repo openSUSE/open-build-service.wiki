@@ -122,7 +122,6 @@
 Distri	Version	Flavor	  Arch	Settings	Actions
 obs	2.9	Appliance  	x86_64	
 ```
-
 1. Add a new line to (or adjust) the `dist/schedule-obs.sh` script with the new version to be tested.
 
 ### Release the staging project
