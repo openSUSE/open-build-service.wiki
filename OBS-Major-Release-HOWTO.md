@@ -1,6 +1,6 @@
 # How do we release?
 
-### Prepare the github repository
+## Prepare the github repository
 1. Create a new branch for the release, eg. '2.9'
 1. Protect the git version branch
    * Go to the 'Settings' tab
@@ -10,7 +10,7 @@
 1. Commit the changes to the git version branch
 1. Add a new ReleaseNotes-$VERSION file in the root of the git version branch
 
-### Create the staging project
+## Create the staging project
 1. Get our [staging project meta example](https://github.com/openSUSE/open-build-service/blob/master/dist/staging_project_meta.xml.exmaple).
    ```
    wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/staging_project_meta.xml.exmaple`
@@ -32,11 +32,11 @@
    osc meta prjconf OBS:Server:$VERSION:Staging -F prjconf_$VERSION
    ```
 
-### Create the `obs-server` package and dependencies
+## Create the `obs-server` package and dependencies
 1. At least we will need the following packages to build obs-server correctly
-  ```xml
-  deb deltarpm libarchive libmemcached memcached perl-BSSolv perl-Devel-Cover perl-common-sense perl-Diff-LibXDiff perl-File-Sync perl-GD perl-JSON-XS perl-Socket-MsgHdr phantomjs containment-rpm-docker obs-signd createrepo build ruby-common ruby2.4 yum sphinx travis-deps nodejs obs-server
-  ```
+   ```xml
+   deb deltarpm libarchive libmemcached memcached perl-BSSolv perl-Devel-Cover perl-common-sense perl-Diff-LibXDiff perl-File-Sync perl-GD perl-JSON-XS perl-Socket-MsgHdr phantomjs containment-rpm-docker obs-signd createrepo build ruby-common ruby2.4 yum sphinx travis-deps nodejs obs-server
+   ```
 
 1. Copy those packages from `Unstable`
    ```
@@ -77,6 +77,18 @@
    osc r -v OBS:Server:$VERSION:Staging obs-server
    ```
 
+### Create the `OBS-Appliance` package
+1. At least we will need the following packages to build obs-server correctly
+   ```
+   OBS-Appliance OBS-Appliance-docker OBS-Appliance-qcow2 OBS-Appliance-vdi OBS-Appliance-vmdk
+   ```
+
+1. Copy the appliance packages from `Unstable`
+   ```
+   osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERISON:Staging
+  
+   ```
+
 ### Adopt the appliance and get it building
 1. Checkout the `OBS-Appliance` package
    ```
@@ -104,4 +116,7 @@
    ```
 
 ### Enable openQA for the appliance
-....
+*TBD*
+
+### Release the staging project
+*TDB*
