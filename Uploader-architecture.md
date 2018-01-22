@@ -4,10 +4,12 @@ The backend has a cloud uploader service which provides the following routes:
 # Job
 The job triggers the [/root/bs/clouduploader](https://github.com/openSUSE/open-build-service/blob/master/dist/clouduploader.rb) script, see the next section for the parameters etc.
 
-# Dependencies
+## Dependencies
 The job depends on the ``aws`` CLI and ``ec2uploadimg``. Both programs require configuration files which are stored in ```/etc/obs/cloudupload``` (we set this as home in ```/root/bs/clouduploader```).
 
-# Routes
+## Routes
+
+*API call*:
 ```
 POST /cloudupload?
   project=project_name&
@@ -30,6 +32,8 @@ For EC2 it is:
 }
 ```
 The body data will be available to the uploader script as a file input.
+
+*Response*:
 
 The return of the POST is a <clouduploadjob> xml data, like this:
 ```
@@ -66,8 +70,6 @@ The upload scripts are currently called with the following arguments:
 <user> <target> <upload_file> <targetdata> <logfile>
 ```
 The <targetdata> file contains the body of the POST. The upload script is located here: ``/usr/lib/obs/server/clouduploader``. To get to know how these scripts work, please have a look at the according wiki pages.
-
-## Examples
 
 ### Get list of upload jobs
 
