@@ -1,7 +1,6 @@
 # How do we release?
 
-### On github
-
+### Prepare the github repository
 1. Create a new branch for the release, eg. '2.9'
 1. Protect the git version branch
    * Go to the 'Settings' tab
@@ -13,60 +12,42 @@
 
 ### Create the staging project
 1. Get our [staging project meta example](https://github.com/openSUSE/open-build-service/blob/master/dist/staging_project_meta.xml.exmaple).
-
-    ```wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/staging_project_meta.xml.exmaple```
-
+   ```
+   wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/staging_project_meta.xml.exmaple`
+   ```
 1. Adopt it the example file. Basically replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
 
 1. Create the project using the meta file
-    ```osc meta prj -e OBS:Server:$VERSION:Staging -F staging_project_meta.xml.exmaple```
+   ```
+   osc meta prj -e OBS:Server:$VERSION:Staging -F staging_project_meta.xml.exmaple
+   ```
 
 1. Copy the prjconf file from OBS:Server:Unstable and apply the needed modification
-
-    ``` osc meta prjconf OBS:Server:Unstable > prjconf_$VERSION```
+   ```
+   osc meta prjconf OBS:Server:Unstable > prjconf_$VERSION
+   ```
 
 1. Apply the current prjconf
-
-    ``` osc meta prjconf OBS:Server:$VERSION:Staging -F prjconf_$VERSION ```
+   ```
+   osc meta prjconf OBS:Server:$VERSION:Staging -F prjconf_$VERSION
+   ```
 
 ### Create the `obs-server` package and dependencies
 1. At least we will need the following packages to build obs-server correctly
+  ```xml
+  deb deltarpm libarchive libmemcached memcached perl-BSSolv perl-Devel-Cover perl-common-sense perl-Diff-LibXDiff perl-File-Sync perl-GD perl-JSON-XS perl-Socket-MsgHdr phantomjs containment-rpm-docker obs-signd createrepo build ruby-common ruby2.4 yum sphinx travis-deps nodejs obs-server
+  ```
 
-  ```
-  deb
-  deltarpm
-  libarchive
-  libmemcached
-  memcached
-  perl-BSSolv
-  perl-Devel-Cover
-  perl-common-sense
-  perl-Diff-LibXDiff
-  perl-File-Sync
-  perl-GD
-  perl-JSON-XS
-  perl-Socket-MsgHdr
-  phantomjs
-  containment-rpm-docker
-  obs-signd
-  createrepo
-  build
-  ruby-common
-  ruby2.4
-  yum
-  sphinx
-  travis-deps
-  nodejs
-  obs-server
-  ```
 1. Copy those packages from `Unstable`
-
-    ``` osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERISON:Staging```
+   ```
+   osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERISON:Staging
+   ```
 
 ### Adopt the `obs-server` package and get it building
 1. Checkout obs-server package to have it locally
-
-    ```osc co OBS:Server:$VERSION:Staging obs-server```
+   ```
+   osc co OBS:Server:$VERSION:Staging obs-server
+   ```
 
 1. Change the `versionformat` and `revision` inside the _service file to $VERSION
 
@@ -77,26 +58,37 @@
       ...
     </service>
     ```
-1. `osc service disabledrun`
-1. delete the old tarball
-1. `osc vc obs-server.changes` and paste the ReleaseNotes-$VERSION file
-1. `osc addremove`
-1. `osc ci`
-1. ` osc r -v OBS:Server:$VERSION:Staging obs-server`
+1. Run all services
+   ```
+   osc service disabledrun
+   ```
+1. Create a changelog entry
+   ```
+   osc vc obs-server.changes` and paste the ReleaseNotes-$VERSION file
+   ```
+1. Delete the old tarball locally and in the checkout
+   ```
+   rm $tarball
+   osc addremove
+   ```
+1. Check in the changes and make it build
+   ```
+   osc ci
+   osc r -v OBS:Server:$VERSION:Staging obs-server
+   ```
 
 ### Adopt the appliance and get it building
 1. Checkout the `OBS-Appliance` package
-
-    ```osc co OBS:Server:$VERSION:Staging OBS-Appliance```
+   ```
+   osc co OBS:Server:$VERSION:Staging OBS-Appliance
+   ```
 
 1. Set the version tag inside the OBS-Appliance.kiwi file to $VERSION
-
     ```
     <version>$VERSION</version>
     ```
 
 1. Set the version in the repository section inside the config.sh file with the correct $VERSION
-
     ```xml
     #======================================
     # Add Default Repositories
@@ -105,8 +97,11 @@
     ...
     zypper ar http://download.opensuse.org/repositories/OBS:/Server:/$VERSION/openSUSE_42.3/ OBS:Server:$VERSION
     ```
-1. `osc ci`
-1. ` osc r -v OBS:Server:$VERSION:Staging OBS-Appliance`
+1. Check in the changes and make it build
+   ```
+   osc ci
+   osc r -v OBS:Server:$VERSION:Staging OBS-Appliance
+   ```
 
 ### Enable openQA for the appliance
 ....
