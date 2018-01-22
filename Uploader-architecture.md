@@ -67,10 +67,16 @@ The upload scripts are currently called with the following arguments:
 ```
 The <targetdata> file contains the body of the POST. The upload script is located here: ``/usr/lib/obs/server/clouduploader``. To get to know how these scripts work, please have a look at the according wiki pages.
 
+## Examples
+
+### Get list of upload jobs
+
+*API call*:
 ```
 GET /cloudupload?name=job_id&name=job_id...
 ```
-which will response with:
+
+*Response*:
 ```
 <clouduploadjoblist>
   <clouduploadjob name="2">
@@ -101,17 +107,33 @@ which will response with:
   </clouduploadjob>
 </clouduploadjoblist>
 ```
+### Get upload log of a single upload job
 
+*API call*:
 ```
 GET /cloudupload/<job>/_log
 ```
-Which will response with the log file of the upload job.
 
+*Response*:
+
+The log file of the upload job.
+
+### Remove single upload job
+
+*API call*:
 ```
 POST /cloudupload/<job>
 ```
-with the POST data
-```
-command=kill
-```
-Which will kill the upload job and return the status xml of the job (see ```GET /cloudupload?name=job_id```). If the job id does not exists, the backend will response with a 404. Note that for now the backend will only kill the running job, there will be no cleanup in the cloud (e.g. stopping of running helper instances) neither will the backend delete the files on the backend. The frontend will also store the Cloud::User::UploadJobs as history in the database.
+with POST data ` command=kill `
+
+*Reponse*:
+
+* The upload job exists
+
+Kills the upload job and return the status xml of the job (see ```GET /cloudupload?name=job_id```).
+
+* The upload job does not exist
+
+The backend will response with a 404.
+
+**Note**: For now the backend will only kill the running job, there will be no cleanup in the cloud (e.g. stopping of running helper instances) neither will the backend delete the files on the backend. The frontend will also keep the Cloud::User::UploadJobs as history in the database.
