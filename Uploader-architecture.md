@@ -24,9 +24,9 @@ As body it will accept JSON data which will be provided to the upload script.
 For EC2 it is:
 ```
 {
-  'arn': 'amazon resource name', # stored in Cloud::Ec2::Configuration
-  'external_id': 'external_id', # stored in Cloud::Ec2::Configuration
-  'region': 'us-east-1'
+  'arn':         'amazon resource name', # stored in Cloud::Ec2::Configuration
+  'external_id': 'external_id',          # stored in Cloud::Ec2::Configuration
+  'region':      'us-east-1'
 }
 ```
 The body data will be available to the uploader script as a file input.
