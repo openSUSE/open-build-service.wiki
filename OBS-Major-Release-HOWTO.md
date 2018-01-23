@@ -11,15 +11,15 @@
 1. Add a new ReleaseNotes-$VERSION file in the root of the git version branch
 
 ## Create the staging project
-1. Get our [staging project meta example](https://github.com/openSUSE/open-build-service/blob/master/dist/staging_project_meta.xml.exmaple).
+1. Get our [staging project meta example](https://github.com/openSUSE/open-build-service/blob/master/dist/staging_project_meta.xml.example).
    ```
-   wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/staging_project_meta.xml.exmaple`
+   wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/staging_project_meta.xml.example
    ```
 1. Adopt it the example file. Basically replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
 
 1. Create the project using the meta file
    ```
-   osc meta prj -e OBS:Server:$VERSION:Staging -F staging_project_meta.xml.exmaple
+   osc meta prj -e OBS:Server:$VERSION:Staging -F staging_project_meta.xml.example
    ```
 
 1. Copy the prjconf file from OBS:Server:Unstable and apply the needed modification
