@@ -15,7 +15,7 @@
    ```
    wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/stable_project_meta.xml.example
    ```
-1. Adopt it the example file. Basically replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
+1. Adapt the example file. Basically replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
 
 1. Create the project using the meta file
    ```
@@ -27,7 +27,7 @@
    ```
    wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/staging_project_meta.xml.example
    ```
-1. Adopt it the example file. Basically replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
+1. Adapt the example file. Basically replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
 
 1. Create the project using the meta file
    ```
