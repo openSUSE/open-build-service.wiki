@@ -47,7 +47,7 @@
 ## Create the `obs-server` package and dependencies
 1. At least we will need the following packages to build obs-server correctly
    ```xml
-   deltarpm libarchive libmemcached memcached perl-BSSolv perl-Devel-Cover perl-common-sense perl-Diff-LibXDiff perl-File-Sync perl-GD perl-JSON-XS perl-Socket-MsgHdr phantomjs containment-rpm-docker obs-signd createrepo build ruby-common ruby2.4 rubygem-bundler yum sphinx travis-deps nodejs obs-server
+   deltarpm libarchive libmemcached memcached perl-BSSolv perl-Devel-Cover perl-common-sense perl-Diff-LibXDiff perl-File-Sync perl-GD perl-JSON-XS perl-Socket-MsgHdr phantomjs containment-rpm-docker obs-signd createrepo build ruby-common ruby2.4 rubygem-bundler rubygem-gem2rpm yum sphinx travis-deps nodejs obs-server
    ```
 
 1. Copy those packages from `Unstable`
