@@ -52,7 +52,7 @@
 
 1. Copy those packages from `Unstable`
    ```
-   osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERISON:Staging
+   osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging
    ```
 
 ### Adopt the `obs-server` package and get it building
@@ -97,7 +97,7 @@
 
 1. Copy the appliance packages from `Unstable`
    ```
-   osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERISON:Staging
+   osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging
   
    ```
 
