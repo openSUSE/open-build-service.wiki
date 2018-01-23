@@ -70,18 +70,14 @@
       ...
     </service>
     ```
-1. Run all services
+1. Copy the changelog file from the previous version. So for example, for 2.9 we use 2.8:
    ```
-   osc service disabledrun
-   ```
-1. Create a changelog entry
-   ```
-   osc vc obs-server.changes` and paste the ReleaseNotes-$VERSION file
-   ```
-1. Delete the old tarball locally and in the checkout
-   ```
-   rm $tarball
+   osc cat OBS:Server:2.8 obs-server obs-server.changes > obs-server.changes
    osc addremove
+   ```
+1. Create a changelog entry from the ReleaseNotes-$VERSION file:
+   ```
+   osc vc obs-server.changes
    ```
 1. Check in the changes and make it build
    ```
