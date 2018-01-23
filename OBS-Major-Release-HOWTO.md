@@ -122,7 +122,7 @@
    Distri	Version	Flavor	  Arch	Settings	Actions
    obs	2.9	Appliance  	x86_64	
    ```
-1. Add a new line to (or adjust) the [dist/schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh) script with the new version to be tested.
+1. Add a new line to (or adjust) the [dist/schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh) script with the new version to be tested. Have a look at [openQA-Setup](openQA-Setup) for locating the script.
 
 ### Release the staging project
 *TDB*
