@@ -85,6 +85,17 @@
    osc r -v OBS:Server:$VERSION:Staging obs-server
    ```
 
+### Add rubygem package dependencies
+1. Get an list of rubygem package dependencies:
+   ```
+   docker-compose run --rm --no-deps frontend script/rubygem_package_names.rb > rubygem_dependencies.txt
+   ```
+
+1. Use that list to copy those dependencies from the Unstable project:
+   ```
+   for PACKAGE in `cat rubygem_dependencies.txt`; do osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging; done
+   ```
+
 ### Create the `OBS-Appliance` package
 1. At least we will need the following packages to build obs-server correctly
    ```
