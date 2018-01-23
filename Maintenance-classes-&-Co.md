@@ -1,0 +1,58 @@
+## The maintenance project
+
+Project with *kind* attribute of value 'maintenance'.
+Maintenance projects have additional *Incidents* and *Maintained Projects* tabs in the UI.
+
+Meta file:
+```xml
+<project name="My:Maintenance:Project" kind="maintenance">
+  ...
+  <maintenance>
+    <maintains project="Maintained:Project:A"/>
+    <maintains project="Maintained:Project:B"/>
+  </maintenance>
+</project>
+```
+
+Maintained projects can be created via the *Maintained Projects* tab.
+Maintenance incidents can be created via the project page.
+
+
+## MaintainedProject
+
+Connects two projects, the maintenance project and the maintained project.
+
+For openSUSE these projects usually have the kind attribute set to 'maintenance_release'. But that's not mandatory.
+
+
+## MaintenanceIncident
+
+Connects two projects, the maintenance project and the maintenance incident project.
+Maintenance incident projects have a kind attribute with value 'maintenance_incident'.
+Project names of maintenance incidents are in the form of $maintenance_project:$n where n is a counter starting from 0.
+
+## BsRequestActionMaintenanceIncident
+
+Request to start a new maintenance incident.
+
+
+## BsRequestActionMaintenanceRelease
+
+Request to release a package.
+
+
+## Maintenance related Attributes
+
+There are a few maintenance related attibutes. 
+
+### OBS:MaintenanceIdTemplate
+
+Can be used to overwrite the default scheme of naming maintenance release ids.
+
+### OBS:Maintained
+
+Marks project as maintained. Supposedly used by the 'osc mbranch' command. Not used by OBS itself.
+
+### OBS:UpdateProject
+
+Marks project as frozen. The attribute value defines the project used for updates. Used to channel binaries during an update.
