@@ -43,7 +43,7 @@ Request to release a package.
 
 ## Maintenance related Attributes
 
-There are a few maintenance related attibutes. 
+There are a few maintenance related attributes. 
 
 ### OBS:MaintenanceIdTemplate
 
