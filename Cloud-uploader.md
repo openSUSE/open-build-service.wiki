@@ -1,5 +1,3 @@
-# Cloud uploader
-
 # Frontend
 ![Frontend class diagram](https://github.com/openSUSE/open-build-service/raw/master/docs/dev/cloud-diagram.png)
 
