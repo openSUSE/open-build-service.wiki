@@ -10,9 +10,6 @@ For more information see:
 # OBS Admin
 1. Create user in AWS with the policy sts:AssumeRole
 - This user will only be used to create temporary credentials, to upload and create the image we will use the temporary credentials. Therefore there will be no costs on this account.
-2. Create key pair
-- Public key pair gets provided to the user which he needs to add to his Amazon account
-- Private key will be used to SSH into the helper instance and scp the image into it
 
 # OBS User
 To grant a third party (OBS) access, the user has to create a role and add the public key of OBS:
@@ -22,9 +19,8 @@ To grant a third party (OBS) access, the user has to create a role and add the p
 4. Select option "Require external ID" and enter the External ID provided by OBS (Unique customer id)
 5. Select permission "EC2"
 6. Add obtained ARN to OBS (this is the only information what we store from the user)
-7. Go to the Region you want to upload the image
-8. Go to "Network & Security" -> "Key Pairs" -> "Import Key Pair" and upload/paste OBS key pair
-9. Make sure that default security group has the permission to SSH into the machine (maybe we need also a special security group for this)
+
+These steps are also described on the ``/cloud/configuration/ec2`` page.
 
 # OBS implementation
 1. OBS frontend will provide a step by step guide to help user setting up role and importing the SSH public key (see previous steps)
