@@ -1,7 +1,11 @@
 # Cloud uploader
 The backend has a cloud uploader service which provides the following routes:
 
-# Job
+# Frontend
+
+
+# Backend
+## Job
 The job triggers the [/root/bs/clouduploader](https://github.com/openSUSE/open-build-service/blob/master/dist/clouduploader.rb) script, see the next section for the parameters etc.
 
 ## Dependencies
