@@ -109,17 +109,17 @@
    ```
 
 ### Adopt the appliance and get it building
-1. Checkout the `OBS-Appliance` package
+1. Checkout the `OBS-Appliance` package:
    ```
    osc co OBS:Server:$VERSION:Staging OBS-Appliance
    ```
 
-1. Set the version tag inside the OBS-Appliance.kiwi file to $VERSION
+1. Set the version tag inside the `OBS-Appliance.kiwi` file to `$VERSION`:
     ```
     <version>$VERSION</version>
     ```
 
-1. Set the version in the repository section inside the config.sh file with the correct $VERSION
+1. Set the version in the repository section inside the `config.sh` file with the correct `$VERSION`:
     ```xml
     #======================================
     # Add Default Repositories
@@ -128,7 +128,7 @@
     ...
     zypper ar http://download.opensuse.org/repositories/OBS:/Server:/$VERSION/openSUSE_42.3/ OBS:Server:$VERSION
     ```
-1. Check in the changes and make it build
+1. Check in the changes and make it build:
    ```
    osc ci
    osc r -v OBS:Server:$VERSION:Staging OBS-Appliance
