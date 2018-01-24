@@ -3,7 +3,7 @@ Therefore we will setup an external ID to grant access to a third party (OBS).
 For more information see:
 - http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html
 # Benefits
-- We do not need to store any credentials or secrets
+- We do not need to store any credentials or secrets, we will store an Amazon Resourcename (ARN) instead
 - User can easily revoke access for OBS
 - More granular access rights
 
