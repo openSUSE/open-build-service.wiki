@@ -32,6 +32,5 @@
 * [[openQA-Setup]]
 
 ## Cloud
-* [[Uploader architecture]]
-* [[EC2 image upload]]
+* [[Cloud-uploader]]
 * [[Image uploads to the SUSE Cloud]]
