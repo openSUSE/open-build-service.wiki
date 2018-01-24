@@ -4,14 +4,27 @@ The backend has a cloud uploader service which provides the following routes:
 # Frontend
 ![Frontend class diagram](https://github.com/openSUSE/open-build-service/raw/master/docs/dev/cloud-diagram.png)
 
-In the frontend we store Cloud::EC2::Configuration which holds the user external ID and ARN (see [EC2 architecture](https://github.com/openSUSE/open-build-service/wiki/EC2-image-upload). For every upload the user trigger, we store an ``EC2::User::UploadJob`` object which only stores the backend id. This is necessary as the backend has no user concept and we need to query the backend for e.g. all user upload jobs.
+In the frontend we store Cloud::EC2::Configuration which holds the user external ID and ARN. For every upload the user trigger, we store an ``EC2::User::UploadJob`` object which only stores the backend id. This is necessary as the backend has no user concept and we need to query the backend for e.g. all user upload jobs.
+
+# AWS EC2
+
+## Workflow
+The users will obtain an external ID (automatically created and unique) and the OBS account ID to create an ``Identity and Access Management`` (IAM) role. After the user created the role, he needs to provide the Amazon Resource Name (ARN) of the role to OBS which stores it in Cloud::EC2::Configuration. OBS will use the ARN to obtain temporary credentials for the users account to upload the appliance. The ARN and the external ID are not considered as a secret.
+
+![Third party workflow AWS](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/confuseddeputymitigation2.png)
+
+The whole workflow is described in the [AWS documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html). 
+
+## Dependencies
+- ``aws`` CLI to obtain the temporary credentials
+- ``ec2uploadimg`` to execute the actual upload job
+
+## Configuration
+The configurations are stored in ```/etc/obs/cloudupload``` (the clouduploader home directory). In this directory is a [.ec2utils.conf](https://github.com/SUSE/Enceladus/blob/master/ec2utils/ec2utils.conf.example) which contains e.g. the helper instance AMIs. In [/.aws/credentials](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) are the AWS credentials of the OBS account stored.
 
 # Backend
 ## Job
 The job triggers the [/root/bs/clouduploader](https://github.com/openSUSE/open-build-service/blob/master/dist/clouduploader.rb) script, see the next section for the parameters etc.
-
-## Dependencies
-The job depends on the ``aws`` CLI and ``ec2uploadimg``. Both programs require configuration files which are stored in ```/etc/obs/cloudupload``` (we set this as home in ```/root/bs/clouduploader```).
 
 ## Routes
 
