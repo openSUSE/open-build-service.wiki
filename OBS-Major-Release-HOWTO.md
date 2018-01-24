@@ -99,7 +99,7 @@
 ### Create the `OBS-Appliance` package
 1. At least we will need the following packages, and its dependencies, to build obs-server correctly:
    ```
-   OBS-Appliance OBS-Appliance-docker OBS-Appliance-qcow2 OBS-Appliance-vdi OBS-Appliance-vmdk apache2-mod_xforward changelog-generator-data OBS-Addon-release rubygem-passenger rubygem-changelog_generator
+   OBS-Appliance OBS-Appliance-docker OBS-Appliance-qcow2 OBS-Appliance-vdi OBS-Appliance-vmdk apache2-mod_xforward changelog-generator-data rubygem-passenger rubygem-changelog-generator
    ```
 
 1. Copy the appliance packages from `Unstable`:
