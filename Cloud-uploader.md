@@ -21,7 +21,18 @@ The configurations are stored in ```/etc/obs/cloudupload``` (the clouduploader h
 
 # Backend
 ## Job
-The job triggers the [/root/bs/clouduploader](https://github.com/openSUSE/open-build-service/blob/master/dist/clouduploader.rb) script, see the next section for the parameters etc.
+The job triggers the [/root/bs/clouduploader](https://github.com/openSUSE/open-build-service/blob/master/dist/clouduploader.rb) script. It will trigger the script with the following parameters:
+
+### platform 
+e.g. ec2
+### image_path
+The path of the downloaded image file e.g. ```/srv/obs/cloudupload/42.file```. 
+### data_path 
+The path of the additional JSON encoded data [provided by the frontend](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/backend/api/cloud.rb#L12). This is the data we send as ``POST`` data which the backend dumps into a file. For EC2 for instance it contains the external_id and the ARN. See backend section for an example of the post data.
+### filename
+The filename of the appliance
+
+The script gets started in a subdirectory of ```/srv/obs/cloudupload/``` e.g. ```/srv/obs/cloudupload/42```. As image is stored outside of this directory as e.g. ``42.file`` we need to link it into this directory with the actual filename (```FileUtils.ln_s(image_path, File.join(Dir.pwd, filename))```). This is necessary as otherwise ec2uploadimg does not know how to handle the appliance (fileextension got removed by copy it over to the uploader).
 
 ## Routes
 
