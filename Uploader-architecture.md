@@ -1,5 +1,4 @@
 # Cloud uploader
-The backend has a cloud uploader service which provides the following routes:
 
 # Frontend
 ![Frontend class diagram](https://github.com/openSUSE/open-build-service/raw/master/docs/dev/cloud-diagram.png)
