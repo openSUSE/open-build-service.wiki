@@ -2,7 +2,9 @@
 The backend has a cloud uploader service which provides the following routes:
 
 # Frontend
+![Frontend class diagram](https://github.com/openSUSE/open-build-service/raw/master/docs/dev/cloud-diagram.png)
 
+In the frontend we store Cloud::EC2::Configuration which holds the user external ID and ARN (see [EC2 architecture](https://github.com/openSUSE/open-build-service/wiki/EC2-image-upload). For every upload the user trigger, we store an ``EC2::User::UploadJob`` object which only stores the backend id. This is necessary as the backend has no user concept and we need to query the backend for e.g. all user upload jobs.
 
 # Backend
 ## Job
