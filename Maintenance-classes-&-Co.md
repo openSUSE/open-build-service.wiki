@@ -31,6 +31,8 @@ Connects two projects, the maintenance project and the maintenance incident proj
 Maintenance incident projects have a kind attribute with value 'maintenance_incident'.
 Project names of maintenance incidents are in the form of $maintenance_project:$n where n is a counter starting from 0.
 
+Packages inside the maintenance incident project have a suffix that depends on the release target, eg. my_package.openSUSE_13.2_Update.
+
 Meta file of a maintenance incident project:
 ```xml
 <project name="My:Maintenance:0" kind="maintenance_incident">
@@ -58,7 +60,7 @@ Release targets store the connection between two repositories; the repository wh
 
 ## Maintenance related Attributes
 
-There are a few maintenance related attributes. 
+There are a few maintenance related attributes. Below you can find a short explanation to each of them.
 
 ### OBS:MaintenanceIdTemplate
 
