@@ -31,6 +31,13 @@ Connects two projects, the maintenance project and the maintenance incident proj
 Maintenance incident projects have a kind attribute with value 'maintenance_incident'.
 Project names of maintenance incidents are in the form of $maintenance_project:$n where n is a counter starting from 0.
 
+Meta file of a maintenance incident project:
+```xml
+<project name="My:Maintenance:0" kind="maintenance_incident">
+  ...
+</project>
+```
+
 ## BsRequestActionMaintenanceIncident
 
 Request to start a new maintenance incident.
