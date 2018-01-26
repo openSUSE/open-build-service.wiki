@@ -40,12 +40,20 @@ Meta file of a maintenance incident project:
 
 ## BsRequestActionMaintenanceIncident
 
-Request to start a new maintenance incident.
+Request to start a new maintenance incident. Subclass of [BsRequestAction](https://github.com/openSUSE/open-build-service/wiki/BS-Requests#bsrequestaction).
+
+Requires a release target project, either defined via the ` target_releaseproject ` attribute or the ` target_project `.
 
 
 ## BsRequestActionMaintenanceRelease
 
-Request to release a package.
+Request to release a package. Subclass of [BsRequestAction](https://github.com/openSUSE/open-build-service/wiki/BS-Requests#bsrequestaction).
+
+Requires at least one release target definition for the source project.
+
+## ReleaseTarget
+
+Release targets store the connection between two repositories; the repository where we build the binaries and the target_repository where we plan to release (copy) the binaries to.
 
 
 ## Maintenance related Attributes
