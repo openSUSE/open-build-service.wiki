@@ -61,6 +61,15 @@ Requires at least one release target definition for the source project.
 
 Release targets store the connection between two repositories; the repository where we build the binaries and the target_repository where we plan to release (copy) the binaries to.
 
+Meta file of a project with release targets:
+
+<project name="Project:A">
+  ...
+  <repository name="my_repository">
+    <releasetarget project="Project:B" repository="repository_b" trigger="manual"/>
+  </repository>
+</project>
+
 
 ## Maintenance related Attributes
 
