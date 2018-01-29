@@ -1,0 +1,79 @@
+# Maintenance classes & Co
+
+A graphic with the full maintenance cycle can be found in our [reference guide](http://openbuildservice.org/help/manuals/obs-reference-guide/cha.obs.maintenance_setup.html#idm140050581589600).
+
+## The maintenance project
+
+Project with *kind* attribute of value 'maintenance'.
+Maintenance projects have additional *Incidents* and *Maintained Projects* tabs in the UI.
+
+Meta file:
+```xml
+<project name="My:Maintenance:Project" kind="maintenance">
+  ...
+  <maintenance>
+    <maintains project="Maintained:Project:A"/>
+    <maintains project="Maintained:Project:B"/>
+  </maintenance>
+</project>
+```
+
+Maintained projects can be created via the *Maintained Projects* tab.
+Maintenance incidents can be created via the project page.
+
+
+## MaintainedProject
+
+Connects two projects, the maintenance project and the maintained project.
+
+For openSUSE these projects usually have the kind attribute set to 'maintenance_release'. But that's not mandatory.
+
+
+## MaintenanceIncident
+
+Connects two projects, the maintenance project and the maintenance incident project.
+Maintenance incident projects have a kind attribute with value 'maintenance_incident'.
+Project names of maintenance incidents are in the form of $maintenance_project:$n where n is a counter starting from 0.
+
+Packages inside the maintenance incident project have a suffix that depends on the release target, eg. my_package.openSUSE_13.2_Update.
+
+Meta file of a maintenance incident project:
+```xml
+<project name="My:Maintenance:0" kind="maintenance_incident">
+  ...
+</project>
+```
+
+## BsRequestActionMaintenanceIncident
+
+Request to start a new maintenance incident. Subclass of [BsRequestAction](https://github.com/openSUSE/open-build-service/wiki/BS-Requests#bsrequestaction).
+
+Requires a release target project, either defined via the ` target_releaseproject ` attribute or the ` target_project `.
+
+
+## BsRequestActionMaintenanceRelease
+
+Request to release a package. Subclass of [BsRequestAction](https://github.com/openSUSE/open-build-service/wiki/BS-Requests#bsrequestaction).
+
+Requires at least one release target definition for the source project.
+
+## ReleaseTarget
+
+Release targets store the connection between two repositories; the repository where we build the binaries and the target_repository where we plan to release (copy) the binaries to.
+
+
+## Maintenance related Attributes
+
+There are a few maintenance related attributes. Below you can find a short explanation to each of them.
+
+### OBS:MaintenanceIdTemplate
+
+Can be used to overwrite the default scheme of naming maintenance release ids.
+
+### OBS:Maintained
+
+Marks project as maintained. Supposedly used by the 'osc mbranch' command. Not used by OBS itself.
+
+### OBS:UpdateProject
+
+Marks project as frozen. The attribute value defines the project used for updates. Used to channel binaries during an update.
