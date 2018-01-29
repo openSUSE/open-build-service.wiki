@@ -1,3 +1,7 @@
+# Maintenance classes & Co
+
+A graphic with the full maintenance cycle can be found in our [reference guide](http://openbuildservice.org/help/manuals/obs-reference-guide/cha.obs.maintenance_setup.html#idm140050581589600).
+
 ## The maintenance project
 
 Project with *kind* attribute of value 'maintenance'.
