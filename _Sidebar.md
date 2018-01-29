@@ -17,6 +17,7 @@
 * [[Email Notifications]]
 * [[The BackendPackage Cache]]
 * [[BS Requests]]
+* [[Maintenance classes]]
 
 ## Maintaining build.o.o
 
