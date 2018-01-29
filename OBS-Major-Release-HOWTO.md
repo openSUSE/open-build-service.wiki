@@ -12,7 +12,7 @@
 
 ## Configure hakiri
 
-1. Go to the [hakiri](https://hakiri.io) configuration page
+1. Go to the [hakiri](https://hakiri.io) configuration page.
 1. Click on 'Follow Branch' button for the newly, created branch.
 
 ## Create the stable project
