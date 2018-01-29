@@ -44,6 +44,8 @@
    osc meta prjconf OBS:Server:$VERSION:Staging -F prjconf_$VERSION
    ```
 
+1. Adjust the project conf, eg. remove checks for repositories and architectures we don't support in our stable release.
+
 ## Create the `obs-server` package and dependencies
 1. At least we will need the following packages to build obs-server correctly
    ```xml
