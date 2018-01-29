@@ -156,7 +156,7 @@
    * Wait until the staging project gets released.
 1. Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
 1. Consider writing a blog post on our [blog](http://openbuildservice.org/blog/).
-1. Tag the released code
+1. Tag the released code. Add a ` -beta ` suffix for beta releases.
 
     ```bash
     git fetch upstream
