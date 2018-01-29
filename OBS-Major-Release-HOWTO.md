@@ -151,4 +151,16 @@
 1. Add a new line to (or adjust) the [dist/schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh) script with the new version to be tested. Have a look at [openQA-Setup](openQA-Setup) for locating the script.
 
 ### Release the staging project
-*TDB*
+
+1. Release the staging project with `osc release OBS:Server:$VERSION:Staging`
+   * Wait until the staging project gets released.
+1. Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
+1. Consider writing a blog post on our [blog](http://openbuildservice.org/blog/).
+1. Tag the released code
+
+    ```bash
+    git fetch upstream
+    git checkout upstream/$VERSION
+    git tag -a $NEW_VERSION
+    git push upstream $VERSION --tags
+    ```
