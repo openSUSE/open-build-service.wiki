@@ -46,6 +46,12 @@
 
 1. Adjust the project conf, eg. remove checks for repositories and architectures we don't support in our stable release.
 
+1. Update the project description to reflect that this is a development project (or an alpha/beta release):
+   ```
+   This is the development version 2.9 of OBS.
+   ```
+
+
 ## Create the `obs-server` package and dependencies
 1. At least we will need the following packages to build obs-server correctly
    ```xml
