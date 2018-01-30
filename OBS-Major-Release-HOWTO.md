@@ -169,3 +169,4 @@
     git tag -a $NEW_VERSION
     git push upstream $VERSION --tags
     ```
+1. Update description of OBS:Server:$VERSION.
