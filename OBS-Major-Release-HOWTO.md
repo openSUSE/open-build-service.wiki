@@ -158,6 +158,9 @@
    ```
 1. Add a new line to (or adjust) the [dist/schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh) script with the new version to be tested. Have a look at [openQA-Setup](openQA-Setup) for locating the script.
 
+1. In our openQA setup we currently install some packages from ` OBS:Server:$VERSION `. To make sure that these 
+packages are available run ` osc release OBS:Server:$VERSION:Staging `.
+
 ### Integration tests
 
   * Download the built appliance and [test LDAP support](https://github.com/openSUSE/open-build-service/wiki/Installing-a-local-LDAP-server) in OBS.
