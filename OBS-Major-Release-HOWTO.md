@@ -180,6 +180,22 @@ packages are available run ` osc release OBS:Server:$VERSION:Staging `.
 As mentioned before, there probably will be multiple (beta) releases before we do the final release.
 All these releases follow the same steps, with small differences.
 
+### Updating the version
+
+#### Example
+
+Let's say you want to release the beta 1 for OBS 2.9. Your version would then be '2.9.0-beta1'.
+
+For the obs-server package you would edit the _service file:
+```xml
+  <param name="versionformat">2.9.0-beta1~pre.git%cd.%h</param>
+```
+
+For our OBS-Appliances you would edit the ` config.xml ` of the OBS-Appliances package. This will affect all OBS-Appliances-* sub-packages:
+```xml
+ <version>2.9.0-beta1</version>
+```
+
 ### Release the staging project
 
 1. Release the staging project with `osc release OBS:Server:$VERSION:Staging`
