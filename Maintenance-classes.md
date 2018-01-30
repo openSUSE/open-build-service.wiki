@@ -1,6 +1,11 @@
 # Maintenance classes & Co
 
-A graphic with the full maintenance cycle can be found in our [reference guide](http://openbuildservice.org/help/manuals/obs-reference-guide/cha.obs.maintenance_setup.html#idm140050581589600).
+This guide is focusing on the classes and helpers that are getting involved when working with maintenance requests.
+
+For getting a better picture of the maintenance workflows that can be used in OBS, please refer to our [Online Documentation](http://openbuildservice.org/help/).
+
+A graphic with the full maintenance cycle as well as a brief explanation of the general maintenance workflow can be found in the [Maintenance Support chapter](http://openbuildservice.org/help/manuals/obs-reference-guide/cha.obs.maintenance_setup.html#idm140493796841632) of our reference guide.
+
 
 ## The maintenance project
 
@@ -85,4 +90,4 @@ Marks project as maintained. Supposedly used by the 'osc mbranch' command. Not u
 
 ### OBS:UpdateProject
 
-Marks project as frozen. The attribute value defines the project used for updates. Used to channel binaries during an update.
+Marks project as locked. The attribute value defines the project used for updates. Used to channel binaries during an update.
