@@ -173,7 +173,7 @@ packages are available run ` osc release OBS:Server:$VERSION:Staging `.
 
 ### Integration tests
 
-  * Download the built appliance and [test LDAP support](https://github.com/openSUSE/open-build-service/wiki/Installing-a-local-LDAP-server) in OBS.
+  * Download the built appliance and test LDAP support as [described](https://github.com/openSUSE/open-build-service/wiki/Installing-a-local-LDAP-server) in our wiki.
 
 ## Releasing
 
