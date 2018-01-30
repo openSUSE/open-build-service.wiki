@@ -158,6 +158,10 @@
    ```
 1. Add a new line to (or adjust) the [dist/schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh) script with the new version to be tested. Have a look at [openQA-Setup](openQA-Setup) for locating the script.
 
+### Integration tests
+
+  * Download the built appliance and [test LDAP support](https://github.com/openSUSE/open-build-service/wiki/Installing-a-local-LDAP-server) in OBS.
+
 ### Release the staging project
 
 1. Release the staging project with `osc release OBS:Server:$VERSION:Staging`
