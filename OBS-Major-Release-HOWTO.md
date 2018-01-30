@@ -1,6 +1,14 @@
 # How do we release?
 
-## Prepare the github repository
+A major OBS release usually involves a couple of iterations of releases until we release the official, new major release. This starts with an development version (alpha), continues with one or more beta releases and ends with the final 2.x release.
+
+To make the different stages of this workflow visible to others it's recommended to add a ` -alpha `, ` -beta1 `, ` -beta2 ` suffix to the $VERSION of our appliances and obs-server package.
+
+## Project setup (before the release)
+
+Before we can do the first beta release, we need to create and set up various projects in OBS, openQA, etc. All this is explained below.
+
+### Prepare the github repository
 1. Create a new branch for the release, eg. '2.9'
 1. Protect the git version branch
    * Go to the 'Settings' tab
@@ -10,12 +18,12 @@
 1. Commit the changes to the git version branch
 1. Add a new ReleaseNotes-$VERSION file in the root of the git version branch
 
-## Configure hakiri
+### Configure hakiri
 
 1. Go to the [hakiri](https://hakiri.io) configuration page.
 1. Click on 'Follow Branch' button for the newly, created branch.
 
-## Create the stable project
+### Create the stable project
 1. Get our [stable project meta example](https://github.com/openSUSE/open-build-service/blob/master/dist/stable_project_meta.xml.example).
    ```
    wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/stable_project_meta.xml.example
@@ -27,7 +35,7 @@
    osc meta prj -e OBS:Server:$VERSION:Staging -F stable_project_meta.xml.example
    ```
 
-## Create the staging project
+### Create the staging project
 1. Get our [staging project meta example](https://github.com/openSUSE/open-build-service/blob/master/dist/staging_project_meta.xml.example).
    ```
    wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/staging_project_meta.xml.example
@@ -60,7 +68,7 @@
 1. Adjust the project conf, eg. remove checks for repositories and architectures we don't support in our stable release.
 
 
-## Create the `obs-server` package and dependencies
+### Create the `obs-server` package and dependencies
 1. At least we will need the following packages to build obs-server correctly
    ```xml
    deltarpm libarchive libmemcached memcached perl-BSSolv perl-Devel-Cover perl-common-sense perl-Diff-LibXDiff perl-File-Sync perl-GD perl-JSON-XS perl-Socket-MsgHdr phantomjs containment-rpm-docker obs-signd createrepo build ruby-common ruby2.4 rubygem-bundler rubygem-gem2rpm rubygem-hoe rubygem-rake-compiler yum sphinx travis-deps nodejs obs-server
@@ -71,7 +79,7 @@
    osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging
    ```
 
-### Adopt the `obs-server` package and get it building
+#### Adopt the `obs-server` package and get it building
 1. Checkout obs-server package to have it locally
    ```
    osc co OBS:Server:$VERSION:Staging obs-server
@@ -101,7 +109,7 @@
    osc r -v OBS:Server:$VERSION:Staging obs-server
    ```
 
-### Add rubygem package dependencies
+#### Add rubygem package dependencies
 1. Get an list of rubygem package dependencies:
    ```
    docker-compose run --rm --no-deps frontend script/rubygem_package_names.rb > rubygem_dependencies.txt
@@ -112,7 +120,7 @@
    for PACKAGE in `cat rubygem_dependencies.txt`; do osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging; done
    ```
 
-### Create the `OBS-Appliance` package
+#### Create the `OBS-Appliance` package
 1. At least we will need the following packages, and its dependencies, to build obs-server correctly:
    ```
    OBS-Appliance OBS-Appliance-docker OBS-Appliance-qcow2 OBS-Appliance-vdi OBS-Appliance-vmdk apache2-mod_xforward changelog-generator-data rubygem-passenger rubygem-changelog-generator
@@ -123,7 +131,7 @@
    osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging  
    ```
 
-### Adopt the appliance and get it building
+#### Adopt the appliance and get it building
 1. Checkout the `OBS-Appliance` package:
    ```
    osc co OBS:Server:$VERSION:Staging OBS-Appliance
@@ -149,6 +157,8 @@
    osc r -v OBS:Server:$VERSION:Staging OBS-Appliance
    ```
 
+## Testing
+
 ### Enable openQA for the appliance
 
 1. Add a new "Medium type" in openqa.opensuse.org with the name of the new version. You need admin rigths in openQA. For example, for version 2.9:
@@ -165,12 +175,17 @@ packages are available run ` osc release OBS:Server:$VERSION:Staging `.
 
   * Download the built appliance and [test LDAP support](https://github.com/openSUSE/open-build-service/wiki/Installing-a-local-LDAP-server) in OBS.
 
+## Releasing
+
+As mentioned before, there probably will be multiple (beta) releases before we do the final release.
+All these releases follow the same steps, with small differences.
+
 ### Release the staging project
 
 1. Release the staging project with `osc release OBS:Server:$VERSION:Staging`
    * Wait until the staging project gets released.
 1. Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
-1. Consider writing a blog post on our [blog](http://openbuildservice.org/blog/).
+1. [optional] Write a blog post for our [blog](http://openbuildservice.org/blog/).
 1. Tag the released code. Add a ` -beta ` suffix for beta releases.
 
     ```bash
