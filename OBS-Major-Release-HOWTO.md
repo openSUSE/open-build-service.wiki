@@ -20,14 +20,7 @@
    ```
    wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/stable_project_meta.xml.example
    ```
-1. Adapt the example file:
-
-   - Replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
-   - Change the project description to reflect that this is a development project (or an alpha/beta release):
-
-   ```
-   This is the development version 2.9 of OBS.
-   ```
+1. Adapt the example file. Basically replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
 
 1. Create the project using the meta file
    ```
@@ -39,7 +32,15 @@
    ```
    wget https://raw.githubusercontent.com/openSUSE/open-build-service/master/dist/staging_project_meta.xml.example
    ```
-1. Adapt the example file. Basically replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
+
+1. Adapt the example file:
+
+   - Replace `$VERSION` with the major version and check that the openSUSE/SLE versions it builds against are the latest ones.
+   - Change the project description to reflect that this is a development project (or an alpha/beta release):
+
+   ```
+   This is the development version 2.9 of OBS.
+   ```
 
 1. Create the project using the meta file
    ```
