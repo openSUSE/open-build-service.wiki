@@ -10,7 +10,7 @@ A graphic with the full maintenance cycle as well as a brief explanation of the 
 ## The maintenance project
 
 Project with *kind* attribute of value 'maintenance'.
-Maintenance projects have additional *Incidents* and *Maintained Projects* tabs in the UI.
+Maintenance projects have additional [Incidents](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/maintenance_incident.rb) and [Maintained Projects](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/maintained_project.rb) tabs in the UI.
 
 Meta file:
 ```xml
@@ -29,14 +29,14 @@ Maintenance incidents can be created via the project page.
 
 ## MaintainedProject
 
-Connects two projects, the maintenance project and the maintained project.
+[Connects](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/maintained_project.rb) two projects, the maintenance project and the maintained project.
 
 For openSUSE these projects usually have the kind attribute set to 'maintenance_release'. But that's not mandatory.
 
 
 ## MaintenanceIncident
 
-Connects two projects, the maintenance project and the maintenance incident project.
+[Connects](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/maintenance_incident.rb) two projects, the maintenance project and the maintenance incident project.
 Maintenance incident projects have a kind attribute with value 'maintenance_incident'.
 Project names of maintenance incidents are in the form of $maintenance_project:$n where n is a counter starting from 0.
 
@@ -51,14 +51,14 @@ Meta file of a maintenance incident project:
 
 ## BsRequestActionMaintenanceIncident
 
-Request to start a new maintenance incident. Subclass of [BsRequestAction](https://github.com/openSUSE/open-build-service/wiki/BS-Requests#bsrequestaction).
+[Request](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/bs_request_action_maintenance_incident.rb) to start a new maintenance incident. Subclass of [BsRequestAction](https://github.com/openSUSE/open-build-service/wiki/BS-Requests#bsrequestaction).
 
 Requires a release target project, either defined via the ` target_releaseproject ` attribute or the ` target_project `.
 
 
 ## BsRequestActionMaintenanceRelease
 
-Request to release a package. Subclass of [BsRequestAction](https://github.com/openSUSE/open-build-service/wiki/BS-Requests#bsrequestaction).
+[Request](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/bs_request_action_maintenance_release.rb) to release a package. Subclass of [BsRequestAction](https://github.com/openSUSE/open-build-service/wiki/BS-Requests#bsrequestaction).
 
 Requires at least one release target definition for the source project.
 
