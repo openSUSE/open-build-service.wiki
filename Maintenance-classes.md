@@ -64,7 +64,7 @@ Requires at least one release target definition for the source project.
 
 ## ReleaseTarget
 
-Release targets store the connection between two repositories; the repository where we build the binaries and the target_repository where we plan to release (copy) the binaries to.
+[Release targets](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/release_target.rb) store the connection between two repositories; the repository where we build the binaries and the target_repository where we plan to release (copy) the binaries to.
 
 Meta file of a project with release targets:
 ```xml
@@ -78,7 +78,7 @@ Meta file of a project with release targets:
 
 ## Maintenance related Attributes
 
-There are a few maintenance related attributes. Below you can find a short explanation to each of them.
+There are a few maintenance related [attributes](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/attrib.rb). Below you can find a short explanation to each of them.
 
 ### OBS:MaintenanceIdTemplate
 
