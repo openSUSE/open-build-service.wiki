@@ -193,7 +193,7 @@ For the obs-server package you would edit the _service file:
 
 For our OBS-Appliances you would edit the ` config.xml ` of the OBS-Appliances package. This will affect all OBS-Appliances-* sub-packages:
 ```xml
- <version>2.9.0-beta1</version>
+ <image schemaversion="5.3" name="obs-server-beta1" displayname="OBS_Server_Beta_1">
 ```
 
 ### Release the staging project
