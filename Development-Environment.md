@@ -89,13 +89,14 @@ If you need to change one of the static images/Dockerfiles you can rebuild your 
 rake docker:maintainer:rebuild
 ```
 
-**after**(!!!) your pull request with the changes is merged please run
+To publish the containers to the docker hub (you need access to the [openbuildservice organization](https://hub.docker.com/u/openbuildservice/)).
+**Note** that new docker images are automatically built whenever master changes. This happens via the GitHub docker service.
+
+If needed, you can manually publish the built docker files with
 
 ```
 rake docker:maintainer:publish
 ```
-
-to publish the containers to the docker hub (you need access to the [openbuildservice organization](https://hub.docker.com/u/openbuildservice/)).
 
 #### Change the frontend image
 If you need to change the *frontend* Dockerfile you can rebuild your local image with
