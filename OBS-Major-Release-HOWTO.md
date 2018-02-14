@@ -77,13 +77,10 @@ Before we can do the first beta release, we need to create and set up various pr
 1. Copy those packages from `Unstable`
    ```
    osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging
-   ```
-
-   Remember you may need to fix the revision as this command won't set the revision even if it is already set in Staging. You can do this with:
-   
-   ```
    osc setlinkrev OBS:Server:$VERSION:Staging $PACKAGE
    ```
+
+   The second command is needed as the first one doesn't set the revision even if it is already set in Staging.
 
 #### Adopt the `obs-server` package and get it building
 1. Checkout obs-server package to have it locally
@@ -123,7 +120,7 @@ Before we can do the first beta release, we need to create and set up various pr
 
 1. Use that list to copy those dependencies from the Unstable project:
    ```
-   for PACKAGE in `cat rubygem_dependencies.txt`; do osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging; done
+   for PACKAGE in `cat rubygem_dependencies.txt`; do osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging; osc setlinkrev OBS:Server:$VERSION:Staging $PACKAGE; done
    ```
 
 #### Create the `OBS-Appliance` package
@@ -134,7 +131,8 @@ Before we can do the first beta release, we need to create and set up various pr
 
 1. Copy the appliance packages from `Unstable`:
    ```
-   osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging  
+   osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging
+   osc setlinkrev OBS:Server:$VERSION:Staging $PACKAGE
    ```
 
 #### Adopt the appliance and get it building
