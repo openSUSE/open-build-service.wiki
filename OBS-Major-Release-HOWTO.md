@@ -79,6 +79,12 @@ Before we can do the first beta release, we need to create and set up various pr
    osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging
    ```
 
+   Remember you may need to fix the revision as this command won't set the revision even if it is already set in Staging. You can do this with:
+   
+   ```
+   osc setlinkrev OBS:Server:$VERSION:Staging $PACKAGE
+   ```
+
 #### Adopt the `obs-server` package and get it building
 1. Checkout obs-server package to have it locally
    ```
