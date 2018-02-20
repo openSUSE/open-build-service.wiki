@@ -2,7 +2,7 @@
 
 A major OBS release usually involves a couple of iterations of releases until we release the official, new major release. This starts with an development version (alpha), continues with one or more beta releases and ends with the final 2.x release.
 
-To make the different stages of this workflow visible to others it's recommended to add a ` -alpha `, ` -beta1 `, ` -beta2 ` suffix to the $VERSION of our appliances and obs-server package.
+To make the different stages of this workflow visible to others it's recommended to add a ` ~alpha `, ` ~beta1 `, ` ~beta2 ` suffix to the $VERSION of our appliances and obs-server package. Note that this has to be suffixed with a tilde ` ~ ` char to avoid version conflicts, eg. 2.9.0-beta would be consider newer than 2.9.0.
 
 ## Project setup (before the release)
 
@@ -188,11 +188,11 @@ All these releases follow the same steps, with small differences.
 
 #### Example
 
-Let's say you want to release the beta 1 for OBS 2.9. Your version would then be '2.9.0-beta1'.
+Let's say you want to release the beta 1 for OBS 2.9. Your version would then be '2.9.0~beta1'.
 
 For the obs-server package you would edit the _service file:
 ```xml
-  <param name="versionformat">2.9.0-beta1~pre.git%cd.%h</param>
+  <param name="versionformat">2.9.0~beta1.git%cd.%h</param>
 ```
 
 For our OBS-Appliances you would edit the ` config.xml ` of the OBS-Appliances package. This will affect all OBS-Appliances-* sub-packages:
