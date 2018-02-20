@@ -1,5 +1,3 @@
-# Code Style
-
 ## Ruby code Style
 
 We are using [Rubocop](https://github.com/bbatsov/rubocop) to check the code style. We are following the [Rubocop defaults](https://github.com/bbatsov/rubocop/tree/master/config), with the exceptions in [.rubocop.yml](https://github.com/openSUSE/open-build-service/blob/master/.rubocop.yml). We are **not** following any other style conventions.
