@@ -8,6 +8,7 @@
 * [[Debugging Travis Builds]]
 * [[Installing a local LDAP-server]]
 * [[Debugging Travis Builds]]
+* [[Code Style]]
 
 #### OBS subsystems
 
