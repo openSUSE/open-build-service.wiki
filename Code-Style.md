@@ -14,5 +14,4 @@ If you don't agree with an already agreed style rule, please open an issue to re
 
 Note that the offenses in [.rubocop_todo.yml](https://github.com/openSUSE/open-build-service/blob/master/.rubocop_todo.yml), are rules we have already agreed on but that we didn't solve yet (most likely because we didn't have time). That means that those offenses can be solved without a previous discussion.
 
-In case that you don't agree with an already introduced style rule, you can open an issue to discuss about it, but do not complain in the PR to solve the offenses. When reviewing PRs with Ruby Code, do not add complains about code style. Rubocop will fail if the style is not correct. Otherwise, the style rule is not agreed. You can always send a PR to Rubocop if you think that a new cop is needed.
-
+In case that you don't agree with an already introduced style rule, you can open an issue to discuss about it. It is better to create an issue than complaining in the PR to solve the offenses.
