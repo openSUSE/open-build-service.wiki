@@ -1,13 +1,28 @@
-This page is a detailed description of our development environment. For a general introduction check out our [contribution guide](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md).
+This page is a detailed description of our `docker` based development environment. For and introduction how to use it check out our [contribution guide](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md).
 
-## Containers (docker)
-There is one distro container everything else is built upon (`base`), 3 daemon containers (`backend`, `memcached`, `mariadb`), one *cache* container (`frontend-base`) and one dynamic container (`frontend`) in our development environment.
+## Images & Services
+There are many different `docker` images and `docker-compose` services that our development environment is based upon.
 
-The [distro and daemon containers](https://hub.docker.com/u/openbuildservice/) change seldom, only if there are new software or configuration requirements for the service. e.g. if we change the Dockerfile to install new rpms, change a configuration file etc.
+### `base` 
+[This image](https://hub.docker.com/r/openbuildservice/base/) is the basis of all the other images. It adds our repositories, installs shared packages and sets up our user on top of our operating system (openSUSE Leap). 
 
-The `frontend` container for the Ruby on Rails app often writes files to the git checkout, so it depends on running with a user with the same ID as your own user. That's the reason it has to be build by you. If there are new software or configuration requirements (e.g. you change the Dockerfile) you have to let the other developers know to rebuild their container (best to do in the pull-request you change the Dockerfile with). Changes to the gem bundle are picked up automatically!
+### `backend`
+[This image](https://hub.docker.com/r/openbuildservice/backend/) installs all packages and sets up the configuration needed to run the OBS backend on top of the [base image](#base). It is used to run the `backend` and `worker` services with `docker-compose`. This image needs to be changed if the backend has as new dependency or configuration.
 
-The `frontend-base` container is providing the ruby installation for the rails app and serves as a kind of *cache* for the gem bundle. Every time the gem bundle changes it get's rebuilt and pushed to the docker hub (by travis-ci) so the next build of the `frontend` container has already all the gem installed. 
+### `memcached`
+[This image](https://hub.docker.com/r/openbuildservice/memcached/) installs all the packages needed to run `memached` on top the [base image](#base) and is used to run the `cache` service with `docker-compose`. This image only needs to be changed if want to run `memcached` differently.
+
+### `mariadb` 
+[This image](https://hub.docker.com/r/openbuildservice/mariadb/) installs the `mariadb` package on top the [base image](#base) and is used to run the `db ` service with `docker-compose`. This image only needs to be changed if want to run `mariadb` differently.
+
+### `frontend-base`
+[This image](https://hub.docker.com/r/openbuildservice/frontend-base/) installs all packages needed for our `ruby on rails` app on top of the [base image](#base). Additionally it serves as a kind of *cache* for the `gem bundle`. This image gets automatically rebuild on every commit by the `docker` hub so the `gem bundle` *cache* is up to date.
+
+### `frontend`
+The `frontend` image is a thin layer on top of the [frontend-base image](#frontend-base) that makes sure different users can run the `ruby on rails` app with their own user id. Mostly, so it does not generate log files, assets etc. in the git checkout with some strange user id. It is used to run the `frontend` service with `docker-compose.
+This image needs to be rebuild every time the `gem bundle` changes.
+
+This image is different to all other images. It is build by every developer, so it can pick up their user id, and is not on the `docker` hub. 
 
 ## Services (docker-compose)
 Available services in our development environment are:
