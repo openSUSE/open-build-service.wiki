@@ -21,7 +21,7 @@ The configurations are stored in ```/etc/obs/cloudupload``` (the clouduploader h
 
 # Backend
 ## Job
-The job triggers the [/root/bs/clouduploader](https://github.com/openSUSE/open-build-service/blob/master/dist/clouduploader.rb) script. It will trigger the script with the following parameters:
+The job triggers the [/usr/bin/clouduploader](https://github.com/openSUSE/open-build-service/blob/master/dist/clouduploader.rb) script. It will trigger the script with the following parameters:
 
 ### platform 
 e.g. ec2
