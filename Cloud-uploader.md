@@ -166,3 +166,29 @@ Kills the upload job and return the status xml of the job (see ```GET /clouduplo
 The backend will response with a 404.
 
 **Note**: For now the backend will only kill the running job, there will be no cleanup in the cloud (e.g. stopping of running helper instances) neither will the backend delete the files on the backend. The frontend will also keep the Cloud::User::UploadJobs as history in the database.
+
+### Get the GPG public key from the cloud server
+
+This key is being used to encrypt sensitive data in our database. In case of a security breach in the frontend, attackers can only steal encrypted data because they don't have access to the secret key.
+
+*API call*:
+
+Example 1:
+```
+GET /cloudupload/_pubkey
+```
+
+Example 2:
+```
+GET /cloudupload/_pubkey?view=info
+```
+
+*Accepted parameters:*
+
+| Parameter | Optional? | Values | Description |
+| --------- | --------- | ------ | ----------- |
+| view | yes | allowed values: 'info' | returns information about the public key (fingerprint etc.) - without that option it just returns the armored key without any information |
+
+*Response*:
+
+The armored public key or an XML structure (depending on the `view` parameter)
