@@ -102,3 +102,8 @@ To prevent this, disable the OBS integration in GitHub:
 2. Select the 'Integration & services' tab and click on 'Edit' in the OBS column
 3. Uncheck the 'Activate' checkbox and 'Update services'
 4. Once the deployment is done activate the checkbox again ;-)
+
+## Deployment of the obs-cloud-uploader package
+
+* ssh to our cloud uploader instance
+* Run ` zypper up obs-cloud-uploader `
