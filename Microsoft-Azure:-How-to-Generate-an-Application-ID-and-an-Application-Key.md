@@ -1,3 +1,5 @@
+This Wiki Page describes which steps are required to obtain an **ApplicationID** and an **Application Key** in order to use OBS's cloud upload feature to upload to Microsoft Azure cloud. (People are referenced to this page via OBS)
+
 1. Log in to the [Azure Portal](https://portal.azure.com)
 2. Click on the left side **All services**
 3. Open the **App registrations** resource
