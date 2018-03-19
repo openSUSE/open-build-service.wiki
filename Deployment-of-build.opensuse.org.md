@@ -76,6 +76,8 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 11. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
+12. Check that the Factory dashboard still works [https://build.opensuse.org/project/dashboard/openSUSE:Factory](https://build.opensuse.org/project/dashboard/openSUSE:Factory). If not, inform Ludwig / DimStar / Coolo.
+
 ## Merging Pull Requests With Migrations
 
 Pull Requests which introduce migrations (which are expected to raise a downtime) are required to get merged on Wednesday morning (Those pull requests are labeled as `Merge on Wednesday`) to make sure the migrations can be run in the maintenance window.
