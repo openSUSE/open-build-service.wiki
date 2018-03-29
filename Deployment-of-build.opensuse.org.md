@@ -86,6 +86,21 @@ The creator of the pull request is responsible to merge those changes.
 
 ## Troubleshooting
 
+### Delayed Job
+For delayed job is a systemd service
+
+```
+rcobsapidelayed start|stop|status|restart
+```
+
+This will start etc. the delayed job workers, sphinx and clockwork. If one of this is already running and ``rcobsapidelayed stop`` does not stop it, you have to manually kill it (``ps aux | grep delayed``) otherwise restarting will fail.
+
+To get an overview about remaining jobs, you can run:
+
+```
+run_in_api rails.ruby2.5 runner script/delayed_job_stats.rb
+```
+
 ### Disabling the rpm test suite
 
 In case that the deployment caused some breakage and you might need to build some new packages quickly. In that case you might want to temporarily disable the test suite in our rpm spec. To do that add `%disable_obs_test_suite 1` to the project config of OBS:Server:Unstable. Important: It needs to go into the `Macros: ... :Macros` section.
