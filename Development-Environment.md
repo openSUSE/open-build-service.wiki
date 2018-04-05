@@ -78,9 +78,13 @@ Debugging the running rails application will start the `pry` session in the `rai
 2. `docker-compose run --rm --service-ports frontend rails server`
 3. Access your code path and pry will run
 
-#### Run a single test in the old api test suite
+#### Run a single test file in the old api test suite
 1. `docker-compose -f docker-compose.ci_old.yml build`
-2. `docker-compose -f docker-compose.ci_old.yml run --rm old-test-suite rake dev:bootstrap\[old_test_suite\] test:models/event_test.rb` 
+2. `docker-compose -f docker-compose.ci_old.yml run --rm old-test-suite rake dev:bootstrap\[old_test_suite\] test:models/event_test.rb`
+
+or to run a single test:
+
+2. `docker-compose -f docker-compose.ci_old.yml run --rm old-test-suite rake dev:bootstrap\[old_test_suite\] test:models/event_test.rb:test_find_event`
 
 #### (Re)create your database
 `docker-compose run --rm frontend rake db:drop dev:bootstrap`
