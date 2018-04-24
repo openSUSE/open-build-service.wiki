@@ -26,6 +26,25 @@ Metrics we collect are sent to [RabbitMQ](https://www.rabbitmq.com/) to the `met
 
 Instructions for setting up the development environment for AHM can be found in our [docker documentation](https://github.com/openSUSE/open-build-service/wiki/Development-Environment#ahm)
 
+#### Prepare and start the container
+
+```bash
+rake docker:ahm:prepare
+docker-compose -f docker-compose.ahm.yml -f docker-compose.yml up
+```
+
+#### Configure Grafana
+
+Go to Grafana frontend, http://localhost:8000, and login (admin/admin).
+
+Add a new data source by adding following data:
+
+Type: InfluxDB
+URL: http://influx:8086
+Databas: telegraf
+User: grafana
+Password: grafana
+
 ## Production setup
 
 The Grafana dashboards are hosted at https://metrics.opensuse.org. You can login with your GitHub account and should get the ``Editor`` role.
