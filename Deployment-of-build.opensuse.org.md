@@ -25,7 +25,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 2. Update the packages
    ```
-     zypper up obs-api obs-common obs-factory-engine
+     zypper up obs-api obs-factory-engine
    ```
 
 3. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
