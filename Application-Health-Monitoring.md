@@ -15,7 +15,7 @@ Metrics we collect are sent to [RabbitMQ](https://www.rabbitmq.com/) to the `met
 
 #### InfluxDB
 
-[InfluxDB](https://www.influxdata.com/) stores the time series data we collect.
+[InfluxDB](https://www.influxdata.com/) stores the time series data we collect (database `telegraf`).
 
 #### Grafana
 
