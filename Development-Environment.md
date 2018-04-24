@@ -22,7 +22,13 @@ There are many different `docker` images and `docker-compose` services that our 
 The `frontend` image is a thin layer on top of the [frontend-base image](#frontend-base) that makes sure different users can run the `ruby on rails` app with their own user id. Mostly, so it does not generate log files, assets etc. in the git checkout with some strange user id. It is used to run the `frontend` service with `docker-compose.
 This image needs to be rebuild every time the `gem bundle` changes.
 
-This image is different to all other images. It is build by every developer, so it can pick up their user id, and is not on the `docker` hub. 
+This image is different to all other images. It is build by every developer, so it can pick up their user id, and is not on the `docker` hub.
+
+### `ahm`
+
+The `ahm` stack is a collection of upstream docker images needed to run the full Application Health Monitoring (AHM) stack. The images involved (influxdb, rabbitmq, telegraf and grafana) as well as their configuration can be found in  `docker-compose.ahm.yml`.
+
+To set up the ahm stack run `rake docker:ahm:prepare`. This will fetch all images and pre-configure them (`rake dev:ahm:configure`).
 
 ## Services (docker-compose)
 Available services in our development environment are:
