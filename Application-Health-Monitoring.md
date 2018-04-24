@@ -39,11 +39,12 @@ Go to Grafana frontend, http://localhost:8000, and login (admin/admin).
 
 Add a new data source by adding following data:
 
-Type: InfluxDB
-URL: http://influx:8086
-Databas: telegraf
-User: grafana
-Password: grafana
+
+> Type: InfluxDB  
+> URL: http://influx:8086  
+> Databas: telegraf  
+> User: grafana  
+> Password: grafana
 
 ## Production setup
 
