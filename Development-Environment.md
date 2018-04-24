@@ -26,7 +26,7 @@ This image is different to all other images. It is build by every developer, so 
 
 ### `ahm`
 
-The `ahm` stack is a collection of upstream docker images needed to run the full Application Health Monitoring (AHM) stack. The images involved (influxdb, rabbitmq, telegraf and grafana) as well as their configuration can be found in  `docker-compose.ahm.yml`.
+The `ahm` stack is a collection of upstream docker images needed to run the full [Application Health Monitoring](https://github.com/openSUSE/open-build-service/wiki/Application-Health-Monitoring) (AHM) stack. The images involved (influxdb, rabbitmq, telegraf and grafana) as well as their configuration can be found in  `docker-compose.ahm.yml`.
 
 To set up the ahm stack run `rake docker:ahm:prepare`. This will fetch all images and pre-configure them (`rake dev:ahm:configure`).
 
