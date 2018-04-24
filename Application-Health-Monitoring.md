@@ -7,19 +7,19 @@ Our AHM stack consists of:
 
 #### RabbitMQ
 
-Metrics we collect are sent to RabbitMQ to the `metrics` queue.
+Metrics we collect are sent to [RabbitMQ](https://www.rabbitmq.com/) to the `metrics` queue.
 
 #### Telegraf
 
-Telegraf fetches these metrics and reports them to InfluxDB.
+[Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) fetches these metrics and reports them to InfluxDB.
 
 #### InfluxDB
 
-InfluxDB stores the time series data we collect.
+[InfluxDB](https://www.influxdata.com/) stores the time series data we collect.
 
 #### Grafana
 
-Grafana is used to create graphs to visualize the collected data.
+[Grafana](https://grafana.com/) is used to create graphs to visualize the collected data.
 
 
 ## Development setup
