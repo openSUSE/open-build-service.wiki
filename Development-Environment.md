@@ -30,6 +30,8 @@ The `ahm` stack is a collection of upstream docker images needed to run the full
 
 To set up the ahm stack run `rake docker:ahm:prepare`. This will fetch all images and pre-configure them (`rake dev:ahm:configure`).
 
+The full stack can be started with `docker-compose -f docker-compose.ahm.yml -f docker-compose.yml up`.
+
 ## Services (docker-compose)
 Available services in our development environment are:
   - db
