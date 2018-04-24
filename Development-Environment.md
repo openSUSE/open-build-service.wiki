@@ -30,9 +30,11 @@ The `ahm` stack is a collection of upstream docker images needed to run the full
 
 To set up the ahm stack run `rake docker:ahm:prepare`. This will fetch all images and pre-configure them (`rake dev:ahm:configure`).
 
-The full stack can be started with `docker-compose -f docker-compose.ahm.yml -f docker-compose.yml up`. Please note when you want to attach to any of the services you always need to prepend ```-f docker-compose.yml``` to the command. You can access the following services:
-Grafana: localhost:8000 (admin/admin)
-RabbitMQ: localhost:15672 (guest/guest)
+The full stack can be started with `docker-compose -f docker-compose.ahm.yml -f docker-compose.yml up`. Please note when you want to attach to any of the services you always need to prepend ```-f docker-compose.yml``` to the command. 
+
+You can access the following services:
+- Grafana: http://localhost:8000 (admin/admin)
+- RabbitMQ: http://localhost:15672 (guest/guest)
   
 
 ## Services (docker-compose)
