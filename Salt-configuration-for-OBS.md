@@ -32,7 +32,7 @@ Add OBS related states to `/etc/salt/master`:
 base:
   G@role:frontend
     - frontend_package
-`
+```
 
 #### Minion
 
@@ -43,7 +43,7 @@ grains:
 
   roles:
     - frontend
-`
+```
 
 State files:
 
