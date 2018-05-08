@@ -1,3 +1,5 @@
+
+
 ## Installation
 
 #### Master
@@ -63,4 +65,10 @@ frontend_packages:
       - obs-factory-engine
   service.running:
     - name: obsapidelayed
+```
+
+## Applying salt states
+
+```bash
+salt 'obs-frontend' state.apply
 ```
