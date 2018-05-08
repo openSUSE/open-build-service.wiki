@@ -56,11 +56,11 @@ base:
 Create the frontend state file in `/srv/salt/update_obs_api.sls`:
 
 ```yaml
-obs-api:
-  pkg:
-    - latest
+frontend_packages:
+  pkg.latest:
+    - pkgs:
+      - obs-api
+      - obs-factory-engine
   service.running:
     - name: obsapidelayed
-    - require:
-      - pkg: obs-api
 ```
