@@ -19,4 +19,48 @@ More details can be found in the official [installation guide](https://docs.salt
 
 ## Configuration
 
-Follow the [configuration guide](https://docs.saltstack.com/en/latest/ref/configuration/index.html#configuring-salt) to set up the salt minion(s) and master.
+Refer to the [configuration guide](https://docs.saltstack.com/en/latest/ref/configuration/index.html#configuring-salt) for more information about generaly setting up salt minion(s) and master.
+
+
+#### Master
+
+Add OBS related states to `/etc/salt/master`:
+
+```yaml
+base:
+  G@role:frontend
+    - frontend_package
+`
+
+#### Minion
+
+Define the frontend role by adding following line to `/etc/salt/minion`:
+
+```yaml
+grains:
+
+  roles:
+    - frontend
+`
+
+State files:
+
+Create the `top.sls` file in `/srv/salt`:
+
+```yaml
+base:
+  '*':
+    - update_obs_api
+```
+
+Create the frontend state file in `/srv/salt/update_obs_api.sls`:
+
+```yaml
+obs-api:
+  pkg:
+    - latest
+  service.running:
+    - name: obsapidelayed
+    - require:
+      - pkg: obs-api
+```
