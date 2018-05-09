@@ -8,16 +8,18 @@ If you are going to deploy please tell your team mates about it so they know wha
      osc api /about
    ```
 
-2. Get the commit id of the currently available (published) packages
+2. Verify that newly built packages are available on the OBS instance by checking the versions:
+   ```
+     zypper se --details obs-api
+   ```
+
+   Get the commit id of the currently available (published) packages
 
    NOTE: If new packages don't get published due to running builds, you might want to [disable the GitHub / OBS integration](#disabling-obs-integration-in-github).
 
 3. Inspect the code (diff) for [migrations](#merging-pull-requests-with-migrations) and other changes that require attention
 
-4. Verify that newly built packages are available on the OBS instance by checking the versions:
-   ```
-     zypper se --details obs-api
-   ```
+
 
 ### When there is no migration
 
