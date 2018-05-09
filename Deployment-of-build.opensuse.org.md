@@ -41,8 +41,6 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 ### When there are migrations
 
-1. Check if the migrations require a server downtime. If not, continue with the 'no migration' checklist.
-
 1. Wait for our maintenance window
 
      Thursday, 8am to 10am CET / CEST
