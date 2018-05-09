@@ -8,7 +8,7 @@ If you are going to deploy please tell your team mates about it so they know wha
      osc api /about
    ```
 
-2. Verify that newly built packages are available on the OBS instance by checking the versions:
+1. Verify that newly built packages are available on the OBS instance by checking the versions:
    ```
      zypper se --details obs-api
    ```
@@ -17,7 +17,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
    NOTE: If new packages don't get published due to running builds, you might want to [disable the GitHub / OBS integration](#disabling-obs-integration-in-github).
 
-3. Inspect the code (diff) for [migrations](#merging-pull-requests-with-migrations) and other changes that require attention
+1. Inspect the code (diff) for [migrations](#merging-pull-requests-with-migrations) and other changes that require attention
 
 
 
@@ -25,60 +25,60 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again.
 
-2. Update the packages
+1. Update the packages
    ```
      zypper up obs-api obs-factory-engine
    ```
 
-3. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
+1. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
 
-4. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
+1. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
 ### When there are migrations
 
 1. Check if the migrations require a server downtime. If not, continue with the 'no migration' checklist.
 
-2. Wait for our maintenance window
+1. Wait for our maintenance window
 
      Thursday, 8am to 10am CET / CEST
 
-3. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again.
+1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again.
 
-4. Put apache into maintenance mode in `/etc/sysconfig/apache2`
+1. Put apache into maintenance mode in `/etc/sysconfig/apache2`
    ```
      APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
    ```
 
-5. Restart apache
+1. Restart apache
    ```
      rcapache2 restart
    ```
 
-6. Update the packages
+1. Update the packages
    ```
      zypper up obs-api obs-common obs-factory-engine
    ```
 
-7. Migrate the database
+1. Migrate the database
    ```
      run_in_api rails.ruby2.5 db:migrate:with_data
    ```
 
-8. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
+1. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
    ```
      APACHE_SERVER_FLAGS="STATUS"
    ```
 
-9. Restart apache and delayed jobs
+1. Restart apache and delayed jobs
    ```
      rcapache2 restart
    ```
 
-10. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
+1. Check the state of OBS. Especially the areas that have been touched by code you just deployed.
 
-11. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
+1. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
-12. Check that the Factory dashboard still works [https://build.opensuse.org/project/dashboard/openSUSE:Factory](https://build.opensuse.org/project/dashboard/openSUSE:Factory). If not, inform Ludwig / DimStar / Coolo.
+1. Check that the Factory dashboard still works [https://build.opensuse.org/project/dashboard/openSUSE:Factory](https://build.opensuse.org/project/dashboard/openSUSE:Factory). If not, inform Ludwig / DimStar / Coolo.
 
 ## Merging Pull Requests With Migrations
 
@@ -118,9 +118,9 @@ OBS packages are build whenever a PR get's merged to master. This might delay pu
 To prevent this, disable the OBS integration in GitHub:
 
 1. Go to settings of the OBS GitHub project
-2. Select the 'Integration & services' tab and click on 'Edit' in the OBS column
-3. Uncheck the 'Activate' checkbox and 'Update services'
-4. Once the deployment is done activate the checkbox again ;-)
+1. Select the 'Integration & services' tab and click on 'Edit' in the OBS column
+1. Uncheck the 'Activate' checkbox and 'Update services'
+1. Once the deployment is done activate the checkbox again ;-)
 
 ## Deployment of the obs-cloud-uploader package
 
