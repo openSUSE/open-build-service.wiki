@@ -17,12 +17,13 @@ If you are going to deploy please tell your team mates about it so they know wha
 
    NOTE: If new packages don't get published due to running builds, you might want to [disable the GitHub / OBS integration](#disabling-obs-integration-in-github).
 
-1. Inspect the code (diff) for [migrations](#merging-pull-requests-with-migrations) and other changes that require attention. You can do this in GitHub with the following url:
+1. Inspect the code (diff) for migrations and other changes that require attention. You can do this in GitHub with the following url:
 
    ```
    https://github.com/openSUSE/open-build-service/compare/commit1...commit2
    ```
 
+   Go to the "[When there is no migration](#when-there-is-no-migration)" section if there are not migrations, or to the "[When there are migrations](#when-there-are-migrations)" section otherwise.
 
 
 ### When there is no migration
