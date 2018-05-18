@@ -148,7 +148,7 @@ There are a couple of rake tasks that you can run from the root of your git chec
 used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds) but of course you can run them also on your machine. 
 
 #### Run the frontend test suite (only rspec so far)
-`rake docker:test:frontend`
+`rake docker:test:rspec`
 
 #### Run the backend test suite
 `rake docker:test:backend`
