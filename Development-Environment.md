@@ -79,17 +79,17 @@ For example, to run a single test call
 `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
 #### Debugging an rspec spec with pry
-0. `docker-compose up`
+1. `docker-compose up`
 1. Add binding.pry to some spec
-2. `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
+1. `docker-compose exec frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
 #### Debugging the rails app with pry
 Debugging the running rails application will start the `pry` session in the `rails` output so you need to start the `rails server` on it's own.
 
-0. Add binding.pry to some code path
+1. Add binding.pry to some code path
 1. `docker-compose up -d worker backend cache db`
-2. `docker-compose run --rm --service-ports frontend rails server`
-3. Access your code path and pry will run
+1. `docker-compose run --rm --service-ports frontend rails server`
+1. Access your code path and pry will run
 
 #### Run a single test file in the old api test suite
 1. `docker-compose -f docker-compose.ci_old.yml build`
@@ -104,11 +104,11 @@ or to run a single test:
 
 ### Containers 
 #### Remove all containers
-0. `docker-compose stop`
+1. `docker-compose stop`
 1. `docker-compose rm`
 
 #### Remove a single container
-0. `docker-compose stop frontend`
+1. `docker-compose stop frontend`
 1. `docker-compose rm frontend`
 
 ### Images
@@ -163,10 +163,10 @@ used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds
 Sometimes you just have to go back to where you have started....
 
 1. `docker-compose stop`
-2. `docker-compose rm`
-3. `docker image prune -a`
-4. `rake docker:build`
-5. `docker-compose up`
+1. `docker-compose rm`
+1. `docker image prune -a`
+1. `rake docker:build`
+1. `docker-compose up`
 
 ## Troubleshooting
 
