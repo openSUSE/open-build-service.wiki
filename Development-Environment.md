@@ -93,11 +93,11 @@ Debugging the running rails application will start the `pry` session in the `rai
 
 #### Run a single test file in the old api test suite
 1. `docker-compose -f docker-compose.ci_old.yml build`
-2. `docker-compose -f docker-compose.ci_old.yml run --rm old-test-suite rake dev:bootstrap\[old_test_suite\] test:models/event_test.rb`
+2. `docker-compose -f docker-compose.ci_old.yml run --rm minitest bundle exec rake test:models/event_test.rb`
 
 or to run a single test:
 
-2. `docker-compose -f docker-compose.ci_old.yml run --rm old-test-suite rake dev:bootstrap\[old_test_suite\] test:models/event_test.rb:test_find_event`
+2. `docker-compose -f docker-compose.ci_old.yml run --rm minitest bundle exec test:models/event_test.rb:test_find_event`
 
 #### (Re)create your database
 `docker-compose run --rm frontend rake db:drop dev:bootstrap`
@@ -157,7 +157,7 @@ used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds
 `rake docker:test:lint`
 
 #### Run the api test suite, all tests
-`rake docker:test:old:api`
+`rake docker:test:minitest`
 
 ### Reset everything and start from scratch 💣
 Sometimes you just have to go back to where you have started....
