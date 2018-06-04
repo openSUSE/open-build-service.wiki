@@ -215,3 +215,4 @@ For our OBS-Appliances you would edit the ` config.xml ` of the OBS-Appliances p
     git push upstream $VERSION --tags
     ```
 1. Update description of OBS:Server:$VERSION.
+1. Update documentation of (OBS:Server:$VERSION)[https://github.com/openSUSE/open-build-service/wiki/Overview-of-OBS%3AServer%3A%24VERSION], eg. version bump
