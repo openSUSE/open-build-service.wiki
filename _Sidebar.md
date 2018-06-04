@@ -29,7 +29,7 @@
 
 ## Releases
 
-* [[Overview of OBS:Server:2.9]]
+* [[Overview of OBS:Server:$VERSION]]
 * [[Adding or Updating GEMs in OBS:Server:Unstable]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
