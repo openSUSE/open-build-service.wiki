@@ -1,3 +1,29 @@
+# Bots
+We have several bots which help us to keep our dependencies up to date.
+
+## Depfu
+You will see many pull requests labeled with depfu. Depfu is a hosted service and continuously updates our dependencies one at a time and creates a pull request with all the info you need. The demolition squad is responsible of taking care of these pull requests. More information can be found here: https://depfu.com/
+
+## Factory auto bot
+As we distribute OBS as an RPM package, we (currently) also package all Gems as RPM packages (see next section for information about packaging Gems). All packaged Gems are located in the [OBS:Unstable](https://build.opensuse.org/project/show/OBS:Server:Unstable) project and are suffixed with ``rubygem-``. These packages are linked to [devel:languages:ruby:extensions](https://build.opensuse.org/project/show/devel:languages:ruby:extensions). [Coolo](https://github.com/coolo) is running the factory-auto bot which runs every hour and and updates the Gem if a newer version is available. The home project of this bot is located here: https://build.opensuse.org/project/show/home:factory-auto:branches:devel:languages:ruby:extensions. This bot also accepts the open submit requests after 24 hours if the build was successfull. Of course you can also manually accept the submit request if needed.
+
+## Depfu commenter
+The depfu commenter bot is maintained by Christian and the code is located in the [obs-tools repository](https://github.com/openSUSE/obs-tools/tree/master/depfu). This bot checks every hour the open depfu pull requests and checks if the dependencies are already up to date in OBS and comments finally on this pull request. A typical comment looks like this:
+```
+Package haml_lint is already up to date in d:l:r:e (0.28.0), update link reference with osc setlinkrev OBS:Server:Unstable rubygem-haml_lint.
+
+There is no submit request for jaro_winkler (1.5.1). If you recently accepted a submit request, the repository is probably not yet published!
+
+Package rubocop is already up to date in d:l:r:e (0.57.1), update link reference with osc setlinkrev OBS:Server:Unstable rubygem-rubocop.
+
+Package unicode-display_width is already up to date in O:S:U (1.4.0).
+```
+
+```d:l:r:e``` stands for the devel:languages:ruby:extensions project, ```O:S:U``` stands for OBS:Server:Unstable project. As you can see, there are several cases like nothing to do at all, just updating the link reference or package a gem.
+
+# Packaging
+Sometimes it is still necessary to package manually (e.g. when you add a new dependency which is not yet packaged). This section covers how to do it.
+
 ## Installing gem2rpm
 
 In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) installed, you can find an up to date version in [devel:languages:ruby](https://build.opensuse.org/package/show/devel:languages:ruby/rubygem-gem2rpm).
