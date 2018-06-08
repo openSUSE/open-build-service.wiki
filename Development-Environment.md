@@ -161,7 +161,9 @@ used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds
 
 #### Setup testdata for development
 Please note that this needs to get executed _inside_ the frontend container.
+
 `rake dev:development_testdata:create`
+
 This will create some projects, a submit request, an interconnect to build.o.o and a maintenance project.
 
 ### Reset everything and start from scratch 💣
