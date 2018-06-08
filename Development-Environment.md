@@ -24,7 +24,7 @@ This image needs to be rebuild every time the `gem bundle` changes.
 
 This image is different to all other images. It is build by every developer, so it can pick up their user id, and is not on the `docker` hub.
 
-### `ahm`
+### `ahm (Application Health Monitoring)`
 
 The `ahm` stack is a collection of upstream docker images needed to run the full [Application Health Monitoring](https://github.com/openSUSE/open-build-service/wiki/Application-Health-Monitoring) (AHM) stack. The images involved (influxdb, rabbitmq, telegraf and grafana) as well as their configuration can be found in  `docker-compose.ahm.yml`.
 
@@ -36,6 +36,10 @@ You can access the following services:
 - Grafana: http://localhost:8000 (admin/admin)
 - RabbitMQ: http://localhost:15672 (guest/guest)
   
+### `ha` (HAProxy setup)
+The `ha` setup uses HAProxy to load balance the requests between two frontend hosts. The docker-compose.ha.yml file defines the proxy container (upstream [HAProxy container image](https://hub.docker.com/_/haproxy/)) and a second frontend (frontend_node_2). The cache, db, backend and worker containers are shared between the frontends. 
+
+It can bestarted with: ```docker-compose -f docker-compose.yml -f docker-compose.ha.yml up```. The HAProxy brings also a nice and simple statistics page which can be accessed via: http://localhost:32700/ (Admin/opensuse).
 
 ## Services (docker-compose)
 Available services in our development environment are:
