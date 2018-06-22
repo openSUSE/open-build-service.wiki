@@ -96,12 +96,13 @@ Debugging the running rails application will start the `pry` session in the `rai
 1. Access your code path and pry will run
 
 #### Run a single test file in the old api test suite
-1. `docker-compose -f docker-compose.ci.yml build`
-2. `docker-compose -f docker-compose.ci.yml run --rm minitest bundle exec rake test:models/event_test.rb`
+You can run the full test suite like we run it in CI with:
 
-or to run a single test:
+```
+rake docker:test:minitest
+```
 
-2. `docker-compose -f docker-compose.ci.yml run --rm minitest bundle exec rake test:models/event_test.rb:test_find_event`
+To run a single test, best option currently is to edit ``contric/start_minitest`` file and change the command ``bundle exec rake test:api`` to ``bundle exec rake test:api TEST=path/to/test.rb``.
 
 #### (Re)create your database
 `docker-compose run --rm frontend rake db:drop dev:bootstrap`
