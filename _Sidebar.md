@@ -3,7 +3,7 @@
 #### HOWTOs & Guides
 
 * [[Development Environment]]
-* [[Development Environment Tips & Tricks]]
+* [[Development-Environment-Tips-&-Tricks]]
 * [[Packaging GEMs]]
 * [[Importing database dumps]]
 * [[Debugging Travis Builds]]
