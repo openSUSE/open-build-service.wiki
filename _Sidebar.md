@@ -2,8 +2,8 @@
 
 #### HOWTOs & Guides
 
-* [[Development Environment]]
-* [[Development-Environment-Tips-&-Tricks]]
+* [[Development Environment Overview]]
+* [Development-Environment-Tips-&-Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Packaging GEMs]]
 * [[Importing database dumps]]
 * [[Debugging Travis Builds]]
