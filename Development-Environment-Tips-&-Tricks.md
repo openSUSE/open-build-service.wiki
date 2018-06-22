@@ -1,5 +1,3 @@
-
-## Tips & Tricks
 A collection of ways you can achieve what you want to do with our development environment. This will not and can not replace [docker and docker-compose documentation](https://docs.docker.com/). You are strongly encouraged get familiar with those tools!
 
 ### Services
