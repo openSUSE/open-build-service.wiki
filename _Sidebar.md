@@ -11,6 +11,7 @@
 * [[Debugging Travis Builds]]
 * [[Code Style]]
 * [[Application Health Monitoring]]
+* [[Documentation of test tasks in OBS]]
 
 #### OBS subsystems
 
