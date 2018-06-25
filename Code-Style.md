@@ -15,3 +15,5 @@ If you don't agree with an already agreed style rule, please open an issue to re
 Note that the offenses in [.rubocop_todo.yml](https://github.com/openSUSE/open-build-service/blob/master/.rubocop_todo.yml), are rules we have already agreed on but that we didn't solve yet (most likely because we didn't have time). That means that those offenses can be solved without a previous discussion.
 
 In case that you don't agree with an already introduced style rule, you can open an issue to discuss about it. It is better to create an issue than complaining in the PR to solve the offenses.
+
+How you can update the Rubocop configuration is documented in our [Documentation of test tasks in OBS guide](https://github.com/openSUSE/open-build-service/wiki/Documentation-of-test-tasks-in-OBS#updating-the-rubocop-configuration).
