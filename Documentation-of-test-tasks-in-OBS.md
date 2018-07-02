@@ -32,3 +32,9 @@ rake dev:lint:rubocop:auto_gen_config # Update both configurations
 rake dev:lint:rubocop:auto_gen_config:rails
 rake dev:lint:rubocop:auto_gen_config:root
 ```
+
+#### Autocorrecting offenses
+
+```bash
+rake dev:lint:rubocop:auto_correct # Autocorrects offenses for both configurations
+```
