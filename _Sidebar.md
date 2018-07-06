@@ -12,7 +12,7 @@
 * [[Code Style]]
 * [[Application Health Monitoring]]
 * [[Documentation of test tasks in OBS]]
-* [[Remote-Pairing-Setup-Guide]]
+* [[Remote Pairing Setup Guide]]
 
 #### OBS subsystems
 
