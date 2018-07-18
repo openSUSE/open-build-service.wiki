@@ -22,6 +22,7 @@ If you are going to deploy please tell your team mates about it so they know wha
    ```
    https://github.com/openSUSE/open-build-service/compare/commit1...commit2
    ```
+   i.e using curl ```curl -L "https://github.com/openSUSE/open-build-service/compare/80cb3011e...3c1e92ea8.diff"```
 
    Go to the "[When there is no migration](#when-there-is-no-migration)" section if there are not migrations, or to the "[When there are migrations](#when-there-are-migrations)" section otherwise.
 
