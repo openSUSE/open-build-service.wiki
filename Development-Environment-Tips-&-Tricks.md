@@ -39,6 +39,14 @@ Debugging the running rails application will start the `pry` session in the `rai
 1. `docker-compose run --rm --service-ports frontend rails server`
 1. Access your code path and pry will run
 
+#### Run a single rspec feature (using selenium)
+To run the features, you will need selenium up and running.
+To run a single rspec you can do the following:
+
+```
+docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend rspec spec/features/my_cool_feature_spec.rb
+```
+
 #### Run a single test file in the old api test suite
 You can run the full test suite like we run it in CI with:
 
