@@ -51,7 +51,7 @@ docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --servic
 You can run the full test suite like we run it in CI with:
 
 ```
-rake docker:test:minitest
+docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec rake test
 ```
 
 To run a single test, best option currently is to edit ``contric/start_minitest`` file and change the command ``bundle exec rake test:api`` to ``bundle exec rake test:api TEST=path/to/test.rb``.
