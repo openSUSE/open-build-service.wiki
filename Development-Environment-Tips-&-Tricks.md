@@ -47,16 +47,16 @@ To run a single rspec you can do the following:
 docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend rspec spec/features/my_cool_feature_spec.rb
 ```
 
-#### Run a single test file in the old api test suite
-
-**Note: Is that still valid?**
-
-To run a single test, best option currently is to edit ``contric/start_minitest`` file and change the command ``bundle exec rake test:api`` to ``bundle exec rake test:api TEST=path/to/test.rb``.
-
-#### run the full test suite like we run it in CI with:
+#### Run the old test suite like we run it in CI with:
 
 ```
 docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec rake test
+```
+
+
+#### Run a single test file in the old api test suite
+```
+docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb
 ```
 
 #### (Re)create your database
@@ -109,22 +109,10 @@ in your pull request that changed the Dockerfile let the other developers (@open
 
 ### Rake tasks
 
-** Note: Is it still valid? **
+There are a couple of rake tasks that you can run in your git checkout. 
 
-There are a couple of rake tasks that you can run from the root of your git checkout. They are mainly
-used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds) but of course you can run them also on your machine. 
-
-#### Run the frontend test suite (only rspec so far)
-`rake docker:test:rspec`
-
-#### Run the backend test suite
-`rake docker:test:backend`
-
-#### Lint the code-base
-`rake docker:test:lint`
-
-#### Run the api test suite, all tests
-`rake docker:test:minitest`
+#### Autocorrect rubocop
+`rake dev:lint:rubocop:auto_correct` runs from src/api 
 
 #### Setup testdata for development
 Please note that this needs to get executed _inside_ the frontend container.
