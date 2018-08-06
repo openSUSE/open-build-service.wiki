@@ -48,13 +48,16 @@ docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --servic
 ```
 
 #### Run a single test file in the old api test suite
-You can run the full test suite like we run it in CI with:
+
+**Note: Is that still valid?**
+
+To run a single test, best option currently is to edit ``contric/start_minitest`` file and change the command ``bundle exec rake test:api`` to ``bundle exec rake test:api TEST=path/to/test.rb``.
+
+#### run the full test suite like we run it in CI with:
 
 ```
 docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec rake test
 ```
-
-To run a single test, best option currently is to edit ``contric/start_minitest`` file and change the command ``bundle exec rake test:api`` to ``bundle exec rake test:api TEST=path/to/test.rb``.
 
 #### (Re)create your database
 `docker-compose run --rm frontend rake db:drop dev:bootstrap`
@@ -78,6 +81,8 @@ To run a single test, best option currently is to edit ``contric/start_minitest`
 #### Change a static image
 If you need to change one of the static images/Dockerfiles you can rebuild your local images with
 
+** Note: Is it still valid? **
+
 ```
 rake docker:maintainer:rebuild
 ```
@@ -86,6 +91,8 @@ To publish the containers to the docker hub (you need access to the [openbuildse
 **Note** that new docker images are automatically built whenever master changes. This happens via the GitHub docker service.
 
 If needed, you can manually publish the built docker files with
+
+** Note: Is it still valid? **
 
 ```
 rake docker:maintainer:publish
@@ -101,6 +108,9 @@ docker-compose build frontend
 in your pull request that changed the Dockerfile let the other developers (@openSUSE/open-build-service) know that they need to rebuild their *frontend* container...
 
 ### Rake tasks
+
+** Note: Is it still valid? **
+
 There are a couple of rake tasks that you can run from the root of your git checkout. They are mainly
 used for our [CI cycle](https://travis-ci.org/openSUSE/open-build-service/builds) but of course you can run them also on your machine. 
 
