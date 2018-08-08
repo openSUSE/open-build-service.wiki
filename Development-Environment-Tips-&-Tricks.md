@@ -110,6 +110,9 @@ There are a couple of rake tasks that you can run in your git checkout.
 #### Run all linters
 `rake dev:lint` runs from src/api
 
+#### Run haml-lint
+`rake haml_lint` runs from src/api
+
 #### Autocorrect rubocop
 `rake dev:lint:rubocop:auto_correct` runs from src/api 
 
