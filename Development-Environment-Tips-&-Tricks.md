@@ -43,6 +43,16 @@ Debugging the running rails application will start the `pry` session in the `rai
 To run the features, you will need selenium up and running.
 To run a single rspec you can do the following:
 
+##### do not forget to prepare the database before:
+
+To do it run in the container the following command:
+
+```
+bundle exec rake dev:bootstrap RAILS_ENV=test
+```
+
+then you can run your specs like:
+
 ```
 docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend rspec spec/features/my_cool_feature_spec.rb
 ```
