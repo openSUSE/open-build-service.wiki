@@ -81,8 +81,6 @@ docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm min
 #### Change a static image
 If you need to change one of the static images/Dockerfiles you can rebuild your local images with
 
-** Note: Is it still valid? **
-
 ```
 rake docker:maintainer:rebuild
 ```
@@ -91,8 +89,6 @@ To publish the containers to the docker hub (you need access to the [openbuildse
 **Note** that new docker images are automatically built whenever master changes. This happens via the GitHub docker service.
 
 If needed, you can manually publish the built docker files with
-
-** Note: Is it still valid? **
 
 ```
 rake docker:maintainer:publish
@@ -110,6 +106,9 @@ in your pull request that changed the Dockerfile let the other developers (@open
 ### Rake tasks
 
 There are a couple of rake tasks that you can run in your git checkout. 
+
+#### Run all linters
+`rake dev:lint` runs from src/api
 
 #### Autocorrect rubocop
 `rake dev:lint:rubocop:auto_correct` runs from src/api 
