@@ -49,6 +49,7 @@ To do it run in the container the following command:
 
 ```
 bundle exec rake dev:bootstrap RAILS_ENV=test
+bundle exec rake db:seed RAILS_ENV=test
 ```
 
 then you can run your specs like:
