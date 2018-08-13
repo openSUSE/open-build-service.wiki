@@ -65,7 +65,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 1. Migrate the database
    ```
-     run_in_api rails.ruby2.5 db:migrate:with_data
+     run_in_api rails db:migrate:with_data
    ```
 
 1. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
