@@ -107,6 +107,13 @@ To get an overview about remaining jobs, you can run:
 run_in_api rails.ruby2.5 runner script/delayed_job_stats.rb
 ```
 
+To make sure everything is running fine:
+
+```
+# It should display active (running)
+rcobsapidelayed status
+```
+
 ### Disabling the rpm test suite
 
 In case that the deployment caused some breakage and you might need to build some new packages quickly. In that case you might want to temporarily disable the test suite in our rpm spec. To do that add `%disable_obs_test_suite 1` to the project config of OBS:Server:Unstable. Important: It needs to go into the `Macros: ... :Macros` section.
