@@ -104,7 +104,7 @@ This will start etc. the delayed job workers, sphinx and clockwork. If one of th
 To get an overview about remaining jobs, you can run:
 
 ```
-run_in_api rails.ruby2.5 runner script/delayed_job_stats.rb
+run_in_api rails runner script/delayed_job_stats.rb
 ```
 
 To make sure everything is running fine:
