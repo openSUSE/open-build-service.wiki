@@ -13,6 +13,7 @@
 * [[Application Health Monitoring]]
 * [[Documentation of test tasks in OBS]]
 * [[Remote Pairing Setup Guide]]
+* [[Factory Dashboard]]
 
 #### OBS subsystems
 
