@@ -9,4 +9,5 @@ To get a working dashboard, it is required to setup projects with special names.
 - openSUSE:Factory:Staging:A (at least one Staging project)
 
 Factory dashboard: http://localhost:3000/project/dashboard/openSUSE:Factory
+
 Staging project dashboard: http://localhost:3000/project/staging_projects/openSUSE:Factory/A
