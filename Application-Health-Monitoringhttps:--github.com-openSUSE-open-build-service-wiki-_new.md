@@ -42,7 +42,7 @@ Add a new data source by adding following data:
 
 > Type: InfluxDB  
 > URL: http://influx:8086  
-> Databas: telegraf  
+> Database: telegraf  
 > User: grafana  
 > Password: grafana
 
