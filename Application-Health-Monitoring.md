@@ -24,7 +24,7 @@ Metrics we collect are sent to [RabbitMQ](https://www.rabbitmq.com/) to the `met
 
 ## Development setup
 
-Instructions for setting up the development environment for AHM can be found in our [docker documentation](https://github.com/openSUSE/open-build-service/wiki/Development-Environment#ahm)
+Instructions for setting up the development environment for AHM can be found in our [docker documentation](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Overview#ahm-application-health-monitoring)
 
 #### Prepare and start the container
 
