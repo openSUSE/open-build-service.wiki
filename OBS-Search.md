@@ -16,6 +16,7 @@ However, sometimes the task doesn't run, to check this and re-run, follow the st
 `WARNING: The following indexing guard files exist:  /srv/www/obs/api/sb/sphink/production/ts---all.tmp
 These files indicate indexing is already happening. If that is not the case, these files should be deleted to ensure all indices can be processed`
 
+* As we can read in the output, the task is not going to run again if the guard file is there.
 * Then check if that guard file is too old.
 `ls -lah /srv/www/obs/api/sb/sphink/production/ts---all.tmp`
 * If the file is new (less than 1 day), please wait, maybe the `ts:index` task is running now. **Stop reading here** and check again in a few hours or tomorrow.
