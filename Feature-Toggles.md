@@ -1,7 +1,7 @@
-In the OBS there are two different types of [feature toggles](https://martinfowler.com/articles/feature-toggles.html) and two types of users. By default users are **NOT** in beta.
+In the OBS there are two different types of [feature toggles](https://martinfowler.com/articles/feature-toggles.html) and two types of users.
 
 ## To beta, or not to beta, that is the question.
-The OBS has users. Users can join our *"beta program"*. Users can decide by themselves if they want to be in beta or not in their settings. 
+The OBS has users. Users can join our *"beta program"*. Users can decide by themselves if they want to be in beta or not in their settings. By default users are **NOT** in beta.
 
 ## Toggles
 
