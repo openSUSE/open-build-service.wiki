@@ -4,7 +4,6 @@
 
 * [[Development Environment Overview]]
 * [Development-Environment-Tips-&-Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
-* [[GEM-bundle]]
 * [[Importing database dumps]]
 * [[Installing a local LDAP-server]]
 * [[Code Style]]
@@ -14,6 +13,7 @@
 * [[Factory Dashboard]]
 * [[OBS Search]]
 * [[Feature-Toggles]]
+
 #### OBS subsystems
 
 * [[Attrib classes]]
@@ -23,6 +23,7 @@
 * [[The BackendPackage Cache]]
 * [[BS Requests]]
 * [[Maintenance classes]]
+* [[GEM-bundle]]
 
 ## Maintaining build.o.o
 
