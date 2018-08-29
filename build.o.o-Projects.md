@@ -3,7 +3,7 @@ Of course we make use of the OBS reference server https://build.opensuse.org to 
 For this we have our own top level project OBS:Server and some projects below it and of course (RPM) packages and (KIWI) appliances. 
 
 ## Unstable
-[OBS:Server:Unstable](https://build.opensuse.org/project/show/OBS:Server:Unstable) contains binary packages of our master branch and all dependencies needed to build/run those.
+[OBS:Server:Unstable](https://build.opensuse.org/project/show/OBS:Server:Unstable) contains binary packages of our master branch and all dependencies needed to build/run those. We use it for instance to deploy production.
 
 ## $VERSION
 [OBS:Server:$VERSION](https://build.opensuse.org/project/show/OBS:Server:2.9) contains binary packages of our release branch (e.g. 2.8 or 2.9) and all dependencies needed to build/run those. This is the repository our users should enable on their base OS. 
