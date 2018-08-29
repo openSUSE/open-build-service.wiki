@@ -1,6 +1,4 @@
-# OBS Search
-
-## Troubleshooting
+## OBS Search
 
 ### No results for search
 
