@@ -10,7 +10,6 @@
 * [[Rubocop]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
-* [[Feature-Toggles]]
 
 ### Subsystems
 
@@ -19,6 +18,7 @@
 * [[Delayed Jobs]]
 * [[BS Requests]]
 * [[OBS Events subsystem]]
+* [[Feature-Toggles]]
 * [[Attrib classes]]
 * [[Email Notifications]]
 * [[The BackendPackage Cache]]
