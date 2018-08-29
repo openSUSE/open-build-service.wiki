@@ -17,4 +17,4 @@ As you can imagine we don't want our users to **immediately** get all changes we
 
 The full release process is documented in our [minor](https://github.com/openSUSE/open-build-service/wiki/OBS-Minor-Release-HOWTO) (updates of 2.9.\<minor-version\>) and [major](https://github.com/openSUSE/open-build-service/wiki/OBS-Major-Release-HOWTO) (updates of 2.\<major-version\>) release guides.
 
-**NOTE**: Changes to the project configuration should be done in [OBS:Server:2.9](https://build.opensuse.org/project/prjconf/OBS:Server:2.9) so users can base their branches in OBS on a correct project configuration.
+**NOTE**: Changes to the project configuration should be done in [OBS:Server:$VERSION](https://build.opensuse.org/project/prjconf/OBS:Server:2.9) so users can base their branches in OBS on a correct project configuration.
