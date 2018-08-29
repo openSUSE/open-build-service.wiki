@@ -33,7 +33,7 @@
 ## Releases
 
 * [[build.o.o-Projects]]
-* [[Adding or Updating GEMs in OBS:Server:$VERSION]]
+* [[Packaging-GEMs]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
 * [[openQA-Setup]]
