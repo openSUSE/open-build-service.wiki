@@ -15,6 +15,6 @@ We are making use of the [feature gem](https://github.com/mgsnova/feature) to im
 ## OPS Toggles 
 We put a small sub-set of OBS features behind this type of toggle so the admin that deploys OBS can decide if they are available. This might be needed if a feature needs further configuration of external tools before it can work properly. Or a feature that we develop for a specific instance, like openSUSE only features.
 
-OPS toggles are not supposed to be introduced very often, they usually stay around for a long time and they are default off. Being in beta has no influence on on OPS Toggles.
+OPS toggles are not supposed to be introduced very often, they usually stay around for a long time and they are default off. Being in beta has no influence on OPS Toggles.
 
 We are making use of our general `config/options.yml` to implement them. By adding a new key to `config/options.yml.example` and documenting how to enable it in the documentation. In the code we simply test for the existence of the key (`if CONFIG['my_awesome_feature']...end`).
