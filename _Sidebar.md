@@ -32,7 +32,7 @@
 
 ## Releases
 
-* [[Overview of OBS:Server:$VERSION]]
+* [[build.o.o-Projects]]
 * [[Adding or Updating GEMs in OBS:Server:$VERSION]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
