@@ -6,7 +6,7 @@ For this we have our own top level project OBS:Server and some projects below it
 [OBS:Server:Unstable](https://build.opensuse.org/project/show/OBS:Server:Unstable) contains binary packages of our master branch and all dependencies needed to build/run those.
 
 ## $VERSION
-[OBS:Server:$VERSION](https://build.opensuse.org/project/show/OBS:Server:2.9) contains binary packages of our 2.9 release branch and all dependencies needed to build/run those. This is the repository our users should enable on their base OS. 
+[OBS:Server:$VERSION](https://build.opensuse.org/project/show/OBS:Server:2.9) contains binary packages of our release branch (e.g. 2.8 or 2.9) and all dependencies needed to build/run those. This is the repository our users should enable on their base OS. 
 
 ### $VERSION:Staging
 As you can imagine we don't want our users to **immediately** get all changes we do to our packages delivered to their systems. We want this to be a conscious, timed releases. That is why packaging for released versions happens in a sub-project called [OBS:Server:$VERSION:Staging](https://build.opensuse.org/project/show/OBS:Server:2.9:Staging). Any package you want to add or update should be packaged there. Once you are done and everything is tested we release the packages to OBS:Server:$VERSION.
