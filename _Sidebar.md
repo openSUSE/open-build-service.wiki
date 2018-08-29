@@ -26,7 +26,7 @@
 
 ## Maintaining build.o.o
 
-* [[Overview of OBS:Server:Unstable]]
+* [[build.o.o-Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
 * [[Ruby-update]]
 
