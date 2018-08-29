@@ -10,7 +10,6 @@
 * [[Rubocop]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
-* [[OBS Search]]
 * [[Feature-Toggles]]
 
 ### Subsystems
@@ -32,6 +31,7 @@
 * [[build.o.o-Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
 * [[Ruby-update]]
+* [[Troubleshooting]]
 
 ## Releases
 
