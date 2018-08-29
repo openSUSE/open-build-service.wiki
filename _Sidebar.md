@@ -1,6 +1,6 @@
 ## [[Development|Home]]
 
-#### HOWTOs & Guides
+### HOWTOs
 
 * [Development-Environment-Tips-&-Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Importing database dumps]]
@@ -13,7 +13,7 @@
 * [[OBS Search]]
 * [[Feature-Toggles]]
 
-#### OBS subsystems
+### Subsystems
 
 * [[GEM-bundle]]
 * [[Development Environment Overview]]
@@ -24,8 +24,10 @@
 * [[Email Notifications]]
 * [[The BackendPackage Cache]]
 * [[Maintenance classes]]
+* [[Cloud-uploader]]
+* [[Image uploads to the SUSE Cloud]]
 
-## Maintaining build.o.o
+## Deployment
 
 * [[build.o.o-Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
@@ -38,7 +40,3 @@
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
 * [[openQA-Setup]]
-
-## Cloud
-* [[Cloud-uploader]]
-* [[Image uploads to the SUSE Cloud]]
