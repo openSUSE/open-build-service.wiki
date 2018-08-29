@@ -2,7 +2,6 @@
 
 #### HOWTOs & Guides
 
-* [[Development Environment Overview]]
 * [Development-Environment-Tips-&-Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Importing database dumps]]
 * [[Installing a local LDAP-server]]
@@ -16,14 +15,15 @@
 
 #### OBS subsystems
 
-* [[Attrib classes]]
-* [[OBS Events subsystem]]
+* [[GEM-bundle]]
+* [[Development Environment]]
 * [[Delayed Jobs]]
+* [[BS Requests]]
+* [[OBS Events subsystem]]
+* [[Attrib classes]]
 * [[Email Notifications]]
 * [[The BackendPackage Cache]]
-* [[BS Requests]]
 * [[Maintenance classes]]
-* [[GEM-bundle]]
 
 ## Maintaining build.o.o
 
