@@ -13,7 +13,7 @@ Release toggles are supposed to go away once we declare a feature to be *"stable
 We are making use of the [feature gem](https://github.com/mgsnova/feature) to implement release toggles. 
 
 ## OPS Toggles 
-We put a small sub-set of OBS features behind this type of toggle so the admin that deploys OBS can disable them. This might be needed if a feature needs further configuration of external tools before it can work properly. Or a feature that we develop for a specific instance, like openSUSE only features.
+We put a small sub-set of OBS features behind this type of toggle so the admin that deploys OBS can decide if they are available. This might be needed if a feature needs further configuration of external tools before it can work properly. Or a feature that we develop for a specific instance, like openSUSE only features.
 
 OPS toggles are not supposed to be introduced very often, they usually stay around for a long time and they are default off. Being in beta has no influence on on OPS Toggles.
 
