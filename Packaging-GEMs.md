@@ -1,9 +1,9 @@
+In releases `<= 2.10` we distribute the OBS gems as individual RPM packages. All packages are located in the [OBS:Server:$VERSION:Staging](https://build.opensuse.org/project/show/OBS:Server:2.9:Staging) project and are prefixed with ``rubygem-``. Our GEM packages are usually branches from packages in [devel:languages:ruby:extensions](https://build.opensuse.org/project/show/devel:languages:ruby:extensions) with a fixed revision.
+
 # Bots
 We have several bots which help us to keep our dependencies up to date.
 
 ## Factory auto bot
-In releases `<= 2.10` we distributed the OBS gems as individual RPM packages. All packages are located in the [OBS:Server:$VERSION:Staging](https://build.opensuse.org/project/show/OBS:Server:2.9:Staging) project and are prefixed with ``rubygem-``. Our GEM packages are usually branches from packages in [devel:languages:ruby:extensions](https://build.opensuse.org/project/show/devel:languages:ruby:extensions) with a fixed revision.
-
 [Coolo](https://github.com/coolo) runs a bot (factory-auto) every hour that updates the packages and submits them to devel:languages:ruby:extensions. The same bot accepts the submit requests the request 24 hours later, if the build was successful. Of course you can also manually accept the submit request if needed.
 
 ## Dependabot comment bot
