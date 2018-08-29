@@ -7,7 +7,7 @@
 * [[Installing a local LDAP-server]]
 * [[Code Style]]
 * [[Application Health Monitoring]]
-* [[Documentation of test tasks in OBS]]
+* [[Rubocop]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
 * [[OBS Search]]
