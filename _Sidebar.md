@@ -6,9 +6,7 @@
 * [Development-Environment-Tips-&-Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Packaging GEMs]]
 * [[Importing database dumps]]
-* [[Debugging Travis Builds]]
 * [[Installing a local LDAP-server]]
-* [[Debugging Travis Builds]]
 * [[Code Style]]
 * [[Application Health Monitoring]]
 * [[Documentation of test tasks in OBS]]
