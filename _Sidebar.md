@@ -33,7 +33,7 @@
 ## Releases
 
 * [[Overview of OBS:Server:$VERSION]]
-* [[Adding or Updating GEMs in OBS:Server:Unstable]]
+* [[Adding or Updating GEMs in OBS:Server:$VERSION]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
 * [[openQA-Setup]]
