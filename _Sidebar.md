@@ -1,30 +1,30 @@
 ## [[Development|Home]]
 
+### Subsystems
+
+* [[Development Environment Overview]]
+* [[GEM-bundle]]
+* [[Delayed Jobs]]
+* [[BS Requests]]
+* [[OBS Events subsystem]]
+* [[Feature-Toggles]]
+* [[openQA-Setup]]
+* [[Application Health Monitoring]]
+* [[Attrib classes]]
+* [[Email Notifications]]
+* [[The BackendPackage Cache]]
+* [[Maintenance classes]]
+* [[Cloud-uploader]]
+
 ### HOWTOs
 
 * [Development-Environment-Tips-&-Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Importing database dumps]]
 * [[Installing a local LDAP-server]]
 * [[Code Style]]
-* [[Application Health Monitoring]]
 * [[Rubocop]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
-
-### Subsystems
-
-* [[GEM-bundle]]
-* [[Development Environment Overview]]
-* [[Delayed Jobs]]
-* [[BS Requests]]
-* [[OBS Events subsystem]]
-* [[Feature-Toggles]]
-* [[openQA-Setup]]
-* [[Attrib classes]]
-* [[Email Notifications]]
-* [[The BackendPackage Cache]]
-* [[Maintenance classes]]
-* [[Cloud-uploader]]
 
 ## Deployment
 
