@@ -25,7 +25,6 @@
 * [[The BackendPackage Cache]]
 * [[Maintenance classes]]
 * [[Cloud-uploader]]
-* [[Image uploads to the SUSE Cloud]]
 
 ## Deployment
 
