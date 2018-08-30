@@ -19,6 +19,7 @@
 * [[BS Requests]]
 * [[OBS Events subsystem]]
 * [[Feature-Toggles]]
+* [[openQA-Setup]]
 * [[Attrib classes]]
 * [[Email Notifications]]
 * [[The BackendPackage Cache]]
@@ -39,4 +40,3 @@
 * [[Packaging-GEMs]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
-* [[openQA-Setup]]
