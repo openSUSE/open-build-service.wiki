@@ -1,7 +1,7 @@
 # Ruby Update
 
 ## Package
-Find and replace all ``ruby2.5`` (old version) with ``ruby2.6`` (new version) in the ``OBS:Server:Unstable`` project config. The goal is to get all rubygems successfully building. 
+Find and replace all ``ruby2.5`` (old version) with ``ruby2.6`` (new version) in the ``OBS:Server:Unstable`` project config. The goal is to get all packages successfully building. 
 
 ## OBS
 Find and replace all ``ruby2.5`` (old version) with ``ruby2.6`` in the obs code and get in working in Travis. It might be necessary to update some gems or fix deprecation warnings. The last ruby update PR can be found here: https://github.com/openSUSE/open-build-service/pull/4464
