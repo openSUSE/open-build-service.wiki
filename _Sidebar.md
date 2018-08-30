@@ -17,6 +17,7 @@
 * [[Cloud-uploader]]
 * [[OBS-Appliance]]
 * [[Packages]]
+* [[Api Docs]]
 
 ### HOWTOs
 
