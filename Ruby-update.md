@@ -14,4 +14,3 @@ Some hints:
 - Kill clockwork (otherwise you have two instances running after the upgrade)
 - Update with ```zypper up obs-api obs-common obs-factory-engine```
 - Restart delayed job ```rcobsapidelayed restart```
-- Update the ``/dist/README.updaters`` file
