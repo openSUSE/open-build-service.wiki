@@ -34,4 +34,4 @@ XmlBody: about
 ```
 
 ## Building the API docu
-Call `make` in `docs/api/`. HTML will output, including an index file, will be generate in `docs/api/html/`
+Call `make` in `docs/api/`. HTML output, including an index file, will be generated in `docs/api/html/`
