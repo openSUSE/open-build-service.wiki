@@ -18,7 +18,7 @@
 
 ### HOWTOs
 
-* [[Development-Environment-Tips-&-Tricks]]
+* [Development-Environment-Tips-&-Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Ruby-update]]
 * [[Importing database dumps]]
 * [[Installing a local LDAP-server]]
