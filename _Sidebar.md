@@ -15,6 +15,7 @@
 * [[The BackendPackage Cache]]
 * [[Maintenance classes]]
 * [[Cloud-uploader]]
+* [[OBS-Appliance]]
 
 ### HOWTOs
 
