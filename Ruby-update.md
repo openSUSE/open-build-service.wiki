@@ -11,6 +11,3 @@ Try to update the build-test instance. Please note that we build the packages fo
 Some hints:
 - Update the ruby version in ```/etc/apache2/conf.d/mod_passenger.conf```
 - Update the ruby version in ```/root/.bashrc```
-- Kill clockwork (otherwise you have two instances running after the upgrade)
-- Update with ```zypper up obs-api obs-common obs-factory-engine```
-- Restart delayed job ```rcobsapidelayed restart```
