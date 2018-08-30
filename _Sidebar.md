@@ -16,6 +16,7 @@
 * [[Maintenance classes]]
 * [[Cloud-uploader]]
 * [[OBS-Appliance]]
+* [[Packages]]
 
 ### HOWTOs
 
