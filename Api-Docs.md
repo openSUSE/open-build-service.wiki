@@ -24,11 +24,11 @@ Add some description text (indented by 2 spaces).
 ```
   Description of the route.
 ```
-Add an example XML (*XmlResult*) which is just to provide the user an example.
+Add an example XML (*XmlResult*) which is just to provide the user an example. This is just a file in the same directory as `api.txt` called `about.xml` in this case.
 ```
 XmlResult: about
 ```
-Add a XML schema file (*XmlBody*) in RelaxNG or XML Schema which is used for validating the XML received and sent.
+Add a XML schema file (*XmlBody*) in RelaxNG or XML Schema which is used for validating the XML received and sent. This is just a file in the same directory as `api.txt` called `about.rng` or `about.xsd`.
 ```
 XmlBody: about
 ```
