@@ -1,9 +1,9 @@
 # Ruby Update
 
-## Package
+## Packages
 Find and replace all ``ruby2.5`` (old version) with ``ruby2.6`` (new version) in the ``OBS:Server:Unstable`` project config. The goal is to get all packages successfully building. 
 
-## OBS
+## Code
 Find and replace all ``ruby2.5`` (old version) with ``ruby2.6`` in the obs code and get in working in our CI. It might be necessary to update some gems or fix deprecation warnings (example: [the last ruby update PR](https://github.com/openSUSE/open-build-service/pull/4464)) 
 
 ## Deployment
