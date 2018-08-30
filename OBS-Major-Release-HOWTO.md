@@ -1,6 +1,6 @@
 # How do we release?
 
-A major OBS release usually involves a couple of iterations of releases until we release the official, new major release. This starts with an development version (alpha), continues with one or more beta releases and ends with the final 2.x release.
+A major OBS release usually involves a couple of iterations of releases until we release the official, new major release. This starts with an development version (alpha), continues with one or more beta releases and ends with the final release.
 
 To make the different stages of this workflow visible to others it's recommended to add a ` ~alpha `, ` ~beta1 `, ` ~beta2 ` suffix to the $VERSION of our appliances and obs-server package. Note that this has to be suffixed with a tilde ` ~ ` char to avoid version conflicts, eg. 2.9.0-beta would be consider newer than 2.9.0.
 
@@ -15,7 +15,6 @@ Before we can do the first beta release, we need to create and set up various pr
    * Select 'Branches' from the list menu
    * Choose the newly created branch
    * Enable the 'Protect this branch' checkbox and save
-1. Commit the changes to the git version branch
 1. Add a new ReleaseNotes-$VERSION file in the root of the git version branch
 
 ### Configure hakiri
@@ -65,7 +64,7 @@ Before we can do the first beta release, we need to create and set up various pr
    osc meta prjconf OBS:Server:$VERSION:Staging -F prjconf_$VERSION
    ```
 
-1. Adjust the project conf, eg. remove checks for repositories and architectures we don't support in our stable release.
+1. Adjust the project conf, eg. remove repositories and architectures we don't support in our stable release.
 
 
 ### Create the `obs-server` package and dependencies
@@ -110,17 +109,6 @@ Before we can do the first beta release, we need to create and set up various pr
    ```
    osc ci
    osc r -v OBS:Server:$VERSION:Staging obs-server
-   ```
-
-#### Add rubygem package dependencies
-1. Get an list of rubygem package dependencies:
-   ```
-   docker-compose run --rm --no-deps frontend script/rubygem_package_names.rb > rubygem_dependencies.txt
-   ```
-
-1. Use that list to copy those dependencies from the Unstable project:
-   ```
-   for PACKAGE in `cat rubygem_dependencies.txt`; do osc copypac OBS:Server:Unstable $PACKAGE OBS:Server:$VERSION:Staging; osc setlinkrev OBS:Server:$VERSION:Staging $PACKAGE; done
    ```
 
 #### Create the `OBS-Appliance` package
@@ -172,8 +160,7 @@ Before we can do the first beta release, we need to create and set up various pr
    ```
 1. Add a new line to (or adjust) the [dist/schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh) script with the new version to be tested. Have a look at [openQA-Setup](openQA-Setup) for locating the script.
 
-1. In our openQA setup we currently install some packages from ` OBS:Server:$VERSION `. To make sure that these 
-packages are available run ` osc release OBS:Server:$VERSION:Staging `.
+1. In our openQA setup we currently install some packages from ` OBS:Server:$VERSION ` (why FIXME?). To make sure that these packages are available run ` osc release OBS:Server:$VERSION:Staging `.
 
 ### Integration tests
 
