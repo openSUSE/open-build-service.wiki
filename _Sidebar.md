@@ -29,6 +29,7 @@
 * [[Rubocop]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
+* [[Connect to Capybara's Driver]]
 
 ## Deployment
 
