@@ -24,7 +24,7 @@ We use VNC to share our screens.
 - Launch the VNC server
   - with client interactions `x11vnc -forever -repeat -shared -clip xinerama1 -rfbauth ~/.vnc/passwd`
   - without client interactions `x11vnc -forever -repeat -shared -clip xinerama1 -rfbauth ~/.vnc/passwd -viewonly`
-- Share your public IP to clients `ip addr show` (the *inet* field of the network interface you are using... don't forget to take your VPN into account if you use one)
+- Share your public IP and the port of the VNC server to clients. Get your public IP with `ip addr show` (the *inet* field of the network interface you are using). Don't forget to take your VPN into account if you use one. The VPN is normally listed at the network interface *tun0*. The default port for the VNC server is *5901*.
 - Stop the VNC server with `CTRL+C`
 
 
