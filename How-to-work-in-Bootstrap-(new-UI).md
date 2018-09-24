@@ -40,8 +40,20 @@ To avoid conflicts with the old VCR cassettes remember you must not to use the s
 
 ## How to run tests
 
+To run the feature tests, you will need selenium up and running.
+To run a single rspec in the new UI, you can do the following:
+
 ```sh
 docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend bash -c "export BOOTSTRAP=1; rspec spec/bootstrap/features/webui/my_cool_feature_spec.rb"
+```
+
+
+Do not forget to prepare the database before.
+To do it run in the container the following commands:
+
+```
+bundle exec rake dev:bootstrap RAILS_ENV=test
+bundle exec rake db:seed RAILS_ENV=test
 ```
 
 
