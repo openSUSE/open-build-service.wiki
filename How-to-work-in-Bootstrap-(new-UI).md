@@ -41,7 +41,7 @@ To avoid conflicts with the old VCR cassettes remember you must not to use the s
 
 # The scope of the migration
 
-- Identify bad code patterns in the OLD UI and refactor them
+- Identify bad code patterns in the old UI and refactor them
 - Identify good code-patterns in the old UI and use them everywhere
 - Redesign worst things we find
 - Make it responsive
