@@ -38,6 +38,12 @@ If the UI is too different and the actual tests don't fit then you need to creat
 1. Create your new tests inside `src/api/spec/bootstrap/features/webui/<your_tests>_spec.rb` .
 To avoid conflicts with the old VCR cassettes remember you must not to use the same name for the new spec file, preprend it with `Bootstrap_<old_spec_name>`.
 
+## How to run tests
+
+```sh
+docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend bash -c "export BOOTSTRAP=1; rspec spec/bootstrap/features/webui/my_cool_feature_spec.rb"
+```
+
 
 # The scope of the migration
 
