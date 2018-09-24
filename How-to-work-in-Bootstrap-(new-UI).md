@@ -67,10 +67,11 @@ After all the parts of one full page are implemented and merged in the [_bootstr
 
 # The scope of the migration
 
-- Identify bad code patterns in the old UI and refactor them
-- Identify good code-patterns in the old UI and use them everywhere
-- Redesign worst things we find
-- Make it responsive
-- Record design components and document them
-- Record code patterns and document them
-- Record FIXMEs about  the issues we don't fix while migrating
+- Identify bad code patterns in the old UI and refactor them.
+(refactor the code only in the new UI, introduce news helpers, add new partials, etc.).
+- Identify good code patterns in the old UI and use them everywhere.
+- Record used code patterns and document them in [obs-patterns](https://github.com/openSUSE/obs-patterns).
+- Record used design components and document them in [obs-patterns](https://github.com/openSUSE/obs-patterns).
+- Redesign worst things we find (icons based on sprite images, use of not responsive tables, etc.).
+- Make the new UI elements/layout responsive (use Bootrasp grid system, taking into account the different sizes of screen using the mobile first approach).
+- Record FIXMEs about the issues we don't fix while migrating.
