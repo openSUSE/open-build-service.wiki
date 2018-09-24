@@ -27,3 +27,13 @@ To be able to see your changes in your development environment, your user need t
 To do so, you have to click _Join public beta program_ in the user page:
 
 ![Join public beta program](https://openbuildservice.org/images/posts/sprint-report-45/3.png)
+
+# RSpec feature tests for Bootstrap
+
+## How to implement new tests
+
+If the UI is too different and the actual tests don't fit then you need to create a new feature test only for the Bootstrap version:
+
+1. Skip the old test by adding the `skip_if_boostrap` method call at the begining of the old spec.
+1. Create your new tests inside `src/api/spec/bootstrap/features/webui/<your_tests>_spec.rb` .
+To avoid conflicts with the old VCR cassettes remember you must not to use the same name for the new spec file, preprend it with `Bootstrap_<old_spec_name>`.
