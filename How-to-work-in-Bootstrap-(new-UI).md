@@ -20,13 +20,13 @@ Normally you will have one file per component or logic unit.
 
 If you need a concrete example, check one of the already merged PRs, such as: [PR 5713](https://github.com/openSUSE/open-build-service/pull/5713).
 
-
 ## Try your changes
 
 To be able to see your changes in your development environment, your user need to join the beta program.
 To do so, you have to click _Join public beta program_ in the user page:
 
 ![Join public beta program](https://openbuildservice.org/images/posts/sprint-report-45/3.png)
+
 
 # RSpec feature tests for Bootstrap
 
@@ -37,3 +37,14 @@ If the UI is too different and the actual tests don't fit then you need to creat
 1. Skip the old test by adding the `skip_if_boostrap` method call at the begining of the old spec.
 1. Create your new tests inside `src/api/spec/bootstrap/features/webui/<your_tests>_spec.rb` .
 To avoid conflicts with the old VCR cassettes remember you must not to use the same name for the new spec file, preprend it with `Bootstrap_<old_spec_name>`.
+
+
+# The scope of the migration
+
+- Identify bad code patterns in the OLD UI and refactor them
+- Identify good code-patterns in the old UI and use them everywhere
+- Redesign worst things we find
+- Make it responsive
+- Record design components and document them
+- Record code patterns and document them
+- Record FIXMEs about  the issues we don't fix while migrating
