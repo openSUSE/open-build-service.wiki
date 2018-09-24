@@ -32,16 +32,16 @@ To do so, you have to click _Join public beta program_ in the user page:
 
 ## How to implement new tests
 
-If the UI is too different and the actual tests don't fit then you need to create a new feature test only for the Bootstrap version:
+If the UI is too different and the actual tests don't fit, then you need to create a new feature test only for the Bootstrap version:
 
-1. Skip the old test by adding the `skip_if_boostrap` method call at the begining of the old spec.
-1. Create your new tests inside `src/api/spec/bootstrap/features/webui/<your_tests>_spec.rb` .
-To avoid conflicts with the old VCR cassettes remember you must not to use the same name for the new spec file, prepend it with `Bootstrap_<old_spec_name>`.
+1. Skip the old test by adding the `skip_if_boostrap` method call at the beginning of the old spec.
+1. Create your new tests inside `src/api/spec/bootstrap/features/webui/<your_tests>_spec.rb`.
+To avoid conflicts with the old VCR cassettes, remember that you must not use the same name for the new spec file, prepend it with `Bootstrap_<old_spec_name>`.
 
 ## How to run tests
 
-To run the feature tests, you will need selenium up and running.
-To run a single rspec in the new UI, you can do the following:
+To run the feature tests, you will need Selenium up and running.
+To run a single spec in the new UI, you can do the following:
 
 ```sh
 docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend bash -c "export BOOTSTRAP=1; rspec spec/bootstrap/features/webui/my_cool_feature_spec.rb"
@@ -60,7 +60,7 @@ bundle exec rake db:seed RAILS_ENV=test
 # How to work with staging branches in GitHub
 
 Migrating a full page can lead us to a huge PR, so better if multiple developers can migrate just one part of that page in a PR.
-If we merge a PR that only changes a small part of a page into master it can break the functionality for the users.
+If we merge a PR that only changes a small part of a page into master, it can break the functionality for the users.
 That's why we are targeting all the PRs for Bootstrap migration to the [_bootstrap-master_](https://github.com/openSUSE/open-build-service/tree/bootstrap-master) branch. 
 After all the parts of one full page are implemented and merged in the [_bootstrap-master_](https://github.com/openSUSE/open-build-service/tree/bootstrap-master) branch we can merge it into _master_ to deliver it to the users.
 
@@ -73,5 +73,5 @@ After all the parts of one full page are implemented and merged in the [_bootstr
 - Record used code patterns and document them in [obs-patterns](https://github.com/openSUSE/obs-patterns).
 - Record used design components and document them in [obs-patterns](https://github.com/openSUSE/obs-patterns).
 - Redesign worst things we find (icons based on sprite images, use of not responsive tables, etc.).
-- Make the new UI elements/layout responsive (use Bootrasp grid system, taking into account the different sizes of screen using the mobile first approach).
+- Make the new UI elements/layout responsive (use Bootstrap grid system, taking into account the different sizes of screen using the mobile first approach).
 - Record FIXMEs about the issues we don't fix while migrating.
