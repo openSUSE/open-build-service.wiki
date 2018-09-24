@@ -2,3 +2,20 @@ We are migrating our old UI technology to use Bootstrap. :tada:
 This will be a long process, during which the old UI still need to work as before.
 We want to do this in an organized and clear way, which allows as to remove the old UI easily once the new one is finished.
 Because of that, we work in isolated pages for the new UI and have defined the processes in this guide.
+
+
+# How to work in isolated pages
+
+1. Add `switch_to_webui2` in the controller method which will render the correct view for you.
+If you want to switch after part of the code of the action has run and not to run the rest after the switch then use something like `return if switch_to_webui2`.
+For example, take a look at https://github.com/openSUSE/open-build-service/commit/2825cb424465219815b2c8cfd01582c509d36154
+1. If you need extra code in a controller action, which extends/overwrite the one in the old UI, you can define it by:
+    1. Define a module `Webui2::<ControllerName>` in `src/api/app/controllers/webui2/<controller_name>.rb`
+    1. Define the method inside the module with the name `webui2_<method_name>`
+    1. Include `Webui2::<ControllerName>` to your controller class.
+1. If you need a different behaviour for an existing helper, define a new one prepending `webui2_` to its name and leave the old method untouched.
+1. If you need to add CSS, do it in the `src/api/app/assets/stylesheets/webui2/` directory and do not forget to require it from ` src/api/app/assets/stylesheets/webui2/webui2.css.scss`
+Normally you will have one file per component or logic unit
+1. If you need to add JavaScript, do it in the `src/api/app/assets/javascripts/webui2/` directory and do not forget to require it from `src/api/app/assets/javascripts/webui2/application.js`
+
+If you need a concrete example, check one of the already merged PRs, such as: https://github.com/openSUSE/open-build-service/pull/5713
