@@ -6,7 +6,8 @@ Because of that, we work in isolated pages for the new UI and have defined the p
 
 # How to work in isolated pages
 
-1. Add `switch_to_webui2` in the controller method which will render the correct view for you.
+1. Create a new Bootstrap view under `src/api/app/views/webui2/webui/<controller_name>/`. We use the [Haml](http://haml.info/) templating language.
+1. Add `switch_to_webui2` in the controller method which will render the new Bootstrap view for you.
 If you want to switch after part of the code of the action has run and not to run the rest after the switch then use something like `return if switch_to_webui2`.
 For example, take a look at [commit cc743d7](https://github.com/openSUSE/open-build-service/commit/2825cb424465219815b2c8cfd01582c509d36154).
 1. If you need extra code in a controller action, which extends/overwrite the one in the old UI, you can define it by:
