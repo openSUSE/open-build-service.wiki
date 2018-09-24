@@ -19,3 +19,11 @@ Normally you will have one file per component or logic unit
 1. If you need to add JavaScript, do it in the `src/api/app/assets/javascripts/webui2/` directory and do not forget to require it from `src/api/app/assets/javascripts/webui2/application.js`
 
 If you need a concrete example, check one of the already merged PRs, such as: [PR 5713](https://github.com/openSUSE/open-build-service/pull/5713)
+
+
+## Try your changes
+
+To be able to see your changes in your development environment, your user need to join the beta program.
+To do so, you have to click _Join public beta program_ in the user page:
+
+![Join public beta program](https://openbuildservice.org/images/posts/sprint-report-45/3.png)
