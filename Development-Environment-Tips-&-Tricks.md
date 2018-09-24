@@ -43,22 +43,20 @@ Debugging the running rails application will start the `pry` session in the `rai
 To run the features, you will need selenium up and running.
 To run a single rspec you can do the following:
 
-##### do not forget to prepare the database before:
+```
+docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend rspec spec/features/my_cool_feature_spec.rb
+```
 
-To do it run in the container the following command:
+To run the test your the new UI (Bootstrap) check: [How-to-work-in-Bootstrap-(new-UI)#how-to-run-tests](https://github.com/openSUSE/open-build-service/wiki/How-to-work-in-Bootstrap-(new-UI)#how-to-run-tests).
+
+**Do not forget to prepare the database before.**
+To do it run in the container the following commands:
 
 ```
 bundle exec rake dev:bootstrap RAILS_ENV=test
 bundle exec rake db:seed RAILS_ENV=test
 ```
 
-then you can run your specs like:
-
-```
-docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend rspec spec/features/my_cool_feature_spec.rb
-```
-
-To run the test your the new UI (Bootstrap) check: [How-to-work-in-Bootstrap-(new-UI)#how-to-run-tests](https://github.com/openSUSE/open-build-service/wiki/How-to-work-in-Bootstrap-(new-UI)#how-to-run-tests)
 
 #### Connect via VNC to Capybara's Driver
 While working on feature specs, you can follow what is happening live in Capybara's driver.
