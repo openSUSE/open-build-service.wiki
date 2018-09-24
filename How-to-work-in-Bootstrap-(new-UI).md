@@ -23,7 +23,7 @@ If you need a concrete example, check one of the already merged PRs, such as: [P
 
 ## Try your changes
 
-To be able to see your changes in your development environment, your user need to join the beta program.
+To be able to see your changes in your development environment, your user needs to join the beta program.
 To do so, you have to click _Join public beta program_ in the user page:
 
 ![Join public beta program](https://openbuildservice.org/images/posts/sprint-report-45/3.png)
@@ -68,8 +68,7 @@ After all the parts of one full page are implemented and merged in the [_bootstr
 
 # The scope of the migration
 
-- Identify bad code patterns in the old UI and refactor them.
-(refactor the code only in the new UI, introduce new helpers, add new partials, etc.).
+- Identify bad code patterns in the old UI and refactor them (refactor the code only in the new UI, introduce new helpers, add new partials, etc.).
 - Identify good code patterns in the old UI and use them everywhere.
 - Record used code patterns and document them in [obs-patterns](https://github.com/openSUSE/obs-patterns).
 - Record used design components and document them in [obs-patterns](https://github.com/openSUSE/obs-patterns).
