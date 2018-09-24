@@ -36,7 +36,7 @@ If the UI is too different and the actual tests don't fit then you need to creat
 
 1. Skip the old test by adding the `skip_if_boostrap` method call at the begining of the old spec.
 1. Create your new tests inside `src/api/spec/bootstrap/features/webui/<your_tests>_spec.rb` .
-To avoid conflicts with the old VCR cassettes remember you must not to use the same name for the new spec file, preprend it with `Bootstrap_<old_spec_name>`.
+To avoid conflicts with the old VCR cassettes remember you must not to use the same name for the new spec file, prepend it with `Bootstrap_<old_spec_name>`.
 
 ## How to run tests
 
