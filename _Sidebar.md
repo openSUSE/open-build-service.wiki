@@ -29,6 +29,7 @@
 * [[Rubocop]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
+* [[osc]]
 
 ## Deployment
 
