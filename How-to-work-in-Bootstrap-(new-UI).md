@@ -65,6 +65,8 @@ bundle exec rake db:seed RAILS_ENV=test
 
 # How to work with staging branches in GitHub
 
+Your PR can be merged into master as usual if your changes are somewhat small. This section doesn't apply to you.  Keep reading if this isn't true.
+
 Migrating a full page can lead us to a huge PR, so better if multiple developers can migrate just one part of that page in a PR.
 If we merge a PR that only changes a small part of a page into master, it can break the functionality for the users.
 That's why we are targeting all the PRs for Bootstrap migration to the [_bootstrap-master_](https://github.com/openSUSE/open-build-service/tree/bootstrap-master) branch. 
