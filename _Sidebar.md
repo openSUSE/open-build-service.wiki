@@ -30,6 +30,7 @@
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
 * [[osc]]
+* [[How to work in Bootstrap (new UI)]]
 
 ## Deployment
 
