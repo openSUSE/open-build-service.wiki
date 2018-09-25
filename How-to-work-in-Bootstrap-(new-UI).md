@@ -21,6 +21,11 @@ Normally you will have one file per component or logic unit.
 
 If you need a concrete example, check one of the already merged PRs, such as: [PR 5713](https://github.com/openSUSE/open-build-service/pull/5713).
 
+## Implementation details
+
+- The breadcrumb items are rendered by the partials `_breadcrumb_items.html.haml` which are found under `src/api/app/views/webui2/webui/<controller_name>/`. These partials are called in the new webui2 layout in [src/api/app/views/layouts/webui2/_breadcrumbs.html.haml](https://github.com/openSUSE/open-build-service/blob/1ab5efd131db0e44cf13b925ec8f745d1289ac1c/src/api/app/views/layouts/webui2/_breadcrumbs.html.haml).
+- The `@pagetitle` instance variable has to be set for the page title (duh!). It should be used in the view itself too to be consistent.
+
 ## Try your changes
 
 To be able to see your changes in your development environment, your user needs to join the beta program.
