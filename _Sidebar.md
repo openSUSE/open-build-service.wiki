@@ -3,26 +3,26 @@
 ### Subsystems
 
 * [[Development Environment Overview]]
-* [[GEM-bundle]]
+* [[GEM bundle]]
 * [[Delayed Jobs]]
 * [[BS Requests]]
 * [[OBS Events subsystem]]
-* [[Feature-Toggles]]
-* [[openQA-Setup]]
+* [[Feature Toggles]]
+* [[openQA Setup]]
 * [[Application Health Monitoring]]
 * [[Attrib classes]]
 * [[Email Notifications]]
 * [[The BackendPackage Cache]]
 * [[Maintenance classes]]
-* [[Cloud-uploader]]
-* [[OBS-Appliance]]
+* [[Cloud uploader]]
+* [[OBS Appliance]]
 * [[Packages]]
 * [[Api Docs]]
 
 ### HOWTOs
 
-* [Development-Environment-Tips-&-Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
-* [[Ruby-update]]
+* [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
+* [[Ruby Update]]
 * [[Importing database dumps]]
 * [[Installing a local LDAP-server]]
 * [[Code Style]]
@@ -34,13 +34,13 @@
 
 ## Deployment
 
-* [[build.o.o-Projects]]
+* [[build.o.o Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
 * [[Troubleshooting]]
 
 ## Releases
 
-* [[build.o.o-Projects]]
-* [[Packaging-GEMs]]
+* [[build.o.o Projects]]
+* [[Packaging GEMs]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
