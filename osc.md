@@ -28,7 +28,7 @@ pass = opensuse
 #pass= opensuse
 ```
 
-## Review apps
+### Review apps
 You can communicate with the review apps like this:
 
 ```
@@ -37,7 +37,7 @@ osc -A https://obs-reviewlab.opensuse.org/vpereira-binaries_bootstrap/ api about
 
 where ``https://obs-reviewlab.opensuse.org/vpereira-binaries_bootstrap/`` is the URL of the review-app.
 
-## Settings
+### Settings
 There are some handy settings you should do in your ``.oscrc``:
 
 ```
