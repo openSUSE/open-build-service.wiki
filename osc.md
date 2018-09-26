@@ -46,3 +46,13 @@ There are some handy settings you should do in your ``.oscrc``:
 extra-pkgs = vim gdb strace grep
 
 ```
+
+### Copy package from public OBS instance to development instance
+
+```
+# Make sure that your username is configured in osc for your development instance
+osc copypac openSUSE:Factory PACKAGE_NAME --to-apiurl=http://localhost:3000 LOCAL_PROJECT
+
+# Example copying package `hello` from remote project `openSUSE:Factory` to local project `home:Admin`
+osc copypac openSUSE:Factory hello --to-apiurl=http://localhost:3000 home:Admin
+```
