@@ -66,7 +66,7 @@ Steps:
 ```
 docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend bash -l
 ```
-2. Connect to Capybara's driver with your VNC client at `localhost`. In `TigerVNC viewer`, you type `localhost` in the `VNC Server` field and then press the `Connect` button.
+2. Connect to Capybara's driver with your VNC client at `localhost`. For example, in `TigerVNC viewer`, you type `localhost` in the `VNC Server` field and then press the `Connect` button.
 3. *Optional*: Set a breakpoint in your feature specs with Pry: `binding.pry`
 4. Run some feature specs, for example: `bundle exec rspec spec/features/something_spec.rb`. You will now start to see in your VNC client that Capybara is running.
 5. *Optional*: Debug with the usual Pry (+ byebug) commands, such as: `next`, `continue`, etc...
