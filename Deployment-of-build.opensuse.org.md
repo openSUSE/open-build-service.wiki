@@ -92,26 +92,30 @@ The creator of the pull request is responsible to merge those changes.
 
 ## Troubleshooting
 
-### Delayed Job
-For delayed job is a systemd service
+### Delayed Jobs
+For delayed jobs, clockworkd and indexing sphinx there is a systemd target:
 
 ```
-rcobsapidelayed start|stop|status|restart
-```
-
-This will start etc. the delayed job workers, sphinx and clockwork. If one of this is already running and ``rcobsapidelayed stop`` does not stop it, you have to manually kill it (``ps aux | grep delayed``) otherwise restarting will fail.
-
-To get an overview about remaining jobs, you can run:
-
-```
-run_in_api rails runner script/delayed_job_stats.rb
+systemctl obs-api-support.target start|stop|status|restart
 ```
 
 To make sure everything is running fine:
 
 ```
-# It should display active (running)
-rcobsapidelayed status
+# The systemd target should display as active (running), in green
+systemctl status obs-api-support.target
+```
+
+```
+# All dependant services should display active (running), in green
+systemctl list-dependencies obs-api-support.target
+```
+If one of this is already running and `systemctl obs-api-support.target stop` does not stop it, you have to manually kill it (``ps aux | grep delayed``) otherwise restarting will fail.
+
+To get an overview about remaining jobs, you can run:
+
+```
+run_in_api rails runner script/delayed_job_stats.rb
 ```
 
 ### Disabling the rpm test suite
