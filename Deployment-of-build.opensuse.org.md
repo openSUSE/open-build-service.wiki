@@ -10,7 +10,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 1. Verify that newly built packages are available on the OBS instance by checking the versions:
    ```
-     zypper se --details obs-api
+     zypper search --details obs-api
    ```
 
    Get the commit id of the currently available (published) packages
@@ -33,7 +33,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 1. Update the packages
    ```
-     zypper up obs-api
+     zypper update --details obs-api
    ```
 
 1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-job) are running.
@@ -60,7 +60,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 1. Update the packages
    ```
-     zypper up obs-api
+     zypper update --details obs-api
    ```
 
 1. Migrate the database
