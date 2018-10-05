@@ -36,7 +36,7 @@
 
 * [[build.o.o Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
-* [[Troubleshooting]]
+* [Troubleshooting](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org#troubleshooting)
 
 ## Releases
 
