@@ -126,7 +126,7 @@ Both projects and packages are indexed for searchs. There is a rake task that up
 However, sometimes the task doesn't run. To check this and re-run, please follow the steps:
 
 * Go to production server via SSH.
-* `$ cd api`
+* `$ cd /root/api`
 * Run `rake ts:index`
 * You might have the following output
 
