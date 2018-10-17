@@ -126,7 +126,7 @@ Both projects and packages are indexed for searchs. There is a rake task that up
 However, sometimes the task doesn't run. To check this and re-run, please follow the steps:
 
 * Go to production server via SSH.
-* `$ run_in_api rake ts:index`
+* `$ run_in_api rails ts:index`
 * You might have the following output
 
 ```
@@ -139,7 +139,7 @@ These files indicate indexing is already happening. If that is not the case, the
 `ls -lah /srv/www/obs/api/db/sphinx/production/ts---all.tmp`
 * If the file is new (less than a few hours), please wait, maybe the `ts:index` task is running now. **Stop reading here** and check again after one hour.
 * If the file is old, remove it.
-* Run `$ run_in_api rake ts:index` again. It will take a few minutes.
+* Run `$ run_in_api rails ts:index` again. It will take a few minutes.
 * Check in OBS WebUI if search works now.
 
 ### Disabling the rpm test suite
