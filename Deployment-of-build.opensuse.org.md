@@ -33,7 +33,7 @@ If you are going to deploy please tell your team mates about it so they know wha
 
 1. Update the packages
    ```
-     zypper update --details obs-api
+   zypper update --details obs-api
    ```
 
 1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-job) are running.
