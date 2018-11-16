@@ -1,4 +1,4 @@
-# Staging Worfklow Glossary:
+# Staging Worfklow:
     
 To make sure that everyone is in the same page, lets define a common jargon
 
@@ -40,4 +40,6 @@ The process used today is described here https://en.opensuse.org/openSUSE:Factor
    * acceptable
    * failed
 
+## Architecture
+![Staging Workflow Architecture](https://paste.opensuse.org/view/raw/24760144)
 
