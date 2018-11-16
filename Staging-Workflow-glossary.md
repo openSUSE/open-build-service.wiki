@@ -14,7 +14,7 @@ The process used today is described here https://en.opensuse.org/openSUSE:Factor
 
 **Staging Projects** - Every Staging Workflow has one or more staging projects. As soon as you create a Staging Workflow, it will automatically create two staging projects: A and B. They are namespaced as "Staging:A" and "Staging:B" 
 
-**Staging backlog** - requests arriving to a package which belongs to  to any of the rings, a review by group is assigned to the request. All the backlog reviews can be found here: https://build.opensuse.org/group/show/factory-staging
+**Staging backlog (aka incoming, incoming backlog)** - requests arriving to a package which belongs to  to any of the rings, a review by group is assigned to the request. All the backlog reviews can be found here: https://build.opensuse.org/group/show/factory-staging
 
 **Staging Manager:**
    * Maintainer of Staging Projects
