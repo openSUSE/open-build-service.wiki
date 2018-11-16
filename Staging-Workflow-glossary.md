@@ -24,11 +24,12 @@ The process used today is described here https://en.opensuse.org/openSUSE:Factor
 
    * **staged**: Requests which are associated to a Staging Project.
    * **ready**: Requests which were once in the backlog, got their reviews accepted (by the many bots). The ready requests have the state new. All ready requests can be found here: https://build.opensuse.org/project/requests/openSUSE:Factory?state=new
-   * **review**: Requests with all different kind of reviews. It's different than the backlog (which must have at least the by\_group review). reference https://github.com/vpereira/open-build-service/blob/master/src/api/app/controllers/webui/obs_factory/distributions_controller.rb#L27-L31
+   * **review**: Requests with all different kind of reviews. It's different than the backlog (which must have at least the `by_group` review). reference https://github.com/vpereira/open-build-service/blob/master/src/api/app/controllers/webui/obs_factory/distributions_controller.rb#L27-L31
    * **obsolete**: staged requests which are in one of the following states: declined, superseded or revoked
    * **untracked**: requests from backlog - staged requests
    * **deleted**:
-NOTE: in the actual obs-factory, staged means selected. 
+
+**NOTE**: in the actual obs-factory, staged means selected. 
 
 ## Staging Projects states:
 
