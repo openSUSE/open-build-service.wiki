@@ -16,7 +16,7 @@
 * [[Maintenance classes]]
 * [[Cloud uploader]]
 * [[OBS Appliance]]
-* [[Staging-Workflow]]
+* [[Staging Workflow]]
 * [[Api Docs]]
 
 ### HOWTOs
