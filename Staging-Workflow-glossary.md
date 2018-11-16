@@ -4,7 +4,7 @@ To make sure that everyone is in the same page, lets define a common jargon
 
 As reference, we are going to use https://build.opensuse.org/project/staging_projects/openSUSE:Factory
 
-The process used today is described here https://en.opensuse.org/openSUSE:Factory\development_model#Staging_Projects and https://github.com/openSUSE/openSUSE-release-tools/blob/master/docs/staging.asciidoc
+The process used today is described here https://en.opensuse.org/openSUSE:Factory_development_model#Staging_Projects and https://github.com/openSUSE/openSUSE-release-tools/blob/master/docs/staging.asciidoc
 
 ## basic terms:
     
