@@ -33,7 +33,7 @@
    zypper update --details obs-api
    ```
 
-1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-job) are running.
+1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-jobs) are running.
 
 1. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
@@ -75,7 +75,7 @@
      rcapache2 restart
    ```
 
-1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-job) are running.
+1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-jobs) are running.
 
 1. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
 
