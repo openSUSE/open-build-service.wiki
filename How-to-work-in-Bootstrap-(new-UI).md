@@ -3,6 +3,13 @@ This will be a long process, during which the old UI still needs to work as befo
 We want to do this in an organized and clear way, which allows us to remove the old UI easily once the new one is finished.
 Because of that, we work in isolated pages for the new UI and have defined the processes in this guide.
 
+# Flags & methods we use during the UI migration
+
+`switch_to_webui2?` – Returns true for beta users. In test mode this depends on `BOOTSTRAP=1` environment variable.
+`switch_to_webui2` – Added to controllers to render bootstrap views (stored in `src/api/app/views/webui2/`) for beta users (depends on `switch_to_webui2?` to be precise).
+`set_webui2_views` – Prepends a `webui2` prefix to the view path. Used internally by `switch_to_webui2`. Use `set_webui2_views` as `before_action` for controllers that only serve bootstrap views (e.g. like the new staging workflow controllers).
+`skip_if_bootstrap` – Skips tests when `BOOTSTRAP=1` is set as environment variable.
+`ui_namespace` – Helper that returns correct namespace, e.g. used for getting the correct layout for flash messages.
 
 # How to work in isolated pages
 
