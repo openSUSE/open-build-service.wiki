@@ -101,4 +101,5 @@ After all the parts of one full page are implemented and merged in the [_bootstr
 * Remove all webui2 toggles (`switch_to_webui2?` and `switch_to_webui2`).
 * Find and remove helpers that are not used anymore (some are already tagged as `# bento_only`).
 * Go through all feature tests marked as `skip_if_bootstrap`. Replace them by their equivalent in `spec/bootstrap/features` or implement it (if the test still makes sense for the new UI).
-* Remove `no_switch` toggles (e.g. https://github.com/openSUSE/open-build-service/commit/720f0941a0f99238c7e22c622f43a48b892587f6)
+* Remove `no_switch` toggles (e.g. https://github.com/openSUSE/open-build-service/commit/720f0941a0f99238c7e22c622f43a48b892587f6).
+* Remove `ui_namespace` method and cleanup rendering (explicit rendering can probably be dropped).
