@@ -1,5 +1,7 @@
 # Open Build Service Development WIKI
 
-A collection of documentation aimed at OBS developers.
+This is the developer documentation of the OBS Team.
 
-*Documentation and support for using/installing/administering the OBS you can get on* http://openbuildservice.org/
+*If you are looking for user oriented documentation, please check out the Guides we host on  [openbuildservice.org](https://openbuildservice.org/help/).*
+
+*Our API documentation can be found at [build.opensuse.org](https://build.opensuse.org/apidocs).*
