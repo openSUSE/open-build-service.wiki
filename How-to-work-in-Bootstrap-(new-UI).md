@@ -83,3 +83,14 @@ After all the parts of one full page are implemented and merged in the [_bootstr
 - Redesign worst things we find (icons based on sprite images, use of not responsive tables, etc.).
 - Make the new UI elements/layout responsive (use Bootstrap grid system, taking into account the different sizes of screen using the mobile first approach).
 - Record FIXMEs about the issues we don't fix while migrating.
+
+# Things to do after the migration
+
+**Note:** This might have to wait until after the next stable release.
+
+* Drop old views (`app/views/webui`) and move `app/views/webui2/*` to `app/views/webui`.
+* Remove old assets (`app/assets/{javascripts,stylesheets}/webui`, `app/assets/{images,icons}`).
+* Replace all controller actions that are defined by webui 2 controllers (`app/controllers/webui2`).
+* Remove all webui2 toggles (`switch_to_webui2?` and `switch_to_webui2`).
+* Find and remove helpers that are not used anymore (some are already tagged as `# bento_only`).
+* Go through all feature tests marked as `skip_if_bootstrap`. Replace them by their equivalent in `spec/bootstrap/features` or implement it (if the test still makes sense for the new UI).
