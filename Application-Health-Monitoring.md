@@ -50,3 +50,11 @@ Add a new data source by adding following data:
 
 The Grafana dashboards are hosted at https://metrics.opensuse.org. You can login with your GitHub account and should get the ``Editor`` role.
 The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
+
+## Performance monitoring
+
+We also use InfluxDB and the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails) for performance monitoring. The dashboard is located here: https://metrics.opensuse.org/d/qjkd7uBmz/rails-metrics?orgId=1
+
+See [here](https://github.com/influxdata/influxdb-rails#usage) for an overview of the series and tags we track. Additionally we also track the backend responses.
+
+The overview dashboard only gives you an overview about the current performance and slow actions. If you want to monitor a certain action / controller, you need to create a dedicated dashboard for it. On this dashboard you can then track the partial render time, SQL queries and backend queries. An example of such a dedicated dashboard can be found here: https://metrics.opensuse.org/d/Gpp3B1Pik/package-show-dashboard?orgId=1.
