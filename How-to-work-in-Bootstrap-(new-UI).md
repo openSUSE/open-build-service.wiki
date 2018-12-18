@@ -9,6 +9,7 @@ Because of that, we work in isolated pages for the new UI and have defined the p
 * `switch_to_webui2` – Added to controllers to render bootstrap views (stored in `src/api/app/views/webui2/`) for beta users (depends on `switch_to_webui2?` to be precise).
 * `set_webui2_views` – Prepends a `webui2` prefix to the view path. Used internally by `switch_to_webui2`. Use `set_webui2_views` as `before_action` for controllers that only serve bootstrap views (e.g. like the new staging workflow controllers).
 * `skip_if_bootstrap` – Skips tests when `BOOTSTRAP=1` is set as environment variable.
+* `is_bootstrap?` - Check if test is currently running for Bootstrap (the `BOOTSTRAP` environment variable is set)
 * `ui_namespace` – Helper that returns correct namespace, e.g. used for getting the correct layout for flash messages.
 
 # How to work in isolated pages
@@ -99,7 +100,8 @@ After all the parts of one full page are implemented and merged in the [_bootstr
 * Remove old assets (`app/assets/{javascripts,stylesheets}/webui`, `app/assets/{images,icons}`).
 * Replace all controller actions that are defined by webui 2 controllers (`app/controllers/webui2`).
 * Remove all webui2 toggles (`switch_to_webui2?` and `switch_to_webui2`).
-* Find and remove helpers that are not used anymore (some are already tagged as `# TODO: bento_only`).
+* Find and remove helpers that are not used anymore (some are already tagged as `# bento_only`).
 * Go through all feature tests marked as `skip_if_bootstrap`. Replace them by their equivalent in `spec/bootstrap/features` or implement it (if the test still makes sense for the new UI).
 * Remove `no_switch` toggles (e.g. https://github.com/openSUSE/open-build-service/commit/720f0941a0f99238c7e22c622f43a48b892587f6).
 * Remove `ui_namespace` method and cleanup rendering (explicit rendering can probably be dropped).
+* Remove `is_bootstrap?` from all feature tests.
