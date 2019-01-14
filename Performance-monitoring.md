@@ -7,18 +7,19 @@ For performance monitoring we also use [InfluxDB](https://docs.influxdata.com/) 
 
 It is possible to switch between API and WebUI.
 
-Image
+![selection_022](https://user-images.githubusercontent.com/3799140/51116043-376ada80-180a-11e9-90b3-8f131318548b.png)
+
 
 ## Action dashboard
 [This dashboard](https://metrics.opensuse.org/d/Gpp3B1Pik/action-dashboard?orgId=1) gives you insights of the different actions like how much time the SQL, rendering template or backend request takes. You can select the action and beta variable on the drop down on the top left of the page. 
 
-Image
+![selection_023](https://user-images.githubusercontent.com/3799140/51116044-39cd3480-180a-11e9-9ef8-d80647cf157b.png)
 
 ## Request dashboard
 
 On both the general and the action dashboard you can find a table with the latests requests:
 
-Image
+![selection_024](https://user-images.githubusercontent.com/3799140/51116046-3cc82500-180a-11e9-8cd1-8be55b68f3c3.png)
 
 When you click on the request ID it will bring you to the request dashboard. This dashboard shows you all information of this request.
 
