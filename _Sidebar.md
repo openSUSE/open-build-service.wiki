@@ -18,6 +18,7 @@
 * [[OBS Appliance]]
 * [[Staging Workflow]]
 * [[Api Docs]]
+* [[Performance monitoring]]
 
 ### HOWTOs
 
