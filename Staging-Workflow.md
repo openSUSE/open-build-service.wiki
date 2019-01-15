@@ -10,11 +10,11 @@ The process used today is described here https://en.opensuse.org/openSUSE:Factor
     
 **Staging Workflow** - Is the class which will hold mostly all components related with staging. In the code, its represented by the: https://github.com/openSUSE/open-build-service/blob/staging-workflow/src/api/app/models/staging/workflow.rb
 
-**Staging Workflow's main project** - A Staging Workflow is associated to a project. In our example, it is the openSUSE:Factory
+**Staging Workflow's main project** - A Staging Workflow is associated to a project. In our example, it is the openSUSE:Factory. Normally this project will be the target to the bs_requests too.
 
-**Staging Projects** - Every Staging Workflow has one or more staging projects. As soon as you create a Staging Workflow, it will automatically create two staging projects: A and B. They are namespaced as "Staging:A" and "Staging:B" 
+**Staging Projects** - Every Staging Workflow has one or more staging projects. As soon as you create a Staging Workflow, it will automatically create two staging projects: A and B. They are namespaced as "Staging:A" and "Staging:B". Either if a request is "pushed" to a Staging Project, it's target stills the "main project". 
 
-**Staging backlog (aka incoming, incoming backlog)** - requests arriving to a package which belongs to  to any of the rings, a review by group is assigned to the request. All the backlog reviews can be found here: https://build.opensuse.org/group/show/factory-staging
+**Staging backlog (aka incoming, incoming backlog)** - incoming requests get a review by group assigned automatically. All the backlog reviews can be found here: https://build.opensuse.org/group/show/factory-staging
 
 **Staging Manager:**
    * Maintainer of Staging Projects
