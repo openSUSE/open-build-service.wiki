@@ -175,6 +175,7 @@ rm  tmp/pids/server.pid
 ```
 
 ### The bundle is outdated
+
 The frontend fails to start and you see a message like
 
 ```
@@ -192,3 +193,14 @@ That can happen if you or someone else changed our bundle by updating a gem vers
 ```
 docker-compose up --build
 ```
+
+### Error in sphinx
+
+The frontend fails to start and you see a message starting sphinx. The indexes must be rebuild. You can do this with:
+
+```
+docker-compose run frontend bash
+
+> rake ts:index
+```
+
