@@ -3,7 +3,7 @@
 ## What makes a project acceptable?
 
 The overall_state method defines the overall state of a StagingProject.
-This method defines whether a staging project can be merged or not.
+This method defines whether a StagingProject can be merged or not.
 
 The following conditions should be met to make a staging project acceptable:
 
