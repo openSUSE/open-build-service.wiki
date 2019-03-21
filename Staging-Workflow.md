@@ -2,10 +2,9 @@
 
 ## What makes a project acceptable?
 
-The overall_state method defines the overall state of a StagingProject.
-This method defines whether a StagingProject can be merged or not.
+The overall_state method defines whether a StagingProject can be merged or not.
 
-The following conditions should be met to make a staging project acceptable:
+The following conditions should be met to make a staging project acceptable, aka. mergable:
 
 * if it is not empty
 * if there are no untracked requests or obsolete requests (requests in state 'declined', 'superseded' or 'revoked')
