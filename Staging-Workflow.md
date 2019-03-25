@@ -58,7 +58,7 @@ StageRequest is "In review" if it has at least one open review.¹
 StageRequest is "Obsolete" because it is in the state: declined, superseded or revoked.
 
 #### What is the meaning of "Delete"?
-(check if they are requests for deleting a package)
+Shows if the BsRequest has a BsRequestActionDelete action for deleting a package
 
 ## General questions
 ### Why is there a problems lane for staging projects on the staging workflow show page?
