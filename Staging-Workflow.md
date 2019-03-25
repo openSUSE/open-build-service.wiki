@@ -1,9 +1,26 @@
-# Overall state of StagingProjects
+## Basic relationships
 
-## What makes a project acceptable?
+   * A Project has one StagingWorkflow
+   * A StagingWorkflow has many StagingProjects
+   * A StagingProject has many StageRequests
+   * A StagedRequest has one BsRequest
+   * A BsRequest has many Reviews
 
-The overall_state method defines whether a StagingProject can be merged or not.
+## StagingWorkflow
+#### What is the meaning of "Backlog"?
+Requests with open review by group that are not staged or excluded.
 
+#### What does it mean that a BsRequest has a Review.by\_group for a StagingWorkflow.managers\_group?
+To tell people that the request is going to be staged, and to prevent this request to be merged into the main project.
+
+#### What is the meaning of "Excluded"?
+Requests that the manager doesn't want to include in a stage. The belong to the model Staging::RequestExclusion.
+
+
+## StagingProject
+
+#### What makes a project acceptable?
+The overall\_state method defines whether a StagingProject can be merged or not.
 The following conditions should be met to make a StagingProject acceptable, aka. mergable:
 
 * if it is not empty
@@ -12,15 +29,40 @@ The following conditions should be met to make a StagingProject acceptable, aka.
 * if there are no open reviews for any StagedRequest of a StagingProject
 * if there are no open StatusChecks for any Repositories of a StagingProject
 
-
-## How to merge the project?
-
+#### How to merge the project?
 Merging a StagingProject means to accept all requests that are staged for this project. Once the requests have been accepted, they are unstaged from the project.
 
 ```ruby
-@staging_project.staged_requests.each do |staged_request|
-   staged_request.request.reviews.accept # the by project review
-   staged_request.request.accept....
-   staged_request.destroy # Remove the relationship
+@staging\_project.staged\_requests.each do |staged\_request|
+   staged\_request.request.reviews.accept # the by project review
+   staged\_request.request.accept....
+   staged\_request.destroy # Remove the relationship
 end
 ```
+
+## StageRequest
+Staged request, is a request which is assigned to a specific StagingProject
+
+#### What is the meaning of "Ready"?
+StageRequest is ready if it doesn't have any open reviews.¹
+
+¹ The review by project on the stating project is ignored. See the question below.
+
+#### What does it mean that a BsRequest has a Review.by\_project for a staging project?
+To tell people where the request is staged and to prevent this request to be merged into the main project.
+
+#### What is the meaning of "In review"?
+StageRequest is "In review" if it has at least one open review.¹
+
+#### What is the meaning of "Obsolete"?
+StageRequest is "Obsolete" because it is in the state: declined, superseded or revoked.
+
+#### What is the meaning of "Delete"?
+(check if they are requests for deleting a package)
+
+## General questions
+### Why is there a problems lane for staging projects on the staging workflow show page?
+The idea is to show if there is any build problems, or status checks, blocking the merge of the staging project.
+
+### What does the percentage (in each state of a staging project) mean?
+It shows how far the staging project is away from being mergeable.
