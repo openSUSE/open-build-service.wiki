@@ -33,7 +33,7 @@ The following conditions should be met to make a StagingProject acceptable, aka.
 Merging a StagingProject means to accept all requests that are staged for this project. Once the requests have been accepted, they are unstaged from the project.
 
 ```ruby
-@staging_project.staged_requests.each do |staged\_request|
+@staging_project.staged_requests.each do |staged_request|
    staged_request.request.reviews.accept # the by project review
    staged_request.request.accept....
    staged_request.destroy # Remove the relationship
