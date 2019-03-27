@@ -41,14 +41,14 @@ end
 ```
 
 ## StageRequest
-Staged request, is a request which is assigned to a specific StagingProject
+StagedRequest, is a request which is assigned to a specific StagingProject
 
 #### What is the meaning of "Ready"?
 StageRequest is ready if it doesn't have any open reviews.¹
 
-¹ The review by project on the stating project is ignored. See the question below.
+¹ The review by project on the StagingProject is ignored. See the question below.
 
-#### What does it mean that a BsRequest has a Review.by\_project for a staging project?
+#### What does it mean that a BsRequest has a Review.by\_project for a StagingProject?
 To tell people where the request is staged and to prevent this request to be merged into the main project.
 
 #### What is the meaning of "In review"?
@@ -61,8 +61,8 @@ StageRequest is "Obsolete" because it is in the state: declined, superseded or r
 Shows if the BsRequest has a BsRequestActionDelete action for deleting a package
 
 ## General questions
-### Why is there a problems lane for staging projects on the staging workflow show page?
-The idea is to show if there is any build problems, or status checks, blocking the merge of the staging project.
+### Why is there a problems lane for StagingProjects on the StagingWorkflow show page?
+The idea is to show if there is any build problems, or status checks, blocking the merge of the StagingProject.
 
 ### What does the percentage (in each state of a staging project) mean?
 It shows how far the staging project is away from being mergeable.
