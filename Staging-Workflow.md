@@ -49,7 +49,7 @@ StageRequest is ready if it doesn't have any open reviews.¹
 ¹ The review by project on the StagingProject is ignored. See the question below.
 
 #### What does it mean that a BsRequest has a Review.by\_project for a StagingProject?
-To tell people where the request is staged and to prevent this request to be merged into the main project.
+This prevents users from merging BsRequests that are staged in a StagingProject and to visualize which StagingProject the request is staged to.
 
 #### What is the meaning of "In review"?
 StageRequest is "In review" if it has at least one open review.¹
