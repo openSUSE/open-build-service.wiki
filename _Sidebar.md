@@ -17,7 +17,7 @@
 * [[Cloud uploader]]
 * [[OBS Appliance]]
 * [[Staging Workflow]]
-* [[Api Docs]]
+* [[OBS API]]
 * [[Performance monitoring]]
 * [[Review apps]]
 
