@@ -65,4 +65,4 @@ Shows if the BsRequest has a BsRequestActionDelete action for deleting a package
 The idea is to show if there is any build problems, or status checks, blocking the merge of the StagingProject.
 
 ### What does the percentage (in each state of a staging project) mean?
-It shows how far the staging project is away from being mergeable.
+It shows the progress of the current state, for example 2 requests with 7 open reviews and 3 closed ones would have a review progress of 70%.
