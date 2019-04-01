@@ -23,7 +23,6 @@ This is a documentation about updating OBS from X.X.X to X.X.Y (so let's say fro
       ...
     </service>
     ```
-1. Delete the old tarball
 1. `osc vc obs-server.changes` and paste the ReleaseNotes-$VERSION file
 1. `osc addremove`
 1. `osc ci`
