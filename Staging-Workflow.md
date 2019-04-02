@@ -20,8 +20,8 @@ Requests that the manager doesn't want to include in a stage. The belong to the 
 ## StagingProject
 
 #### What makes a project acceptable?
-The overall\_state method defines whether a StagingProject can be merged or not.
-The following conditions should be met to make a StagingProject acceptable, aka. mergable:
+The overall\_state method defines whether a StagingProject can be accepted or not.
+The following conditions should be met to make a StagingProject acceptable:
 
 * if it is not empty
 * if there are no untracked requests or obsolete requests (requests in state 'declined', 'superseded' or 'revoked')
@@ -29,8 +29,9 @@ The following conditions should be met to make a StagingProject acceptable, aka.
 * if there are no open reviews for any StagedRequest of a StagingProject
 * if there are no open StatusChecks for any Repositories of a StagingProject
 
-#### How to merge the project?
-Merging a StagingProject means to accept all requests that are staged for this project. Once the requests have been accepted, they are unstaged from the project.
+#### How to accept the project?
+Accepting a StagingProject means to accept all requests that are staged for this project. Once the requests have been accepted, they are unstaged from the project.
+While a StagingProject is being accepted it is in state 'accepting'. Once this is done it's state is 'empty'.
 
 ```ruby
 @staging_project.staged_requests.each do |staged_request|
@@ -62,7 +63,7 @@ Shows if the BsRequest has a BsRequestActionDelete action for deleting a package
 
 ## General questions
 ### Why is there a problems lane for StagingProjects on the StagingWorkflow show page?
-The idea is to show if there is any build problems, or status checks, blocking the merge of the StagingProject.
+The idea is to show if there is any build problems, or status checks, blocking the acceptance of the StagingProject.
 
 ### What does the percentage (in each state of a staging project) mean?
 It shows the progress of the current state, for example 2 requests with 7 open reviews and 3 closed ones would have a review progress of 70%.
