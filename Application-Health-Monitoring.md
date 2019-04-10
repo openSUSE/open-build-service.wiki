@@ -48,5 +48,5 @@ Add a new data source by adding following data:
 
 ## Production setup
 
-The Grafana dashboards are hosted at https://metrics.opensuse.org. You can login with your GitHub account and should get the ``Editor`` role.
+The Grafana dashboards are hosted at https://obs-measure.opensuse.org/. You can login with your GitHub account and should get the ``Editor`` role.
 The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
