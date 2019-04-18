@@ -139,6 +139,12 @@ These files indicate indexing is already happening. If that is not the case, the
 * Run `$ run_in_api rails ts:index` again. It will take a few minutes.
 * Check in OBS WebUI if search works now.
 
+### RabbitMQ
+
+When you see errors like `SSL_connect SYSCALL returned=5 errno=0 state=unknown state` in Errbit this usually means that there is some issue with the RabbitMQ server / connection.
+The maintenance window of the RabbitMQ server is `Thursday, 8:00am to 10:00am CET`. This can also cause this issue.
+
+
 ### Disabling the rpm test suite
 
 In case that the deployment caused some breakage and you might need to build some new packages quickly. In that case you might want to temporarily disable the test suite in our rpm spec. To do that add `%disable_obs_test_suite 1` to the project config of OBS:Server:Unstable. Important: It needs to go into the `Macros: ... :Macros` section.
