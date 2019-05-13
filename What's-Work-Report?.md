@@ -17,7 +17,7 @@ Having a document per year with entries like:
 ```
 ## 25/05/2019
 
-In the following 3 weeks we are going to work on X. We have planned to do this and that.
+In the following 3 weeks we are going to work on .... We have planned to do ... because ...
 ```
 
 ***
