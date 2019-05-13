@@ -7,12 +7,12 @@ The information we are going to track could be useful for team members who miss 
 We do not expect this to be a "Minutes" tracking, only a summary of our plans and decisions on a diary form. It can be organized in the following structure:
 
 - Work Report
--- Frontend
---- 2019
---- 2018
--- Operations (a.k.a Backend)
---- 2019
---- 2018
+  - Frontend2019
+    - 2019
+    - 2018
+  - Operations (a.k.a Backend)
+    - 2019
+    - 2018
 
 Having a document per year with entries like:
 
@@ -22,5 +22,6 @@ Having a document per year with entries like:
 In the following 3 weeks we are going to work on X. We have planned to do this and that.
 ```
 
-
-For agile teams, each entry could be a summary of the planning meeting. Or any update done afterwards regarding the planning meeting.
+**NOTE**
+***
+For agile teams each entry could be a summary of the planning meeting. Or any update regarding that planning done afterwards in stand-ups meetings.
