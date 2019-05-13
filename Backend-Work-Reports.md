@@ -1,1 +1,0 @@
-* [[Frontend Work Report 2019]]
