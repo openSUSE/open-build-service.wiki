@@ -46,3 +46,10 @@
 * [[Packaging GEMs]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
+
+
+## Minutes
+
+* [[Introduction]]
+* [[Frontend]]
+* [[Operations (a.k.a Backend)]]
