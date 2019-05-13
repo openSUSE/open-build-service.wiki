@@ -51,5 +51,5 @@
 ## Work Report
 
 * [[What's a Work Report?]]
-* [[Frontend]]
-* [[Operations (a.k.a Backend)]]
+* [[Frontend Work Report ]]
+* [[Operations Work Report ]]
