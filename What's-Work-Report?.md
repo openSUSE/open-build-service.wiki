@@ -1,5 +1,3 @@
-# What's Work Report?
-
 With the goal of being more open and giving our colleagues and collaborators an updated report about our daily work, we have created the section _Work Report_ in our wiki. In this section we are going to sum up all the important technical decisions we take.
 
 The information we are going to track could be useful for team members who miss any of the meetings and for collaborators who want to know what are we working on. But especially for the other half of the team, Frontend or Operations (a.k.a Backend), in order to be aligned in our future goals.  
@@ -22,6 +20,7 @@ Having a document per year with entries like:
 In the following 3 weeks we are going to work on X. We have planned to do this and that.
 ```
 
-**NOTE**
 ***
-For agile teams each entry could be a summary of the planning meeting. Or any update regarding that planning done afterwards in stand-ups meetings.
+**NOTE**
+
+_For agile teams each entry could be a summary of the planning meeting. Or any update regarding that planning done afterwards in stand-ups meetings._
