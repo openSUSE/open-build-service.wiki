@@ -4,4 +4,4 @@ The Frontend team decides to work with Bootstrap for the next deliverable. We pl
 
 ## 09/05/2019
 
-End of the offsite in Prague. We came up with a many action items with some drivers assigned. All of them have to add a Trello card to the Board and follow up to ensure the action is done.
+End of the offsite in Prague. We defined many action items with some drivers assigned. All of them have to add a Trello card to the Board, define how to handle the action and ensure the action gets done.
