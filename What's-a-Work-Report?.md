@@ -6,11 +6,11 @@ We do not expect this to be a "Minutes" tracking, only a summary of our plans an
 
 - Work Report
   - Frontend
-    - 2019
-    - 2018
+    - Frontend Work Report 2019
+    - Frontend Work Report 2018
   - Operations (a.k.a Backend)
-    - 2019
-    - 2018
+    - Operations Work Report 2019
+    - Operations Work Report 2018
 
 Having a document per year with entries like:
 
