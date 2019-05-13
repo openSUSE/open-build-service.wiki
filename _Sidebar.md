@@ -48,7 +48,7 @@
 * [[OBS Minor Release HOWTO]]
 
 
-## Minutes
+## Work Report
 
 * [[What's Work Report?]]
 * [[Frontend]]
