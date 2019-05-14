@@ -46,10 +46,3 @@
 * [[Packaging GEMs]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
-
-
-## Work Report
-
-* [[What's a Work Report?]]
-* [[Frontend Work Reports]]
-* [[Operations Work Reports]]
