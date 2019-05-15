@@ -11,6 +11,7 @@ Because of that, we work in isolated pages for the new UI and have defined the p
 * `skip_if_bootstrap` – Skips tests when `BOOTSTRAP=1` is set as environment variable.
 * `is_bootstrap?` - Check if test is currently running for Bootstrap (the `BOOTSTRAP` environment variable is set)
 * `ui_namespace` – Helper that returns correct namespace, e.g. used for getting the correct layout for flash messages.
+* `# TODO: bento_only` – Comment that we use to mark code, usually methods, that can be dropped once the migration is done.
 
 # How to work in isolated pages
 
