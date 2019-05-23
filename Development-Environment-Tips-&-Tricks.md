@@ -85,6 +85,11 @@ docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm min
 docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb
 ```
 
+#### Run a single test in the old api test suite
+```
+docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb -n test_method_name
+```
+
 #### (Re)create your database
 `docker-compose run --rm frontend rake db:drop dev:bootstrap`
 
