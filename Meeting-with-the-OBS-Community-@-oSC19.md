@@ -6,7 +6,7 @@ Notes from the meeting with the OBS Community at the openSUSE Conference 2019:
 * Diff generation slow
   - Issue with truncated diffs
   - Proposal: Don't load tarball diff by default. Provide a button for fetching it asynchronously.
-* Bootstrap UI has too much whitespace 
+* Bootstrap UI has too much whitespace (https://github.com/openSUSE/open-build-service/issues/7033)
 * Requests: focus on accept request, not review
 * Dedicated review page with next/previous review button / shortcut
 * Elements, like icons, hard to distinguish for buildresults
@@ -14,6 +14,7 @@ Notes from the meeting with the OBS Community at the openSUSE Conference 2019:
 * Read only API access
 * Allow installation of different themes (per instance) without patching the code
 * Allow switching of themes (at user level)
-* Bootstrap navigation: no subproject links
-* Customer problems with OBS instances. Bug is fixed in master, but not in stable release.
+* Bootstrap navigation: no subproject links (https://github.com/openSUSE/open-build-service/issues/6532)
+* Problems with OBS instances (stable release). Bugs are not backported.
   - Solution: Release more often
+  - Solution: Better tracking of important bug fixes that are relevant for stable releases.
