@@ -7,7 +7,7 @@ Notes from the meeting with the OBS Community at the openSUSE Conference 2019:
   - Issue with truncated diffs
   - Proposal: Don't load tarball diff by default. Provide a button for fetching it asynchronously.
 * Bootstrap UI has too much whitespace (https://github.com/openSUSE/open-build-service/issues/7033)
-* Requests: focus on accept request, not review
+* Requests: focus on review request, not accept.
 * Dedicated review page with next/previous review button and keyboard shortcut (review mode equivalent to osc interactive review)
 * Elements, like icons, hard to distinguish for buildresults
   - Proposal: Add more color on buildresult color
