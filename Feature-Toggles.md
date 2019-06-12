@@ -1,20 +1,30 @@
-In the OBS there are two different types of [feature toggles](https://martinfowler.com/articles/feature-toggles.html) and two types of users.
+We are using [feature toggles](https://martinfowler.com/bliki/FeatureToggle.html) with the `feature` gem to control availability of the various components we are currently working on. The application reads `config/features.yml` on boot and decides based on that whether or not to show the features. See the [gems documentation](https://github.com/mgsnova/feature) for more details.
 
-## To beta, or not to beta, that is the question.
-The OBS has users. Users can join our *"beta program"*. Users can decide by themselves if they want to be in beta or not in their settings. By default users are **NOT** in beta.
+## Workflow
+Features usually go through different phases (new->beta->released). There are different things you should do for each of those phases.
 
-## Toggles
+### Your feature is new and currently unusable
+Instead of development branches we make use of feature toggles to hide *in progress* code paths.
 
-## Release Toggles
-We put in-progress-features behind this type of toggle so we can have code in the master branch and deploy it to production, without it being enabled for *"normal"* users (users **NOT** in beta). Users in the beta will have those features enabled so they can collaborate with us on the direction of those.
+1. we **disable** the feature for the production/beta/test environment in `config/features.yml`
+2. we **enable** the feature switch for development environment in `config/features.yml`
 
-Release toggles are supposed to go away once we declare a feature to be *"stable"*. Usually they are accompanied by a *feature release* like a blog posts, documentation updates, other marketing or maybe even a full OBS version release.
+and then put the code behind the switch, e.g.
 
-We are making use of the [feature gem](https://github.com/mgsnova/feature) to implement release toggles. 
+```ruby
+Feature.with(:feature_name) do
+  # code
+end
+```
 
-## OPS Toggles 
-We put a small sub-set of OBS features behind this type of toggle so the admin that deploys OBS can decide if they are available. This might be needed if a feature needs further configuration of external tools before it can work properly. Or a feature that we develop for a specific instance, like openSUSE only features.
+### You want to test your feature additionally to the defaults
+**This is still to be discussed!** The first idea we had is to run the test suite once with production and once with test environment in `config/features.yml`.
 
-OPS toggles are not supposed to be introduced very often, they usually stay around for a long time and they are default off. Being in beta has no influence on OPS Toggles.
+### You want real people to test your feature
+Enable the feature switch for the beta environment in `config/features.yml` to expose it to our [beta users](https://openbuildservice.org/2018/10/04/the-beta-program/).
 
-We are making use of our general `config/options.yml` to implement them. By adding a new key to `config/options.yml.example` and documenting how to enable it in the documentation. In the code we simply test for the existence of the key (`if CONFIG['my_awesome_feature']...end`).
+### Your feature is finished and should be shipped in the next release
+Depending on if your feature is interesting for the majority of instances we enable/disable it in [the defaults](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/feature_switch/obs_repository.rb) and for the production environment in `config/features.yml`. **Please note**: Not all features need to be toggle-able, this is a case by case decision.
+
+## RPM package releases
+The file `config/features.yml` is marked as [`config(noreplace`)](https://docs.fedoraproject.org/en-US/Fedora_Draft_Documentation/0.1/html/RPM_Guide/ch09s05s03.html) in our package so OBS admins can decide for themselves what features they want to expose to their users. Because we never touch this file from the package we have [the general defaults](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/feature_switch/obs_repository.rb) to enable things by default even if they don't have a key in the `feature.yml` file. 
