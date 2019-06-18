@@ -12,4 +12,4 @@ The openQA distribution tests for OBS are located in the os-autoinst organizatio
 We send out email notifications for every test result in openQA. Currently we run 'Unstable', '2.9' and '2.8'. The emails are triggered via this script [openQA_mail_notification.rb](https://github.com/openSUSE/open-build-service/blob/master/dist/openQA_mail_notification.rb) which runs in ``/tmp`` on the bs team server via a cron job.
 
 ## Adding a new version
-If you need to add a new version to openQA you need to create a new [product/medium](https://openqa.opensuse.org/admin/products) based on the other obs products, then add this medium to our [job group](https://openqa.opensuse.org/admin/job_templates/17) and redeploy the trigger script.
+If you need to add a new version to openQA you need to create a new [product/medium](https://openqa.opensuse.org/admin/products) based on the other obs products, then add this medium to our [job group](https://openqa.opensuse.org/admin/job_templates/17) and redeploy the trigger script. You need to be openQA "administrator" permissions to be able to do this.
