@@ -163,6 +163,13 @@ Sometimes you just have to go back to where you have started....
 1. `rake docker:build`
 1. `docker-compose up`
 
+### Fake Workers on Monitor Page
+
+If you ever wanted to have a lot of workers on the monitor page, but without building tons of packages, this is how you can achieve this. Props to @vpereira.
+
+1. Replace the [`delta` lines](https://github.com/openSUSE/open-build-service/blob/3d610c1930d212853a3140b4c67d6d3e04269ee3/src/api/app/controllers/webui/monitor_controller.rb#L54-L58) by `delta = rand(1..100)`. This will enable different colors for the progress bars.
+2. Download this [file](https://gist.github.com/vpereira/1b1b5df8287bf73b74b296166b8dfbd5) and save it under `src/api/tmp/` and replace this [line](https://github.com/openSUSE/open-build-service/blob/3d610c1930d212853a3140b4c67d6d3e04269ee3/src/api/app/controllers/webui/monitor_controller.rb#L115) by `@workerstatus = Xmlhash.parse(File.read(File.join(Rails.root, 'tmp', 'worker_status.xml')))`. This file is only the output of `WorkerStatus.hidden.to_xml` which we ran in `rails console`.
+
 ## Troubleshooting
 
 ### Stale Rails server pid file
