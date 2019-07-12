@@ -1,4 +1,4 @@
-We are using [feature toggles](https://martinfowler.com/bliki/FeatureToggle.html) with the `feature` gem to control availability of the various components. The application reads `config/features.yml` on boot and decides based on that whether or not to show the features. See the [gems documentation](https://github.com/mgsnova/feature) for more details.
+We are using [feature toggles](https://martinfowler.com/bliki/FeatureToggle.html) with the [flipper](https://github.com/jnunemaker/flipper) gem to control availability of the various components. The application reads `config/features.yml` on boot and decides based on that whether or not to show the features. See the [gems documentation](https://github.com/jnunemaker/flipper/blob/master/README.md) for more details.
 
 ## Toggle Types
 We are making use of two different types of toggles in our application
