@@ -25,6 +25,15 @@ Flipper.enabled?(:feature_name) do
 end
 ```
 
+or 
+
+```ruby
+
+Flipper.enabled?(feature, user)
+```
+
+depending how its being used (global Features or user specific features)
+
 ### You want to test your feature additionally to the defaults
 **This is still to be discussed!** 
 
