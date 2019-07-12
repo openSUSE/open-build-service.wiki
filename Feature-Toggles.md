@@ -35,7 +35,7 @@ Flipper.enabled?(feature, user)
 depending how its being used (global Features or user specific features)
 
 ### You want to test your feature additionally to the defaults
-**This is still to be discussed!** 
+To test the features, a good example is to look into this [spec](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/lib/feature_toggle/flipper_spec.rb)
 
 ### You want real people to test your feature
 **This is still to be discussed!** 
