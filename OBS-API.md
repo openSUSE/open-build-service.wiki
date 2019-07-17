@@ -81,4 +81,4 @@ apidocs_location: /obs/docs/api/html
 ```
 After that, you will be able to see the page in `~/apidocs/index`.
 
-Don't forget to run make every time you change something in api.txt to generate the up-to-date HTML file, [as explained before]().
+Don't forget to run `make` every time you change something in `api.txt` to generate the up-to-date HTML file, [as explained before](#building-the-api-docu).
