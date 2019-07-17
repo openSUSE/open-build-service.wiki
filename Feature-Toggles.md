@@ -32,7 +32,7 @@ or
 Flipper.enabled?(feature, user)
 
 ```
-depending how its being used (global Features or user specific features)
+depending how its being used (OPS toggle or user release features). Those checks could be done in the controller or views depending on the feature being tested. 
 
 Please check the [flipper documentation](https://github.com/jnunemaker/flipper) and the [following initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb) to get more information about how to use it and how we are using it.
 
@@ -48,4 +48,4 @@ After this point of time, the feature will be in the roll-out phase. In this pha
 
 
 ## RPM package releases
-**This is still to be discussed!** 
+We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
