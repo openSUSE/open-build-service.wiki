@@ -30,7 +30,11 @@ Flipper.enabled?(:feature_name) do
 end
 ```
 
-Features are by default *off* in all environments.
+Features are by default *off* in all environments. You can enable them on your instance by running this in your console.
+
+```ruby
+Flipper.enable(:my_feature)
+```
 
 ### You want to test your feature additionally to the defaults
 If you have specific test for your new feature or you want to run an existing spec also with the feature enabled
