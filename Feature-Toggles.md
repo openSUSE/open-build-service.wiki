@@ -7,7 +7,7 @@ We are making use of two different types of toggles in our application
 Release toggles hide in-progress features from our users. They are supposed to go away once we declare a feature to be "stable". Usually they are accompanied by a feature release like a blog post, documentation updates, other marketing or maybe even a full OBS version release!
 
 ### OPS toggles
-Operations toggles are for finished features that might not be interesting for everybody. For instance distribution specific workflows, features that would use many resources or things like that. Which feature needs to be toggle-able is a case by case decision.
+Operations toggles are for finished features that might not be interesting for everybody. For instance distribution specific workflows, features that would use many resources or things like that. Which feature needs to be toggle-able is a case by case decision. This toggles however are managed by the `config/options.yml` and aren't covered in this document. 
 
 ## Workflow
 Features usually go through different phases (new->beta->released). There are different things you should do for each of those phases.
@@ -32,7 +32,7 @@ or
 Flipper.enabled?(feature, user)
 
 ```
-depending how its being used (OPS toggle or user release features). Those checks could be done in the controller or views depending on the feature being tested. 
+depending how its being used (globally enabled or user related features). Those checks could be done in the controller or views depending on the feature being tested. 
 
 Please check the [flipper documentation](https://github.com/jnunemaker/flipper) and the [following initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb) to get more information about how to use it and how we are using it.
 
