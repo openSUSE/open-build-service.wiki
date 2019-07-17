@@ -70,3 +70,15 @@ Here is a list of different types of API changes and how we handled them.
 4. Changing error codes
 
    We don't change error codes. They should always stay the same. But adding additional error codes is possible.
+
+
+# Enabling API Docs locally
+
+In development environment, first you need to add the location of the API Docs HTML file in `config/options.yml`:
+
+```
+apidocs_location: /obs/docs/api/html
+```
+After that, you will be able to see the page in `~/apidocs/index`.
+
+Don't forget to run make every time you change something in api.txt to generate the up-to-date HTML file, [as explained before]().
