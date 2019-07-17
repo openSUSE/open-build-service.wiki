@@ -30,22 +30,22 @@ or
 ```ruby
 
 Flipper.enabled?(feature, user)
-```
 
+```
 depending how its being used (global Features or user specific features)
+
+Please check the [flipper documentation](https://github.com/jnunemaker/flipper) and the [following initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb) to get more information about how to use it and how we are using it.
+
 
 ### You want to test your feature additionally to the defaults
 To test the features, a good example is to look into this [spec](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/lib/feature_toggle/flipper_spec.rb)
 
 ### You want real people to test your feature
-**This is still to be discussed!** 
-
-### Your feature is finished and should be toggle-able
-**This is still to be discussed!** 
-
+Normally a feature will be first offered in the beta program, so as soon as the users join the beta program, they will be able to test your feature and give you feedback before the feature roll-out. Note that in this period (beta phase), the feature is toggleable (which means, the users can join and leave the beta program whenever they want) 
 
 ### Your feature is finished and shouldn't be toggle-able
-**This is still to be discussed!** 
+After this point of time, the feature will be in the roll-out phase. In this phase all users are going to be migrated to the roll-out group and the feature won't be toggleable anymore.
+
 
 ## RPM package releases
 **This is still to be discussed!** 
