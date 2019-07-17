@@ -74,7 +74,7 @@ Here is a list of different types of API changes and how we handled them.
 
 # Enabling API Doc Locally
 
-In development environment, first you have to add the location of the API Doc index file in `config/options.yml`:
+In development environment, first you have to add the location of the API Doc files in `config/options.yml`:
 
 ```
 development:                                                                                                                                          
