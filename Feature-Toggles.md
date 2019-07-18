@@ -7,10 +7,10 @@ We are making use of two different types of toggles in our application
 Release toggles hide in-progress features from our users. They are supposed to go away once we declare a feature to be "stable". Usually they are accompanied by a feature release like a blog post, documentation updates, other marketing or maybe even a full OBS version release!
 
 ### OPS toggles
-Operations toggles are for finished features that might not be interesting for everybody. For instance distribution specific workflows, features that would use many resources or things like that. Which feature needs to be toggle-able is a case by case decision. This toggles however are managed by the `config/options.yml` files and our code like
+Operations toggles are for finished features that might not be interesting for everybody. For instance distribution specific workflows, features that would use many resources or things like that. Which feature needs to be toggle-able is a case by case decision. The toggles however are managed by the `config/options.yml` files and in our code like
 
 ```ruby
-if CONFIG['my_feature'].present?
+if CONFIG['my_feature'] == :on
 ...
 end
 ```
