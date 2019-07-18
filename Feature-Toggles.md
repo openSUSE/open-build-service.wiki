@@ -10,7 +10,7 @@ Release toggles hide in-progress features from our users. They are supposed to g
 Operations toggles are for finished features that might not be interesting for everybody. For instance distribution specific workflows, features that would use many resources or things like that. Which feature needs to be toggle-able is a case by case decision. The toggles however are managed by the `config/options.yml` files and in our code like
 
 ```ruby
-if CONFIG['my_feature'] == :on
+unless CONFIG['my_feature'] == :off
 ...
 end
 ```
