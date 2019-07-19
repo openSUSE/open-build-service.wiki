@@ -33,6 +33,7 @@
 * [[Factory Dashboard]]
 * [[osc]]
 * [[How to work in Bootstrap (new UI)]]
+* [[Testing-with-VCR]]
 
 ## Deployment
 
