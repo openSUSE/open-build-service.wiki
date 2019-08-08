@@ -30,7 +30,8 @@
 
 1. Update the packages
    ```
-   zypper update --details obs-api
+   zypper update --best-effort --details obs-api
+   (--best-effort is to get the latest version for which dependencies are met)
    ```
 
 1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-jobs) are running.
@@ -57,7 +58,8 @@
 
 1. Update the packages
    ```
-     zypper update --details obs-api
+     zypper update --best-effort --details obs-api
+     (--best-effort is to get the latest version for which dependencies are met)
    ```
 
 1. Migrate the database
