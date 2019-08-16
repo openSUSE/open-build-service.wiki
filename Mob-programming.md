@@ -24,7 +24,7 @@ We use a different kind of tools:
 
 **Driver:** the person who codes, takes the decisions and ask for help when he needs it.
 
-**Navigator:** the person who explains what they try to achieve, only expressing intent and not coding out loud. Of course, he can help the driver at any time.
+**Navigator:** the person who explains what they try to achieve, only expressing intent and not coding out loud. Of course, he/she can help the driver at any time.
 
 ## Let’s start
 
