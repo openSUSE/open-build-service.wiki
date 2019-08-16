@@ -36,7 +36,7 @@
 * [[Testing-with-VCR]]
 * [[Setup an OBS Development Environment on macOS]]
 * [[Mob-programming]]
-* [[How-to-run-the-smoketest-locally]]
+* [[How to run the smoketest locally]]
 
 ## Deployment
 
