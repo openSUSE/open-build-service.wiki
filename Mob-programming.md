@@ -7,7 +7,7 @@ As an agile team we could modify the mob-programming procedure at any time, in o
 First of all, nobody is forced to attend or to stay. Someone can leave whenever he/she feels like he/she’s not helping. And as a remote team:
 
 - Remote everybody
-- Everyone one his/her laptop
+- Everyone on his/her laptop
 - Screen sharing
 - Camera ON
 - 20 minutes intervals
@@ -34,7 +34,7 @@ When all the participants are in sync, two  volunteers start with the **driver**
 
 All the team can take part, as navigators, if they consider that something is missing or they have something important to say or advice. Always, trying not to interrupt the main navigator or other colleagues, being polite and raising the hand.
 
-If new participants come int the middle of a mob-session, we should explain them the rules and decisions before they start participating, preferably when we switch roles.
+If new participants come in the middle of a mob-session, we should explain them the rules and decisions before they start participating, preferably when we switch roles.
 
 ## **Mob is over!**
 
