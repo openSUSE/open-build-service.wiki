@@ -1,5 +1,3 @@
-# Mob-programming
-
 [Mob-programming](https://mobprogramming.com/) is a software development approach where the whole team works on the same thing, at the same time, in the same space, and on the same computer.
 
 As an agile team we could modify the mob-programming procedure at any time, in order to find better ways to perform these sessions.
