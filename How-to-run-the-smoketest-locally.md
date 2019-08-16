@@ -43,9 +43,15 @@ In order to make it easier to access the virtual machine, we will enable its ssh
     * `ssh root@IP_VIRTUAL_MACHINE`
 
 ## Prepare the enviroment to run the tests
-Inside the virtual machine, do the following steps:
+
+Depending on the image you have downloaded, you will need do clone a different git branch:
+* For Unstable: `export GIT_BRANCH=master`
+* For 2.10: `export GIT_BRANCH=2.10`
+* For 2.9: `export GIT_BRANCH=2.9`
+
+Then you can do the following steps:
 ```
-git clone --single-branch --branch master --depth 1 https://github.com/openSUSE/open-build-service.git /tmp/open-build-service
+git clone --single-branch --branch $GIT_BRANCH --depth 1 https://github.com/openSUSE/open-build-service.git /tmp/open-build-service
 cd /tmp/open-build-service/dist/t/                                                                                                                    
 zypper -vv -n --gpg-auto-import-keys install --force-resolution --no-recommends chromedriver xorg-x11-fonts libxml2-devel libxslt-devel ruby2.5-devel 
 bundle.ruby2.5 install                                                                                                                                
