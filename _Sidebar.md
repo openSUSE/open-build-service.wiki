@@ -35,6 +35,7 @@
 * [[How to work in Bootstrap (new UI)]]
 * [[Testing-with-VCR]]
 * [[Setup an OBS Development Environment on macOS]]
+* [[Mob-programming]]
 
 ## Deployment
 
