@@ -1,4 +1,4 @@
-In our CI environment, we don't have the backend running and therefore we are using [VCR](https://github.com/vcr/vcr) to reply previous recorded HTTP sessions between frontend and backend.
+In our CI environment, we don't have the backend running and therefore we are using [VCR](https://github.com/vcr/vcr) to replay previous recorded HTTP sessions between frontend and backend.
 
 CAVEAT:
 
