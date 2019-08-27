@@ -18,3 +18,7 @@ These are the states that a build can have, ordered by importance.
 | deleting     | ❌ |   |   ||
 | succeeded    | 〰️ |   |   |Package has built successfully and can be used to build further packages.|
 | unknown      | ❌ |   |   |The scheduler has not yet evaluated this package. Should be a short intermediate state for new packages.|
+
+* ✔️ = You most likely want to do something about this
+* 〰️ = You maybe want to do something about this
+* ❌ = You can't do something about this
