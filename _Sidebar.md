@@ -9,6 +9,7 @@
 * [[OBS Events subsystem]]
 * [[Feature Toggles]]
 * [[openQA Setup]]
+* [[Build Results]]
 * [[Application Health Monitoring]]
 * [[Attrib classes]]
 * [[Email Notifications]]
