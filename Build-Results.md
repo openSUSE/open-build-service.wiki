@@ -1,5 +1,5 @@
 ## States
-These are the states that a build can have. Ordered by importance.
+These are the states that a build can have, ordered by importance.
 
 |Name          |Actionable|Color|Background|
 |---           |---|---|---|
