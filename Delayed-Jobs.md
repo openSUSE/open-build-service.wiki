@@ -20,3 +20,17 @@ Information about the reoccurring jobs we run
 | [UpdatePackagesIfDirtyJob](../The-BackendPackage-Cache)         | default(prio:10)   | clockworkd              | once per day |
 | UpdateReleasedBinaries           | releasetracking    | `Event::Packtrack`        | after_create |
 | FullTextIndexJob          | quick    | clockwork        | every hour |
+
+## Queues
+Information about the queues we run jobs in.
+
+| Job                              | systemd service name   | parallel  |
+|:---                              |:---:               |:---:                    |
+|default|obs-delayedjob-queue-default.service|❌|
+|quick|`obs-delayedjob-queue-quick@0.service` & `obs-delayedjob-queue-quick@1.service` & `obs-delayedjob-queue-quick@2.service`|✔️|
+|mailers|obs-delayedjob-queue-mailers.service|❌|
+|issuetracking|obs-delayedjob-queue-issuetracking.service|❌|
+|project_log_rotate|obs-delayedjob-queue-project_log_rotate.service|❌|
+|consistency_check|obs-delayedjob-queue-consistency_check.service|❌|
+|releasetracking|obs-delayedjob-queue-releasetracking.service|❌|
+|staging|obs-delayedjob-queue-staging.service|❌|
