@@ -35,7 +35,7 @@ You can communicate with the review apps like this:
 osc -A https://obs-reviewlab.opensuse.org/vpereira-binaries_bootstrap/ api about
 ```
 
-where ``https://obs-reviewlab.opensuse.org/vpereira-binaries_bootstrap/`` is the URL of the review-app.
+where ``https://obs-reviewlab.opensuse.org/vpereira-binaries_bootstrap/`` is the URL of the review-app. It is important to use **https**, otherwise you will get a `301 (Redirection)` which prevents you from doing anything but a GET.
 
 ### Settings
 There are some handy settings you should do in your ``.oscrc``:
