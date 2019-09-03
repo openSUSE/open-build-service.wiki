@@ -10,7 +10,7 @@ To get a working dashboard in development environment, it is required to setup p
 - openSUSE:Factory:Staging
 - openSUSE:Factory:Staging:A (at least one Staging project)
 
-In order to see some content in the dashboard we have to follow these steps:
+In order to see some content in the dashboard, we have to follow these steps:
 - Ensure the `openSUSE:Factory` project have the group `factory-staging` assigned with role `reviewer`. 
 - Submit a request from any source package to a package inside `openSUSE:Factory` project.
 - Associate the request to the staging project `openSUSE:Factory:Staging:A` by adding the following to the description
