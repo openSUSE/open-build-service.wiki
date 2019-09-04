@@ -13,12 +13,16 @@ To get a working dashboard in development environment, it is required to setup p
 In order to see some content in the dashboard, we have to follow these steps:
 - Ensure the `openSUSE:Factory` project have the group `factory-staging` assigned with role `reviewer`. 
 - Submit a request from any source package to a package inside `openSUSE:Factory` project.
-- Associate the request to the staging project `openSUSE:Factory:Staging:A` by adding the following to the description
+- Associate the request to the staging project `openSUSE:Factory:Staging:A` by adding the following to the description.
 
 ```    
 requests:
 - { author: Admin, id: 2, package: test_package, type: submit }
 ```
+- Go to the request page and ...
+  - accept the review by user that was created by default (this removes the request from the Backlog list),
+  - add a review by project for `openSUSE:Factory:Staging:A`.
+
 
 We can also create an ADI project with a name like `openSUSE:Factory:Staging:adi:1` and then sumit a request to `openSUSE:Factory` and associate the request via description. 
 
