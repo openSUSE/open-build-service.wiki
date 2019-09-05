@@ -40,6 +40,8 @@
 
 ### When there are migrations
 
+1. If the migrations are just data, you don't need to wait for the maintenance window. You can apply those migrations right away as they won't cause any downtime. You will recognize data migrations when they contain `db/data` in their path, instead of `db/migrate`. Once applied, you can skip the rest of this section.
+
 1. Wait for our maintenance window
 
      Thursday, 8am to 10am CET / CEST
