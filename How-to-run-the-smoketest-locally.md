@@ -7,9 +7,9 @@ We will replicate the steps done by the following scripts:
 * [rspec_webui_tests.pm](https://github.com/os-autoinst/os-autoinst-distri-obs/blob/master/tests/rspec_webui_tests.pm)
                                 
 ## Installation of `virt-manager`
-We will use `virt-manager` to run the downloaded image. Make sure you have `virt-manager` installed, and the `libvirtd.service` started. On a machine with openSUSE Tumbleweed you should:
-1. `sudo zypper install virt-manager`
-1. `sudo enable libvirtd --now`
+We will use `virt-manager` to run the downloaded image. Make sure you have `libvirt` and `virt-manager` installed. Make sure the `libvirtd.service` is up und running. On a machine with openSUSE Tumbleweed you should:
+1. `sudo zypper install libvirt virt-manager`
+1. `sudo systemctl enable libvirtd --now`
 
 ## Download the image you want to test
 1. Navigate to the download subdirectory. It should be one of these:
