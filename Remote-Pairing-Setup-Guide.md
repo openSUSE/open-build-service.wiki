@@ -19,7 +19,7 @@ We use VNC to share our screens.
 
 #### VNC Server
 
-- Install with `zypper install x11vncserver`
+- Install with `zypper install x11vnc`
 - Setup password for clients to connect to your VNC server with `x11vnc -storepasswd`
 - Launch the VNC server
   - with client interactions `x11vnc -forever -repeat -shared -noclipboard -nosetclipboard -clip xinerama1 -rfbauth ~/.vnc/passwd`
