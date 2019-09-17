@@ -75,6 +75,8 @@ docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --servic
 
 #### Run the old test suite like we run it in CI with:
 
+This is for the minitest and spider tests.
+
 ```
 docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec rake test
 ```
