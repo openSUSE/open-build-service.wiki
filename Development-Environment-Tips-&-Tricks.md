@@ -49,8 +49,6 @@ To run a single rspec you can do the following:
 docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --service-ports --use-aliases --rm frontend rspec spec/features/my_cool_feature_spec.rb
 ```
 
-To run the test your the new UI (Bootstrap) check: [How-to-work-in-Bootstrap-(new-UI)#how-to-run-tests](https://github.com/openSUSE/open-build-service/wiki/How-to-work-in-Bootstrap-(new-UI)#how-to-run-tests).
-
 **Do not forget to prepare the database before.**
 To do it run in the container the following commands:
 
