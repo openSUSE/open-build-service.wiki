@@ -56,3 +56,10 @@ osc copypac openSUSE:Factory PACKAGE_NAME --to-apiurl=http://localhost:3000 LOCA
 # Example copying package `hello` from remote project `openSUSE:Factory` to local project `home:Admin`
 osc copypac openSUSE:Factory hello --to-apiurl=http://localhost:3000 home:Admin
 ```
+
+### Create an announcement 
+If you want to create an announcement, which the users must accept (i.e EULA), you have to do it via osc.
+
+```
+dosc api -X POST -d '<announcement><title>foo</title><content>bar</content></announcement>' /announcements
+```
