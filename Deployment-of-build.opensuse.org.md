@@ -148,6 +148,10 @@ These files indicate indexing is already happening. If that is not the case, the
 When you see errors like `SSL_connect SYSCALL returned=5 errno=0 state=unknown state` in Errbit this usually means that there is some issue with the RabbitMQ server / connection.
 The maintenance window of the RabbitMQ server is `Thursday, 8:00am to 10:00am CET`. This can also cause this issue.
 
+### Airbrake/Errbit
+
+To make sure that Airbrake is working, run the following command `run_in_api rake airbrake:test` and it will send an airbrake event to our errbit. It should show up in the OBS frontend App.
+
 
 ### Disabling the rpm test suite
 
