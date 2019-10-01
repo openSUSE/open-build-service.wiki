@@ -4,19 +4,19 @@ This page is a detailed description of our `docker` based development environmen
 There are many different `docker` images and `docker-compose` services that our development environment is based upon.
 
 ### `base` 
-[This image](https://hub.docker.com/r/openbuildservice/base/) is the basis of all the other images. It adds our repositories, installs shared packages and sets up our user on top of our operating system (openSUSE Leap). 
+[This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/base) is the basis of all the other images. It adds our repositories, installs shared packages and sets up our user on top of our operating system (openSUSE Leap). 
 
 ### `backend`
-[This image](https://hub.docker.com/r/openbuildservice/backend/) installs all packages and sets up the configuration needed to run the OBS backend on top of the [base image](#base). It is used to run the `backend` and `worker` services with `docker-compose`. This image needs to be changed if the backend has as new dependency or configuration.
+[This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/backend) installs all packages and sets up the configuration needed to run the OBS backend on top of the [base image](#base). It is used to run the `backend` and `worker` services with `docker-compose`. This image needs to be changed if the backend has as new dependency or configuration.
 
 ### `memcached`
-[This image](https://hub.docker.com/r/openbuildservice/memcached/) installs all the packages needed to run `memached` on top the [base image](#base) and is used to run the `cache` service with `docker-compose`. This image only needs to be changed if want to run `memcached` differently.
+[This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/memcached) installs all the packages needed to run `memached` on top the [base image](#base) and is used to run the `cache` service with `docker-compose`. This image only needs to be changed if want to run `memcached` differently.
 
 ### `mariadb` 
-[This image](https://hub.docker.com/r/openbuildservice/mariadb/) installs the `mariadb` package on top the [base image](#base) and is used to run the `db ` service with `docker-compose`. This image only needs to be changed if want to run `mariadb` differently.
+[This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/mariadb) installs the `mariadb` package on top the [base image](#base) and is used to run the `db ` service with `docker-compose`. This image only needs to be changed if want to run `mariadb` differently.
 
 ### `frontend-base`
-[This image](https://hub.docker.com/r/openbuildservice/frontend-base/) installs all packages needed for our `ruby on rails` app on top of the [base image](#base). Additionally it serves as a kind of *cache* for the `gem bundle`. This image gets automatically rebuild on every commit by the `docker` hub so the `gem bundle` *cache* is up to date.
+[This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/frontend-base) installs all packages needed for our `ruby on rails` app on top of the [base image](#base). Additionally it serves as a kind of *cache* for the `gem bundle`. This image gets automatically rebuild on every commit by the `docker` hub so the `gem bundle` *cache* is up to date.
 
 ### `frontend`
 The `frontend` image is a thin layer on top of the [frontend-base image](#frontend-base) that makes sure different users can run the `ruby on rails` app with their own user id. Mostly, so it does not generate log files, assets etc. in the git checkout with some strange user id. It is used to run the `frontend` service with `docker-compose.
