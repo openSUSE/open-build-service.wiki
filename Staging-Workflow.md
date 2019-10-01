@@ -45,7 +45,7 @@ end
 StagedRequest, is a request which is assigned to a specific StagingProject
 
 #### What is the meaning of "Ready"?
-StageRequest is ready if it doesn't have any open reviews.¹
+StageRequest is ready if it doesn't have any open reviews.¹ A StateRequest cannot be excluded once it's "ready".
 
 ¹ The review by project on the StagingProject is ignored. See the question below.
 
