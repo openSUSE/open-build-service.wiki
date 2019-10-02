@@ -67,3 +67,7 @@ The idea is to show if there is any build problems, or status checks, blocking t
 
 ### What does the percentage (in each state of a staging project) mean?
 It shows the progress of the current state, for example 2 requests with 7 open reviews and 3 closed ones would have a review progress of 70%.
+
+## Staging Workflow HowTo
+
+Learn how to use it, with this [step by step guide.](#Staging-Workflow-Step-by-Step)
