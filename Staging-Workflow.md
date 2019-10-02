@@ -70,4 +70,4 @@ It shows the progress of the current state, for example 2 requests with 7 open r
 
 ## Staging Workflow HowTo
 
-Learn how to use it, with this [step by step guide.](#Staging-Workflow-Step-by-Step)
+Learn how to use it, with this [step by step guide.](https://github.com/openSUSE/open-build-service/wiki/Staging-Workflow-Step-by-Step)
