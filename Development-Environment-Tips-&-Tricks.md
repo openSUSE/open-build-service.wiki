@@ -218,3 +218,6 @@ docker-compose run frontend bash
 > rake ts:index
 ```
 
+### Long Startup Time for RSpec
+
+Running specs in RSpec might take minutes before finally starting. This can be caused by the strategy used by DatabaseCleaner. As the time of writing, we use `truncation`. This strategy can be slow depending on the filesystem you use. Switching the strategy to `deletion` can greatly decrease the time it takes for RSpec to start running specs.
