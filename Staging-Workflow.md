@@ -1,10 +1,10 @@
-#Workflows
+# Workflows
 
 Description and diagram
 
-##Using Staging Workflow
+## Using Staging Workflow
 
-###Setup a Staging Workflow
+### Setup a Staging Workflow
 
 Anyone can setup a Staging Workflow in their own project. There are to ways to do it: using the web Interface or the osc tool.
 
@@ -15,14 +15,14 @@ To do the same thing using the osc tool, you only have to run the next command, 
 
 
    * osc api -X POST '/staging/openSUSE:Leap:15.2/workflow' -d '<workflow managers="some\_group"/>'
-###Post Setup
+### Post Setup
 
 Once the Staging Workflow is created successfully, two empty Staging Projects will be ready for you.
 Following the example, if the project name is 'openSUSE:Leap:15.2', they'll be named after it like 'openSUSE:Leap:15.2:A' and 'openSUSE:Leap:15.2:B'.
 The purpose of those projects is to work as a playground area to test several packages together.
 Of course you can create as many extra Staging Projects as you need or assign an existing Staging Project to a Staging Workflow where you have rights (e.g: a subproject).
 
-###Using a Staging Project as a Template
+### Using a Staging Project as a Template
 
 As any other project, the staging project could have a specific configuration (repositories, users and groups, etc)
 therefore, sometimes it can be useful to copy an existing staging project (template), instead of creating one from scratch.
@@ -34,11 +34,11 @@ For example, if we use 'openSUSE::Leap:15.2:Staging:A' as template, the new stag
 
 With the initial setup done, we can start using the Staging Workflow.
 
-###Branch a package
+### Branch a package
 
 Create a branch from a package you intend to contribute to. Go to the package and click on the "Branch Package" button. Now you can add the changes you need to the files of the branched package.
 
-###Create a request for the package
+### Create a request for the package
 
 After modifying the branched package, is time to submit a Request to ask for a review on the changes. 
 
@@ -47,7 +47,7 @@ That Request will have a Review for the managers group, what we call a Review *b
 
 At this point, the Staging Project is in 'acceptable' state.
 
-###Stage Request into Staging Project
+### Stage Request into Staging Project
 
 The main purpose of the Staging Workflow is to provide a way to stage a bunch of packages and ensure that they work well together. 
 To stage the requests together we have to use the osc tool:
@@ -75,7 +75,7 @@ The unstaged requests will be sent back to the Backlog.
 
 Unfortunately, at the moment moving staged request between Staging Projects is not possible, the only way is unstaging the request and staging it into a different Staging Project.
 
-###Exclude Requests
+### Exclude Requests
 
 Sometimes it can be useful to exclude a request and don't let it be available in the Backlog.
 This can prevent the staging project from being assigned with requests we are sure are causing conflicts, have some missing dependencies or have to wait for other request to be accepted.
@@ -123,7 +123,7 @@ Otherwise, they should be reviewed to have the staging project in an acceptable 
 \url{https://build.opensuse.org/apidocs/index#177}
 
 
-##References
+## References
 
 The official documention
 
@@ -137,7 +137,7 @@ Wiki
    * \url{https://github.com/openSUSE/open-build-service/wiki/Staging-Workflow}
    * \url{https://github.com/openSUSE/open-build-service/wiki/Staging-Workflow-Step-by-Step}
    * \url{https://gist.github.com/saraycp/ddda1cc4b622149926287b0cadede46b}
-   * 
+    
 OBS documentation
 
    * \url{https://openbuildservice.org/help/manuals/obs-best-practices/cha.obs.best-practices.webuiusage.html#staging\_how\_to}
