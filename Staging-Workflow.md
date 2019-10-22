@@ -1,6 +1,4 @@
-# Workflows
-
-Description and diagram
+# Staging Workflow
 
 ## Using Staging Workflow
 
