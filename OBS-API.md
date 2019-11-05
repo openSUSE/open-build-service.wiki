@@ -1,6 +1,6 @@
 # Api Doc
 
-We document our API with the tool [restility](https://github.com/openSUSE/restility). There is one [api.txt](https://github.com/openSUSE/open-build-service/blob/master/docs/api/api/api.txt) file in the following format.
+We document our API with the tool [restility](https://github.com/openSUSE/restility). There is one [api.txt](https://github.com/openSUSE/open-build-service/blob/master/docs/api/api/api.txt) file in `open-build-service/docs/api/api` with the following format.
 
 ## Headings
 ```
@@ -36,10 +36,28 @@ XmlBody: about
 ```
 
 ## Building the API docu
-Call `make` in `docs/api/`. HTML output, including an index file, will be generated in `docs/api/html/`
+
+In development environment, these are the steps to add and build the API docu:
+- Update the text in [api.txt](https://github.com/openSUSE/open-build-service/blob/master/docs/api/api/api.txt).
+- Access the frontend container. For example by `docker-compose exec frontend /bin/bash -l` after running `docker-compose up`.
+- Move to `open-build-service/docs/api` inside the container.
+- Call `make`. If the syntax is ok then the HTML output, including an index file, will be generated in `docs/api/html/`.
+
+## Enabling API docu in development environment
+
+First add the location of the API Doc files in `config/options.yml` as follows and restart the server.
+
+```
+development:                                                                                                                                          
+  <<: *default
+  apidocs_location: /obs/docs/api/html
+```
+
+The API documentation will be able in `localhost:3000/apidocs/index`.
+
+Don't forget to run `make` every time you change something in `api.txt` to generate the up-to-date HTML file, [as explained before](#building-the-api-docu).
 
 # Changing the OBS API
-
 
 **NOTE:** This is an unopinionated summary of how we handle changes in the OBS API right now.
 
@@ -70,18 +88,3 @@ Here is a list of different types of API changes and how we handled them.
 4. Changing error codes
 
    We don't change error codes. They should always stay the same. But adding additional error codes is possible.
-
-
-# Enabling API Doc Locally
-
-In development environment, first you have to add the location of the API Doc files in `config/options.yml`:
-
-```
-development:                                                                                                                                          
-  <<: *default
-  apidocs_location: /obs/docs/api/html
-```
-
-After that, you will be able to see the page in `~/apidocs/index`.
-
-Don't forget to run `make` every time you change something in `api.txt` to generate the up-to-date HTML file, [as explained before](#building-the-api-docu).
