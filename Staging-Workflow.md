@@ -4,7 +4,7 @@ The Open Build Service (OBS) is well known for providing an easy way to build an
 
 The maintenance of those packages can be made on a collaborative way via OBS. As shown in the following graphic, the maintainer can create a package and then she or any other developer can branch it (make a copy of it), do some changes on its code and request those changes to be applied on the original package. After that, the maintainer usually reviews the request, chat with the developer in case it needs some fixes and end up accepting the request. Doing so, the new changes to the code become part of the package's source code.
 
-![Package maintenance diagram](http://imagebin.suse.de/2468/img)
+![Package maintenance diagram](https://user-images.githubusercontent.com/2581944/68297674-d6154000-0097-11ea-9f8c-9ea46a687927.png)
 
 However, the workflow is not always that easy. Apart from managing individual packages, OBS provides many other functionalities and it even allows us to release entire distributions. In a very simplistic way, we can say a distribution is just an OBS project with thousands of packages inside. Packages that have been selected to be installed together as part of the distribution.
 
@@ -20,7 +20,7 @@ Many contributors and maintainers really want some improvements to be applied on
 
 The building process begins and, if something gets broken, the Staging Manager ask the requester to fix it. This can add even more requests to the scene but the goal is always getting a working version of openSUSE:Factory:Staging:A by fixing or even discarding some of the requests. When the building process finish successfully, the requested changes are merged in the source code of openSUSE:Factory and some other batches of requests are staged again and again until we come up with an stable version of openSUSE:Factory ready to be released.
 
-![Staging Workflow diagram](http://imagebin.suse.de/2472/img)
+![Staging Workflow diagram](https://user-images.githubusercontent.com/2581944/68297673-d6154000-0097-11ea-92b5-b9e63df95fa5.png)
 
 ## Basic Relationships
 
