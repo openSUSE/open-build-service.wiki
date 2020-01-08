@@ -38,7 +38,8 @@ Debugging the running rails application will start the `pry` session in the `rai
 
 1. Add binding.pry to some code path
 1. `docker-compose up -d worker backend cache db`
-1. `docker-compose run --rm --service-ports frontend rails server -b 0.0.0.0`
+1. `docker-compose run --rm --service-ports frontend bash -c "(bundle exec rails sphinx:start_for_development &) &&  rails s -b 0.0.0.0"
+`
 1. Access your code path and pry will run
 
 #### Run a single rspec feature (using selenium)
