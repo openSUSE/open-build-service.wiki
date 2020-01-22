@@ -37,6 +37,7 @@
 * [[Setup an OBS Development Environment on macOS]]
 * [[Mob-programming]]
 * [[How to run the smoketest locally]]
+* [[Responsive Guidelines]]
 
 ## Deployment
 
