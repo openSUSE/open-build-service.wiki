@@ -30,3 +30,5 @@ If all of this is new to you, here are some things to check out
 
 - https://responsivedesign.is/
 - https://trentwalton.com/2011/07/14/content-choreography/
+- https://abookapart.com/products/responsive-web-design
+- https://abookapart.com/products/mobile-first
