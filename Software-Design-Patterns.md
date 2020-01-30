@@ -1,4 +1,4 @@
-This is an overview of the software design patterns we make use of in the Ruby on Rails part of our code base.
+This is an overview of the [software design patterns](https://en.wikipedia.org/wiki/Software_design_pattern) we make use of in the Ruby on Rails part of our code base.
 
 ## Service Objects
 In the quest of reduce the complexity and size of controllers and models, we introduced long time ago services objects, which reside in `app/services`. 
