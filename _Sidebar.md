@@ -38,6 +38,7 @@
 * [[Mob-programming]]
 * [[How to run the smoketest locally]]
 * [[Responsive Guidelines]]
+* [[Software-Design-Patterns]]
 
 ## Deployment
 
