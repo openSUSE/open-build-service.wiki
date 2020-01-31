@@ -219,6 +219,21 @@ docker-compose run frontend bash
 > rake ts:index
 ```
 
+If while the environment is running you get the following error trying to create objects via console:
+
+```
+Traceback (most recent call last):
+        2: from (irb):1
+        1: from app/mixins/populate_sphinx.rb:5:in `populate_sphinx'
+ThinkingSphinx::ConnectionError (Error connecting to Sphinx via the MySQL protocol. Can't connect to MySQL server on '127.0.0.1' (115))
+```
+
+Please make sure that you didn't start the frontend with `docker-compose up` but with the following command:
+
+```
+docker-compose run --rm --service-ports frontend bash -c "(bundle exec rails sphinx:start_for_development &) && rails s -b 0.0.0.0"
+```
+
 ### Long Startup Time for RSpec
 
 Running specs in RSpec might take minutes before finally starting. This can be caused by the strategy used by DatabaseCleaner. As the time of writing, we use `truncation`. This strategy can be slow depending on the filesystem you use. Switching the strategy to `deletion` can greatly decrease the time it takes for RSpec to start running specs.
