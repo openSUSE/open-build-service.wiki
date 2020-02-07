@@ -12,7 +12,7 @@ We will use `virt-manager` to run the downloaded image. Make sure you have `libv
 1. `sudo systemctl enable libvirtd --now`
 
 Make sure your user is part of the `libvirt` group, otherwise `virt-manager` needs to be started with root rights, which is usually not a good idea. You can do the following to achieve this: 
-1. Check for the existenz of the libvirt group -> `sudo getent group | grep libvirt`
+1. Check for the existence of the libvirt group -> `sudo getent group | grep libvirt`
 1. Incase it does not exist -> `sudo groupadd --system libvirt`
 1. Now add your user to the group -> `sudo usermod -a -G libvirt $(whoami)`
 1. Restart the libvirtd.service -> `sudo systemctl restart libvirtd.service`
