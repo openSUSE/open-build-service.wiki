@@ -1,6 +1,6 @@
 openQA is an automated test tool for operating systems and the engine at the heart of openSUSE’s automated testing initiative.
 
-We have an openQA [group of projects](https://openqa.opensuse.org/parent_group_overview/7) in the reference installation of openSUSE. Currently we test the Unstable, 2.8, 2.9 and 2.10 appliances there. 
+We have an openQA [group of projects](https://openqa.opensuse.org/parent_group_overview/7) in the reference installation of openSUSE. Currently we test the Unstable, 2.9 and 2.10 appliances there. 
 
 ## Trigger
 To trigger a job we run the [schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh) script on the bs-team server scheduled via a cron job. The keys used to connect to openQA are stored in `~/.config/openqa/client.conf`.
