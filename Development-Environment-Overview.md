@@ -19,7 +19,7 @@ There are many different `docker` images and `docker-compose` services that our 
 [This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/frontend-base) installs all packages needed for our `ruby on rails` app on top of the [base image](#base). Additionally it serves as a kind of *cache* for the `gem bundle`. This image gets automatically rebuild on every commit by the `docker` hub so the `gem bundle` *cache* is up to date.
 
 ### `frontend`
-The `frontend` image is a thin layer on top of the [frontend-base image](#frontend-base) that makes sure different users can run the `ruby on rails` app with their own user id. Mostly, so it does not generate log files, assets etc. in the git checkout with some strange user id. It is used to run the `frontend` service with `docker-compose.
+The `frontend` image is a thin layer on top of the [frontend-base image](#frontend-base) that makes sure different users can run the `ruby on rails` app with their own user id. Mostly, so it does not generate log files, assets etc. in the git checkout with some strange user id. It is used to run the `frontend` service with `docker-compose`.
 This image needs to be rebuild every time the `gem bundle` changes.
 
 This image is different to all other images. It is build by every developer, so it can pick up their user id, and is not on the `docker` hub.
