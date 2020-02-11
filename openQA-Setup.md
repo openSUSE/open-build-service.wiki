@@ -3,7 +3,7 @@ openQA is an automated test tool for operating systems and the engine at the hea
 We have an openQA [group of projects](https://openqa.opensuse.org/parent_group_overview/7) in the reference installation of openSUSE. Currently we test the Unstable, 2.9 and 2.10 appliances there. 
 
 ## Trigger
-To trigger a job we run the [schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh) script on the bs-team server scheduled via a cron job. The keys used to connect to openQA are stored in `~/.config/openqa/client.conf`.
+To trigger a job we run the [obs-tools/openqa-trigger/schedule-obs.sh](https://github.com/openSUSE/obs-tools/blob/master/openqa-trigger/schedule-obs.sh) script on the bs-team server scheduled with docker-compose. The keys used to connect to openQA are retrieved from the `obs-tools/openqa-trigger/client.conf` file.
 
 ## Test Suite
 The openQA distribution tests for OBS are located in the os-autoinst organization in the [os-autoinst-distri-obs](https://github.com/os-autoinst/os-autoinst-distri-obs) repository. This basically boots the OBS appliance and runs a smoketest of the webui. The webui tests are located in the [dist/t/spec/](https://github.com/openSUSE/open-build-service/tree/master/dist/t/spec) directory.
