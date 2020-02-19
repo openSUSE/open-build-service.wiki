@@ -5,6 +5,7 @@
 - Progressively enhance your content. **Spiral out** i.e. start with the core of the functionality on the smallest viewport,  add more for its main aspects briefly, then optionally develop some aspects fully on larger viewports
 - Optimize images for size
 - Responsive Images
+- As usual in mobile first design, we start designing for the smallest supported viewport. In our cause (320x568)
 
 ## Actions
 - navigation placement should be conveniently to reach on mobile
