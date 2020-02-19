@@ -94,6 +94,16 @@ docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm min
 #### (Re)create your database
 `docker-compose run --rm frontend rake db:drop dev:bootstrap`
 
+#### Create random objects in the database using FactoryBot
+
+If you need some random objects to play around, you can use our factories `(spec/factories/*.rb)` as for example:
+
+```
+  0.upto(150) do 
+   FactoryBot.create(:project_with_package, name: "OpenSUSE:#{Faker::Alphanumeric.alpha(number: 10)}", package_name: Faker::Alphanumeric.alpha(number: 10)) 
+end
+```
+
 ### Containers 
 #### Remove all containers
 1. `docker-compose stop`
