@@ -35,3 +35,4 @@ If all of this is new to you, here are some things to check out
 - https://abookapart.com/products/mobile-first
 - Why we should avoid modals?
 https://www.designyourway.net/blog/design/modal-dialog-windows-in-mobile-ui/
+- https://uxplanet.org/modality-the-one-ux-concept-you-need-to-understand-when-designing-intuitive-user-interfaces-e5e941c7acb1
