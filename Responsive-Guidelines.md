@@ -28,7 +28,13 @@
 
 ## Modals
 
-Good choice when confirming a destructive action. Otherwise, avoid as much as possible, especially for forms since they don't scale well on mobile.
+There are often better alternatives to modals. Modals, especially large ones, don't scale well on devices with a small viewport. However, it doesn't mean that modals should never be used. Refer to the list below to guide your decisions.
+
+- Confirming an action: Modal is a good choice since users need to act
+- Warning users: Modal might be a good choice, but be wary of overuse. It should be used only when a long process started to let users know that it's in motion or when a critical error happened
+- Editing data: Favor inline editing whenever possible. Otherwise, a form on its own page could also be fine
+- Creating data: A form on its own page is better, especially on workflows with multiple steps and on error-prone forms (validation in modals is usually quite bad) 
+- Displaying data: A page is better choice
 
 ## Resources
 If all of this is new to you, here are some things to check out
