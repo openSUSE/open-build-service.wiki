@@ -26,6 +26,10 @@
   - font size
   - ideal column should contain 70 to 80 characters per line
 
+## Modals
+
+Good choice when confirming a destructive action. Otherwise, avoid as much as possible, especially for forms since they don't scale well on mobile.
+
 ## Resources
 If all of this is new to you, here are some things to check out
 
