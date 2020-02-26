@@ -36,6 +36,19 @@ There are often better alternatives to modals. Modals, especially large ones, do
 - Creating data: A form on its own page is better, especially on workflows with multiple steps and on error-prone forms (validation in modals is usually quite bad) 
 - Displaying data: A page is better choice
 
+## Breadcrumbs
+
+Breadcrumbs are not a replacement for proper navigation elements and and a well structured UI that by design makes
+it easy to navigate through the application. Although, having them usually doesn't hurt. Often they can help to quickly check the current position within the application and to show the ancestors. There are a few points that
+should be considered when using the breadcrumbs:
+
+- They should be visualized in a way that is not obtrusive to other components in the UI.
+- Shouldn't break into multiple lines (makes it hard to read them in the right order).
+- The breadcrumbs shouldn't link to the current route, since it's confusing to the user and creates unnecessary
+  reloads of the page.
+- On mobile devices there is often a lack of space. Solutions can be, only pointing one level down, collapsing them...
+  Again they should not break into multiple lines or take to much space (obtrusive).
+
 ## Resources
 If all of this is new to you, here are some things to check out
 
