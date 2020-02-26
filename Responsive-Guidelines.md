@@ -59,3 +59,6 @@ If all of this is new to you, here are some things to check out
 - Why we should avoid modals?
 https://www.designyourway.net/blog/design/modal-dialog-windows-in-mobile-ui/
 - https://uxplanet.org/modality-the-one-ux-concept-you-need-to-understand-when-designing-intuitive-user-interfaces-e5e941c7acb1
+- Breadcrumbs, why, how and should we still use them?
+* https://medium.com/madison-ave-collective/are-breadcrumbs-still-fresh-for-ux-6e72b0f96e9b
+* https://uxplanet.org/breadcrumbs-for-web-sites-what-when-and-how-9273dacf1960
