@@ -104,6 +104,41 @@ If you need some random objects to play around, you can use our factories `(spec
 end
 ```
 
+### Brakeman
+
+We use brakeman to check the Open Build Service Frontend codebase
+for security vulnerabilities. From time to time it can happen
+that brakeman detects vulnerabilites in circleci, which turn out to be
+'False Positives'.
+In order to ignore those warnings, they need to be listed in the
+brakeman config file located in...
+```bash
+src/api/config/brakeman.ignore
+```
+Doing this by hand is a lot of work, so brakeman offers an
+interactive way to get it done. Since we don't ship the
+brakeman gem with OBS, you need to manually install the gem
+in your development environment.
+Just add the following line to the Gemfile:
+```ruby
+gem 'brakeman'
+```
+and run
+```bash
+bundle install
+```
+in the frontend container.
+
+Now it is possible to run brakeman in the 'interactive ignore' mode. Just run brakeman with...
+```bash
+brakeman -I
+```
+Choose the default config file as suggested (Input file: |/obs/src/api/config/brakeman.ignore|)
+and continue with option number two (Hide previously ignored warnings), to only display new
+warnings. Double check if it is really a 'false positive', and ignore it by choosing 'i' when 
+brakeman asks you to select an action.
+For more details checkout https://brakemanscanner.org/docs/ignoring_false_positives/
+
 ### Containers 
 #### Remove all containers
 1. `docker-compose stop`
