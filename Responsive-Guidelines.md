@@ -34,7 +34,7 @@ There are often better alternatives to modals. Modals, especially large ones, do
 - Warning users: Modal might be a good choice, but be wary of overuse. It should be used only when a long process started to let users know that it's in motion or when a critical error happened
 - Editing data: Favor inline editing whenever possible. Otherwise, a form on its own page could also be fine
 - Creating data: A form on its own page is better, especially on workflows with multiple steps and on error-prone forms (validation in modals is usually quite bad) 
-- Displaying data: A page is better choice
+- Displaying data: A page is a better choice
 
 ## Breadcrumbs
 
