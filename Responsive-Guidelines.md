@@ -36,6 +36,24 @@ There are often better alternatives to modals. Modals, especially large ones, do
 - Creating data: A form on its own page is better, especially on workflows with multiple steps and on error-prone forms (validation in modals is usually quite bad) 
 - Displaying data: A page is a better choice
 
+### In-inline or In-place Editing
+
+As mentioned before, in-place editing is a nice alternative to modals.
+
+From the user perspective it consists of the following steps:
+- In some area of the page there is some static content, probably texts, that can be edited.
+- Inside the Actions menu, there is a link to edit that content. 
+- The user clicks on the link and the small area becomes a form.
+- The form's fields should correspond to the values previously displayed in the static content, as well as their order or position.
+- When the form is visible, the user can ...
+  - ... do nothing and Cancel, so the form is replaced by the static content again,
+  - ... change some value on any of the form fields, submit the form and, as response, the area show back the static content. This time with updated values.
+
+We try to use Rails' Unobtrusive JavaScript (UJS) for all this actions. So, from Rails perspective don't forget to:
+- Add `remote: true` to the link that triggers the in-place editing.
+- Add a route for `edit`, its corresponding action in the controller and make it respond to `format.js`.
+- After the update is performed, it responds with a JavaScript file where we replace the area with a new piece of code (usually rendering a partial inside) and add any other animation or behavior needed.
+
 ## Breadcrumbs
 
 Breadcrumbs are not a replacement for proper navigation elements and and a well structured UI that by design makes
