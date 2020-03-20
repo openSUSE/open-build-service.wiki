@@ -49,10 +49,7 @@ From the user perspective it consists of the following steps:
   - ... do nothing and Cancel, so the form is replaced by the static content again,
   - ... change some value on any of the form fields, submit the form and, as response, the area show back the static content. This time with updated values.
 
-We try to use Rails' Unobtrusive JavaScript (UJS) for all this actions. So, from Rails perspective don't forget to:
-- Add `remote: true` to the link that triggers the in-place editing.
-- Add a route for `edit`, its corresponding action in the controller and make it respond to `format.js`.
-- After the update is performed, it responds with a JavaScript file where we replace the area with a new piece of code (usually rendering a partial inside) and add any other animation or behavior needed.
+We try to use Rails' Unobtrusive JavaScript (UJS) for all these actions. So, don't forget to add `remote: true` to the like that triggers the in-place editing, make the controller action respond to `format.js` and replace the area with a nice animation from the JavaScript file.
 
 ## Breadcrumbs
 
