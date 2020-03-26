@@ -26,7 +26,6 @@
 
 * [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Ruby Update]]
-* [[Importing database dumps]]
 * [[Installing a local LDAP-server]]
 * [[Code Style]]
 * [[Rubocop]]
@@ -39,6 +38,9 @@
 * [[How to run the smoketest locally]]
 * [[Responsive Guidelines]]
 * [[Software-Design-Patterns]]
+* [[Database]]
+  * [[Data Migrations]]
+  * [[Importing database dumps]]
 
 ## Deployment
 
