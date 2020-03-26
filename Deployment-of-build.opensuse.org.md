@@ -26,7 +26,7 @@
 
 ### When there is no migration
 
-1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again.
+1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again. Read [here](#monkey_patch_on_production) to know how to apply them manually.
 
 1. Update the packages
    ```
@@ -147,6 +147,19 @@ To prevent this, disable the OBS integration in GitHub:
 1. Select the 'Integration & services' tab and click on 'Edit' in the OBS column
 1. Uncheck the 'Activate' checkbox and 'Update services'
 1. Once the deployment is done activate the checkbox again ;-)
+
+### Monkey Patch on Production
+
+As far as possible, when a bug is found we should act as usual: create a Pull Request, wait for it to be reviewed and merged and then wait until the changes can be deployed.
+
+This process usually takes too much time and sometimes we can not wait so long to fix the bug because it is maybe blocking someone's job or even the whole application.  
+
+Only in such cases, we can add a Monkey patch following these steps:
+- Access production server via SSH.
+- Go to the application's directory.
+- Apply the fix.
+- Run `touch tmp/restart.txt`.
+- Add to `/etc/motd` the link to the Pull Request that fixes the problem. In the next deployment that PR is going to be applied and will replace the manual.
 
 ## Deployment of the obs-cloud-uploader package
 
