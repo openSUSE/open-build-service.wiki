@@ -158,7 +158,7 @@ Only in such cases, we can apply the changes manually on production (monkey patc
 - Access production server via SSH.
 - Go to the application's directory.
 - Apply the fix manually.
-- Run `touch tmp/restart.txt` to restart the server([Passenger](https://www.phusionpassenger.com)).
+- Run `touch tmp/restart.txt` to restart the server ([Passenger](https://www.phusionpassenger.com)).
 - Add to `/etc/motd` the link to the Pull Request that fixes the problem. In the next deployment, that PR is going to be applied and will replace the manual changes.
 
 ## Deployment of the obs-cloud-uploader package
