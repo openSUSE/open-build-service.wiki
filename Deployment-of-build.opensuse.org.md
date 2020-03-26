@@ -152,14 +152,14 @@ To prevent this, disable the OBS integration in GitHub:
 
 As far as possible, when a bug is found we should act as usual: create a Pull Request, wait for it to be reviewed and merged and then wait until the changes can be deployed.
 
-This process usually takes too much time and sometimes we can not wait so long to fix the bug because it is maybe blocking someone's job or even the whole application.  
+This process usually takes so long that we can not wait for it to finish because the bug might be blocking someone's work or even the whole application.  
 
-Only in such cases, we can add a Monkey patch following these steps:
+Only in such cases, we can add a monkey patch following these steps:
 - Access production server via SSH.
 - Go to the application's directory.
-- Apply the fix.
+- Apply the fix manually.
 - Run `touch tmp/restart.txt`.
-- Add to `/etc/motd` the link to the Pull Request that fixes the problem. In the next deployment that PR is going to be applied and will replace the manual.
+- Add to `/etc/motd` the link to the Pull Request that fixes the problem. In the next deployment that PR is going to be applied and will replace the manual changes.
 
 ## Deployment of the obs-cloud-uploader package
 
