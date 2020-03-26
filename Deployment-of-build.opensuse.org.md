@@ -26,7 +26,7 @@
 
 ### When there is no migration
 
-1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again. Read [here](#monkey_patch_on_production) to know how to apply them manually.
+1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again. Read [here](#manual-fixing-on-production) to know how to apply them manually.
 
 1. Update the packages
    ```
@@ -148,13 +148,13 @@ To prevent this, disable the OBS integration in GitHub:
 1. Uncheck the 'Activate' checkbox and 'Update services'
 1. Once the deployment is done activate the checkbox again ;-)
 
-### Monkey Patch on Production
+### Manual Fixing on Production
 
 As far as possible, when a bug is found we should act as usual: create a Pull Request, wait for it to be reviewed and merged and then wait until the changes can be deployed.
 
-This process usually takes so long that we can not wait for it to finish because the bug might be blocking someone's work or even the whole application.  
+This process usually takes so long that, sometimes, we can not wait for it to finish. For example when the bug is blocking someone's work or even the whole application.  
 
-Only in such cases, we can add a monkey patch following these steps:
+Only in such cases, we can apply the changes manually on production (monkey patch) following these steps:
 - Access production server via SSH.
 - Go to the application's directory.
 - Apply the fix manually.
