@@ -10,7 +10,7 @@ Table comparing both:
 | --- | --- | --- |
 | **Location:** | db/migrations/ |  db/data/ |
 | **Generating a new migration file:** | `rails g migration AddSomethingToSomewhere` | `rails g data_migration ModifySomething` |
-| **Run the migration:** | `rake db:migrate` | `rake db:migrate:with_data` (after running the normal one in a previous step) |
+| **Run the migration:** | `rake db:migrate` | `rake data:migrate` |
 | **Last version tracking on:** | db/structure.sql | db/data_schema.rb |
 
 ## Testing Data Migrations
