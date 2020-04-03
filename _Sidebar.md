@@ -38,9 +38,9 @@
 * [[How to run the smoketest locally]]
 * [[Responsive Guidelines]]
 * [[Software-Design-Patterns]]
-* Database
-  * [[Data Migrations]]
-  * [[Importing database dumps]]
+#### Database
+* [[Data Migrations]]
+* [[Importing database dumps]]
 
 ## Deployment
 
