@@ -40,7 +40,7 @@ For the rest of this document:
     ```
 ### Test the new release with openQA
 
-OBS:Server:$VERSION:Staging appliances are automatically tested by [openQA](https://openqa.opensuse.org/group_overview/17). Make sure the tests succeed!
+OBS:Server:$VERSION:Staging appliances are automatically tested by [openQA](https://openqa.opensuse.org/parent_group_overview/7). Make sure the tests succeed!
 
 ### Test the new release manually (optional as it is already done in the openQA tests)
 
