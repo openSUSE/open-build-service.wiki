@@ -7,7 +7,7 @@ For the rest of this document:
 ### Collect patches for new release
 
 1. Commit the changes to the git version branch.
-1. Add a `ReleaseNotes-$VERSION` file in the root of the git repository.
+1. Add a `ReleaseNotes-$NEW_MINOR_VERSION` file in the root of the git repository.
 1. Mention any important change / bug fix made since the last release in the release notes file.
 
 ### Update obs-server package
@@ -26,7 +26,7 @@ For the rest of this document:
       ...
     </service>
     ```
-1. `osc vc obs-server.changes` and paste the `ReleaseNotes-$VERSION` file
+1. `osc vc obs-server.changes` and paste the `ReleaseNotes-$NEW_MINOR_VERSION` file
 1. `osc addremove`
 1. `osc ci`
 1. Watch the package obs-server to succeed for all distributions
@@ -40,7 +40,7 @@ For the rest of this document:
     ```
 ### Test the new release with openQA
 
-OBS:Server:$VERSION:Staging appliances are automatically tested by [openQA](https://openqa.opensuse.org/parent_group_overview/7). Make sure the tests succeed!
+`OBS:Server:$VERSION:Staging` appliances are automatically tested by [openQA](https://openqa.opensuse.org/parent_group_overview/7). Make sure the tests succeed!
 
 ### Test the new release manually (optional as it is already done in the openQA tests)
 
