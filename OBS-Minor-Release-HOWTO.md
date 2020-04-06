@@ -67,5 +67,5 @@ For the rest of this document:
     git fetch upstream
     git checkout upstream/$VERSION
     git tag -a $NEW_MINOR_VERSION
-    git push upstream $VERSION --tags
+    git push upstream $NEW_MINOR_VERSION
     ```
