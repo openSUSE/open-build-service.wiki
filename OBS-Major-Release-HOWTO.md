@@ -118,7 +118,7 @@ Before we can do the first beta release, we need to create and set up various pr
    osc setlinkrev OBS:Server:$VERSION:Staging $PACKAGE
    ```
 
-#### Adopt the appliance and get it building
+#### Adapt the appliance and get it building
 1. Checkout the `OBS-Appliance` package:
    ```
    osc co OBS:Server:$VERSION:Staging OBS-Appliance
