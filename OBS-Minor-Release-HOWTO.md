@@ -11,7 +11,7 @@ For the rest of this document:
 1. Mention any important change / bug fix made since the last release in the release notes file.
 
 ### Update obs-server package
-1. Check out the obs-server package OBS:Server:$VERSION:Staging
+1. Check out the obs-server package `OBS:Server:$VERSION:Staging`:
 
     ```bash
     osc co OBS:Server:$VERSION:Staging obs-server
@@ -20,16 +20,17 @@ For the rest of this document:
 1. Change the `versionformat` inside the `_service` file to `$NEW_MINOR_VERSION` (e.g. 2.8.1). Leave the `revision` value as the branch name (e.g. 2.8):
 
     ```xml
-    <service name="obs_scm">
+    <service name="obs_scm" mode="disabled">
       <param name="versionformat">$NEW_MINOR_VERSION</param>
       <param name="revision">2.8</param>
       ...
     </service>
     ```
-1. `osc vc obs-server.changes` and paste the `ReleaseNotes-$NEW_MINOR_VERSION` file
-1. `osc addremove`
-1. `osc ci`
-1. Watch the package obs-server to succeed for all distributions
+1. `osc service disabledrun` to run locally the disabled services: `obs_scm` and `bundle_gems`.
+1. `osc vc obs-server.changes` and paste the `ReleaseNotes-$NEW_MINOR_VERSION` file.
+1. `osc addremove`.
+1. `osc ci`.
+1. Watch the package `obs-server` to succeed for all distributions.
 
 ### Inside the package OBS:Server:$VERSION/OBS-Appliance
 
