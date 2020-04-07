@@ -109,7 +109,7 @@ Before we can do the first beta release, we need to create and set up various pr
 #### Create the `OBS-Appliance` package
 1. At least we will need the following packages, and its dependencies, to build `obs-server` correctly:
    ```
-   OBS-Appliance OBS-Appliance-docker OBS-Appliance-qcow2 OBS-Appliance-vdi OBS-Appliance-vmdk apache2-mod_xforward changelog-generator-data rubygem-passenger rubygem-changelog-generator
+   OBS-Appliance apache2-mod_xforward changelog-generator-data rubygem-passenger rubygem-changelog-generator
    ```
 
 1. Copy the appliance packages from `OBS:Server:Unstable`:
