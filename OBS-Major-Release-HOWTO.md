@@ -17,11 +17,6 @@ Before we can do the first beta release, we need to create and set up various pr
    * Enable the 'Protect this branch' checkbox and save
 1. Add a new `ReleaseNotes-$VERSION` file in the root of the git version branch
 
-### Configure hakiri
-
-1. Go to the [hakiri](https://hakiri.io) configuration page.
-1. Click on 'Follow Branch' button for the newly, created branch.
-
 ### Create the stable project
 1. Get our [stable project meta example](https://github.com/openSUSE/open-build-service/blob/master/dist/stable_project_meta.xml.example).
    ```
