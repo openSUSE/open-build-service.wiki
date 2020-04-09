@@ -6,27 +6,45 @@ After today's deployment an issue was reported. We want to give you some insight
 **Authors**: 
 
 ## Summary
+Some parts of the application were loosing relationships between users/groups and other things like projects. This lead to some cascading failures standard workflows, especially because some code-paths were
+returning different states about who is connected to what.
 
 ## Impact
+- Automatic review assignments for users with the review role did not happen anymore
+- Role management in the UI layer stopped working
+- Project/Package involvement for users did not show anymore
 
 ## Root Causes
+The order in which we restart the cache daemon during the deployment.
 
 ## Trigger
+A change (unknown to us) in how objects are marshaled into the cache store.
 
 ## Resolution
+Manually restarting the caching daemon. 
+Changing the order in which we restart the cache daemon during the deployment.
 
 ## Detection
+Users notified us in a chat.
 
 ## Action Items
-
+Investigate together with the Rails community why the marshaling changed.
 
 ## Lessons Learned
 ### What went well
+- Users notifying us about problems they see quickly
+- Immediate escalation of the problem to everybody
+
 ### What went wrong
+- Because we just released a blog post about updating the Rails framework people immediately started to attribute this failure to this change. This was distracting us for a time while debugging.
+- Global caching of Roles doesn't seem to be covered by tests
+- We did not assign someone in the beginning to keep users up to date with what is happening
+
 ### Where we got lucky
+- That we didn't a large change regarding `Roles.hashed` that was not really needed
+- That a simple restart of the cache daemon was enough to fix the issue
 
 ## Timeline (times in UTC)
-api:~ # grep obs-api /var/log/zypp/history |tail -n 20
 - **11:11** We deployed a change set to production, everything went well
 - **11:49** A user notified us that submission to his project did not open automatic reviews anymore. And that the projects user page did not show any involved users anymore. The API layer however still reported the correct users
 - **11:54** We asked the user to open an issues
