@@ -2,8 +2,8 @@ Deployment on April 8th, 2020
 
 After today's deployment an issue was reported. We want to give you some insight into what happened.
 
-**Date**: 2020-02-27
-**Authors**: 
+- **Date**: 2020-04-08
+- **Authors**: Lukas, Eduardo, Dani, Henne
 
 ## Summary
 Some parts of the application were loosing relationships between users/groups and other things like projects. This lead to some cascading failures standard workflows, especially because some code-paths were
