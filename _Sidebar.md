@@ -8,7 +8,6 @@
 * [[BS Requests]]
 * [[OBS Events subsystem]]
 * [[Feature Toggles]]
-* [[openQA Setup]]
 * [[Build Results]]
 * [[Application Health Monitoring]]
 * [[Attrib classes]]
@@ -21,6 +20,7 @@
 * [[OBS API]]
 * [[Performance monitoring]]
 * [[Review apps]]
+* [[Flags]]
 
 ### HOWTOs
 
@@ -29,6 +29,7 @@
 * [[Installing a local LDAP-server]]
 * [[Code Style]]
 * [[Rubocop]]
+* [[openQA]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
 * [[osc]]
