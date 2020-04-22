@@ -1,26 +1,25 @@
 ## [[Development|Home]]
 
 ### Subsystems
-
-* [[Development Environment Overview]]
-* [[GEM bundle]]
-* [[Delayed Jobs]]
 * [[BS Requests]]
 * [[Events]]
 * [[Feature Toggles]]
 * [[Build Results]]
-* [[Application Health Monitoring]]
 * [[Attrib classes]]
 * [[Notifications]]
+* [[Flags]]
 * [[The BackendPackage Cache]]
 * [[Maintenance classes]]
 * [[Cloud uploader]]
+* [[Development Environment Overview]]
+* [[GEM bundle]]
+* [[Delayed Jobs]]
+* [[Application Health Monitoring]]
 * [[OBS Appliance]]
 * [[Staging Workflow]]
 * [[OBS API]]
 * [[Performance monitoring]]
 * [[Review apps]]
-* [[Flags]]
 
 ### HOWTOs
 
