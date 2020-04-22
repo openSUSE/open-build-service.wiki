@@ -9,12 +9,12 @@ The `Subscription` collections are for a specific `User`, type of `Event` (`even
 - OBS Admins can create app wide defaults (`EventSubscription.where(user_id: nil)`)
 - `User`s can have have `Subscription`s that overwrite those defaults
 
-`Notification`s are for a specific `Event`, a `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=true`)
+A `Notification` collection is for a specific `Event`, a `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=true`)
 
 ## Workflow
 - An `Event` gets stored in the database
 - `clockwork` periodically schedules a `SendEventEmailsJob`
 - `SendEventEmailsJob` goes over the `Event` table and
   - sends e-mail for all `Event`s that have email subscribers
-  - creates `Notification`s for all `Event`s that have web/rss subscribers
+  - creates N `Notification` for all `Event` (1 or more) that have web/rss subscribers
 
