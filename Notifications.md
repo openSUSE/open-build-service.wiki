@@ -9,7 +9,7 @@ A `Subscription` is specific for a `User`, a type of `Event` (`eventtype=Event::
 - OBS admins can create app wide defaults (`EventSubscription.where(user_id: nil)`)
 - A `User` can have a collection of `Subscription` that overwrites those defaults
 
-A `Notification` is for a specific `Event`, a `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=true`)
+A `Notification` is for a specific `Event`, a `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=false`)
 
 ## Workflow
 - An `Event` gets stored in the database
