@@ -1,6 +1,8 @@
 This is a description of the PojectLog sub-system. 
 
-Each `Project` has a log. You can retrieve the log in the UI (`/projects/some:project/pulse`) or via RSS (`/project/latest_commits/some:project`).
+Each `Project` has a log that consists of many `ProjectLogEntry`.
+
+You can retrieve the log in the UI (`/projects/some:project/pulse`) or via RSS (`/project/latest_commits/some:project`).
 
 ## Workflow
 1. A `ProjectLogEntry` gets created
