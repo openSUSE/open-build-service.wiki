@@ -4,7 +4,7 @@ This sub-system is based on the `Event`, `Subscription` and `Notification` class
 
 An `Event` collection describes things that happen throughout the whole OBS (backend+frontend). See the [[OBS-Events-subsystem]] page for deeper information about `Event`.
 
-`Subscription`s are for a specific `User`, type of `Event` (`eventtype=Event::CommentForPackage`), a `Role` the user might have (`receiver_role="maintainer"`) and a place where it should be displayed (`channel=web`)
+The `Subscription` collections are for a specific `User`, type of `Event` (`eventtype=Event::CommentForPackage`), a `Role` the user might have (`receiver_role="maintainer"`) and a place where it should be displayed (`channel=web`)
 
 - OBS Admins can create app wide defaults (`EventSubscription.where(user_id: nil)`)
 - `User`s can have have `Subscription`s that overwrite those defaults
