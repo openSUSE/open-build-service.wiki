@@ -3,10 +3,11 @@
 ### Subsystems
 * [[BS Requests]]
 * [[Events]]
+* [[ProjectLog]]
+* [[Notifications]]
 * [[Feature Toggles]]
 * [[Build Results]]
 * [[Attrib classes]]
-* [[Notifications]]
 * [[Flags]]
 * [[The BackendPackage Cache]]
 * [[Maintenance classes]]
