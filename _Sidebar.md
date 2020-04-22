@@ -6,7 +6,7 @@
 * [[GEM bundle]]
 * [[Delayed Jobs]]
 * [[BS Requests]]
-* [[OBS Events subsystem]]
+* [[Events]]
 * [[Feature Toggles]]
 * [[Build Results]]
 * [[Application Health Monitoring]]
