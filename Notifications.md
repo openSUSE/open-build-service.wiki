@@ -2,7 +2,7 @@ Details about our notification sub-system.
 
 This sub-system is based on the `Event`, `Subscription` and `Notification` classes.
 
-An `Event` collection describes things that happen throughout the whole OBS (backend+frontend). See the [[OBS-Events-subsystem]] page for deeper information about `Event`.
+An `Event` describes things that happen throughout the whole OBS (backend+frontend). See the [[Events]] page for deeper information about `Event`.
 
 The `Subscription` collections are for a specific `User`, type of `Event` (`eventtype=Event::CommentForPackage`), a `Role` the user might have (`receiver_role="maintainer"`) and a place where it should be displayed (`channel=web`)
 
