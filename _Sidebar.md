@@ -11,7 +11,7 @@
 * [[Build Results]]
 * [[Application Health Monitoring]]
 * [[Attrib classes]]
-* [[Email Notifications]]
+* [[Notifications]]
 * [[The BackendPackage Cache]]
 * [[Maintenance classes]]
 * [[Cloud uploader]]
