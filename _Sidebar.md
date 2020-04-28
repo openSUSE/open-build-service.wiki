@@ -29,7 +29,6 @@
 * [[Installing a local LDAP-server]]
 * [[Code Style]]
 * [[Rubocop]]
-* [[openQA]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
 * [[osc]]
