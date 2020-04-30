@@ -89,7 +89,7 @@ The main purpose of the Staging Workflow is to provide a way to stage a bunch of
 To stage the requests together we have to use the osc tool:
 
 ```
-osc api -X POST '/staging/openSUSE:Leap:15.2/staging_projects/openSUSE:Leap:15.2:Staging:A/staged_requests' -d '<requests><number>705329</number><number>705365</number></requests>'
+osc api -X POST '/staging/openSUSE:Leap:15.2/staging_projects/openSUSE:Leap:15.2:Staging:A/staged_requests' -d '<requests><request id="705329"/><request id="705365"/></requests>'
 ```
 
 After this we could check if it was correctly staged with the following command, that will show to us all the requests that are staged in a staging project.
