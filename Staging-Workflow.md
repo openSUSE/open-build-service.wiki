@@ -111,7 +111,7 @@ In such cases, we can unstage a Request and test the Staging Project again with 
 The unstaged requests will be sent back to the Backlog.
 
 ```
-osc api -X DELETE '/staging/openSUSE:Leap:15.2/staged_requests' -d '<requests><number>705365</number></requests>'
+osc api -X DELETE '/staging/openSUSE:Leap:15.2/staged_requests' -d '<requests><request id="705365"/></requests>'
 ```
 
 ### Move Staged Requests between Staging Projects
@@ -133,7 +133,7 @@ We can exclude requests via the Web UI one by one, going to the Staging Overview
 We can do it also via the osc tool, and we can exclude several requests at once:
 
 ```
-osc api -X POST '/staging/openSUSE:Leap:15.2/excluded_requests' -d "<excluded_requests><request number='670595' description='Lorem ipsum A'/><request number='670596' description='Lorem ipsum B'/></excluded_requests>"
+osc api -X POST '/staging/openSUSE:Leap:15.2/excluded_requests' -d "<excluded_requests><request id='670595' description='Lorem ipsum A'/><request id='670596' description='Lorem ipsum B'/></excluded_requests>"
 ```
 
 If we stop having reasons to exclude a request, we can remove the exclusion and the request will return to the Backlog, ready to be staged into a Staging Project.
