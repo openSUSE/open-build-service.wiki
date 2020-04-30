@@ -139,7 +139,7 @@ osc api -X POST '/staging/openSUSE:Leap:15.2/excluded_requests' -d "<excluded_re
 If we stop having reasons to exclude a request, we can remove the exclusion and the request will return to the Backlog, ready to be staged into a Staging Project.
 
 ```
-osc api -X DELETE '/staging/openSUSE:Leap:15.2/excluded_requests' -d "<excluded_requests><number>670595</number></excluded_requests>'
+osc api -X DELETE '/staging/openSUSE:Leap:15.2/excluded_requests' -d '<excluded_requests><request id="670595"/></excluded_requests>'
 ```
 
 ### Merge staging project
@@ -165,7 +165,7 @@ Once they are built and published.
 
 When the checks finish, they will report back to OBS with the check result, and the final status of the checks will be available here:
 
-http://example.com/staging_workflows/3/staging_projects/openSUSE:Leap:15.2:Staging:A
+`http://example.com/staging_workflows/3/staging_projects/openSUSE:Leap:15.2:Staging:A`
 
 How the tools start checking whatever they have to check, is up to the tool to decide. We only recommend to channel all communication with OBS via the message bus.
 
