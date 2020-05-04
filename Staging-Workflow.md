@@ -126,8 +126,6 @@ This can prevent the staging project from being assigned with requests we are su
 
 It is always important to describe the reason to exclude a request.
 
-Of course to exclude a request you need to provide a reason.
-
 We can exclude requests via the Web UI one by one, going to the Staging Overview page, clicking on the Excluded link in the Infos section, then clicking on the "Exclude requests" link at the bottom of the page.
 
 We can do it also via the osc tool, and we can exclude several requests at once:
