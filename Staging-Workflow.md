@@ -1,24 +1,70 @@
 ## Introduction
 
-The Open Build Service (OBS) is well known for providing an easy way to build and distribute binary packages from source code. The packages, grouped together in what we call a project, are built every time they are updated. The maintainer of the package can choose among a wide range of operating systems and hardware architectures to build the packages on. Those continuous building processes ensure that the packages are always working for the different setups.
+The Open Build Service (OBS) is well known for providing an easy way to build and
+distribute binary packages from source code. The packages, grouped together
+in what we call a project, are built every time they are updated. The
+maintainer of the package can choose among a wide range of operating systems
+and hardware architectures to build the packages on. Those continuous
+building processes ensure that the packages are always working for the
+different setups.
 
-The maintenance of those packages can be made on a collaborative way via OBS. As shown in the following graphic, the maintainer can create a package and then she or any other developer can branch it (make a copy of it), do some changes on its code and request those changes to be applied on the original package. After that, the maintainer usually reviews the request, chat with the developer in case it needs some fixes and end up accepting the request. Doing so, the new changes to the code become part of the package's source code.
+The maintenance of those packages can be made on a collaborative way via
+OBS. As shown in the following diagram, the maintainer can create
+a package and then he or any other developer can branch it (make a copy of
+it), can do some changes on its code and can request those changes to be
+applied on the original package. After that, the maintainer usually reviews
+the request, chats with the developer in case it needs some fixes and ends up
+accepting the request. Doing so, the new changes to the code become part of
+the package's source code.
 
 ![Package maintenance diagram](https://user-images.githubusercontent.com/2581944/68297674-d6154000-0097-11ea-9f8c-9ea46a687927.png)
 
-However, the workflow is not always that easy. Apart from managing individual packages, OBS provides many other functionalities and it even allows us to release entire distributions. In a very simplistic way, we can say a distribution is just an OBS project with thousands of packages inside. Packages that have been selected to be installed together as part of the distribution.
+However, the workflow is not always that easy. Apart from managing
+individual packages, OBS provides many other functionalities and
+it even allows us to release entire distributions. In a very simplistic way,
+we can say a distribution is just an OBS project with thousands of
+packages inside. Packages that have been selected to be installed together
+as part of the distribution.
 
-When dealing with such a big project, many people request changes in many different packages all the time. They have to be reviewed, adjusted and tested (built) before being accepted. As you can imagine, it becomes nonviable to review the packages one by one. Even if the maintainer checks that a package is not broken and merge it, it can break everything else for conflicts with other packages. To deal with these situations, OBS provides what we call Staging Workflow.
+When dealing with such a big project, many people request changes in many
+different packages all the time. They have to be reviewed, adjusted and
+tested (built) before being accepted. As you can imagine, it becomes
+nonviable to review the packages one by one. Even if the maintainer checks
+that a package is not broken and merges it, it can break everything else for
+conflicts with other packages. To deal with these situations, OBS
+provides what we call Staging Workflow.
 
-The idea behind the Staging Workflow is testing the requests incrementally by batches. First, a copy of the original project is created, it is called Staging Project and is going to act as a playground. The Staging Manager selects some of the requests he consider they belong together and assign the corresponding packages to the Staging Project. This way, the group of packages are going to be tested (built) in one go. Once the Staging Project gets built, the changes can be merged to the original project.
+The idea behind the Staging Workflow is testing the requests incrementally
+by batches. First, a copy of the original project is created, it is called
+Staging Project and is going to act as a playground. The Staging Manager
+selects some of the requests he considers they belong together and assigns the
+corresponding packages to the Staging Project. This way, the groups of
+packages are going to be tested (built) in one go. Once the Staging Project
+gets built, the changes can be merged to the original project.
 
-The Staging Manager can create as many Staging Projects as he consider and assign different selections of requests to each of them. It is still tedious solving the conflicts that appear between them, but being able to test a lot of packages in parallel is much more efficient than doing the same package by package.
+The Staging Manager can create as many Staging Projects as he considers and
+can assign different selections of requests to each of them. It is still tedious
+solving the conflicts that appear between them, but being able to test a lot of
+packages in parallel is much more efficient than doing the same package by
+package.
 
 Let's make it clearer with a real example. Imagine we are working on the project openSUSE Factory and start working on its Staging Workflow.
 
-Many contributors and maintainers really want some improvements to be applied on their packages, so the openSUSE:Factory project receives new requests all the time. Among all of them, there are a few that are related to Gnome packages, so the Staging Manager decides to stage them together in openSUSE:Factory:Staging:A. The Staging Project is an exact copy of the main project openSUSE:Factory.
+Many contributors and maintainers really want some improvements to be
+applied on their packages, so the openSUSE:Factory project receives new
+requests all the time. Among all of them, there are a few that are related
+to Gnome packages, so the Staging Manager decides to stage them together in
+openSUSE:Factory:Staging:A. The Staging Project is an exact copy of the main
+project openSUSE:Factory.
 
-The building process begins and, if something gets broken, the Staging Manager ask the requester to fix it. This can add even more requests to the scene but the goal is always getting a working version of openSUSE:Factory:Staging:A by fixing or even discarding some of the requests. When the building process finish successfully, the requested changes are merged in the source code of openSUSE:Factory and some other batches of requests are staged again and again until we come up with an stable version of openSUSE:Factory ready to be released.
+The building process begins and, if something gets broken, the Staging
+Manager asks the requestor to fix it. This can add even more requests to the
+scene but the goal is always getting a working version of
+openSUSE:Factory:Staging:A by fixing or even discarding some of the
+requests. When the building process finishes successfully, the requested
+changes are merged in the source code of openSUSE:Factory and some other
+batches of requests are staged again and again until we come up with an
+stable version of openSUSE:Factory ready to be released.
 
 ![Staging Workflow diagram](https://user-images.githubusercontent.com/2581944/68297673-d6154000-0097-11ea-92b5-b9e63df95fa5.png)
 
