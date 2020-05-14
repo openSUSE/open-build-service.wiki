@@ -122,9 +122,15 @@ run_in_api rails runner script/delayed_job_stats.rb
 
 ### Assets issues
 
-From time to time we have some issues with the assets as described here https://openbuildservice.org/2017/07/19/post-mortem-2/
+From time to time we have some [issues with the CSS/JS assets](https://openbuildservice.org/2017/07/19/post-mortem-2/). If `application.css` or `application.js` are missing (you will notice it, when you see unusual errors in your javascript console, specially a 404 when trying to retrieve it) then there are probably more than one sprocket manifest in production. Go to the public folder, check which one comes from the package and delete the one which doesn't. After that reload the application.
 
-If CSS or `application.js` are missing (you will notice it, when you see unusual errors in your javascript console, specially a 404 when trying to retrieve it, then there are probably more than one sprocket manifest in production. Go to the public folder, check which one comes from the package with `rpm -qf $FILENAME` and delete the one which doesn't come from any package. After that a restart via `touch tmp/restart.txt` will be necessary
+```bash
+cd public/assets
+rpm -qf .sprockets-manifest*
+rm .sprockets-manifest-$SOMEHASH.json
+cd ../..
+touch tmp/restart.txt
+```
 
 ### RabbitMQ
 
