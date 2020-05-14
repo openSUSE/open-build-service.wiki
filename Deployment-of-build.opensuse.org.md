@@ -120,6 +120,12 @@ To get an overview about remaining jobs, you can run:
 run_in_api rails runner script/delayed_job_stats.rb
 ```
 
+### Assets issues
+
+From time to time we have some issues with the assets as described here https://openbuildservice.org/2017/07/19/post-mortem-2/
+
+If CSS or `application.js` are missing (you will notice it, when you see unusual errors in your javascript console, specially a 404 when trying to retrieve it, then there are probably more than one sprocket manifest in production. Go to the public folder, check which one comes from the package with `rpm -qf $FILENAME` and delete the one which doesn't come from any package. After that a restart via `touch tmp/restart.txt` will be necessary
+
 ### RabbitMQ
 
 When you see errors like `SSL_connect SYSCALL returned=5 errno=0 state=unknown state` in Errbit this usually means that there is some issue with the RabbitMQ server / connection.
