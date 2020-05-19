@@ -58,6 +58,12 @@ bundle exec rake dev:bootstrap RAILS_ENV=test
 bundle exec rake db:seed RAILS_ENV=test
 ```
 
+#### Run rspec feature for mobile (small devices)
+While working on feature specs, by default the tests are running for desktop (large viewport). If you want to run it for mobile (small viewport), you need to set `CAPYBARA_DRIVER=mobile`.
+
+```
+CAPYBARA_DRIVER=mobile rspec spec/feature/beta/something_spec.rb
+```
 
 #### Connect via VNC to Capybara's Driver
 While working on feature specs, you can follow what is happening live in Capybara's driver.
@@ -71,6 +77,7 @@ docker-compose -f docker-compose.yml -f docker-compose.selenium.yml run --servic
 3. *Optional*: Set a breakpoint in your feature specs with Pry: `binding.pry`
 4. Run some feature specs, for example: `bundle exec rspec spec/features/something_spec.rb`. You will now start to see in your VNC client that Capybara is running.
 5. *Optional*: Debug with the usual Pry (+ byebug) commands, such as: `next`, `continue`, etc...
+
 
 #### Run the old test suite like we run it in CI with:
 
