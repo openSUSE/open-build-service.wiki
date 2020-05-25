@@ -14,10 +14,10 @@ Producing a problem statement is as easy as:
 4. Incorporate the feedback they give you. Present it again. Repeat until happy.
 5. Implement
 
-Please stick to this document so it's easier for all of us to get used to this.
+Please stick to this format so it's easier for all of us to get used to this.
 
 ## Reality?
-In this section you should describe the state of the workflow and user interaction as of today. The more accurate you describe what is **now**, the better you will understand what the consequences are for step two below.
+In this section you should describe the state of the workflow and user interaction as of today. The more accurate you describe the *reality*, the more exact you will understand the *consequences* in the next section.
 
 - How is the workflow to do this right now?
 - Which kind of users are involved?
@@ -25,14 +25,16 @@ In this section you should describe the state of the workflow and user interacti
 - What other OBS subsystem (delayed jobs, sphinx, caches etc.) is involved?
 
 ## Consequences?
-In this section you should describe the downsides of the reality as of today. Why do we need to change the workflow that we have right now?
+In this section you should describe the downsides of the reality as of today. The more exact you understand the *consequences*, the more precise you will be able to illustrate the *future* in the next section.
+
+Why do we need to change the workflow that we have right now?
 
 - What is wrong with the workflow?
 - What are the problems with how the models/services are used?
 - What are the pain points with involved OBS subsystems?
 
 ## Future?
-In this section you should describe the desired state of the workflow and user interaction in the future.
+In this section you should describe the desired state of the workflow and user interaction in the future. The more *precise* you illustrate the future, the more solid your *proposal* how to implement in the next section will be.
 
 - How should the workflow to do this be in the future?
 - Which kind of users are involved?
@@ -40,8 +42,9 @@ In this section you should describe the desired state of the workflow and user i
 - What other OBS subsystem (delayed jobs, sphinx, caches etc.) is involved?
 
 ## Proposal! 
-Describe one (**the best** :rocket:) potential way to make the future happen, you described in the previous section. What do we have to change to be able to implement this new workflow?
+Describe one (**the best** :rocket:) potential way to make the future happen, you described in the previous section. 
 
+- What do we have to change to be able to implement this new workflow?
 - Which models/classes will be involved?
 - What are the needed changes to any other OBS subsystem (delayed jobs, sphinx, caches etc.)?
 
