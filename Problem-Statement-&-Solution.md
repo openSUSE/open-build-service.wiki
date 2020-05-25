@@ -1,6 +1,6 @@
 A step by step guide how to come up with a proposal for major technical/architectural change to present to the team. This [problem statement](https://en.wikipedia.org/wiki/Problem_statement) will help you with three things:
 
-- produce shared understanding about the technical problem with the other developers
+- generate shared understanding about the technical problem with the other developers
 - give you a basis for discussing the technical solution with the other developers
 - expose your ideas as early as possible so you can benefit from the collective knowledge of the other developers
 
