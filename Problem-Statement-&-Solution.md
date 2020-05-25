@@ -2,7 +2,7 @@ A step by step guide how to come up with a proposal for major technical/architec
 
 - produce shared understanding about the technical problem with the other developers
 - give you a basis for discussing the technical solution with the other developers
-- expose your ideas as early as possible so you can benefit from the collective knowledge of the team
+- expose your ideas as early as possible so you can benefit from the collective knowledge of the other developers
 
 A good rule of thumb for when some change is *major* or not is to estimate how much time would be wasted if the pull request was rejected. If it's a couple of hours then you can probably dive head first and eat the loss in the worst case. Otherwise, producing a problem statement and discuss it with the other developers will save *everyone* lots of time.
 
