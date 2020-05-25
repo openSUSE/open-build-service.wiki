@@ -19,7 +19,8 @@ Please stick to this format so it's easier for all of us to get used to this.
 ## Reality?
 In this section you should describe the state of the workflow and user interaction as of today. The more accurate you describe the *reality*, the more exact you will understand the *consequences* in the next section.
 
-- How is the workflow to do this right now?
+How is the workflow to do this right now?
+
 - Which kind of users are involved?
 - Which models/services are involved?
 - What other OBS subsystem (delayed jobs, sphinx, caches etc.) is involved?
@@ -36,7 +37,8 @@ Why do we need to change the workflow that we have right now?
 ## Future?
 In this section you should describe the desired state of the workflow and user interaction in the future. The more *precise* you illustrate the future, the more solid your *proposal* how to implement in the next section will be.
 
-- How should the workflow to do this be in the future?
+How should the workflow to do this be in the future?
+
 - Which kind of users are involved?
 - Which models/services are involved?
 - What other OBS subsystem (delayed jobs, sphinx, caches etc.) is involved?
@@ -44,8 +46,9 @@ In this section you should describe the desired state of the workflow and user i
 ## Proposal! 
 Describe one (**the best** :rocket:) potential way to make the future happen, you described in the previous section. 
 
-- What do we have to change to be able to implement this new workflow?
-- Which models/classes will be involved?
+What do we have to change to be able to implement this new workflow?
+
+- How do we have to change models/services?
 - What are the needed changes to any other OBS subsystem (delayed jobs, sphinx, caches etc.)?
 
 **Please note**: Try to avoid to propose more than one solution. You just offload the decision to the developers you present this to, this is not nice. You are the person/group that analyzed this. You have everything at hand to decide now.
