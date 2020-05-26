@@ -41,7 +41,7 @@
 * [[Software-Design-Patterns]]
 * [[Data Migrations]]
 * [[Importing database dumps]]
-* [[Problem-Statement-&-Solution]]
+* [Problem-Statement-&-Solution](https://github.com/openSUSE/open-build-service/wiki/Problem-Statement-&-Solution)
 
 ## Deployment
 
