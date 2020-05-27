@@ -1,4 +1,4 @@
-Here is how we monitor our reference server build.opensuse.org
+Here is how we ensure that our reference server build.opensuse.org functions reliable
 
 ## Infrastructure Monitoring 
 
