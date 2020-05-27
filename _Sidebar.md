@@ -43,10 +43,11 @@
 * [[Importing database dumps]]
 * [Problem-Statement-&-Solution](https://github.com/openSUSE/open-build-service/wiki/Problem-Statement-&-Solution)
 
-## Deployment
+## Operations
 
 * [[build.o.o Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
+* [[Site Reliability]]
 * [Troubleshooting](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org#troubleshooting)
 
 ## Releases
