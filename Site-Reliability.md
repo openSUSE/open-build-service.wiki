@@ -18,3 +18,5 @@ Inside our Ruby on Rails app we make use of [airbrake](https://rubygems.org/gems
 ## Web Analytics
 
 ## Tracing
+
+## Incident Management
