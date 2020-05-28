@@ -1,8 +1,10 @@
 Here is how we ensure that our reference server build.opensuse.org functions reliable
 
-## Infrastructure Monitoring 
+## Infrastructure Monitoring
+On our servers we make use of [icinga](https://icinga.com/) and many [monitoring-plugins](https://build.opensuse.org/project/show/server:monitoring), that send infrastructure performance and health monitoring data to an [InfluxDB time series database](https://www.influxdata.com/products/influxdb-overview/), which we then visualize on a [Grafana](https://grafana.com/) dashboard.
 
 ## Logging
+In our Ruby on Rails app we make use of of [lograge](https://rubygems.org/gems/lograge) to log to disk.
 
 ## Application Performance Monitoring
 Inside our Ruby on Rails app we make use of [influxdb-rails](https://github.com/influxdata/influxdb-rails), that sends performance data to an [InfluxDB time series database](https://www.influxdata.com/products/influxdb-overview/), which we then visualize on a [Grafana](https://grafana.com/) dashboard, that is reachable at https://obs-measure.opensuse.org
