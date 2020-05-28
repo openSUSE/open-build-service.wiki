@@ -7,10 +7,10 @@ On our servers, we make use of [icinga](https://icinga.com/) and many [monitorin
 In our Ruby on Rails app, we make use of [lograge](https://rubygems.org/gems/lograge) to log to disk. System logs go to a central logging server via [rsyslog](https://www.rsyslog.com/).
 
 ## Application Performance Monitoring
-Inside our Ruby on Rails app, we make use of [influxdb-rails](https://github.com/influxdata/influxdb-rails) which sends performance data to an [InfluxDB time series database](https://www.influxdata.com/products/influxdb-overview/) visualizable on a [Grafana](https://grafana.com/) dashboard and reachable at https://obs-measure.opensuse.org
+Inside our Ruby on Rails app, we make use of [influxdb-rails](https://github.com/influxdata/influxdb-rails) which sends performance data to an [InfluxDB time series database](https://www.influxdata.com/products/influxdb-overview/). We visualize this data on a [Grafana](https://grafana.com/) dashboard reachable at https://obs-measure.opensuse.org
 
 ## Application Health Monitoring (Telemetry)
-Inside our Ruby on Rails app, we make use of [bunny](https://rubygems.org/gems/bunny) which sends telemetry to a [RabbitMQ](https://www.rabbitmq.com/) message broker, where a [telegraf](https://www.influxdata.com/time-series-platform/telegraf/) server agent reads the telemetry and stores it into a [InfluxDB time series database](https://www.influxdata.com/products/influxdb-overview/) visualizable on a [Grafana](https://grafana.com/) dashboard reachable at https://obs-measure.opensuse.org
+Inside our Ruby on Rails app, we make use of [bunny](https://rubygems.org/gems/bunny) which sends telemetry to a [RabbitMQ](https://www.rabbitmq.com/) message broker, where a [telegraf](https://www.influxdata.com/time-series-platform/telegraf/) server agent reads the telemetry and stores it into a [InfluxDB time series database](https://www.influxdata.com/products/influxdb-overview/). We visualize this data on a [Grafana](https://grafana.com/) dashboard reachable at https://obs-measure.opensuse.org
 
 ## Exception Tracking
 Inside our Ruby on Rails app, we make use of [airbrake](https://rubygems.org/gems/airbrake) which sends application exceptions to an [errbit](https://github.com/errbit/errbit) error catcher service at https://errbit-opensuse.herokuapp.com
