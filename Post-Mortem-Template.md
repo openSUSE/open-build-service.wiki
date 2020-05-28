@@ -2,7 +2,9 @@ Whenever something (a deployment, a system update, a configuration change etc.) 
 
 > "WTF???" 
 
-we developers will write, as part of our [[Site-Reliability]] strategy, a post mortem report to institutionalize improvement. We do this to assure we...
+we developers will write, as part of our [[Site-Reliability]] strategy, a post mortem report to institutionalize improvement.
+
+We do this to assure we...
 
 1. investigate the root cause of the failure
 2. determine follow-up actions
