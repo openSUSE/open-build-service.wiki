@@ -73,6 +73,6 @@ bundle.ruby2.5 exec rspec
 In case you found an error running the tests, most probably you will need to restore the database to the initial setup:
 ```
 cd /srv/www/obs/api/
-rake db:drop db:create db:setup RAILS_ENV=production DISABLE_DATABASE_ENVIRONMENT_CHECK=1
+rake db:drop db:create db:setup RAILS_ENV=production DISABLE_DATABASE_ENVIRONMENT_CHECK=1 SAFETY_ASSURED=1
 ```
 Then you can run the tests again, as described in the [previous section](#run-the-tests).
