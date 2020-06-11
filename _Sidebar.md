@@ -36,7 +36,7 @@
 * [[Testing-with-VCR]]
 * [[Setup an OBS Development Environment on macOS]]
 * [[Mob-programming]]
-* [[Run OpenQA test locally]]
+* [[Run OpenQA smoketest locally]]
 * [[Responsive Guidelines]]
 * [[Software-Design-Patterns]]
 * [[Data Migrations]]
