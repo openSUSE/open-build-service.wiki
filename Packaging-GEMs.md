@@ -6,20 +6,6 @@ We have several bots which help us to keep our dependencies up to date.
 ## Factory auto bot
 [Coolo](https://github.com/coolo) runs a bot (factory-auto) every hour that updates the packages and submits them to devel:languages:ruby:extensions. The same bot accepts the submit requests the request 24 hours later, if the build was successful. Of course you can also manually accept the submit request if needed.
 
-## Dependabot comment bot
-This bot checks every hour the open [Dependeabot](https://dependabot.com) pull requests and checks if the dependencies are already up to date in the respective OBS projects. Typical bot comments on the pull-request look like this:
-
- is maintained by Christian and the code is located in the [obs-tools repository](https://github.com/openSUSE/obs-tools/tree/master/depfu). This bot 
-```
-Package rubocop is already up to date in d:l:r:e (0.57.1), update link reference with osc setlinkrev OBS:Server:2.9:Staging rubygem-rubocop.
-
-There is no submit request for jaro_winkler (1.5.1). If you recently accepted a submit request, the repository is probably not yet published!
-
-Package unicode-display_width is already up to date in O:S:2.8 (1.4.0).
-```
-
-```d:l:r:e``` stands for the devel:languages:ruby:extensions project, ```O:S:2.9``` stands for OBS:Server:2.9:Staging project.
-
 # Packaging
 Sometimes it is still necessary to package manually (e.g. when you add a new dependency which is not yet packaged). This section covers how to do it.
 
