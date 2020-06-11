@@ -76,3 +76,16 @@ cd /srv/www/obs/api/
 rake db:drop db:create db:setup RAILS_ENV=production DISABLE_DATABASE_ENVIRONMENT_CHECK=1 SAFETY_ASSURED=1
 ```
 Then you can run the tests again, as described in the [previous section](#run-the-tests).
+
+## Capybara Screenshots
+When a feature test fails, we generate a `html` and `png` file into the directory
+
+```
+/tmp/rspec_screens
+```
+
+To check these files, you can copy the file to your local machine with:
+
+```
+scp root@IP_VIRTUAL_MACHINE:/tmp/rspec_screens/screenshot-0040_package_spec.rb-24.png .
+```
