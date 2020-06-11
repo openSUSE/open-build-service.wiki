@@ -10,7 +10,7 @@
 - If a `Project` does not have a `Flag` for a specific thing, the global default is taken.
 
 ## Package
-- A `Package` **can** have many `Flag`s
+- A `Package` **can** have many `Flags`
 - If a `Package` does not have a `Flag` for a specific thing, the `Flag`s of its `Project` are taken into account.
 
 
