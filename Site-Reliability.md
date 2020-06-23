@@ -23,3 +23,10 @@ Inside our Ruby on Rails app, we make use of [airbrake](https://rubygems.org/gem
 There is always at least one person "on-call". As soon as we are alerted that person takes on the incident command and holds all positions (hacking on the problem, operating the server, communication to the users) that they have not delegated. They are free to pull in anyone they need and hand out tasks/roles to solve this incident.
 
 After resolving the incident we do a root cause analysis and publish a report, based on our [[Post-Mortem-Template]], on https://openbuildservice.org/categories/deployments/
+
+We are using priority labels for issues. 
+
+* P1: Urgent - EVERYONE drop everything and fix this
+* P2: High   - If at all possible, assign this to you and fix it ASAP
+
+
