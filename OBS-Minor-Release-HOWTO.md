@@ -20,15 +20,13 @@ For the rest of this document:
 1. Change the `version` inside the `_service` file to `$NEW_MINOR_VERSION` (e.g. 2.10.4). Leave the `revision` value as the branch name (e.g. 2.10):
 
     ```xml
-    <service name="obs_scm" mode="disabled">
+    <service name="obs_scm">
       <param name="version">$NEW_MINOR_VERSION</param>
       <param name="revision">2.10</param>
       ...
     </service>
     ```
-1. `osc service disabledrun` to run locally the disabled services: `obs_scm` and `bundle_gems`.
 1. `osc vc obs-server.changes` and paste the `ReleaseNotes-$NEW_MINOR_VERSION` file.
-1. `osc addremove`.
 1. `osc ci`.
 1. Watch the package `obs-server` to succeed for all distributions.
 
