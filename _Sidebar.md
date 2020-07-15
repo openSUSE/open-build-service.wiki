@@ -22,7 +22,6 @@
 * [[Review apps]]
 
 ### SRE
-* [[SRE Overview]]
 * [[Performance monitoring]]
 * [[Application Health Monitoring]]
 
