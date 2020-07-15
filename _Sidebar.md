@@ -21,7 +21,7 @@
 * [[OBS API]]
 * [[Review apps]]
 
-### SRE
+### Site Reliability
 * [[Performance monitoring]]
 * [[Application Health Monitoring]]
 
