@@ -16,12 +16,15 @@
 * [[Development Environment Overview]]
 * [[GEM bundle]]
 * [[Delayed Jobs]]
-* [[Application Health Monitoring]]
 * [[OBS Appliance]]
 * [[Staging Workflow]]
 * [[OBS API]]
-* [[Performance monitoring]]
 * [[Review apps]]
+
+### SRE
+* [[SRE Overview]]
+* [[Performance monitoring]]
+* [[Application Health Monitoring]]
 
 ### HOWTOs
 
