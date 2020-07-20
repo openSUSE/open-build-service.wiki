@@ -67,8 +67,6 @@ We measure the backend responses with our own influxdb-rails subscriber. Have a 
 
 Different to the other series, the backend series has splitted the location tag in to ``backend_location`` and ``controller_location``. The ``backend_location`` refers to the method in ``Backend::Api`` and the ``controller_location`` refers to the controller action.
 
-## experimental-influxdb-rails gem
-The maintainer of the influxdb-gem usually integrate our improvements really quick. However, sometimes we would like to try out our improvements with production data. Therefore @ChrisBr created the [experimental-influxdb-rails gem](https://rubygems.org/gems/experimental-influxdb-rails) based on his fork. As soon as there is 1.0 of influxdb-rails is released, we should switch back to use this gem. 
 
 
 
