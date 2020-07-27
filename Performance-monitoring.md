@@ -24,25 +24,11 @@ On both the general and the action dashboard you can find a table with the lates
 When you click on the request ID it will bring you to the request dashboard. This dashboard shows you all information of this request.
 
 # Implementation
+The metrics are stored automatically in InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails)
 
-## Measurements
-In InfluxDB a measurement is conceptually similar to a table in a relational database. Currently we have these measurements:
+## Additional Tags
 
-* rails.backend: Backend requests time
-* rails.controller: total response time
-* rails.db: combined SQL time per request
-* rails.exceptions: rack exceptions (currently we don't use it)
-* rails.render_collection: render time of a collection
-* rails.render_partial: render time of a partial
-* rails.render_template: render time of a template
-* rails.sql: SQL queries
-* rails.view: combined view render time per request
-
-For more details have a look at https://github.com/influxdata/influxdb-rails.
-
-## Additional data
-
-The metrics are stored automatically in InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails). Additionally to the tags and values stored by influxdb-rails, we additionally track this data:
+. Additionally to the tags and values stored by influxdb-rails, we additionally track this data:
 
 *Tags:*
 ```ruby
@@ -53,17 +39,8 @@ The metrics are stored automatically in InfluxDB with the [influxdb-rails gem](h
 }
 ```
 
-*Values:*
-```ruby
-{
-  request: '123-abc'
-}
-```
-
-For details have a look at [06bc7c](https://github.com/openSUSE/open-build-service/pull/6755/commits/06bc7c43a3500e049adceea9c503d213884c1a5f)
-
 ## Backend instrumentation
-We measure the backend responses with our own influxdb-rails subscriber. Have a look at [#6552](https://github.com/openSUSE/open-build-service/pull/6552) and [#6441](https://github.com/openSUSE/open-build-service/pull/6441) for details.
+We measure the backend responses with our custom influxdb-rails subscriber. Have a look at [#6552](https://github.com/openSUSE/open-build-service/pull/6552) and [#6441](https://github.com/openSUSE/open-build-service/pull/6441) for details.
 
 Different to the other series, the backend series has splitted the location tag in to ``backend_location`` and ``controller_location``. The ``backend_location`` refers to the method in ``Backend::Api`` and the ``controller_location`` refers to the controller action.
 
