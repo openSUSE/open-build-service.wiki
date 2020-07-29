@@ -21,10 +21,6 @@
 * [[OBS API]]
 * [[Review apps]]
 
-### Site Reliability
-* [[Performance monitoring]]
-* [[Application Health Monitoring]]
-
 ### HOWTOs
 
 * [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
@@ -49,6 +45,8 @@
 * [[build.o.o Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
 * [[Site Reliability]]
+* [[Performance monitoring]]
+* [[Application Health Monitoring]]
 * [Troubleshooting](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org#troubleshooting)
 
 ## Releases
