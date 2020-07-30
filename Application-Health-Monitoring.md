@@ -68,7 +68,17 @@ Located [here](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-o
 * [User Creation](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=8&orgId=1) tracks the total amount of users that were created within an hour.
 * [Beta Users](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=21&orgId=1) tracks the total amount of users who joined and left the beta program.
 
-### Main error panel
+#### Main error panel
+
+This dashboard has a detailed view of the errors happening in the application.
+
+* 500 (Internal server error): :warning: It will send an alert when there are more than 10 errors per minute during 2 minutes.
+* 400 (Bad Request)
+* 401 (Unauthorized)
+* 403 (Forbidden)
+* 404 (Not found) / min
+* 408 (Request Timeout)
+* 422 (Unprocessable Entity)
 
 ### Perf overview
 
