@@ -56,6 +56,8 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 
 Located [here](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1), this dashboard should tell if the application is up or not.
 
+It has the following panels:
+
 * [Number of successful requests per minute](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1). 
   **NOTE**: It will send an alert when the traffic is too low.
 * [Error rates](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=23&orgId=1) tracks requests with an http status error code.
