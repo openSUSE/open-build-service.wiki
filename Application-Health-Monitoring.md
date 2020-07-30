@@ -59,7 +59,7 @@ Located [here](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-o
 It has the following panels:
 
 * [Number of successful requests per minute](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1). 
-  **NOTE**: It will send an alert when the traffic is too low.
+  **NOTE**: It will send an alert when the traffic is below 5 requests/minute.
 * [Error rates](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=23&orgId=1) tracks requests with an http status error code.
 * [Authentication Failures](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=25&orgId=1) monitor burst of authentication failures within 10 minutes.
 * [Request State Change](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=14&orgId=1) tracks request creation and request state changes.
