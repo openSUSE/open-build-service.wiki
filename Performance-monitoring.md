@@ -1,4 +1,4 @@
-For performance monitoring we also use [InfluxDB](https://docs.influxdata.com/) together with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails). We basically have three dashboards on [metrics.opensuse.org](https://metrics.opensuse.org/) which are described in the following section.
+For performance monitoring we also use [InfluxDB](https://docs.influxdata.com/) together with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails). We basically have four dashboards on [obs-measure.opensuse.org](https://obs-measure.opensuse.org) which are described in the following section.
 
 # Dashboards
 
@@ -22,6 +22,12 @@ On both the general and the action dashboard you can find a table with the lates
 ![selection_024](https://user-images.githubusercontent.com/3799140/51116046-3cc82500-180a-11e9-8cd1-8be55b68f3c3.png)
 
 When you click on the request ID it will bring you to the request dashboard. This dashboard shows you all information of this request.
+
+## Response Time
+In the Overview dashboard we can choose the interface (API or WebUI). However, this behavior prevents us to configure alerts.
+
+Therefore, we created the _Response Time_ dashboard where we have one panel per kind of interface (hardcoded and not variable).
+This way we can set up alerts that notify when a request take too long to respond.
 
 # Implementation
 The metrics are stored automatically in InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails)
