@@ -54,7 +54,7 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 
 #### Application Health Overview
 
-Located [here](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1), this dashboard should tell if the application is up or not.
+[This dashboard](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1) should tell if the application is up or not.
 
 * [Number of successful requests per minute](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1). 
   :warning: It will send an alert when the traffic is too low.
@@ -70,15 +70,15 @@ Located [here](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-o
 
 #### Main error panel
 
-This dashboard has a detailed view of the errors happening in the application.
+[This dashboard](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?orgId=1&refresh=30s) has a detailed view of the errors happening in the application.
 
-* 500 (Internal server error): :warning: It will send an alert when there are more than 10 errors per minute during 2 minutes.
-* 400 (Bad Request)
-* 401 (Unauthorized)
-* 403 (Forbidden)
-* 404 (Not found) / min
-* 408 (Request Timeout)
-* 422 (Unprocessable Entity)
+* [500 (Internal server error)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=2&orgId=1&refresh=30s): :warning: It will send an alert when there are more than 10 errors per minute during 2 minutes.
+* [400 (Bad Request)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=3&orgId=1&refresh=30s)
+* [401 (Unauthorized)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=4&orgId=1&refresh=30s)
+* [403 (Forbidden)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=6&orgId=1&refresh=30s)
+* [404 (Not found) / min](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=5&orgId=1&refresh=30s)
+* [408 (Request Timeout)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=8&orgId=1&refresh=30s)
+* [422 (Unprocessable Entity)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=7&orgId=1&refresh=30s)
 
 ### Perf overview
 
