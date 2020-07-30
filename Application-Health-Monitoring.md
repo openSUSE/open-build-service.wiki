@@ -70,7 +70,7 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 
 #### Detailed error panels
 
-[This dashboard](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?orgId=1&refresh=30s) gives a detailed view of the errors happening in the application. Each type of error has its own panel:
+[This dashboard](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?orgId=1&refresh=30s) gives a detailed picture of the errors happening in the application. Each type of error has its own panel:
 
 * [500 (Internal server error)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=2&orgId=1&refresh=30s): :warning: It will send an alert when there are more than 10 errors per minute during 2 minutes.
 * [400 (Bad Request)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=3&orgId=1&refresh=30s)
@@ -80,7 +80,7 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 * [408 (Request Timeout)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=8&orgId=1&refresh=30s)
 * [422 (Unprocessable Entity)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=7&orgId=1&refresh=30s)
 
-### Perf overview
+### Performance Dashboards
 
 ### response time
 
