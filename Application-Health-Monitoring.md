@@ -56,19 +56,26 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 
 Located [here](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1), this dashboard should tell if the application is up or not.
 
-It has the following panels:
-
 * [Number of successful requests per minute](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1). 
-  **NOTE**: It will send an alert when the traffic is below 5 requests/minute.
+  :warning: It will send an alert when the traffic is too low.
 * [Error rates](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=23&orgId=1) tracks requests with an http status error code.
 * [Authentication Failures](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=25&orgId=1) monitor burst of authentication failures within 10 minutes.
 * [Request State Change](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=14&orgId=1) tracks request creation and request state changes.
-* [Projects](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=12&orgId=1) tracks projects destroyed and created.
-* [Packages](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=10&orgId=1) tracks packages destroyed and created.
+* [Projects / min](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=12&orgId=1) tracks projects destroyed and created within a minute.
+* [Packages / min](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=29&orgId=1) tracks packages destroyed and created.
 * [Total project](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=19&orgId=1) tracks the total amount of projects that were created and destroyed.
 * [Total package](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=16&orgId=1) tracks the total amount of packages that were created and destroyed.
 * [User Creation](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=8&orgId=1) tracks the total amount of users that were created within an hour.
 * [Beta Users](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=21&orgId=1) tracks the total amount of users who joined and left the beta program.
 
+### Main error panel
+
+### Perf overview
+
+### response time
+
+### health
+
+### Alerts
 
 There is an alert for the [number of successful requests per minute](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1) that will trigger when the total number of queries drops below 5 per minute during two full minutes.
