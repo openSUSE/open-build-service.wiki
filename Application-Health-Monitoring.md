@@ -50,11 +50,11 @@ Add a new data source by adding following data:
 The Grafana dashboards are hosted at https://obs-measure.opensuse.org/. You can login with your GitHub account and should get the ``Editor`` role.
 The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 
-### Main Dashboards
+### Health Dashboards
 
-#### Application Health Overview
+#### Overview
 
-[This dashboard](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1) should tell if the application is up or not.
+[This dashboard](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1) gives a general overview about the health status of the application. You could say if the application is up or not by looking at the following panels:
 
 * [Number of successful requests per minute](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1). 
   :warning: It will send an alert when the traffic is too low.
@@ -68,7 +68,7 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 * [User Creation](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=8&orgId=1) tracks the total amount of users that were created within an hour.
 * [Beta Users](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=21&orgId=1) tracks the total amount of users who joined and left the beta program.
 
-#### Main error panel
+#### Detailed error panels
 
 [This dashboard](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?orgId=1&refresh=30s) has a detailed view of the errors happening in the application.
 
@@ -86,6 +86,3 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 
 ### health
 
-### Alerts
-
-There is an alert for the [number of successful requests per minute](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1) that will trigger when the total number of queries drops below 5 per minute during two full minutes.
