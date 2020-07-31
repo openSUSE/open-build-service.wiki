@@ -21,7 +21,7 @@ On both the general and the action dashboard you can find a table with the lates
 
 ![selection_024](https://user-images.githubusercontent.com/3799140/51116046-3cc82500-180a-11e9-8cd1-8be55b68f3c3.png)
 
-When you click on the request ID it will bring you to the request dashboard. This dashboard shows you all information of this request.
+When you click on the request ID it will bring you to the request dashboard. This dashboard shows you the all information for this request.
 
 ## Response Time
 In the Overview dashboard we can choose the interface (API or WebUI). However, this behavior prevents us to configure alerts.
