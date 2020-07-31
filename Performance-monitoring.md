@@ -3,7 +3,7 @@ For performance monitoring we also use [InfluxDB](https://docs.influxdata.com/) 
 # Dashboards
 
 ## Overview dashboard
-[This dashboard](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?orgId=1&refresh=5m) gives you an overview of the general performance of our rails application like slow actions, templates or queries. If you want to have detailed insights of one action, you need to go to the Action dashboard (see next section).
+[This dashboard](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?orgId=1&refresh=5m) gives you an overview of the general performance of our rails application like slow actions, templates or queries. If you want to have a detailed insight of one action, you need to go to the _Action_ dashboard (see next section).
 
 It is possible to switch between API and WebUI.
 
@@ -11,30 +11,30 @@ It is possible to switch between API and WebUI.
 
 
 ## Action dashboard
-[This dashboard](https://obs-measure.opensuse.org/d/Gpp3B1Pik/action?orgId=1) gives you insights of the different actions like how much time the SQL, rendering template or backend request takes. You can select the action and beta variable on the drop down on the top left of the page. 
+[This dashboard](https://obs-measure.opensuse.org/d/Gpp3B1Pik/action?orgId=1) gives you a detailed picture of some specific action. It shows how much time an SQL, a rendering template or a backend requests takes. You can select the action on the drop down at the top left of the page. 
 
 ![selection_023](assets/action_dashboard.png)
 
 ## Latest requests dashboard
 
-On both the general and the action dashboard you can find a table with the latests requests:
+On both the _Performance Overview_ and the _Action_ dashboards you can find a table with the latests requests:
 
 ![selection_024](https://user-images.githubusercontent.com/3799140/51116046-3cc82500-180a-11e9-8cd1-8be55b68f3c3.png)
 
-When you click on the request ID it will bring you to the request dashboard. This dashboard shows you the all information for this request.
+When you click on the request ID it will bring you to the request dashboard. This dashboard shows you all the information for this request.
 
 ## Response Time
-In the Overview dashboard we can choose the interface (API or WebUI). However, this behavior prevents us to configure alerts.
+In the _Performance Overview_ dashboard we can choose the interface (API or WebUI). However, this behavior prevents us to configure alerts.
 
-Therefore, we created the _Response Time_ dashboard where we have one panel per kind of interface (hardcoded and not variable).
-This way we can set up alerts that notify when a request take too long to respond.
+Therefore, we created the _Response Time_ dashboard where we have one panel per kind of interface.
+This way we can set up alerts that notify when a request takes too long to respond.
 
 # Implementation
 The metrics are stored automatically in InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails)
 
 ## Additional Tags
 
-. Additionally to the tags and values stored by influxdb-rails, we additionally track this data:
+Additionally to the tags and values stored by influxdb-rails, we additionally track this data:
 
 *Tags:*
 ```ruby
