@@ -17,7 +17,7 @@ Two dashboards are particularly important: [The Application Health Overview](#ap
 
 ![Number of successful requests per minute](assets/successful_requests_per_minute.png)
 
-If the number of successful requests gets too low, it means we may have a problem that prevents users from working, it will send an :warning:ALERT:warning: when this happens.
+:warning: If the number of successful requests gets too low, it means we may have a problem that prevents users from working, it will send an alert when this happens.
 
 ## Error rates
 
