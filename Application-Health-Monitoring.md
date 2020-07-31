@@ -5,6 +5,8 @@ We collect metrics about the usage of OBS, such as logins of users, creation of 
 The monitoring dashboards are hosted at https://obs-measure.opensuse.org/. You can login with your GitHub account and should get the ``Editor`` role.
 The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 
+Two dashboards are particularly important: [The Application Health Overview](#application-health-overview-dashboard) and the [Detailed Errors Dashboard](#detailed-errors-dashboard)
+
 # Application Health Overview Dashboard
 
 [This dashboard](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1) gives a general overview about the health status of the application. You could say if the application is up or not by looking at the following panels:
@@ -14,13 +16,16 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 [This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1) tracks the application traffic from the application's point of view.
 
 ![Number of successful requests per minute](assets/successful_requests_per_minute.png)
-:warning: It will send an alert when the traffic is too low.
+
+If the number of successful requests gets too low, it means we may have a problem that prevents users from working, it will send an :warning:ALERT:warning when this happens.
 
 ## Error rates
 
 [This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=23&orgId=1) tracks requests with an http status error code.
 
 ![Error rates](assets/error_rates.png)
+
+If the number of errors gets too high, it means something is happening. [Our exception tracker](https://github.com/openSUSE/open-build-service/wiki/Site-Reliability#exception-tracking) collects some of them.
 
 ## Authentication Failures
 
