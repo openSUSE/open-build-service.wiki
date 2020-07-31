@@ -3,19 +3,19 @@ For performance monitoring we also use [InfluxDB](https://docs.influxdata.com/) 
 # Dashboards
 
 ## Overview dashboard
-[This dashboard](https://metrics.opensuse.org/d/qjkd7uBmz/rails-metrics?refresh=5m&orgId=1) gives you an overview of the general performance of our rails application like slow actions, templates or queries. If you want to have detailed insights of one action, you need to go to the Action dashboard (see next section).
+[This dashboard](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?orgId=1&refresh=5m) gives you an overview of the general performance of our rails application like slow actions, templates or queries. If you want to have detailed insights of one action, you need to go to the Action dashboard (see next section).
 
 It is possible to switch between API and WebUI.
 
-![selection_022](https://user-images.githubusercontent.com/3799140/51116043-376ada80-180a-11e9-90b3-8f131318548b.png)
+![selection_022](assets/performance_overview.png)
 
 
 ## Action dashboard
-[This dashboard](https://metrics.opensuse.org/d/Gpp3B1Pik/action-dashboard?orgId=1) gives you insights of the different actions like how much time the SQL, rendering template or backend request takes. You can select the action and beta variable on the drop down on the top left of the page. 
+[This dashboard](https://obs-measure.opensuse.org/d/Gpp3B1Pik/action?orgId=1) gives you insights of the different actions like how much time the SQL, rendering template or backend request takes. You can select the action and beta variable on the drop down on the top left of the page. 
 
-![selection_023](https://user-images.githubusercontent.com/3799140/51116044-39cd3480-180a-11e9-9ef8-d80647cf157b.png)
+![selection_023](assets/action_dashboard.png)
 
-## Request dashboard
+## Latest requests dashboard
 
 On both the general and the action dashboard you can find a table with the latests requests:
 
