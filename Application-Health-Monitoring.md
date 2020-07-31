@@ -83,7 +83,7 @@ If the number of errors gets too high, it means something is happening. [Our exc
 
 [This panel](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=2&orgId=1&refresh=30s) tracks 500 Server errors, translated as Unhandled Exceptions thrown by the application.
 
-It will send an :warning:ALERT:warning: when there are more than 10 errors per minute during 2 minutes.
+:warning: It will send an alert when there are more than 10 errors per minute during 2 minutes.
 
 Exhaustive details for each exception can be found in [our exception tracker](https://github.com/openSUSE/open-build-service/wiki/Site-Reliability#exception-tracking)
 
