@@ -77,10 +77,19 @@ If the number of errors gets too high, it means something is happening. [Our exc
 
 # Detailed Errors Dashboard
 
-[This dashboard](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?orgId=1&refresh=30s) gives a detailed picture of the errors happening in the application. Each type of error has its own panel:
+[This dashboard](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?orgId=1&refresh=30s) gives a detailed picture of the errors happening in the application. Each type of error has its own panel.
 
-* [500 (Internal server error)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=2&orgId=1&refresh=30s): :warning: It will send an alert when there are more than 10 errors per minute during 2 minutes.
-* [400 (Bad Request)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=3&orgId=1&refresh=30s)
+## Internal server errors
+
+[This panel](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=2&orgId=1&refresh=30s) tracks 500 Server errors, translated as Unhandled Exceptions thrown by the application.
+
+It will send an :warning:ALERT:warning: when there are more than 10 errors per minute during 2 minutes.
+
+Exhaustive details for each exception can be found in [our exception tracker](https://github.com/openSUSE/open-build-service/wiki/Site-Reliability#exception-tracking)
+
+## Other error panels
+
+* [400 (Bad Request)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=3&orgId=1&refresh=30s).
 * [401 (Unauthorized)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=4&orgId=1&refresh=30s)
 * [403 (Forbidden)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=6&orgId=1&refresh=30s)
 * [404 (Not found) / min](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=5&orgId=1&refresh=30s)
