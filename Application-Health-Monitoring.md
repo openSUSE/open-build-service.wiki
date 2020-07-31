@@ -1,60 +1,76 @@
-We are going to collect metrics about the usage of OBS, such as logins of users, creation of packages and projects and alike.
-Since we are planning to refresh the OBS UI and might change and improve workflows in OBS, we want to be able to track if that has any negative, or positive, effects.
+# About
 
-## Architectural overview
+We collect metrics about the usage of OBS, such as logins of users, creation of packages and projects and alike.
 
-Our AHM stack consists of:
-
-#### RabbitMQ
-
-Metrics we collect are sent to [RabbitMQ](https://www.rabbitmq.com/) to the `metrics` queue.
-
-#### Telegraf
-
-[Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) fetches these metrics and reports them to InfluxDB.
-
-#### InfluxDB
-
-[InfluxDB](https://www.influxdata.com/) stores the time series data we collect (database `telegraf`).
-
-#### Grafana
-
-[Grafana](https://grafana.com/) is used to create graphs to visualize the collected data.
-
-## Production setup
-
-The Grafana dashboards are hosted at https://obs-measure.opensuse.org/. You can login with your GitHub account and should get the ``Editor`` role.
+The monitoring dashboards are hosted at https://obs-measure.opensuse.org/. You can login with your GitHub account and should get the ``Editor`` role.
 The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 
-## Dashboard descriptions
-
-### Overview
+# Application Health Overview Dashboard
 
 [This dashboard](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1) gives a general overview about the health status of the application. You could say if the application is up or not by looking at the following panels:
 
-* [Number of successful requests per minute](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1).
-  ![Number of successful requests per minute](assets/successful_requests_per_minute.png)
-  :warning: It will send an alert when the traffic is too low.
-* [Error rates](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=23&orgId=1) tracks requests with an http status error code.
-  ![Error rates](assets/error_rates.png)
-* [Authentication Failures](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=25&orgId=1) monitor burst of authentication failures within 10 minutes.
-  ![Authentication Failures](assets/authentication_errors.png)
-* [Request State Change](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=14&orgId=1) tracks request creation and request state changes.
-  ![Request State Change](assets/request_creation_and_state_change.png)
-* [Projects / min](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=12&orgId=1) tracks projects destroyed and created within a minute.
-  ![Projects per minute](assets/projects_per_minute.png)
-* [Packages / min](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=29&orgId=1) tracks packages destroyed and created.
-  ![Packages per minute](assets/packages_per_minute.png)
-* [Total projects](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=19&orgId=1) tracks the total amount of projects that were created and destroyed.
-  ![Total projects](assets/total_projects.png)
-* [Total packages](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=16&orgId=1) tracks the total amount of packages that were created and destroyed.
-  ![Total packages](assets/total_packages.png)
-* [User Creation](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=8&orgId=1) tracks the total amount of users that were created within an hour.
-  ![User Creation](assets/user_creation.png)
-* [Beta Users](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=21&orgId=1) tracks the total amount of users who joined and left the beta program.
-  ![Beta Users](assets/beta_users.png)
+## Number of successful requests per minute
 
-### Detailed error panels
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=27&orgId=1) tracks the application traffic from the application's point of view.
+
+![Number of successful requests per minute](assets/successful_requests_per_minute.png)
+:warning: It will send an alert when the traffic is too low.
+
+## Error rates
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=23&orgId=1) tracks requests with an http status error code.
+
+![Error rates](assets/error_rates.png)
+
+## Authentication Failures
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=25&orgId=1) monitor burst of authentication failures within 10 minutes.
+
+![Authentication Failures](assets/authentication_errors.png)
+
+## Request State Change
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=14&orgId=1) tracks request creation and request state changes.
+
+![Request State Change](assets/request_creation_and_state_change.png)
+
+## Projects / min
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=12&orgId=1) tracks projects destroyed and created within a minute.
+
+![Projects per minute](assets/projects_per_minute.png)
+
+## Packages / min
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=29&orgId=1) tracks packages destroyed and created.
+ 
+![Packages per minute](assets/packages_per_minute.png)
+
+## Total projects
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=19&orgId=1) tracks the total amount of projects that were created and destroyed.
+
+![Total projects](assets/total_projects.png)
+
+## Total packages
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=16&orgId=1) tracks the total amount of packages that were created and destroyed.
+
+![Total packages](assets/total_packages.png)
+
+## User Creation
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=8&orgId=1) tracks the total amount of users that were created within an hour.
+
+![User Creation](assets/user_creation.png)
+
+## Beta Users
+
+[This panel](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?viewPanel=21&orgId=1) tracks the total amount of users who joined and left the beta program.
+
+![Beta Users](assets/beta_users.png)
+
+# Detailed Errors Dashboard
 
 [This dashboard](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?orgId=1&refresh=30s) gives a detailed picture of the errors happening in the application. Each type of error has its own panel:
 
@@ -66,23 +82,42 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 * [408 (Request Timeout)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=8&orgId=1&refresh=30s)
 * [422 (Unprocessable Entity)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=7&orgId=1&refresh=30s)
 
-## Development setup
+# Architectural overview
+
+Our AHM stack consists of:
+
+## RabbitMQ
+
+Metrics we collect are sent to [RabbitMQ](https://www.rabbitmq.com/) to the `metrics` queue.
+
+## Telegraf
+
+[Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) fetches these metrics and reports them to InfluxDB.
+
+## InfluxDB
+
+[InfluxDB](https://www.influxdata.com/) stores the time series data we collect (database `telegraf`).
+
+## Grafana
+
+[Grafana](https://grafana.com/) is used to create graphs to visualize the collected data.
+
+# Development setup
 
 Instructions for setting up the development environment for AHM can be found in our [docker documentation](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Overview#ahm-application-health-monitoring)
 
-#### Prepare and start the container
+## Prepare and start the container
 
 ```bash
 rake docker:ahm:prepare
 docker-compose -f docker-compose.ahm.yml -f docker-compose.yml up
 ```
 
-#### Configure Grafana
+## Configure Grafana
 
 Go to Grafana frontend, http://localhost:8000, and login (admin/admin).
 
 Add a new data source by adding following data:
-
 
 > Type: InfluxDB  
 > URL: http://influx:8086  
