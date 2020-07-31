@@ -106,12 +106,6 @@ Metrics we collect are sent to [RabbitMQ](https://www.rabbitmq.com/) to the `met
 
 Instructions for setting up the development environment for AHM can be found in our [docker documentation](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Overview#ahm-application-health-monitoring)
 
-## Prepare and start the container
-
-```bash
-rake docker:ahm:prepare
-docker-compose -f docker-compose.ahm.yml -f docker-compose.yml up
-```
 
 ## Configure Grafana
 
