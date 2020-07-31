@@ -79,25 +79,3 @@ The openSUSE RabbitMQ is running at https://rabbit.opensuse.org/.
 * [404 (Not found) / min](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=5&orgId=1&refresh=30s)
 * [408 (Request Timeout)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=8&orgId=1&refresh=30s)
 * [422 (Unprocessable Entity)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=7&orgId=1&refresh=30s)
-
-### Performance Dashboards
-
-This panel has a selector to choose which interface show data from: webui or api. 
-
-Then the first four panels show:
-
-* [Response time](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=10&orgId=1&refresh=5m): Mean of requests response time for the selected interface.
-* [SQL Time](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=12&orgId=1&refresh=5m): Mean of queries perform time for the selected interface.
-* [View Time](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=14&orgId=1&refresh=5m): Mean of views rendering time for the selected interface.
-* [Total requests](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=16&orgId=1&refresh=5m): Total amount of requests performed for the selected interface.
-
-Below that:
-
-* [Response time](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=6&orgId=1&refresh=5m): Track controller response time of any kind of action/request performed in the selected interface. Giving three values per response: max, min and mean.
-* [Database](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=2&orgId=1&refresh=5m): Track database response time of any kind of request performed in the selected interface. Giving three values per response: max, min and mean.
-* [View](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=4&orgId=1&refresh=5m): Track views rendering time of any kind of view rendered in the selected interface. Giving three values per response: max, min and mean.
-* [Requests](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=33&orgId=1&refresh=5m): List of the 20 most time-consuming requests. Displays controller and action names, as well as the associated Request ID and its maximum response time.
-* [Actions](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?editPanel=18&orgId=1&refresh=5m):  List of all controllers' actions with their corresponding response time (mean, median, and max) and the number of times they were called.
-* [SQL](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=29&orgId=1&refresh=5m):  List of all performed SQL queries with their corresponding response time (mean, median, and max) and the number of times they were called.
-* [Templates](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=27&orgId=1&refresh=5m): List of all rendered templates/views with their corresponding response time (mean, median, and max) and the number of times they were called.
-* [Backend](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?viewPanel=31&orgId=1&refresh=5m): List of all the backend calls with their corresponding response time (mean, median, and max) and the number of times they were called.
