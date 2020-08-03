@@ -32,7 +32,7 @@ This way we can set up alerts that notify when a request takes too long to respo
 # Implementation
 The metrics are stored automatically in InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails). 
 
-The gem consume the events that [Rails instruments by default](https://edgeguides.rubyonrails.org/active_support_instrumentation.html#rails-framework-hooks) and stores them using the [configuration](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/influxdb_rails.rb) defined in our application.
+The gem consume the events that [Rails instruments by default](https://guides.rubyonrails.org/active_support_instrumentation.html#rails-framework-hooks) and stores them using the [configuration](https://github.com/openSUSE/open-build-service/blob/dd6efc24b9802afe1c376f6aceb1198f14fbcaba/src/api/config/initializers/influxdb_rails.rb) defined in our application.
 
 ## Additional Tags
 
@@ -47,7 +47,7 @@ Additionally to the tags and values stored by influxdb-rails, we additionally tr
 }
 ```
 
-See [the source code](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/controllers/webui/webui_controller.rb#L317) for more details.
+See [the source code](https://github.com/openSUSE/open-build-service/blob/dd6efc24b9802afe1c376f6aceb1198f14fbcaba/src/api/app/controllers/webui/webui_controller.rb#L317) for more details.
 
 ## Backend instrumentation
 We measure the backend responses with our custom influxdb-rails subscriber. Have a look at [#6552](https://github.com/openSUSE/open-build-service/pull/6552) and [#6441](https://github.com/openSUSE/open-build-service/pull/6441) for details.
