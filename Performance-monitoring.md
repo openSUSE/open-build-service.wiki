@@ -30,7 +30,9 @@ Therefore, we created the _Response Time_ dashboard where we have one panel per 
 This way we can set up alerts that notify when a request takes too long to respond.
 
 # Implementation
-The metrics are stored automatically in InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails)
+The metrics are stored automatically in InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails). 
+
+The gem consume the events that [Rails instruments by default](https://edgeguides.rubyonrails.org/active_support_instrumentation.html#rails-framework-hooks) and stores them using the [configuration](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/influxdb_rails.rb) defined in our application.
 
 ## Additional Tags
 
@@ -45,17 +47,10 @@ Additionally to the tags and values stored by influxdb-rails, we additionally tr
 }
 ```
 
+See [the source code](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/controllers/webui/webui_controller.rb#L317) for more details.
+
 ## Backend instrumentation
 We measure the backend responses with our custom influxdb-rails subscriber. Have a look at [#6552](https://github.com/openSUSE/open-build-service/pull/6552) and [#6441](https://github.com/openSUSE/open-build-service/pull/6441) for details.
 
 Different to the other series, the backend series has splitted the location tag in to ``backend_location`` and ``controller_location``. The ``backend_location`` refers to the method in ``Backend::Api`` and the ``controller_location`` refers to the controller action.
-
-
-
-
-
-
-
-
-
 
