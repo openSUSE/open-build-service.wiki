@@ -96,7 +96,7 @@ Exhaustive details for each exception can be found in [our exception tracker](ht
 * [408 (Request Timeout)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=8&orgId=1&refresh=30s)
 * [422 (Unprocessable Entity)](https://obs-measure.opensuse.org/d/UWzXvb4Mz/error-rates?viewPanel=7&orgId=1&refresh=30s)
 
-# Architectural overview
+# Implementation
 
 Our AHM stack consists of:
 
@@ -104,9 +104,16 @@ Our AHM stack consists of:
 
 Metrics we collect are sent to [RabbitMQ](https://www.rabbitmq.com/) to the `metrics` queue.
 
+Some of those metrics are:
+
+* [Login information](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/controllers/webui/webui_controller.rb#L241), ranging from [user creation](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/user.rb#L109) or [user deletion](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/user.rb#L661) to [authentication errors](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/controllers/webui/session_controller.rb#L42) or even [users entering or exiting our public beta program](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/user.rb#L901).
+* [Status message acknowledging](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/controllers/webui/status_messages_controller.rb#L45)
+* Several [events](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event/base.rb#L259), like [package updates](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event/update_package.rb#L3), [branching performed](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event/branch_command.rb#L4) or [reviews wanted](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event/review_wanted.rb#L3).
+
+
 ## Telegraf
 
-[Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) fetches these metrics and reports them to InfluxDB.
+[Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) fetches these metrics using the [amqp_consumer input plugin](https://github.com/openSUSE/open-build-service/blob/master/contrib/telegraf.conf#L101) and reports them to InfluxDB using the [influxdb output plugin](https://github.com/openSUSE/open-build-service/blob/master/contrib/telegraf.conf#L74).
 
 ## InfluxDB
 
