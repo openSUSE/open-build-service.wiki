@@ -33,4 +33,12 @@ We are using priority labels for issues.
 * P1: Urgent - EVERYONE drop everything and fix this
 * P2: High   - If at all possible, assign this to you and fix it ASAP
 
+## Development Environment
 
+You can run OBS and all the tools we use in our SRE stack by combining the `docker-compose.yml` and `docker-compose.sre.yml` files.
+To set up the stack run `rake docker:ahm:prepare`. This will fetch all images and configure them.
+
+Afterward you can just issue any `docker-compose` command with `docker-compose -f docker-compose.sre.yml -f docker-compose.yml`. So for instance to boot up OBS including the SRE stack you would use `docker-compose -f docker-compose.sre.yml -f docker-compose.yml up`
+
+### Configure Grafana
+Go to Grafana frontend, http://0.0.0.0:8000, and login (admin/admin) and import the 'influxdb-rails' sample dashboards ([Overview](https://grafana.com/grafana/dashboards/10428), [per Request](https://grafana.com/grafana/dashboards/10429), [per Action](https://grafana.com/grafana/dashboards/11031)) or export/import dashboards from obs-measure etc.
