@@ -37,7 +37,7 @@ We are using priority labels for issues.
 
 You can run OBS and all the tools we use in our SRE stack in your development environment. To set up the stack run
 
-`rake docker:ahm:prepare`
+`rake docker:sre:build`
 
 This will fetch all images and configure them. Afterward you can issue any `docker-compose` command you would normally use by appending the `docker-compose.sre.yml` file. So for instance to boot up OBS including the SRE stack you would use
 
