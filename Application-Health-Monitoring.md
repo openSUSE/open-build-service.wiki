@@ -123,19 +123,7 @@ Some of those metrics are:
 
 [Grafana](https://grafana.com/) is used to create graphs to visualize the collected data.
 
-# Development setup
+# Development Environment Setup
 
-Instructions for setting up the development environment for AHM can be found in our [docker documentation](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Overview#ahm-application-health-monitoring)
+Instructions for setting up the development environment including application health monitoring can be found on [[Site-Reliability#development-environment]]
 
-
-## Configure Grafana
-
-Go to Grafana frontend, http://localhost:8000, and login (admin/admin).
-
-Add a new data source by adding following data:
-
-> Type: InfluxDB  
-> URL: http://influx:8086  
-> Database: telegraf  
-> User: grafana  
-> Password: grafana
