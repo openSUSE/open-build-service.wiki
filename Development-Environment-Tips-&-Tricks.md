@@ -68,6 +68,8 @@ any command you like from it.
 
 ## Test Suites
 
+Be sure to have the seeds in your test database with `RAILS_ENV=test bundle exec rake db:seed`
+
 ### Run RSpec
 
 Run all specs
