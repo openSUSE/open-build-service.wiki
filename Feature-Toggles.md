@@ -15,6 +15,10 @@ unless CONFIG['my_feature'] == :off
 end
 ```
 
+## Best Practices
+
+- Keep features behind a toggle as small as possible. Small they are easier to handle and faster to go to rollout.
+
 ## Workflow
 For us features usually go through different phases (new->beta->rollout->released). There are different things you should do for each of those phases.
 
