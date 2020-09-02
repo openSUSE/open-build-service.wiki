@@ -41,10 +41,10 @@ rake dev:lint:rubocop:auto_correct # Autocorrects offenses for both configuratio
 
 ### Running Rubocop in your own
 
-Appart from using the rake task, you can as normally run Rubocop in your own. When running it from the `src/api` directory, do not forget to include the option `--ignore_parent_exclusion`. Otherwise the `.rubocop.yml` in the root directory will be loaded, consecuently excluding the `src/api` directory and not inspecting any file. 
+Appart from using the rake task, you can as normally run Rubocop in your own. When running it from the `src/api` directory, do not forget to include the option `--ignore-parent-exclusion`. Otherwise the `.rubocop.yml` in the root directory will be loaded, consecuently excluding the `src/api` directory and not inspecting any file. 
 
 For example, if you want to autocorrect only the offenses **only** in the `src/api` directory showing the name of the cops which produces the offenses, you could run from that directory:
 
 ```bash
-bundle exec rubocop -aD --ignore_parent_exclusion
+bundle exec rubocop -aD --ignore-parent-exclusion
 ```
