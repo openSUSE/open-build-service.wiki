@@ -23,6 +23,11 @@ There are a couple of log files
 - Postfix: `/var/log/mail`
 - All systemd units: `journalctl -u $SERVICE`
 
+    Filter messages within a time range (either timestamp or placeholders like "yesterday"):
+    ```bash
+    journalctl -u $SERVICE --since now|today|yesterday|tomorrow --until YYYY-MM-DD HH:MM:SS
+    ```
+
 ## Bash History
 
 We are recording shell commands with timestamps in `/root/.bash_history`. You can look at it with the `history` command. Please note that the history is not sorted in chronological order. You can look at this in chronological order with
