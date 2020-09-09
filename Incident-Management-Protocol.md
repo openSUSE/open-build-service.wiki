@@ -140,7 +140,7 @@ This does not mean the root cause can't happen again. It means the next time we 
 
 ## Training
 
-TBD: In order to have a fast and smooth reaction in front of an incident we could war-game the incident management with the team. Pick up something already resolved and role-play the response.
+TBD: In order to have a fast and smooth reaction in front of an incident we could war-game the incident management with the team periodically. Pick up something already resolved and role-play the response.
 
 ## Tools
 
@@ -157,6 +157,12 @@ The external communication channel will be the existing public mailing list:
     opensuse-buildservice@opensuse.org
     
 TBD: We could also send updates via Twitter, and/or use OBS Announcements.
+
+### Incident document template
+
+The [Incident document template|https://github.com/openSUSE/open-build-service/wiki/Incident-Document-Template] is taken from the Google SRE Book.
+
+TBD: As an alternative we can use https://etherpad.opensuse.org/, as it allows the team realtime editing capabilities.
 
 ### Communications templates
 
