@@ -76,12 +76,6 @@ Observations and decissions made by the Ops team should be written into the desi
 
 Is the spokesperson of the task force during the incident. Its duties are to ensure the rest of the team and the users are up to date via the designated external communication channel.
 
-The external communication channel will be the existing public mailing list:
-
-    opensuse-buildservice@opensuse.org
-    
-TBD: We could also send updates via Twitter, and/or use OBS Announcements.
-
 The Communications role can also be in charge of maintain the Live Incident State Document if the IM agrees.
 
 ## Planning Lead Role
@@ -153,6 +147,14 @@ TBD: In order to have a fast and smooth reaction in front of an incident we coul
 We use Rocket Chat daily, our internal [build-solutions|https://chat.suse.de/group/build-solutions] channel will be used for internal communication.
 
 TBD: As an alternative, we could create a dedicated incident channel to avoid polluting our channel.
+
+### External communication channel
+
+The external communication channel will be the existing public mailing list:
+
+    opensuse-buildservice@opensuse.org
+    
+TBD: We could also send updates via Twitter, and/or use OBS Announcements.
 
 ### Communications templates
 
