@@ -1,5 +1,3 @@
-# Incident Management Protocol
-
 Effective Incident Management is vital to limit disruption caused by an incident and go back to normal business operation as fast as possible.
 
 When an incident happens, the priorities are:
