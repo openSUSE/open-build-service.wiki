@@ -82,9 +82,9 @@ The Communications role can also be in charge of maintain the Live Incident Stat
 
 Works as support to Ops, taking care of other long-term tasks like:
 
-- Filing bugs, Trello cards, Github Issues, etc.
-- Preparing Handoffs to other teams (if necessary).
-- Keeping track of changes in the system to revert them once the incident is resolved. Things like Monkey Patches, Hotfixes, etc.
+- File bugs, create Trello cards, Github Issues, etc.
+- Prepare Handoffs to other teams (if necessary).
+- Keep track of changes in the system to revert them once the incident is resolved. Things like Monkey Patches, Hotfixes, etc.
 
 To keep track of the changes, they need to keep track of:
 
@@ -94,7 +94,7 @@ To keep track of the changes, they need to keep track of:
   4. why
   5. how to revert it.
   
-A Trello cards and/or a Github Issues are good places to do it.
+Trello cards and/or a Github Issues are good places to do it.
 
 ## Living Incident State Document
 
