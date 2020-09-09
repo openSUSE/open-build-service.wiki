@@ -21,18 +21,18 @@ Every role should have full autonomy inside its boundaries and complete trust fr
 
 Every team member should ask for help to it's Planning Lead when the workload starts to feel excessive, panic or overwhelming.
 
-Every lead can delegate components of work to other colleagues as he/she sees fit.
+Every lead can delegate components of work to other colleagues as they see fit.
 
-Every team member should be confortable with every role, so if possible shuffle the roles around. 
+Every team member should be confortable with every role, so shuffle the roles around when possible. 
 
 ## The Incident Manager (IM) Role
 
 The duties of the Incident Manager are:
 
 - Keep the high level state of the incident at all times via the Living Incident State Document.
-- Structures the task force and assigns/delegates roles according to necessities and priorities. 
-- Holds all roles that are not explicitly delegated.
-- Can remove roadblocks that interfere in Ops duties.
+- Structure the task force and assigns/delegates roles according to necessities and priorities. 
+- Hold all roles that are not explicitly delegated.
+- Remove roadblocks that interfere in Ops duties, if needed.
 
 They should be capable of answering the following questions:
 
@@ -148,9 +148,15 @@ TBD: In order to have a fast and smooth reaction in front of an incident we coul
 
 ## Tools
 
+### Internal communication channel
+
+We use Rocket Chat daily, our internal [build-solutions|https://chat.suse.de/group/build-solutions] channel will be used for internal communication.
+
+TBD: As an alternative, we could create a dedicated incident channel to avoid polluting our channel.
+
 ### Communications templates
 
-Having to come up with sentences to use in the communication updates is not something we should do during an incident. So having predefined and previously agreed-on communication templates removes that burden and allows the Communication role to focus on what instead of the how.
+Having to come up with sentences to use in communication updates is not something we should do during an incident. So having predefined and previously agreed-on communication templates removes that burden and allows the Communication role to focus on what instead of the how.
 
 #### Service disruption
 
