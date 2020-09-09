@@ -80,9 +80,9 @@ The Communications role can also be in charge of maintain the Live Incident Stat
 
 ## Planning Lead Role
 
-Works as suppor to Ops, taking care of other long-term tasks like:
+Works as support to Ops, taking care of other long-term tasks like:
 
-- Filing bugs, Trello cards, etc.
+- Filing bugs, Trello cards, Github Issues, etc.
 - Preparing Handoffs to other teams (if necessary).
 - Keeping track of changes in the system to revert them once the incident is resolved. Things like Monkey Patches, Hotfixes, etc.
 
