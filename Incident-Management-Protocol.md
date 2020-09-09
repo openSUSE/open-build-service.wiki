@@ -114,6 +114,8 @@ Document example: https://landing.google.com/sre/sre-book/chapters/incident-docu
 
 TBD: The handoff is the process to transfer all roles to other teams (maybe in other time zones at the end of the work day). We don't have other teams in other time zones, and I guess if we don't work on the incident resolution, nobody else will do it. So I guess the handoff has no sense in our team.
 
+Nevertheless, when some team member involved in the incident resolution logs off, the IM should be clearly aware and explicitly notified of this, so they can appoint someone else to fulfill the role, or keep it to themselves, and transfer all relevant knowledge back.
+
 ## When to declare an Incident
 
 Its better to declare an incident early and call it off later, than to spin up an incident response team when everything is messed up by unorganized tinkering.
