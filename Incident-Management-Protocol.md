@@ -152,9 +152,14 @@ We use Rocket Chat daily, our internal [build-solutions](https://chat.suse.de/gr
 
 The external communication channel will be the existing public mailing list:
 
-    opensuse-buildservice@opensuse.org
-    
-TBD: We could also send updates via Twitter, and/or use OBS Announcements.
+* opensuse-buildservice@opensuse.org
+* OBS Announcements
+* Rocket Chat
+* IRC
+
+In each of those channels we point to the [Status Page](https://status.opensuse.org/) that will keep an Timeline of the incident.
+
+TBD: Figure out how to write timelines in [Status Page](cachethq.io)
 
 ### Incident Document Template
 
@@ -184,12 +189,3 @@ Having to come up with sentences to use in communication updates is not somethin
 More examples: 
 
 https://support.atlassian.com/statuspage/docs/incident-template-library/
-
-### Status Page
-
-TBD: We could use the status page to communicate updates to interested parties.
-
-https://status.opensuse.org/
-https://docs.cachethq.io/docs/incident-statuses
-
-
