@@ -146,7 +146,7 @@ TBD: In order to have a fast and smooth reaction in front of an incident we coul
 
 ### Internal Communication Channel
 
-We use Rocket Chat daily, our internal [build-solutions|https://chat.suse.de/group/build-solutions] channel will be used for internal communication.
+We use Rocket Chat daily, our internal [build-solutions](https://chat.suse.de/group/build-solutions) channel will be used for internal communication.
 
 TBD: As an alternative, we could create a dedicated incident channel to avoid polluting our channel.
 
