@@ -160,7 +160,7 @@ TBD: We could also send updates via Twitter, and/or use OBS Announcements.
 
 ### Incident Document Template
 
-The [Incident document template|https://github.com/openSUSE/open-build-service/wiki/Incident-Document-Template] is taken from the Google SRE Book.
+The [Incident document template](https://github.com/openSUSE/open-build-service/wiki/Incident-Document-Template) is taken from the Google SRE Book.
 
 TBD: As an alternative we can use https://etherpad.opensuse.org/, as it allows the team realtime editing capabilities.
 
