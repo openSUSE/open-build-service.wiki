@@ -163,9 +163,9 @@ TBD: Figure out how to write timelines in [Status Page](cachethq.io)
 
 ### Incident Document Template
 
-The [Incident document template](https://github.com/openSUSE/open-build-service/wiki/Incident-Document-Template) is taken from the Google SRE Book.
+We'll user our [Private Etherpad instace](https://etherpad.nue.suse.com/) to write the the Incident Document.
 
-TBD: As an alternative we can use https://etherpad.opensuse.org/, as it allows the team realtime editing capabilities.
+[Incident document template](https://github.com/openSUSE/open-build-service/wiki/Incident-Document-Template) is taken from the Google SRE Book.
 
 ### Communications Templates
 
