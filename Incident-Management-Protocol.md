@@ -33,6 +33,7 @@ The duties of the Incident Manager are:
 - Structure the task force and assigns/delegates roles according to necessities and priorities. 
 - Hold all roles that are not explicitly delegated.
 - Remove roadblocks that interfere in Ops duties, if needed.
+- Clearly handover this role to someone else when logging off, so everybody knows who's responsible of the Response at all times.
 
 They should be capable of answering the following questions:
 
@@ -54,47 +55,11 @@ Their challenges are:
 - Ensure the changes into the system are made carefully and intentionally.
 - Is the team exhausted? Can we hand over the incident management?
 
-## Ops Lead Role
+## Other roles:
 
-Works with the IM in the incident response. 
-
-The Ops team should be the only one doing changes in the system during the incident.
-
-The Ops team should:
-
-1. Observe what's happening in the system. Share and confirm observations.
-2. Develop theories about what's happening.
-3. Develop experiments that prove or disprove those theories and carry them out.
-4. Repeat
-
-Observations and decisions made by the Ops team should be written into the designated internal communication channel. The goal is to:
-
-1. Focus the incident response in only one place to minimize confusion.
-2. Be of a great value, later on, when rebuilding the incident timeline during the post mortem.
-
-## Communications Role
-
-Is the spokesperson of the task force during the incident. Its duties are to ensure the rest of the team and the users are up to date via the designated external communication channel.
-
-The Communications role can also be in charge of maintaining the Live Incident State Document if the IM agrees.
-
-## Planning Lead Role
-
-Works as support to Ops, taking care of other long-term tasks like:
-
-- File bugs, create Trello cards, GitHub Issues, etc.
-- Prepare handovers to other teams (if necessary).
-- Keep track of changes to the system to revert them once the incident is resolved. Things like monkey patches, hotfixes, etc.
-
-To keep track of the changes, they need to keep track of:
-
-  1. who changed what
-  2. when
-  3. how
-  4. why
-  5. how to revert it
-  
-Trello cards and/or a GitHub Issues are good places to do it.
+* Ops: The Ops team should be the only one doing changes in the system during the incident.
+* Communications: Ensure the rest of the team and the users are up to date via the designated external communication channel.
+* Support: Works as support to Ops, taking care of other long-term tasks like filing bugs, create Trello cards, GitHub Issues, etc and keep track of changes to the system to revert them once the incident is resolved (things like monkey patches, hotfixes, etc).
 
 ## Living Incident State Document
 
@@ -109,12 +74,6 @@ It should be a document editable by everyone in the team. Ideally, editable in r
 TBD: We could host it in GitHub's Wiki as it's open for reading to everyone, but editable only by team members.
 
 Document example: https://landing.google.com/sre/sre-book/chapters/incident-document/
-
-## Clear, Live Handover
-
-TBD: The handover is the process to transfer all roles to other teams (maybe in other time zones at the end of the work day). We don't have other teams in other time zones, and I guess if we don't work on the incident resolution, nobody else will do it. So I guess the handover has no sense in our team.
-
-Nevertheless, when some team member involved in the incident resolution logs off, the IM should be clearly aware and explicitly notified of this, so they can appoint someone else to fulfill the role, or keep it to themselves, and transfer all relevant knowledge back.
 
 ## When to Declare an Incident
 
@@ -137,10 +96,6 @@ The incident is closed when the involved services are back to normal operation. 
 Once the incident is resolved, a post mortem is needed to find the root cause of the incident and take next steps to ensure the incident does not happen again.
 
 This does not mean the root cause can't happen again. It means the next time, we can detect it earlier and react before it spins out of control.
-
-## Training
-
-TBD: In order to have a fast and smooth reaction in front of an incident we could war-game the incident management with the team periodically. Pick up something already resolved and role-play the response.
 
 ## Tools
 
@@ -189,3 +144,7 @@ Having to come up with sentences to use in communication updates is not somethin
 More examples: 
 
 https://support.atlassian.com/statuspage/docs/incident-template-library/
+
+## Training
+
+TBD: In order to have a fast and smooth reaction in front of an incident we could war-game the incident management with the team periodically. Pick up something already resolved and role-play the response.
