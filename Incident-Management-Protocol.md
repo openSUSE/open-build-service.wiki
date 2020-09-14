@@ -57,6 +57,8 @@ Their challenges are:
 
 ## Other roles:
 
+Roles we can use:
+
 * Ops: The Ops team should be the only one doing changes in the system during the incident.
 * Communications: Ensure the rest of the team and the users are up to date via the designated external communication channel.
 * Support: Works as support to Ops, taking care of other long-term tasks like filing bugs, create Trello cards, GitHub Issues, etc and keep track of changes to the system to revert them once the incident is resolved (things like monkey patches, hotfixes, etc).
@@ -70,8 +72,6 @@ It is the duty of the IM to keep this document live and up-to-date.
 It should be a functional document, with the most important information at the top.
 
 It should be a document editable by everyone in the team. Ideally, editable in real time. It should be readable for everyone interested in how the incident is evolving.
-
-TBD: We could host it in GitHub's Wiki as it's open for reading to everyone, but editable only by team members.
 
 Document example: https://landing.google.com/sre/sre-book/chapters/incident-document/
 
@@ -101,7 +101,7 @@ This does not mean the root cause can't happen again. It means the next time, we
 
 ### Internal Communication Channel
 
-We use Rocket Chat daily, our internal [build-solutions](https://chat.suse.de/group/build-solutions) channel will be used for internal communication.
+We use Rocket Chat daily, we'll use that channel for internal communication.
 
 ### External Communication Channel
 
@@ -118,7 +118,7 @@ TBD: Figure out how to write timelines in [Status Page](cachethq.io)
 
 ### Incident Document Template
 
-We'll user our [Private Etherpad instace](https://etherpad.nue.suse.com/) to write the the Incident Document.
+We'll use our private Etherpad instance.
 
 [Incident document template](https://github.com/openSUSE/open-build-service/wiki/Incident-Document-Template) is taken from the Google SRE Book.
 
