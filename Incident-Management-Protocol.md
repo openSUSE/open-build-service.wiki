@@ -59,9 +59,9 @@ Their challenges are:
 
 Roles we can use:
 
-* Ops: The Ops team should be the only one doing changes in the system during the incident.
-* Communications: Ensure the rest of the team and the users are up to date via the designated external communication channel.
-* Support: Works as support to Ops, taking care of other long-term tasks like filing bugs, create Trello cards, GitHub Issues, etc and keep track of changes to the system to revert them once the incident is resolved (things like monkey patches, hotfixes, etc).
+* **Ops**: The Ops team should be the only one doing changes in the system during the incident.
+* **Communications**: Ensure the rest of the team and the users are up to date via the designated external communication channel.
+* **Support**: Works as support to Ops, taking care of other long-term tasks like filing bugs, create Trello cards, GitHub Issues, etc and keep track of changes to the system to revert them once the incident is resolved (things like monkey patches, hotfixes, etc).
 
 ## Living Incident State Document
 
