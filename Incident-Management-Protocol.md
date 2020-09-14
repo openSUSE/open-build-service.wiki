@@ -55,7 +55,7 @@ Their challenges are:
 - Ensure the changes into the system are made carefully and intentionally.
 - Is the team exhausted? Can we hand over the incident management?
 
-## Other roles:
+## Other Roles
 
 Roles we can use:
 
