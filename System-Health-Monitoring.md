@@ -10,8 +10,8 @@ You can login with your GitHub account and should get the ``Editor`` role.
 
 Our system health monitoring consists of the following software:
 
-- **RabbitMQ**: [Grafana dashboard](https://obs-measure.opensuse.org/d/kbJma3Wik/rabbitmq) from metrics fetched by the [RabbitMQ input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/rabbitmq) for Telegraf.
-- **Passenger**: [Grafana dashboard](https://obs-measure.opensuse.org/d/H_EK_qvGk/passenger) from metrics fetched by the [Passenger input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/passenger) for Telegraf.
-- **Backend**: [Grafana dashboard](https://obs-measure.opensuse.org/d/SnwBikdMz/backend)
-- **Postfix**: [Grafana dashboard](https://obs-measure.opensuse.org/d/SKLo7evMk/procstat) from metrics fetched by the [Procstat input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/procstat) for Telegraf.
-- **Memcached**: [Grafana dashboard](https://obs-measure.opensuse.org/d/DEfql3DGz/memcached) from metrics fetched by the [Memcached input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/memcached) for Telegraf.
+- **RabbitMQ**: [Grafana dashboard](https://obs-measure.opensuse.org/d/kbJma3Wik) from metrics fetched by the [RabbitMQ input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/rabbitmq) for Telegraf.
+- **Passenger**: [Grafana dashboard](https://obs-measure.opensuse.org/d/H_EK_qvGk) from metrics fetched by the [Passenger input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/passenger) for Telegraf.
+- **Backend**: [Grafana dashboard](https://obs-measure.opensuse.org/d/SnwBikdMz)
+- **Postfix**: [Grafana dashboard](https://obs-measure.opensuse.org/d/SKLo7evMk) from metrics fetched by the [Procstat input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/procstat) for Telegraf.
+- **Memcached**: [Grafana dashboard](https://obs-measure.opensuse.org/d/DEfql3DGz) from metrics fetched by the [Memcached input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/memcached) for Telegraf.
