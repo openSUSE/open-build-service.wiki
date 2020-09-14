@@ -31,7 +31,7 @@
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
 * [[osc]]
-* [[Testing-with-VCR]]
+* [[Testing with VCR]]
 * [[Setup an OBS Development Environment on macOS]]
 * [[Run OpenQA smoketest locally]]
 * [[Responsive Guidelines]]
