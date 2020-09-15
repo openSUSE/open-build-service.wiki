@@ -50,6 +50,7 @@
 * [[System Health Monitoring]]
 * [Troubleshooting](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org#troubleshooting)
 * [Production Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Production-Environment-Tips-&-Tricks)
+* [[Incident Management Protocol]]
 
 ## Releases
 
