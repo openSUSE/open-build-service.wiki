@@ -7,6 +7,10 @@ We are keen on proper commit messages because they will help us to maintain this
 
 Please also:
 
+- **Use present tense in the commit subject**
+
+  This is to be consistent in how we describe commits. For example, write `Update gem ABC` instead of `Updated gem ABC`.
+
 - **Leave a blank line between the commit subject and body**
 
   Tools like rebase could not work properly otherwise.
