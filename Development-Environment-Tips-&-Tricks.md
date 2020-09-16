@@ -209,7 +209,7 @@ That can happen if you or someone else changed our bundle by updating a gem vers
 docker-compose up --build
 ```
 
-### Error in sphinx
+### Error in Sphinx
 
 The frontend fails to start and you you get the following error trying to create objects via console:
 
@@ -225,6 +225,8 @@ Please make sure that you didn't start the frontend with `docker-compose up` but
 ```
 docker-compose run --rm --service-ports frontend bash -c "(bundle exec rails sphinx:start_for_development &) && rails s -b 0.0.0.0"
 ```
+
+Be sure to have the latest Thinking Sphinx [configuration](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/thinking_sphinx.yml.example).
 
 ### Long Startup Time for RSpec
 
