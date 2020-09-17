@@ -40,3 +40,6 @@ pry which we use as rails console has a nice [history](https://github.com/pry/pr
 
 `/var/lib/wwwrun/.local/share/pry/pry_history`
 
+## Who is/was logged in?
+
+`journalctl -u sshd --utc -o json --since "6 hours ago" | ruby who.rb`
