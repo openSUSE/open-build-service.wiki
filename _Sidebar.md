@@ -44,6 +44,7 @@
 
 * [[build.o.o Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
+* [[Our Testing Server]]
 * [[Site Reliability]]
 * [[Performance monitoring]]
 * [[Application Health Monitoring]]
