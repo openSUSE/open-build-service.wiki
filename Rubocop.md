@@ -48,3 +48,7 @@ For example, if you want to autocorrect the offenses **only** in the `src/api` d
 ```bash
 bundle exec rubocop -aD --ignore-parent-exclusion
 ```
+
+### Making Fixes Easy to Review
+
+Splitting the fixes per RuboCop offense makes this a lot easier to review and understand what happened. This [PR](https://github.com/openSUSE/open-build-service/pull/9694) is a good example.
