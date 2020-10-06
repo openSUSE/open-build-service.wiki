@@ -91,5 +91,17 @@ User.where(in_beta: true).in_batches.update_all(in_rollout: true)
 ### Your feature is finished/rolled out to everybody
 Remove the feature toggle from the code.
 
+### List feature toggles
+
+Connect to the database with the `mysql` command, then `use my_database_name` and run the SQL query: `select * from flipper_features`
+
+This will list all feature toggles which can be used in the code.
+
+### List feature gates
+
+Connect to the database with the `mysql` command, then `use my_database_name` and run the SQL query: `select * from flipper_gates`
+
+This will list all feature gates which tells us which features are toggled for which users/groups.
+
 ## RPM package releases
 We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
