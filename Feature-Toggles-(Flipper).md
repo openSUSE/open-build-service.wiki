@@ -25,7 +25,7 @@ For us features usually go through different phases (new->beta->rollout->release
 The tool we use ([flipper](https://github.com/jnunemaker/flipper)) supports more sophisticated things and is easily extendable, please check the docu to get more information about to use it.
 
 ### Your feature is new and currently unusable
-Instead of development branches we make use of feature toggles to hide *in progress* code paths.
+Instead of development branches, we make use of feature toggles to hide *in progress* code paths.
 You can put the code behind the switch, e.g.
 
 ```ruby
@@ -41,7 +41,7 @@ Flipper.enable(:my_feature)
 ```
 
 ### You want to test your feature additionally to the defaults
-If you have specific test for your new feature or you want to run an existing spec also with the feature enabled
+If you have a specific test for your new feature or you want to run an existing spec also with the feature enabled
 simply enable it in a `before` block.
 
 ```ruby
@@ -75,7 +75,7 @@ Flipper.enable(:my_feature, :beta)
 ```
 
 ### You want to enable your feature, but not for everyone at once.
-You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from `:beta` to `:rollout`
+You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from `:beta` to `:rollout`
 
 ```ruby
 Flipper.disable(:my_feature, :beta)
@@ -102,6 +102,15 @@ This will list all feature toggles which can be used in the code.
 Connect to the database with the `mysql` command, then `use my_database_name` and run the SQL query: `select * from flipper_gates`
 
 This will list all feature gates which tells us which features are toggled for which users/groups.
+
+### Feature Toggles Planning
+
+
+| Feature Name        | Enabled at           | Rolled out at  | Description  |
+| ------------- | ------------- | ----- | ----- |
+| responsive_ux      | 27/01/2020 |   | Redesign of the layout, including typography, new navigation structure and redesign of Build Results and Sponsor sections, among others. |
+| notifications_redesign      | 10/08/2020      |    |Introducing notifications page. |
+| user_profile_redesign | 07/10/2020      |     |    User profile page redesign. |
 
 ## RPM package releases
 We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
