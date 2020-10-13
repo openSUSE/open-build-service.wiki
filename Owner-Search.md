@@ -9,7 +9,7 @@ While we were developing the Involved Projects/Packages section in the user's pr
   * `users`
   * `groups`
 * There is a class called `OwnerSearch::Owned`, which has a `for` method that return Owner objects for a specific user. It works this way:
-  * I looks at all the Projects with the `OBS:OwnerRootProject` attribute attached
+  * It searches all Projects with the `OBS:OwnerRootProject` attribute
   * For each of those Projects:
     * it collects all the linked to Projects, recursively
     * defines a filter by role:
