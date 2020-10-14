@@ -68,7 +68,9 @@ any command you like from it.
 
 ## Test Suites
 
-Be sure to have the seeds in your test database with `RAILS_ENV=test bundle exec rake db:seed`
+Be sure to have the seeds in your test database with `RAILS_ENV=test bundle exec rake db:seed`.
+
+If you want to start with a fresh test database, run `RAILS_ENV=test bundle exec rake db:reset db:seed`. 
 
 ### Run RSpec
 
