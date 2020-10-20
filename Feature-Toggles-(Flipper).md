@@ -111,7 +111,7 @@ This will list all feature gates which tells us which features are toggled for w
 | bootstrap              | Dec. 2018    | Jul. 2019       |    Migrate the whole UI to Bootstrap. |
 | responsive_ux          | 27/01/2020   |                 | Redesign of the layout, including typography, new navigation structure and redesign of Build Results and Sponsor sections, among others.  |
 | notifications_redesign | 10/08/2020   |                 | Introducing notifications page. |
-| user_profile_redesign  | 07/10/2020   |                 | User profile page redesign. |
+| user_profile_redesign  | 21/10/2020   |                 | User profile page redesign. |
 
 ## RPM package releases
 We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
