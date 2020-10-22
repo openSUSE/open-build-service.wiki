@@ -16,4 +16,4 @@ Our system health monitoring consists of the following software:
 - **Postfix**: [Grafana dashboard](https://obs-measure.opensuse.org/d/SKLo7evMk) from metrics fetched by the [Procstat input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/procstat) for Telegraf.
 - **Memcached**: [Grafana dashboard](https://obs-measure.opensuse.org/d/DEfql3DGz) from metrics fetched by the [Memcached input plugin](https://github.com/influxdata/telegraf/tree/06b85201c40c63ac0562e8cabfc4b6b06d835cea/plugins/inputs/memcached) for Telegraf.
 
-Telegraf is runnning on the host `obs-test`. Its global configuration is `/etc/telegraf/telegraf.conf` and the configuration files of its input plugins are under `/etc/telegraf/telegraf.d/`.
+Telegraf is runnning on the production host. Its global configuration is `/etc/telegraf/telegraf.conf` and the configuration files of its input plugins are under `/etc/telegraf/telegraf.d/`. We also have the same setup on the host `obs-test`... to test things!!!
