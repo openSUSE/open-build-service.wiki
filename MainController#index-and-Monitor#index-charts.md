@@ -1,7 +1,7 @@
 We have charts in both pages, which both come from `StatusHistory`
 
 `StatusHistories` are created every 30 seconds, getting the information from backend via `Backend::Api::BuildResults::Worker.status`, as described [here](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/clock.rb#L23). 
-We delete every day data older than 1 year.
+We delete every day `StatusHistory` that are older than 1 year.
 
 
 
