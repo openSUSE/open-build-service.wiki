@@ -9,6 +9,8 @@ We delete every day `StatusHistory` that are older than 1 year.
 
 After that, We down-sample the `StatusHistory` using the following rules:
 
+In comparison with the newest created record (The decision of the time frame is not a diff from `Time.now`, but a diff from the newest created `StatusHistory` time, using `StatusHistory.maximum(:time) - time_offset`):
+
 * For records older than a month, re-scale the data in 12 hours slots
 
 * For records older than 7 days, re-scale the data in 6 hours slots
