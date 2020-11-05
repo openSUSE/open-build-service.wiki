@@ -18,7 +18,7 @@ Edit your Gemfile and add the following lines:
 
 ```
 
-Then run ´bundle install` and start the server with `rails s -b 0.0.0.0`
+Then run `bundle install` and start the server with `rails s -b 0.0.0.0`
 
 Open your browser, navigate to the page that you want profile and _voilà_
 
