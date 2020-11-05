@@ -26,6 +26,7 @@
 
 * [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Ruby Update]]
+* [Rails Profiling](https://github.com/openSUSE/open-build-service/wiki/Profile-page-using-rack-mini-profiler)
 * [[Installing a local LDAP-server]]
 * [[Code Style]]
 * [[Rubocop]]
