@@ -33,3 +33,5 @@ It would be even possible to setup in Production:
 https://github.com/MiniProfiler/rack-mini-profiler#access-control-in-non-development-environments
 
 
+Some reference with screenshots: https://stackify.com/rack-mini-profiler-a-complete-guide-on-rails-performance/
+
