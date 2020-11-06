@@ -18,6 +18,7 @@
 * [[Delayed Jobs]]
 * [[OBS Appliance]]
 * [[Staging Workflow]]
+* [[StatusHistory]]
 * [[OBS API]]
 * [[Review apps]]
 * [[Owner Search]]
