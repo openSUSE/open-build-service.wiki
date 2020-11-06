@@ -1,5 +1,3 @@
-## StatusHistory
-
 We have charts in both pages, which both come from StatusHistory
 
 StatusHistories are created every 30 seconds, getting the information from backend via Backend::Api::BuildResults::Worker.status, as described here. We delete every day StatusHistory that are older than 1 year.
