@@ -22,6 +22,7 @@
 * [[OBS API]]
 * [[Review apps]]
 * [[Owner Search]]
+* [[Search]]
 
 ### HOWTOs
 
