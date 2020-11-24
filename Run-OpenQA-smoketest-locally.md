@@ -34,7 +34,7 @@ Make sure your user is part of the `libvirt` group, otherwise `virt-manager` nee
     1. Choose the operating system: `openSUSE Unknown`, and click `Forward`.
     1. In "Memory and CPU settings" stay with the defaults and click `Forward`.
     1. Click `Finish`.
-    1. Click `Yes` in case you are asked to activate the 'default' Virutal Network.
+    1. Click `Yes` in case you are asked to activate the 'default' Virtual Network.
 
 You should see a new window with a text console booting a system. After a while, you will see an output like the following one, then the appliance will be ready to be used.
 
