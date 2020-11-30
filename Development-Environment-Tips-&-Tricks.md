@@ -188,7 +188,7 @@ openbuildservice_frontend_1 exited with code 1
 That can happen if a docker instance forcefully get's shut down and thus doesn't clean up properly. To solve this delete the pid file with
 
 ```
-rm  tmp/pids/server.pid
+rm  src/api/tmp/pids/server.pid
 ```
 
 ### The bundle is outdated
