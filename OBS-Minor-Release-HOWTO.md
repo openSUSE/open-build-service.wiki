@@ -11,10 +11,11 @@ For the rest of this document:
 1. Mention any important change / bug fix made since the last release in the release notes file.
 
 ### Update obs-server package
-1. Check out the obs-server package `OBS:Server:$VERSION:Staging`:
+1. Check out the obs-server package `OBS:Server:$VERSION:Staging` and move into its directory:
 
     ```bash
     osc co OBS:Server:$VERSION:Staging obs-server
+    cd OBS:Server:$VERSION:Staging/obs-server
     ```
 
 1. Change the `version` inside the `_service` file to `$NEW_MINOR_VERSION` (e.g. 2.10.4). Leave the `revision` value as the branch name (e.g. 2.10):
