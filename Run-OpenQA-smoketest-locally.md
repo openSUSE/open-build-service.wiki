@@ -34,7 +34,6 @@ Make sure your user is part of the `libvirt` group, otherwise `virt-manager` nee
     1. Choose the operating system: `openSUSE Unknown`, and click `Forward`.
     1. In "Memory and CPU settings" stay with the defaults and click `Forward`.
     1. Click `Finish`.
-    1. Click `Yes` in case you are asked to activate the 'default' Virtual Network.
 
 You should see a new window with a text console booting a system. It takes a while until you finally see the last output welcoming you to Open Build Services (OBS) Appliance.
 
