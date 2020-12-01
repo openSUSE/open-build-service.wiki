@@ -69,3 +69,10 @@ For the rest of this document:
     git tag -a $NEW_MINOR_VERSION
     git push upstream $NEW_MINOR_VERSION
     ```
+
+## Troubleshooting
+
+In the past we had some problems when we used the same name for a git branch and for a git tag. To avoid conflicts, ensure you never create tags with the format X.Y (for example 2.10), they are reserved for branches. The tags should always look like X.Y.Z. Summarizing:
+- branch **2.10**: OK.
+- tag **2.10**: WRONG!
+- tag **2.10.0**: OK.
