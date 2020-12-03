@@ -44,18 +44,6 @@ There, set all the version tags to `$NEW_MINOR_VERSION`:
 1. `osc ci`.
 1. Watch the package `obs-server` to succeed for all distributions.
 
-### Change version in the appliance for the stable project
-
-1. Inside the package OBS:Server:$VERSION/OBS-Appliance, edit the file `OBS-Appliance.kiwi` (you can do it via WebUI).
-There, set all the version tags to `$NEW_MINOR_VERSION`:
-
-    ```
-    <version>$NEW_MINOR_VERSION</version>
-    ...
-    <version>$NEW_MINOR_VERSION</version>
-
-    ```
-
 ### Test the new release with openQA
 
 `OBS:Server:$VERSION:Staging` appliances are automatically tested by [openQA](https://openqa.opensuse.org/parent_group_overview/7). Make sure the tests succeed!
