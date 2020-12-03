@@ -10,7 +10,20 @@ For the rest of this document:
 1. Add a `ReleaseNotes-$NEW_MINOR_VERSION` file in the root of the git repository.
 1. Mention any important change / bug fix made since the last release in the release notes file.
 
-### Update obs-server package
+### Change version in the appliance for Staging
+
+1. Inside the package OBS:Server:$VERSION:Staging/OBS-Appliance, edit the file `OBS-Appliance.kiwi` (you can do it via WebUI).
+There, set all the version tags to `$NEW_MINOR_VERSION`:
+
+    ```
+    <version>$NEW_MINOR_VERSION</version>
+    ...
+    <version>$NEW_MINOR_VERSION</version>
+
+    ```
+
+### Update obs-server package in Staging
+
 1. Check out the obs-server package `OBS:Server:$VERSION:Staging` and move into its directory:
 
     ```bash
@@ -31,13 +44,18 @@ For the rest of this document:
 1. `osc ci`.
 1. Watch the package `obs-server` to succeed for all distributions.
 
-### Inside the package OBS:Server:$VERSION/OBS-Appliance
+### Change version in the appliance for the stable project
 
-1. Set the version tag inside the `OBS-Appliance.kiwi` file to `$NEW_MINOR_VERSION`:
+1. Inside the package OBS:Server:$VERSION/OBS-Appliance, edit the file `OBS-Appliance.kiwi` (you can do it via WebUI).
+There, set all the version tags to `$NEW_MINOR_VERSION`:
 
     ```
     <version>$NEW_MINOR_VERSION</version>
+    ...
+    <version>$NEW_MINOR_VERSION</version>
+
     ```
+
 ### Test the new release with openQA
 
 `OBS:Server:$VERSION:Staging` appliances are automatically tested by [openQA](https://openqa.opensuse.org/parent_group_overview/7). Make sure the tests succeed!
