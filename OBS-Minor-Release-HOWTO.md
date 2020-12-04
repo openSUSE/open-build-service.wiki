@@ -3,24 +3,13 @@ This is a documentation about updating OBS from X.X.X to X.X.Y (so let's say fro
 
 For the rest of this document:
 * `$VERSION`: refers to 2.8
-* `$NEW_MINOR_VERSION`: refers to 2.8.1
+* `$NEW_MINOR_VERSION`: refers to 2.8.1 
+
 ### Collect patches for new release
 
 1. Commit the changes to the git version branch.
 1. Add a `ReleaseNotes-$NEW_MINOR_VERSION` file in the root of the git repository.
 1. Mention any important change / bug fix made since the last release in the release notes file.
-
-### Change version in the appliance for Staging
-
-1. Inside the package OBS:Server:$VERSION:Staging/OBS-Appliance, edit the file `OBS-Appliance.kiwi` (you can do it via WebUI).
-There, set all the version tags to `$NEW_MINOR_VERSION`:
-
-    ```
-    <version>$NEW_MINOR_VERSION</version>
-    ...
-    <version>$NEW_MINOR_VERSION</version>
-
-    ```
 
 ### Update obs-server package in Staging
 
@@ -43,6 +32,18 @@ There, set all the version tags to `$NEW_MINOR_VERSION`:
 1. `osc vc obs-server.changes` and paste the `ReleaseNotes-$NEW_MINOR_VERSION` file.
 1. `osc ci`.
 1. Watch the package `obs-server` to succeed for all distributions.
+
+### Change version in the appliance for Staging
+
+1. Inside the package OBS:Server:$VERSION:Staging/OBS-Appliance, edit the file `OBS-Appliance.kiwi` (you can do it via WebUI).
+There, set all the version tags to `$NEW_MINOR_VERSION`:
+
+    ```
+    <version>$NEW_MINOR_VERSION</version>
+    ...
+    <version>$NEW_MINOR_VERSION</version>
+
+    ```
 
 ### Test the new release with openQA
 
