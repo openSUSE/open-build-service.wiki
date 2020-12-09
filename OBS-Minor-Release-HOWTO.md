@@ -1,4 +1,22 @@
+Table of Contents
+
+*   [How do we do minor releases?](#how-do-we-do-minor-releases)
+    *   [How to test the latest release?](#how-to-test-the-latest-release)
+    *   [Issue Handling](#issue-handling)
+    *   [Fix it!](#fix-it)
+    *   [Issue fixed. What’s next?](#issue-fixed-whats-next)
+        *   [Update obs-server package in Staging](#update-obs-server-package-in-staging)
+        *   [Change version in the appliance for Staging](#change-version-in-the-appliance-for-staging)
+        *   [Test the new release with openQA](#test-the-new-release-with-openqa)
+        *   [Test the new release manually (optional as it is already done in the openQA tests)](#test-the-new-release-manually-optional-as-it-is-already-done-in-the-openqa-tests)
+    * [Let's release!](#lets-release)
+        *   [Release the packages](#release-the-packages)
+        *   [Announcement](#announcement)
+        *   [Tag the released code:](#tag-the-released-code)
+    *   [Troubleshooting](#troubleshooting)
+
 # How do we do minor releases?
+
 This is a documentation about updating OBS from X.Y.Z to X.Y.(Z+1) (so let's say from 2.8.**0** to 2.8.**1**).
 
 For the rest of this document:
@@ -99,6 +117,8 @@ You can also check that the new version appears on `http://download.opensuse.org
         * Create the `Admin:home` project.
         * Branch from Interconnect `openSUSE.org:openSUSE:Tools/build` package.
         * Add build targets to the project and watch package build.
+
+## Let's release!
 
 ### Release the packages
 
