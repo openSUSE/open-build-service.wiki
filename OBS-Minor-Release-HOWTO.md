@@ -143,7 +143,7 @@ Wait until the Staging project gets released. You can check that the new version
 
 Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
 
-### Tag the released code:
+### Tag the released code
 
     ```bash
     git fetch upstream
