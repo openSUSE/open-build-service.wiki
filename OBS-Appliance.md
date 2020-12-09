@@ -21,7 +21,7 @@ Make sure your user is part of the `libvirt` group, otherwise `virt-manager` nee
 1. Now add your user to the group -> `sudo usermod -a -G libvirt $(whoami)`
 1. Restart the libvirtd.service -> `sudo systemctl restart libvirtd.service`
 
-## Download the image you want to test
+### Download the image you want to test
 
 1. Navigate to the download subdirectory. It should be one of these:
     * http://download.opensuse.org/repositories/OBS:/Server:/Unstable/images/
