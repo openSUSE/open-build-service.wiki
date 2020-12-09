@@ -37,7 +37,7 @@ The first step is trying to reproduce the error in the code we maintain: _master
 ## How to test the latest release?
 
 Download the most recent appliance from [Open Build Service](https://openbuildservice.org/download/) and run it in a Virtual Machine.
-[This guide](https://github.com/openSUSE/open-build-service/wiki/Run-OpenQA-smoketest-locally) can help you.
+[The OBS Apliance guide](https://github.com/openSUSE/open-build-service/wiki/OBS-Appliance) can help you.
 
 ## Issue Handling
 
