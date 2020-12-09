@@ -52,7 +52,8 @@ You should see a new window with a text console booting a system. It takes a whi
     * http://download.opensuse.org/repositories/OBS:/Server:/2.10:/Staging/images/
     * http://download.opensuse.org/repositories/OBS:/Server:/2.9:/Staging/images/
 1. Download the `.vdi` image.
-1. Enable Virtual Network as `Bridge`.
+1. Run the image in VirtualBox.
+1. Enable Virtual Network as `Bridged Adapter`.
 
 ## Enabling ssh access
 
