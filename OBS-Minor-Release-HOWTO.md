@@ -100,7 +100,7 @@ There, set all the version tags to `$NEW_MINOR_VERSION`:
 
 ### Test the new release with openQA
 
-The newly created `OBS:Server:$VERSION:Staging` appliances are automatically tested by [openQA](https://openqa.opensuse.org/parent_group_overview/7). Make sure the tests succeed!
+The newly created `OBS:Server:$VERSION:Staging` appliances are automatically tested by [openQA](https://openqa.opensuse.org/group_overview/63). Make sure the tests succeed!
 
 You can also check that the new version appears on `http://download.opensuse.org/repositories/OBS:/Server:/$VERSION:/Staging/images/`.
 
