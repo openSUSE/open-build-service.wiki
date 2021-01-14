@@ -131,7 +131,7 @@ Flipper.disable(:my_feature, :rollout)
 Flipper.disable(:my_feature, :beta)
 ```
 
-*NOTE:* It is a good practice to move back all the users out of the rollout at the end of the process. However, it's not compulsory since this is the first step in the next rollout.
+*NOTE:* It is a good practice to move back all the users out of the rollout at the end of the process. However, it isn't compulsory since this is the first step in the next rollout.
 
 ### List feature toggles
 
