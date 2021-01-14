@@ -88,8 +88,50 @@ and then change the `in_rollout` attribute for specific users. Like all the beta
 User.where(in_beta: true).in_batches.update_all(in_rollout: true)
 ```
 
-### Your feature is finished/rolled out to everybody
-Remove the feature toggle from the code.
+### Steps for Rolling Out
+
+There are some [rake tasks](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/tasks/rollout.rake) that can help us with the rollout.
+
+1. Move all the existing users (including `_nobody_`) out of the rollout program before enabling the new feature for the `:rollout` group.
+
+```
+rails rollout:all_off
+rails rollout:anonymous_off
+```
+
+2. Enable the new feature for the `:rollout` group.
+
+```ruby
+Flipper.enable(:my_feature, :rollout)
+```
+
+*NOTE:* New users created from that moment on, will be in the rollout program by default. This is ok, they don't need to see the old version of the feature which is going to disappear soon.
+
+3. Start moving batches/groups of users to the rollout program. Depending on the kind of feature, you can decide to wait some period of time between one group and the next one, in case you expect an increase of support load. 
+
+```
+# Examples: 
+rails rollout:from_beta
+rails rollout:recently_logged_users
+
+```
+
+4. The anonymous user, `_nobody_`, is the last user you should move to the rollout program.
+
+```
+rails rollout:anonymous_on
+```
+
+5. Once the rollout is finished, remove the feature toggle from the code and merge the feature's code into the codebase.
+
+5. Disable the feature for rollout and beta.
+
+```ruby
+Flipper.disable(:my_feature, :rollout)
+Flipper.disable(:my_feature, :beta)
+```
+
+*NOTE:* It is a good practice to move back all the users out of the rollout at the end of the process. However, it's not compulsory since this is the first step in the next rollout.
 
 ### List feature toggles
 
