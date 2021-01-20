@@ -6,7 +6,7 @@
 * [[Events]]
 * [[ProjectLog]]
 * [[Notifications]]
-* [[Feature Toggles (Flipper)]]
+* [[Feature Toggles]]
 * [[Build Results]]
 * [[Attrib classes]]
 * [[Flags]]
