@@ -53,7 +53,7 @@ development:
   apidocs_location: /obs/docs/api/html
 ```
 
-The API documentation will be able in `localhost:3000/apidocs/index`.
+The API documentation will be available in `localhost:3000/apidocs/index`.
 
 Don't forget to run `make` every time you change something in `api.txt` to generate the up-to-date HTML file, [as explained before](#building-the-api-docu).
 
