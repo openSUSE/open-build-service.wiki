@@ -18,7 +18,7 @@ A `Notification` is for a specific `Event`, a `User` (`subscriber_id=1`) and one
   - sends e-mail for all `Event` that have email subscribers
   - creates `Notification` for all `Event` that have web/rss subscribers
 
-# What Is Notified And What Not
+## What Is Notified And What Not
 
 There are many `Events` happening in OBS all the time. Some of them can end up in `Notifications` to the users interested in those events.
 A user can configure what kind of notifications they want to receive (email, web notification, RSS) and about what (new request in one of the user's packages, the user is asked to review something, someone wrote a comment on user's project, etc.)
@@ -34,3 +34,11 @@ The user will receive a `Notification` when:
 - someone asks the user to review a request, even if the user was not previously involved in the package,
 - someone mentions user's name in a comment,  even if the user was not previously involved in the request/project/package,
 - the request, in which the user is involved, changes its state to some of the so-called "final states": accepted, declined, superseded, revoked.
+
+### Notifications for Incoming Requests
+
+The filter `Incoming Requests` displays every notification in which the associated request was created by someone else towards a package where the user is involved.
+
+### Notifications for Outgoing Requests
+
+The filter `Outgoing Requests` displays every notification in which the associated request was created by the user.
