@@ -46,5 +46,6 @@ Repositories that have some connection to the Open Build Service, probably incom
 * [https://github.com/openSUSE/mirrorbrain](https://github.com/openSUSE/mirrorbrain)
 * [https://github.com/openSUSE/static.opensuse.org](https://github.com/openSUSE/static.opensuse.org)
 * [https://github.com/openSUSE/openSUSE-release-tools](https://github.com/openSUSE/openSUSE-release-tools)
+* [https://github.com/openSUSE/opi](https://github.com/openSUSE/opi)
 * [https://github.com/openSUSE/obs-docu](https://github.com/openSUSE/obs-docu)
 * [https://github.com/openSUSE/obs-landing](https://github.com/openSUSE/obs-landing)
