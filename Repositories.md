@@ -33,6 +33,7 @@ Repositories that have some connection to the Open Build Service, probably incom
 * [https://github.com/openSUSE/obs-service-python\_requires](https://github.com/openSUSE/obs-service-python\_requires)
 * [https://github.com/openSUSE/obs-service-replace\_using\_package\_version](https://github.com/openSUSE/obs-service-replace\_using\_package\_version)
 * [https://github.com/openSUSE/obs-service-container\_checks](https://github.com/openSUSE/obs-service-container\_checks)
+* [https://github.com/openSUSE/obs-pullrequest-builder](https://github.com/openSUSE/obs-pullrequest-builder)
 * [https://github.com/openSUSE/monitoring-plugins-obs](https://github.com/openSUSE/monitoring-plugins-obs)
 * [https://github.com/openSUSE/mirrorpinky](https://github.com/openSUSE/mirrorpinky)
 * [https://github.com/openSUSE/apache2-mod\_xforward](https://github.com/openSUSE/apache2-mod\_xforward)
