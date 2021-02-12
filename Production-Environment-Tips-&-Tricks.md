@@ -43,3 +43,7 @@ pry which we use as rails console has a nice [history](https://github.com/pry/pr
 ## Who is/was logged in?
 
 `journalctl -u sshd --utc -o json --since "6 hours ago" | ruby who.rb`
+
+## Toggle admin rights for a user
+
+`run_in_api rake user:toggle_admin_rights theusername`
