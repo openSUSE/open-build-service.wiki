@@ -145,12 +145,12 @@ Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10
 
 ### Tag the released code
 
-    ```bash
-    git fetch upstream
-    git checkout upstream/$VERSION
-    git tag -a $NEW_MINOR_VERSION
-    git push upstream $NEW_MINOR_VERSION
-    ```
+```bash
+git fetch upstream
+git checkout upstream/$VERSION
+git tag -a $NEW_MINOR_VERSION
+git push upstream $NEW_MINOR_VERSION
+```
 
 ## Troubleshooting
 
