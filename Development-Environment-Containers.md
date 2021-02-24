@@ -1,6 +1,9 @@
 - [Introduction](#introduction)
 - [Containers Used in the Development Environment](#containers-used-in-the-development-environment)
 - [Containers Used in the Continuous Integration Platform](#containers-used-in-the-continuous-integration-platform)
+- [docker-compose Services](#docker-compose-services)
+- [Images & Services](#images--services)
+
 
 ## Introduction
 
@@ -9,6 +12,7 @@ OBS is currently configured for creating docker containers, that are used for:
 - running the test suite in the CI platform.
 
 This document describes, how the container images involved in both purposes are created. For and introduction on how to use the development environment check out our [contribution guide](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md).
+
 
 ## Containers Used in the Development Environment
 
@@ -28,11 +32,13 @@ As we saw in the previous section, OBS packages with `Dockerfile` files automati
 
 This helps most of the times, for most of the OBS packages that create the docker images. But the case of the `frontend-base` OBS package is special. In this case we need to build a new docker image each time there is a change in the default branch for the [OBS GitHub project](https://github.com/openSUSE/open-build-service/tree/master). To accomplish that, we make use of the [obs_scm](https://github.com/openSUSE/obs-service-tar_scm#obs_scm) service, and GitHub webhooks. This is already described in the [OBS User Guide](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.source_service.html).
 
+
 ## Containers Used in the Continuous Integration Platform
 
 OBS continous integration testing is performed using CircleCI. This is defined in the [.circleci/config.yml](https://github.com/openSUSE/open-build-service/blob/master/.circleci/config.yml) file.
 
 To not change the `image` tags used in this configuration file, a level of indirection is added: the OBS project [OBS:Server:Unstable:container:CI](https://build.opensuse.org/project/show/OBS:Server:Unstable:container:CI) was created, with packages that are package links to the packages used in the development environment.
+
 
 ## docker-compose Services
 
@@ -46,6 +52,7 @@ Available services in our development environment are:
 Where it makes sense they expose their service also to your host machine so you can inspect the services with the standard tools. For instance you can connect to the *db* service via the standard SQL tools on *localhost:3306*. 
 
 The services also have their dependencies defined so they will bring up everything they need. For instance the worker will start a backend, if it isn't running.
+
 
 ## Images & Services
 There are many different `docker` images and `docker-compose` services that our development environment is based upon.
