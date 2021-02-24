@@ -24,7 +24,7 @@ The base images used by these docker containers are created by OBS inside this [
 
 It is convinient. Using sets of containers allows to only provide a certain functionality in a container, to reuse that container, and do it with the minimum amount of software dependencies.
 
-For example, some OBS package is the only one in a set that has a dependency on the `mariadb` package in its docker definition: OBS will build only that docker image when the package `mariadb` is updated.
+For example, some OBS package is the only one in a set of OBS packages that has a `Dockerfile` wich installs the `mariadb` package: OBS will rebuild only that docker image from that set of OBS packages when the package `mariadb` is updated.
 
 ### When is it a new build triggered?
 
