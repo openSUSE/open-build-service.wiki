@@ -8,10 +8,11 @@
 ## Introduction
 
 OBS is currently configured for creating docker containers, that are used for:
+
 - setting up the development environment, and
 - running the test suite in the CI platform.
 
-This document describes, how the container images involved in both purposes are created. For and introduction on how to use the development environment check out our [contribution guide](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md#how-to-setup-an-obs-development-environment).
+This document describes, how the container images involved in both purposes are created. For an introduction on how to use the development environment check out our [contribution guide](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md#how-to-setup-an-obs-development-environment).
 
 
 ## Containers Used in the Development Environment
