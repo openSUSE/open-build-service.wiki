@@ -29,10 +29,29 @@
 1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again. Read [here](#manual-fixing-on-production) to know how to apply them manually.
 
 1. Update the packages
+
+   To avoid the package being accidentally deployed, we add a zypper lock `locks(5)` to the `obs-api` package.
+
+   To be able to update the package, remove the lock:
+
+   ```
+   zypper rl obs-api
+   ```
+   
+   After that you are able to update the package:
+
    ```
    zypper update --best-effort --details obs-api
    (--best-effort is to get the latest version for which dependencies are met)
    ```
+
+   After deployment, please lock the package again:
+
+   ``` zypper al obs-api```
+
+   To check if there is a lock in place:
+
+   ``` zypper ll```
 
 1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-jobs) are running.
 
