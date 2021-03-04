@@ -1,7 +1,7 @@
 **IMPORTANT:** THIS DOCUMENT IS IN THE PROCESS OF BEING VALIDATED AND REVIEWED, ALL STEPS
 DESCRIBED SHOULD BE TREATED WITH CAUTION
 
-[ansible_obs](https://github.com/openSUSE/ansible-obs) is a collection of Ansible playbooks
+[ansible-obs](https://github.com/openSUSE/ansible-obs) is a collection of Ansible playbooks
 and scripts, that allow us to run the steps described 
 [here](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org)
 in an automated and consistent way. In addition it checks the GitHub API if the
