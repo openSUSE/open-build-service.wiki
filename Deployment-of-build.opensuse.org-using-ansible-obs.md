@@ -33,7 +33,7 @@ require to stop the Apache Server for other reasons. For those case we can run t
 ansible-playbook -i inventory/production.yml deploy_without_migration.yml -vv
 ```
 
-Ansible will abort the operation in case the package contains and db/data migrations. If that is the case 
+Ansible will abort the operation in case the package contains and db migrations. If that is the case 
 check the chapters below.
 
 
