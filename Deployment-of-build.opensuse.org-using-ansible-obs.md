@@ -9,6 +9,7 @@ In addition, it checks the GitHub API if the deployment is currently locked and 
 ### Prerequisite
 
 Before using ansible-obs to deploy OBS on our reference instance, we need to make sure that it is set up properly.
+
 First, you need to set the correct SSH hostname in the inventory/production.yml.
 The SSH hostname needs to match with the one that points to the reference instance in your SSH config usually found in `~/.ssh/config`
 
@@ -48,7 +49,9 @@ ansible-playbook -i inventory/production.yml deploy_with_migration.yml -vv
 #### Deployment with DB migrations (non-disruptive)
 
 Some db/data migrations are non-disruptive and therefore don't cause downtime on build.opensuse.org.
+
 The corresponding Ansible playbook will skip the step of putting the Apache server into maintenance mode.
+
 You need to check upfront if the db/data migration is a non-disruptive one, Ansible is not able to distinguish between those two cases.
 
 ```
