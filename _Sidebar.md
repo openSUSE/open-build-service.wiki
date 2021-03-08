@@ -48,7 +48,6 @@
 
 * [[build.o.o Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
-* [[Deployment of build.opensuse.org using ansible-obs]]
 * [[Our Testing Server]]
 * [[Site Reliability]]
 * [[Performance monitoring]]
