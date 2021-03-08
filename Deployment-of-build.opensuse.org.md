@@ -1,3 +1,5 @@
+**Note: We are in the process of migrating our [deployment workflow to ansible-obs](https://github.com/openSUSE/ansible-obs/wiki/Deployment-Workflow)**
+
 ## Running the deployment
 
 1. Check get the commit id of the currently deployed code
