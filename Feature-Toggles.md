@@ -92,7 +92,8 @@ User.where(in_beta: true).in_batches.update_all(in_rollout: true)
 
 There are some [rake tasks](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/tasks/rollout.rake) that can help us with the rollout.
 
-1. We need to announce the rollout before it starts. Create a status message with the severity `Announcement`.
+1. We need to announce the rollout before it starts. Create a status message with the severity `Announcement`. Also write a blog post explaining the new feature (which will be visible for everyone from now on).
+
 
 2. Move all the existing users (including `_nobody_`) out of the rollout program before enabling the new feature for the `:rollout` group.
 
