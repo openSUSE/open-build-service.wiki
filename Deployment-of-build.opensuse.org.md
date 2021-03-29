@@ -192,6 +192,7 @@ Only in such cases, we can apply the changes manually on production (monkey patc
 - Apply the fix manually.
 - Run `touch tmp/restart.txt` to restart the server ([Passenger](https://www.phusionpassenger.com)).
 - Add to `/etc/motd` the link to the Pull Request that fixes the problem. In the next deployment, that PR is going to be applied and will replace the manual changes.
+- Block the deployment script with `ogd lock --repository $GITHUB_REPOSITORY --token $GITHUB_TOKEN --reason "Same information as you added on /etc/motd"`
 
 ## Deployment of the obs-cloud-uploader package
 
