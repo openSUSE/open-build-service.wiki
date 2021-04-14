@@ -29,7 +29,7 @@ Throughout the app `Event` instances get created by
 1. code like above
 2. the OBS backend
 
-Most of the `Event`s happen in the OBS backend. It exposes them on its `/lastnotifications` API. We poll this API periodically (via `clockwork`) with the `UpdateNotificationEvents` class. That class then creates instances of `Event` in the database.
+Most of the events happen in the OBS backend. It exposes them on its `/lastnotifications` API. We poll this API periodically (via `clockwork`) with the `UpdateNotificationEvents` class. That class then creates instances of `Event` in the database.
 
 ## Subscribing to Events
 We subscribe to an event by creating an instance of `EventSubscription` in the database. The code below will, for instance, create an email subscription for the user henne for all `Event::BuildFail` events, concerning packages henne is maintainer of.
