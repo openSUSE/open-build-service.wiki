@@ -42,6 +42,11 @@ EventSubscription.create(eventtype: "Event::BuildFail",
                          enabled: true)
 ```
 
+### App Wide Default Subscriptions
+
+All `EventSubscription` instances that have neither the `user` nor the `group` attribute set are considered for all users and groups.
+Those defaults can only be created by OBS admins via the UI. In a fresh OBS installation there are *no* instances of `EventSubscription`.
+
 ## Reacting to Events
 There are several subsystems that react to the publishing of events.
 
