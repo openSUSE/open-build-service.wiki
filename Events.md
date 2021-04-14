@@ -52,8 +52,8 @@ There are several subsystems that react to the publishing of events.
 
 ### Based on Subscriptions
 
-- `NotificationService` is creating web notifications and RSS feeds for users.
-- `EventMailer` is sending emails to users.
+- `NotificationService` is creating web notifications and RSS feeds for people who have a subscription
+- `EventMailer` is sending emails to people who have a subscription
 
 Both are triggered by `SendEventEmailsJob` which is scheduled periodically by `clockwork`.
 
