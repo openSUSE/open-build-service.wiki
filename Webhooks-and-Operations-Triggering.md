@@ -5,14 +5,14 @@ There are some endpoints ready to be triggered from "outside" the OBS without se
 - post 'trigger/runservice'
 - post 'trigger/webhook'
 
-The user who wants to trigger these actions should pass a token that represents themself and the permissions
+The users who want to trigger these actions should pass a token that represents themself and the permissions
 they have on the involved package.
 
 ## Tokens
 
 Any OBS user can create a token and use it to trigger the actions/operations. Run `osc token --help` to learn how to create one.
 
-There aren't generic tokens, all of them are limited to a specific operation: `rebuild`, `release` or `runservice` (the operation by default). 
+There aren't generic tokens, all of them are limited to a specific operation: `rebuild`, `release` or `runservice` (the default operation). 
 
 A token could also be limited to a specific package, like this:
 
@@ -24,12 +24,12 @@ osc token --create --operation rebuild home:Admin hello_world
 
 You can not use the token in the example to trigger an operation other than `rebuild`. Something similar happens with the package `home:Admin/hello_world`, unless you "force" to use another package when triggering the action.
 
-Technically speaking, we have three models: `Token::Rebuild`, `Token::Release` and `Token::Service`. All of them inherit (STI) `Token` model.
+Technically speaking, we have three models: `Token::Rebuild`, `Token::Release` and `Token::Service`. All of them inherit (via Single-Table Inheritance, STI) `Token` model.
 
 
 ## Triggering Authentication
 
-When a user or SCM triggers an action, they should pass a valid token previously created in OBS.
+When users or source-control management (SCM) systems trigger an action, they should pass a valid token previously created in OBS.
 Otherwise, the corresponding user won't be authenticated and the action won't run.
 
 At the moment, OBS expects to receive the triggering request from a SCM (GitLab, GitHub, Pagure) or from `osc`.
@@ -80,7 +80,7 @@ Inside the meta configuration of some projects, we can see how the so-called rel
   ...
 ```
 
-So to speak, by triggering a `release` we prevent OBS from re-building the same sources in the target to obtain the identic binaries.
+So to speak, by triggering a `release` we prevent OBS from re-building the same sources in the target to obtain the identical binaries.
 Once they are built and published for the given project, they can simply be copied to the targets that have the `trigger="manual"` attribute.
 
 Check `Token::Release` model.
