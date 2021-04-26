@@ -24,7 +24,7 @@ osc token --create --operation rebuild home:Admin hello_world
 
 You can not use the token in the example to trigger an operation other than `rebuild`. Something similar happens with the package `home:Admin/hello_world`, unless you "force" to use another package when triggering the action.
 
-Technically speaking, we have three models: `Token::Rebuild`, `Token::Release` and `Token::Service`. All of them inherit (via Single-Table Inheritance, STI) `Token` model.
+Technically speaking, we have three models: `Token::Rebuild`, `Token::Release` and `Token::Service`. All of them inherit (via Single-Table Inheritance, STI) from `Token` model.
 
 
 ## Triggering Authentication
@@ -60,6 +60,8 @@ As its name suggests, triggering a `rebuild` requests OBS to rebuild the corresp
 Which package? The one set in the creation of the token, or failing that, the package set as a parameter in the request.
 Which repository and architecture? All the repositories and architectures available for the package's project. However, in the request parameters, 
 we can set a specific repository and architecture to rebuild.
+
+The rebuild operation not only affects the specified project and package but all the linked ones.
 
 Check `Token::Rebuild` model.
 
