@@ -65,3 +65,7 @@ There is no association between the two package objects. The package it links to
 ## Package Branches
 Package branches are package links that overload (part) of their sources.
 
+## Pitfalls
+In general, combine any of the above OR introduce a cycle (link pointing to link that points back to the link) and it goes
+
+![boom](https://media.giphy.com/media/XUFPGrX5Zis6Y/source.gif)
