@@ -42,7 +42,7 @@ Found local project openSUSE.org for I:dont:exist with remoteurl https://api.ope
 ```
 
 ## Project Links
-A project-link is a `Project` that has a `LinkedProject` associated. This association points to the project this `Project` gets its packages from.
+The OBS project to OBS project links. A project-link is a `Project` that has a `LinkedProject` associated. This association points to the project this `Project` gets its packages from.
 
 ### Pitfalls
 Instantiating a `Package` will follow project-links by default. That means that the `Package` object you get might have a different `Project` associated with it then the `Project` you used for instantiation.
@@ -57,12 +57,11 @@ You can have more than one project link in this case the order in which packages
 The association can point to an local `Project` object or to a `String` (see [interconnect link](#interconnect-link))
 
 ## Package Links
-A package link is a `Package` that has a `PackageKind` with the attribute `kind: 'link'` associated. This association is created as soon as the package has a file called `_link` in it's sources. Package links get their sources from the package they link to.
+The OBS package to OBS package link. A package link is a `Package` that has a `PackageKind` with the attribute `kind: 'link'` associated. This association is created as soon as the package has a file called `_link` in it's sources. Package links get their sources from the package they link to.
 
 ### Pitfalls
 There is no association between the two package objects. The package it links to might not even be an object on our instance (see remote projects). There is `Package.linkinfo` however, this method will tell you the project and name this `Package` gets its sources from.
 
-## Package Branches
 Package branches are package links that overload (part) of their sources.
 
 ## Pitfalls
