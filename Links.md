@@ -8,8 +8,8 @@ Example:
 [1] pry(main)> Project.find_by(name: 'openSUSE.org').remoteurl
 => "https://api.opensuse.org/public"
 ```
-### Remote Projects
-Remote projects are projects that are a sub-project of an interconnect link.
+
+The **backend** supports reading from such interconnects by using the sub-project syntax. So in the example above `openSUSE.org:home:hennevogel` will fetch the data from the remote OBS instance.
 
 ##### Pitfalls
 If you try to instantiate a `Project` from an interconnect you will get a string and not an object.
@@ -22,40 +22,23 @@ Found local project openSUSE.org for home:hennevogel with remoteurl https://api.
 => "String"
 ```
 
-Remote projects are not checked for existence:
+You can create sub-projects of interconnect links which will turn those into "real" projects so you can have a mixture of local and remote projects below an interconnect-link.
+
+```ruby
+[1] pry(main)> Project.get_by_name('openSUSE.org:home').class.name
+=> "String"
+[2] pry(main)> Project.get_by_name('openSUSE.org:home:hennevogel').class.name
+=> "Project"
+[3] pry(main)> Project.get_by_name('openSUSE.org:home:dmarcoux').class.name
+=> "String"
+```
+
+Remote projects are also not checked for existence.
 
 ```ruby
 [1] pry(main)> Project.get_by_name('openSUSE.org:I:dont:exist')
 Found local project openSUSE.org for I:dont:exist with remoteurl https://api.opensuse.org/public
 => "openSUSE.org:I:dont:exist"
-```
-
-You can create sub-projects of interconnect links which will turn those into "real" projects.
-
-```ruby
-[1] pry(main)> include FactoryBot::Syntax::Methods
-[2] pry(main)> create(:project, name: 'openSUSE.org:home:hennevogel')
-=> #<Project:0x000055c5ada97c20
- id: 11,
- name: "openSUSE.org:home:hennevogel",
- title: "Infinite Jest",
- description: nil,
- created_at: Tue, 27 Apr 2021 15:39:40 UTC +00:00,
- updated_at: Tue, 27 Apr 2021 15:39:40 UTC +00:00,
- remoteurl: nil,
- remoteproject: nil,
- develproject_id: nil,
- delta: true,
- kind: "standard",
- url: nil,
- required_checks: [],
- staging_workflow_id: nil>
-[3] pry(main)> Project.get_by_name('openSUSE.org:home').class.name
-=> "String"
-[4] pry(main)> Project.get_by_name('openSUSE.org:home:hennevogel').class.name
-=> "Project"
-[5] pry(main)> Project.get_by_name('openSUSE.org:home:dmarcoux').class.name
-=> "String"
 ```
 
 ## Project Links
