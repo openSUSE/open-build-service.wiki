@@ -24,7 +24,7 @@
 * [[Owner Search]]
 * [[Search]]
 * [[Webhooks and Operations Triggering]]
-
+* [[Links]]
 ### HOWTOs
 
 * [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
