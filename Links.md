@@ -1,7 +1,7 @@
 This is developer documentation about the different types of "links" that exist in the OBS
 
 ## Interconnect Link
-The OBS to OBS link. If a `Project` has the attribute `remoteurl` it acts as an read only interface to the OBS API behind this URL.
+The OBS instance to OBS instance link. If a `Project` has the attribute `remoteurl` it acts as an read only interface to the OBS API behind this URL.
 
 Example:
 ```ruby
@@ -11,8 +11,8 @@ Example:
 
 The **backend** supports reading from such interconnects by using the sub-project syntax (`project`:`sub-project`). So in the example above `openSUSE.org:home:hennevogel` will fetch the data from project `home:hennevogel` on the remote OBS instance. The support in the *frontend* for this is spotty.
 
-##### Pitfalls
-If you try to instantiate a `Project` from an interconnect you will get a string and not an object.
+### Pitfalls
+If you try to instantiate a `Project` from an interconnect you will get a string and not an `Project` object... :exploding_head: 
 
 ```ruby
 [1] pry(main)> Project.get_by_name('home:Admin').class.name
@@ -45,7 +45,7 @@ Found local project openSUSE.org for I:dont:exist with remoteurl https://api.ope
 The OBS project to OBS project links. A project-link is a `Project` that has a `LinkedProject` associated. This association points to the project this `Project` gets its packages from.
 
 ### Pitfalls
-Instantiating a `Package` will follow project-links by default. That means that the `Package` object you get might have a different `Project` associated with it then the `Project` you used for instantiation.
+Instantiating a `Package` will follow project-links by default. That means that the `Package` object you get might have a different `Project` associated with it then the `Project` you used for instantiation... :exploding_head: 
 
 ```ruby
 [1] pry(main)> Package.get_by_project_and_name('openSUSE:Factory:Staging:O', 'aaa_base').project.name
@@ -60,7 +60,7 @@ The association can point to an local `Project` object or to a `String` (see [in
 The OBS package to OBS package link. A package link is a `Package` that has a `PackageKind` with the attribute `kind: 'link'` associated. This association is created as soon as the package has a file called `_link` in it's sources. Package links get their sources from the package they link to.
 
 ### Pitfalls
-There is no association between the two package objects. The package it links to might not even be an object on our instance (see remote projects). There is `Package.linkinfo` however, this method will tell you the project and name this `Package` gets its sources from.
+There is no association between the two package objects. The package it links to might not even be an object on our instance (see [interconnect link](#interconnect-link)). There is `Package.linkinfo` however, this method will tell you the project and name this `Package` gets its sources from.
 
 Package branches are package links that overload (part) of their sources.
 
@@ -69,4 +69,6 @@ In general, combine any of the above OR introduce a cycle (link pointing to link
 
 ![boom](https://media.giphy.com/media/XUFPGrX5Zis6Y/source.gif)
 
-Also not every feature, class or method you will find will support all of the above. Read the source Luke, good luck!
+Also as stated above not every feature, class or method you will find will support all of the above.
+
+Read the source Luke, good luck!
