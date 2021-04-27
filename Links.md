@@ -45,7 +45,7 @@ Found local project openSUSE.org for I:dont:exist with remoteurl https://api.ope
 The OBS project to OBS project links. A project-link is a `Project` that has a `LinkedProject` associated. This association points to the project this `Project` gets its packages from.
 
 ### Pitfalls
-Instantiating a `Package` will follow project-links by default. That means that the `Package` object you get might have a different `Project` associated with it then the `Project` you used for instantiation... :exploding_head: 
+Instantiating a `Package` will follow project-links by default. That means that the `Package` object you get *might* have a different `Project` associated with it, than the project name you used for instantiation... :exploding_head: 
 
 ```ruby
 [1] pry(main)> Package.get_by_project_and_name('openSUSE:Factory:Staging:O', 'aaa_base').project.name
