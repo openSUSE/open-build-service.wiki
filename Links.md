@@ -9,9 +9,11 @@ Example:
 => "https://api.opensuse.org/public"
 ```
 
-The **backend** supports reading from such interconnects by using the sub-project syntax (`project`:`sub-project`). So in the example above `openSUSE.org:home:hennevogel` will fetch the data from project `home:hennevogel` on the remote OBS instance. The support in the *frontend* for this is spotty.
+The **backend** supports reading from such interconnects by using the sub-project syntax (`project`:`sub-project`). So in the example above `openSUSE.org:home:hennevogel` will fetch the data from project `home:hennevogel` on the remote OBS instance. Those "projects" are often called remote-projects.
 
 ### Pitfalls
+The support in the *frontend* for remote-projects is spotty. Some features, workflows etc. will simply not work for them. Most prominent: You can not view them in the UI.
+
 If you try to instantiate a `Project` from an interconnect you will get a string and not an `Project` object... :exploding_head: 
 
 ```ruby
