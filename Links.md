@@ -52,7 +52,7 @@ Instantiating a `Package` will follow project-links by default. That means that 
 => "openSUSE:Factory:Rings:0-Bootstrap"
 ```
 
-You can have more than one project link in this case the order in which packages are searched is defined by the attribute `LinkedProject.position`.
+You can have more than one project link. In this case the order in which packages are searched is defined by the attribute `LinkedProject.position`.
 
 The association can point to an local `Project` object or to a `String` (see [interconnect link](#interconnect-link))
 
