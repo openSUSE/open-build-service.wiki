@@ -9,7 +9,7 @@ Example:
 => "https://api.opensuse.org/public"
 ```
 
-The **backend** supports reading from such interconnects by using the sub-project syntax. So in the example above `openSUSE.org:home:hennevogel` will fetch the data from the remote OBS instance.
+The **backend** supports reading from such interconnects by using the sub-project syntax. So in the example above `openSUSE.org:home:hennevogel` will fetch the data from project `home:hennevogel` on the remote OBS instance.
 
 ##### Pitfalls
 If you try to instantiate a `Project` from an interconnect you will get a string and not an object.
