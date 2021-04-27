@@ -1,6 +1,6 @@
 This is developer documentation about the different types of "links" that exist in the OBS
 
-## Interconnect Link
+## Interconnect Links
 The OBS instance to OBS instance link. If a `Project` has the attribute `remoteurl` it acts as an read only interface to the OBS API behind this URL.
 
 Example:
