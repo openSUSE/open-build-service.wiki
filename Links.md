@@ -69,3 +69,5 @@ Package branches are package links that overload (part) of their sources.
 In general, combine any of the above OR introduce a cycle (link pointing to link that points back to the link) and it goes
 
 ![boom](https://media.giphy.com/media/XUFPGrX5Zis6Y/source.gif)
+
+Also not every feature, class or method you will find will support all of the above. Read the source Luke, good luck!
