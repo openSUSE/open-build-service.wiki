@@ -69,6 +69,6 @@ In general, combine any of the above OR introduce a cycle (link pointing to link
 
 ![boom](https://media.giphy.com/media/XUFPGrX5Zis6Y/source.gif)
 
-Also as stated above not every feature, class or method you will find will support all of the above.
+Also as stated above not every feature, class or method you will find will support all of the different link types.
 
 Read the source Luke, good luck!
