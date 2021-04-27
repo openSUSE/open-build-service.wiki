@@ -64,16 +64,18 @@ If you create a `Package` inside a `Project` it will supersede the `Package` fro
 The OBS package to OBS package link. A package link is a `Package` that has a `PackageKind` with the attribute `kind: 'link'` associated. This association is created as soon as the package has a file called `_link` in it's sources. Package links get their sources from the package they link to.
 
 ### Pitfalls
-There is no association between the two package objects. The package it links to might not even be an object on our instance (see [interconnect link](#interconnect-link)). There is `Package.linkinfo` however, this method will tell you the project and name this `Package` gets its sources from.
+There is no association between the two package objects.
+
+The package it links to might not be an object on our instance (see [interconnect link](#interconnect-link)).
 
 If `Package` has local files, they supersede files from the package-link. This is often called a "branch".
 
 ## General Pitfalls
-In general, combine any of the above OR introduce a cycle (link pointing to link that points back to the link) and it goes
+In general, combine any of the "links" above OR introduce a link cycle (link pointing to link that points back to the link) and it goes
 
 ![boom](https://media.giphy.com/media/XUFPGrX5Zis6Y/source.gif)
 
-Also as stated above not every feature, class or method you will find will support all of the different link types.
+Also as stated above, not every feature, class or method you will find will support all of the different link types.
 
 Read the source Luke, good luck!
 
