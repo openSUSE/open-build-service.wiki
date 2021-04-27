@@ -22,7 +22,7 @@ Found local project openSUSE.org for home:hennevogel with remoteurl https://api.
 => "String"
 ```
 
-You can create sub-projects of interconnect links which will turn those into "real" projects so you can have a mixture of local and remote projects below an interconnect-link.
+You can create sub-projects of interconnect links which will supersede the remote projects. This will turn those into "real" projects so you can have a mixture of local and remote projects below an interconnect-link.
 
 ```ruby
 [1] pry(main)> Project.get_by_name('openSUSE.org:home').class.name
@@ -56,15 +56,17 @@ You can have more than one project link in this case the order in which packages
 
 The association can point to an local `Project` object or to a `String` (see [interconnect link](#interconnect-link))
 
+If you create a `Package` inside a `Project` it will supersede the `Package` from the project-link.
+
 ## Package Links
 The OBS package to OBS package link. A package link is a `Package` that has a `PackageKind` with the attribute `kind: 'link'` associated. This association is created as soon as the package has a file called `_link` in it's sources. Package links get their sources from the package they link to.
 
 ### Pitfalls
 There is no association between the two package objects. The package it links to might not even be an object on our instance (see [interconnect link](#interconnect-link)). There is `Package.linkinfo` however, this method will tell you the project and name this `Package` gets its sources from.
 
-Package branches are package links that overload (part) of their sources.
+If `Package` has local files, they supersede files from the package-link. This is often called a "branch".
 
-## Pitfalls
+## General Pitfalls
 In general, combine any of the above OR introduce a cycle (link pointing to link that points back to the link) and it goes
 
 ![boom](https://media.giphy.com/media/XUFPGrX5Zis6Y/source.gif)
@@ -72,3 +74,4 @@ In general, combine any of the above OR introduce a cycle (link pointing to link
 Also as stated above not every feature, class or method you will find will support all of the different link types.
 
 Read the source Luke, good luck!
+
