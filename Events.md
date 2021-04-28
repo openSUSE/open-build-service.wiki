@@ -24,7 +24,7 @@ Event::BranchCommand.create(project: 'OBS:Server:Unstable',
                             user: 'henne')
 ```
 
-Throughout the app `Event` instances get created by 
+Throughout the app, `Event` instances get created by: 
 
 1. code like above
 2. the OBS backend
