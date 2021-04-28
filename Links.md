@@ -47,16 +47,23 @@ Found local project openSUSE.org for I:dont:exist with remoteurl https://api.ope
 The OBS project to OBS project links. A project-link is a `Project` that has a `LinkedProject` associated. This association points to the project this `Project` gets its packages from.
 
 ### Pitfalls
-Instantiating a `Package` will follow project-links by default. That means that the `Package` object you get *might* have a different `Project` associated with it, than the project name you used for instantiation... :exploding_head: 
+Instantiating a `Package` will follow project-links by default. That means that the `Package` object you get *might* have a different `Project` associated with it than the project name you used for instantiation... :exploding_head: 
 
 ```ruby
 [1] pry(main)> Package.get_by_project_and_name('openSUSE:Factory:Staging:O', 'aaa_base').project.name
 => "openSUSE:Factory:Rings:0-Bootstrap"
 ```
 
-You can have more than one project link. In this case the order in which packages are searched is defined by the attribute `LinkedProject.position`.
+The `LinkedProject` association can point to an local `Project` object or to a `String` (see [interconnect link](#interconnect-link))
 
-The association can point to an local `Project` object or to a `String` (see [interconnect link](#interconnect-link))
+If the `LinkedProject` association points to a remote-project then instantiating the package will return nil... :exploding_head: 
+
+```ruby
+[1] pry(main)> Package.get_by_project_and_name('home:hennevogel:hans', 'ctris')
+=> nil
+```
+
+You can have more than one project link. In this case the order in which packages are searched is defined by the attribute `LinkedProject.position`.
 
 If you create a `Package` inside a `Project` it will supersede the `Package` from the project-link.
 
