@@ -70,6 +70,24 @@ The package it links to might not be an object on our instance (see [interconnec
 
 If `Package` has local files, they supersede files from the package-link. This is often called a "branch".
 
+## Mulitbuild Packages
+The OBS `Package.name` to build description file name link. A `Package` can have a special file called `_multibuild` in its sources which turns it into a [multibuild-package](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.multibuild.html).
+
+### Pitfalls
+Instantiating a `Package` with a multibuild flavor doesn't work.
+
+```ruby
+[1] pry(main)> Package.get_by_project_and_name('OBS:Server:Unstable', 'obs-server:obs-api-testsuite-rspec')&.name
+=> Package::Errors::UnknownObjectError: Package not found: OBS:Server:Unstable/obs-server:obs-api-testsuite-rspec
+```
+
+But you can pass an option to the instantiation method for this. So depending on how you instantiated the `Package` object in your feature/workflow/method it works for mulibuild-packages or not... :exploding_head: 
+
+```ruby
+[1] pry(main)> Package.get_by_project_and_name('OBS:Server:Unstable', 'obs-server:obs-api-testsuite-rspec', {follow_multibuild: true})&.name
+=> "obs-server"
+```
+
 ## General Pitfalls
 In general, combine any of the "links" above OR introduce a link cycle (link pointing to link that points back to the link) and it goes
 
