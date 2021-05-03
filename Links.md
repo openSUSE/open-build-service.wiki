@@ -95,6 +95,12 @@ The OBS `Package.name` to build description file name link. A `Package` can have
 => "obs-server"
 ```
 
+3. Flavors are not validated for existence :exploding_head: 
+```ruby
+Package.get_by_project_and_name('OBS:Server:Unstable', 'obs-server:thisflavordoesnotexist', {follow_multibuild: true}).name
+=> "obs-server"
+```
+
 ## General Pitfalls
 1. In general, combine any of the "links" above OR introduce a link cycle (link pointing to link that points back to the link) and it goes
 
