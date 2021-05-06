@@ -4,8 +4,9 @@ There are some endpoints ready to be triggered from "outside" the OBS without se
 - post 'trigger/release'
 - post 'trigger/runservice'
 - post 'trigger/webhook'
+- post 'trigger/workflow'
 
-The users who want to trigger these actions should pass a token that represents themself and the permissions
+The users who want to trigger these actions should pass a token that represents themselves and the permissions
 they have on the involved package.
 
 ## Tokens
@@ -87,7 +88,7 @@ Once they are built and published for the given project, they can simply be copi
 
 Check `Token::Release` model.
 
-## Runservice
+### Runservice
 
 Both `trigger/runservice` and `trigger/webhooks` endpoints will run the services defined in the file `_service`
 that can be found among the package's files.
@@ -96,3 +97,10 @@ Read about [Source Services](https://openbuildservice.org/help/manuals/obs-user-
 
 Check `Token::Service` model.
 
+### Workflow
+
+With the endpoint `trigger/workflow`, the users can configure some steps they want OBS to follow as soon as certain event happens in the SCM system.
+
+This operation requires a little more preparation.
+
+Check `Token:: Workflow` model and `TriggerWorkflowController`.
