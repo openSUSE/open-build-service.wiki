@@ -119,7 +119,7 @@ request took 0.013995835 0.138028655
  {"name"=>"sysconfig.promtail", "md5"=>"d734bea202951661bb388ee26070f8f6", "size"=>"44", "mtime"=>"1570741476"}]
 ```
 
-## Mulitbuild Packages
+## Multibuild Packages
 The OBS `Package.name` to build description file name link. A `Package` can have a special file called `_multibuild` in its sources which turns it into a [multibuild-package](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.multibuild.html).
 
 ### Pitfalls
