@@ -80,7 +80,7 @@ You can have more than one project link. In this case the order in which package
 If you create a `Package` inside a `Project` it will supersede the `Package` from the project-link.
 
 ## Package Links
-The OBS package to OBS package link. A package link is a `Package` that has a `PackageKind` with the attribute `kind: 'link'` associated. This association is created as soon as the package has a file called `_link` in it's sources. Package links get their sources from the package they link to.
+The OBS package sources to OBS package sources link. A package link is a `Package` that has a `PackageKind` with the attribute `kind: 'link'` associated. This association is created as soon as the package has a file called `_link` in it's sources. Package links get their sources from the package they link to.
 
 ### Pitfalls
 
@@ -89,8 +89,35 @@ The OBS package to OBS package link. A package link is a `Package` that has a `P
 #### Remote Packages
 The package it links to might not be an object on our instance (see [interconnect link](#interconnect-link)).
 
-#### Branch
-If a `Package` files, they supersede files from the package-link. This is often called a "branch".
+#### File links are not expanded (followed) by default :exploding_head: 
+
+A package-link files consist of
+
+- local files
+- files from the package-link
+- [patches for files from the link](https://en.opensuse.org/openSUSE:Build_Service_Tips_and_Tricks#Patches_against_linked_packages)
+
+The file methods in the `Package` class (`.file_exists?`, `.dir_hash`, `.source_file` etc.) or the `Backend::Api::Sources::Package` library do not expand the link by default. So by default you might see way less files.
+
+```ruby
+[1] pry(main)> package.dir_hash['entry']
+[backend] GET: /source/OBS:Server:Unstable/loki
+request took 0.008485511 0.12403282
+=> [{"name"=>"_link", "md5"=>"8b65e30bd8d5c36ed24a5c257a95f3df", "size"=>"455", "mtime"=>"1605175016"},
+ {"name"=>"loki.spec", "md5"=>"6ebdd958ddf07f1627e8c7081cf4d846", "size"=>"3940", "mtime"=>"1605179994"}]
+[2] pry(main)> package.dir_hash(expand: 1)['entry']
+[backend] GET: /source/OBS:Server:Unstable/loki?expand=1
+request took 0.013995835 0.138028655
+=> [{"name"=>"_service", "md5"=>"27728f1f02b76f4be226255830a4cff7", "size"=>"637", "mtime"=>"1590685613"},
+ {"name"=>"_servicedata", "md5"=>"031eea5fced354c42244bf66d771fa6c", "size"=>"416", "mtime"=>"1590685614"},
+ {"name"=>"loki-1.5.0.tar.bz2", "md5"=>"24062a7ba6e38134893ee46184ac634c", "size"=>"13800021", "mtime"=>"1590685617"},
+ {"name"=>"loki.changes", "md5"=>"524b6c1386619c3594637a81aaf11d74", "size"=>"10377", "mtime"=>"1599060008"},
+ {"name"=>"loki.service", "md5"=>"3b47475b173d1f7e4e8bbab8fa61acf6", "size"=>"362", "mtime"=>"1595852625"},
+ {"name"=>"loki.spec", "md5"=>"6ebdd958ddf07f1627e8c7081cf4d846", "size"=>"3940", "mtime"=>"1605179994"},
+ {"name"=>"promtail.service", "md5"=>"ad7c6466ba96e97156335c358947e439", "size"=>"391", "mtime"=>"1595860828"},
+ {"name"=>"sysconfig.loki", "md5"=>"fae3a45b5ceeaba7d33d018fce9289d8", "size"=>"40", "mtime"=>"1570727908"},
+ {"name"=>"sysconfig.promtail", "md5"=>"d734bea202951661bb388ee26070f8f6", "size"=>"44", "mtime"=>"1570741476"}]
+```
 
 ## Mulitbuild Packages
 The OBS `Package.name` to build description file name link. A `Package` can have a special file called `_multibuild` in its sources which turns it into a [multibuild-package](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.multibuild.html).
