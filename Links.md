@@ -89,7 +89,7 @@ The OBS package sources to OBS package sources link. A package link is a `Packag
 #### Remote Packages
 The package it links to might not be an object on our instance (see [interconnect link](#interconnect-link)).
 
-#### File links are not expanded (followed) by default :exploding_head: 
+#### File links are not expanded (followed) by default
 
 A package-link files consist of
 
@@ -97,7 +97,7 @@ A package-link files consist of
 - files from the package-link
 - [patches for files from the link](https://en.opensuse.org/openSUSE:Build_Service_Tips_and_Tricks#Patches_against_linked_packages)
 
-The file methods in the `Package` class (`.file_exists?`, `.dir_hash`, `.source_file` etc.) or the `Backend::Api::Sources::Package` library do not expand the link by default. So by default you might see way less files.
+The file methods in the `Package` class (`.file_exists?`, `.dir_hash`, `.source_file` etc.) or the `Backend::Api::Sources::Package` library do not expand the link by default. So by default you might see way less files  :exploding_head: 
 
 ```ruby
 [1] pry(main)> package.dir_hash['entry']
