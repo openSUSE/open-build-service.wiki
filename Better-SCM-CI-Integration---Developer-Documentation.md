@@ -5,3 +5,44 @@ Document *all* the architectural/interface/workflow decisions we have taken the 
 - interfaces
   - one or many controllers?
 - workflows inside the app
+
+### Brainstorm:
+- Models
+   - Token
+   - Token::Workflow
+   - Token::Rebuild
+   - Token::Service
+   - Token::Release
+   - EventSubscription
+   - Event::Base
+   - Workflow::Step::BranchPackageStep
+- Controllers
+   - TriggerController
+   - TriggerWorkflowController
+   - Person::TokenController
+- Services
+   - TriggerControllerService::TokenExtractor
+   - TriggerControllerService::ScmExtractor
+   - Workflows::YAMLDownloader
+   - Workflows::YAMLToWorkflowsService
+   - SCMStatusReporter
+- Jobs
+   - ReportToScmJob
+- Migrations
+   - AddTokenIdToEventSubscriptions
+   - AddScmTokenToTokens
+   - AddPayloadToEventSubscriptions
+   - AddPackageToEventsAndEventSubscriptions
+- Dist
+   - systemd/obs-delayedjob-queue-scm.service (new scm queue for delayed jobs)
+- Policies
+   - Token::WorkflowPolicy
+   - Token::RebuildPolicy
+   - Token::ReleasePolicy
+   - Token::ServicePolicy
+- Documentation
+   - API controllers (old and new API documentation)
+   - Blog (user documentation)
+- Backend
+   - Backend::Api::Sources::Package.rebuild
+   - Backend::Api::Sources::Package.trigger_service
