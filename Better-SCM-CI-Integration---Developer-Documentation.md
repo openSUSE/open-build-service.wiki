@@ -59,7 +59,7 @@ Document *all* the architectural/interface/workflow decisions we have taken the 
 # Workflows inside the App
 
 1. A webhook is triggered (opening a PR or pushing to a branch)
-1. post 'trigger/workflow'
+1. A post to 'trigger/workflow' happens 
 1. TriggerWorkflowController
    - Extract event, SCM, and payload from the incoming request.
    - calls `Token::Workflow` model and passes the extracted data from the request
@@ -72,7 +72,7 @@ Document *all* the architectural/interface/workflow decisions we have taken the 
    - Report back to SCM the "pending" state using `SCMStatusReporter` service
 
 1. Whenever a new `Event::BuildFail` or `Event::BuildSuccess` is created, a new `ReportToScmJob` is queued in `scm` queue.
-2. The `ReportToScmJob` calls `SCMStatusReporter` service.
+2. The `ReportToScmJob` calls `SCMStatusReporter` service and set the status on the corresponding commit.
 
 
 
