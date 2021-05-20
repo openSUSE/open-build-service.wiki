@@ -71,13 +71,8 @@ Document *all* the architectural/interface/workflow decisions we have taken the 
    - An Event::Subscription is created for the token (storing the token ID in the event_subscriptions.token_id column) and in that Event::Subscription, we store the required information to be able to report back to the SCM (repository owner, etc... see below in Reporting Back to SCM)
    - Report back to SCM the "pending" state using `SCMStatusReporter` service
 
-1. Whenever a new `Event::BuildFail` or `Event::BuildSuccess` is created, a new `ReportToScmJob` is queued in `scm` queue.
+1. Whenever a build finishes in the Backend, a new `Event::BuildFail` or `Event::BuildSuccess` is created and a new `ReportToScmJob` is queued in `scm` queue.
+Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) for a better understanding of the Events system.
    - `ReportToScmJob` inherits from `CreateJob`.`CreateJob` is only for jobs dealing with events, since its `perform` method expects an `event_id`. For the jobs to be created, event classes like `Event::BuildFail` and `Event::BuildSuccess` need to have the following code: `create_jobs :report_to_scm_job`. This will then be picked up in the `after_create :perform_create_jobs` callback in the `Event::Base` model. If the provided symbol in the `create_jobs` method is a valid job inheriting from `CreateJob`, then the corresponding job will be queued. 
    - The `scm` queue service is defined in `systemd/obs-delayedjob-queue-scm.service`
-
-
-2. The `ReportToScmJob` calls `SCMStatusReporter` service and set the status on the corresponding commit.
-
-
-
-
+1. The `ReportToScmJob` calls `SCMStatusReporter` service and set the status on the corresponding commit.
