@@ -111,15 +111,15 @@ workflow1:
     - branch_package:
         source_project: home:Iggy
         source_package: ctris
-        destination_project_prefix: home:Iggy:PR- 
-        destination_package: ctris
+        target_project_prefix: home:Iggy:PR- 
+        target_package: ctris
 ```
 
 For now, OBS only accepts one workflow with a single step: `branch_package`.
 
 The step `branch_package` indicates to OBS that the user wants to branch the project/package given by `source_project` and `source_package` fields.
 
-The resulting branched project/package will be named after the fields `destination_project_prefix` and `destination_package`.
+The resulting branched project/package will be named after the fields `target_project_prefix` and `target_package`.
 For example, the branched project name could look like `home:Iggy:PR-1234` where `1234` is added by OBS after the prefix and corresponds to the pull/merge request number.
 
 Check `Token:: Workflow` model and `TriggerWorkflowController`.
