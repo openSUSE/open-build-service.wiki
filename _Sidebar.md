@@ -23,8 +23,8 @@
 * [[Review apps]]
 * [[Owner Search]]
 * [[Search]]
-* [[Webhooks and Operations Triggering]]
 * [[Links]]
+* [[Better SCM CI Integration Developer Documentation]]
 ### HOWTOs
 
 * [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
