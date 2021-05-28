@@ -67,7 +67,14 @@ if Rails.env.development?
 end
 ```
 
-### You want real people to test your feature
+### You want all OBS developers to see/test your feature on production
+Some features you want to try out on production before you want to enable them for customers. For this you need to enable it for the `:beta` group on the production console of your instance.
+
+```ruby
+Flipper.enable(:my_feature, :beta)
+```
+
+### You want customers to test your feature
 Bigger features should be first offered in [the beta program](https://openbuildservice.org/2018/10/04/the-beta-program/), so as soon as the users join the beta program, they will be able to test your feature and give you feedback before it goes live. For this you need to enable it for the `:beta` group on the production console of your instance
 
 ```ruby
