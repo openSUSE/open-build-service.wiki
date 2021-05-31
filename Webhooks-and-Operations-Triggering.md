@@ -96,30 +96,3 @@ that can be found among the package's files.
 Read about [Source Services](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.source_service.html) in the documentation.
 
 Check `Token::Service` model.
-
-### Workflow
-
-With the `trigger/workflow` endpoint, the users can configure some steps they want OBS to follow as soon as certain event happens in the SCM system.
-
-In the root directory of GitHub's or GitLab's repository, the user should create a directory `.obs` which contains the configuration file `workflows.yml`.
-
-The content of the file should look like this:
-
-```
-workflow1:
-  steps:
-    - branch_package:
-        source_project: home:Iggy
-        source_package: ctris
-        target_project_prefix: home:Iggy:PR- 
-        target_package: ctris
-```
-
-For now, OBS only accepts one workflow with a single step: `branch_package`.
-
-The step `branch_package` indicates to OBS that the user wants to branch the project/package given by `source_project` and `source_package` fields.
-
-The resulting branched project/package will be named after the fields `target_project_prefix` and `target_package`.
-For example, the branched project name could look like `home:Iggy:PR-1234` where `1234` is added by OBS after the prefix and corresponds to the pull/merge request number.
-
-Check `Token:: Workflow` model and `TriggerWorkflowController`.
