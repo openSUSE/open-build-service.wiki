@@ -45,6 +45,7 @@
 * [[Importing database dumps]]
 * [Problem Statement & Solution](https://github.com/openSUSE/open-build-service/wiki/Problem-Statement-&-Solution)
 * [[next_rails]]
+* [[Kickoff New Stuff]]
 
 ## Operations
 
