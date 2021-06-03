@@ -1,4 +1,4 @@
-File should be named `workflow.yml`. Other variations like `workflow.yaml` aren't supported
+File should be named `workflows.yml`. Other variations like `workflow.yaml` aren't supported
 
 For now we are supporting the following schema:
 
