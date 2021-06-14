@@ -85,9 +85,19 @@ We want to restrict workflows to run:
 - only for **or** ignore certain architectures/repositories/packages
 - whenever someone pushed **or** created a branch/PR/tag
 
-We name these restrictions `filters` and they are defined in `.obs/workflows.yml`. Beside `event`, all filters support basic regular expressions with `^` (starting with) and `$` (ending with) in their `only`/`ignore` fields. If a filter has both `only` and `ignore` fields, it is not valid and the workflow shouldn't run.
+We name these restrictions `filters` and they are defined in `.obs/workflows.yml`.
 
-Here's an example of a workflow with filters:
+Beside `event`, all filters support basic regular expressions with `^` (starting with) and `$` (ending with) in their `only`/`ignore` fields.
+
+#### Event Filter
+
+Run this workflow only for a specific GitHub/GitLab event.
+
+#### Branches Filter
+
+Matching branches based on their names.
+
+Run workflow only for the branch `master`, all branches starting with `staging` and all branches ending with `final`:
 ```yaml
 workflow:
   steps:
@@ -95,11 +105,52 @@ workflow:
         source_project: home:jane_doe
         source_package: ctris
   filters:
-    # Run this workflow only for a specific GitHub/GitLab event, so only for pull requests from GitHub in this case
-    event: pull_request
-    # Matching branches based on their names 
     branches:
-      only: # Replace with `ignore` to run this workflow for all branches, except `master` and those ending with `staging`
+      only:
+        - master
+        - ^staging
+        - final$
+```
+
+Run workflow for all branches, except `master`, those starting with `staging` and those ending with `final`:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    branches:
+      ignore:
+        - master
+        - ^staging
+        - final$
+```
+
+`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
+
+#### Pull Requests Filter
+
+
+#### Tags Filter
+
+#### Architectures Filter
+
+#### Repositories Filter
+
+#### Packages Filter
+
+#### Example
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    event: pull_request
+    branches:
+      only:
         - master
         - staging$
     # Matching pull/merge requests based on the name of the target branch, in which changes will be merged
