@@ -85,17 +85,55 @@ We want to restrict workflows to run:
 - only for **or** ignore certain architectures/repositories/packages
 - whenever someone pushed **or** created a branch/PR/tag
 
-We name these restrictions `filters` and they are defined in `.obs/workflows.yml`.
+We name these restrictions `filters` and they are defined in `.obs/workflows.yml`. Please refer to the subsections for details on each filter.
 
-Beside `event`, all filters support basic regular expressions with `^` (starting with) and `$` (ending with) in their `only`/`ignore` fields.
+Here's an example with all filters:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    event: pull_request
+    branches:
+      only:
+        - master
+        - staging$
+    # Matching pull/merge requests based on the name of the target branch, in which changes will be merged
+    pull_requests: # TODO: Find generic name
+      only: # Replace with `ignore` to run this workflow for all pull/merge requests, except those targeting the `release` branch
+        - release
+    # Matching tags based on their names
+    tags:
+      only: # Replace with `ignore` to run this workflow for all tags, except those starting with `staging`
+        - ^staging
+    # Matching architectures based on their names
+    architectures:
+      ignore: # Replace with `only` to run this workflow only for architectures `s390x` and `ia64`
+        - s390x
+        - ia64
+    # Matching repositories based on their names
+    repositories:
+      only: # Replace with `ignore` to run this workflow for all repositories, except `openSUSE_Tumbleweed`
+        - openSUSE_Tumbleweed
+    # Matching packages based on their names
+    packages:
+      only: # Replace with `ignore` to run this workflow for all packages, except those starting with `obs-server`
+        - ^obs-server
+```
 
 #### Event Filter
 
 Run this workflow only for a specific GitHub/GitLab event.
 
+For GitHub events, see https://docs.github.com/en/developers/webhooks-and-events/webhooks/webhook-events-and-payloads.
+
+For GitLab events, see https://docs.gitlab.com/ce/user/project/integrations/webhooks.html#events.
+
 #### Branches Filter
 
-Matching branches based on their names.
+Matching branches based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
 Run workflow only for the branch `master`, all branches starting with `staging` and all branches ending with `final`:
 ```yaml
@@ -139,39 +177,3 @@ workflow:
 #### Repositories Filter
 
 #### Packages Filter
-
-#### Example
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-  filters:
-    event: pull_request
-    branches:
-      only:
-        - master
-        - staging$
-    # Matching pull/merge requests based on the name of the target branch, in which changes will be merged
-    pull_requests: # TODO: Find generic name
-      only: # Replace with `ignore` to run this workflow for all pull/merge requests, except those targeting the `release` branch
-        - release
-    # Matching tags based on their names
-    tags:
-      only: # Replace with `ignore` to run this workflow for all tags, except those starting with `staging`
-        - ^staging
-    # Matching architectures based on their names
-    architectures:
-      ignore: # Replace with `only` to run this workflow only for architectures `s390x` and `ia64`
-        - s390x
-        - ia64
-    # Matching repositories based on their names
-    repositories:
-      only: # Replace with `ignore` to run this workflow for all repositories, except `openSUSE_Tumbleweed`
-        - openSUSE_Tumbleweed
-    # Matching packages based on their names
-    packages:
-      only: # Replace with `ignore` to run this workflow for all packages, except those starting with `obs-server`
-        - ^obs-server
-```
