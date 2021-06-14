@@ -103,16 +103,13 @@ workflow:
     pull_requests:
       only:
         - release
-    # Matching tags based on their names
     tags:
-      only: # Replace with `ignore` to run this workflow for all tags, except those starting with `staging`
+      only:
         - ^staging
-    # Matching architectures based on their names
     architectures:
-      ignore: # Replace with `only` to run this workflow only for architectures `s390x` and `ia64`
+      ignore:
         - s390x
         - ia64
-    # Matching repositories based on their names
     repositories:
       only: # Replace with `ignore` to run this workflow for all repositories, except `openSUSE_Tumbleweed`
         - openSUSE_Tumbleweed
@@ -215,7 +212,71 @@ workflow:
 
 #### Tags Filter
 
+Matching tags based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+
+Example to run workflow for all tags starting with `beta` and those ending with `wip`:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    tags:
+      only:
+        - ^beta
+        - wip$
+```
+
+Example to run workflow for all tags, except those starting with `beta` and those ending with `final`:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    tags:
+      ignore:
+        - ^beta
+        - final$
+```
+
+`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
+
 #### Architectures Filter
+
+Matching architectures based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+
+Example to run workflow for architectures `s390x` and `x86_64`:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    architectures:
+      only:
+        - s390x
+        - x86_64
+```
+
+Example to run workflow for all architectures, except `s390x` and `x86_64`:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    architectures:
+      ignore:
+        - s390x
+        - x86_64
+```
+
+`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
 
 #### Repositories Filter
 
