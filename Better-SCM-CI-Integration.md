@@ -100,9 +100,8 @@ workflow:
       only:
         - master
         - staging$
-    # Matching pull/merge requests based on the name of the target branch, in which changes will be merged
-    pull_requests: # TODO: Find generic name
-      only: # Replace with `ignore` to run this workflow for all pull/merge requests, except those targeting the `release` branch
+    pull_requests:
+      only:
         - release
     # Matching tags based on their names
     tags:
@@ -131,11 +130,22 @@ For GitHub events, see https://docs.github.com/en/developers/webhooks-and-events
 
 For GitLab events, see https://docs.gitlab.com/ce/user/project/integrations/webhooks.html#events.
 
+Example to run workflow only for the `pull_request` GitHub event:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    event: pull_request
+```
+
 #### Branches Filter
 
 Matching branches based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
-Run workflow only for the branch `master`, all branches starting with `staging` and all branches ending with `final`:
+Example to run workflow only for the branch `master`, all branches starting with `staging` and all branches ending with `final`:
 ```yaml
 workflow:
   steps:
@@ -150,7 +160,7 @@ workflow:
         - final$
 ```
 
-Run workflow for all branches, except `master`, those starting with `staging` and those ending with `final`:
+Example to run workflow for all branches, except `master`, those starting with `staging` and those ending with `final`:
 ```yaml
 workflow:
   steps:
@@ -169,6 +179,39 @@ workflow:
 
 #### Pull Requests Filter
 
+Matching pull/merge requests based on the name of the target branch, in which changes will be merged. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+
+Example to run workflow only for pull/merge requests targeting the branch `release`, those targeting branches starting with `docu` and those targeting branches ending with `wip`:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    pull_requests:
+      only:
+        - release
+        - ^docu
+        - wip$
+```
+
+Example to run workflow for all pull/merge requests, except those targeting the branch `release`, those targeting branches starting with `docu` and those targeting branches ending with `wip`:
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    pull_requests:
+      ignore:
+        - release
+        - ^docu
+        - wip$
+```
+
+`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
 
 #### Tags Filter
 
