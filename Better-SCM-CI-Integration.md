@@ -78,30 +78,45 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 
 ### Filters in Workflows
 
-TODO: Explain the fields below.
+We want to restrict workflows to run:
+- only for **or** ignore certain branches/PRs/tags
+- only for **or** ignore certain architectures/repositories/packages
+- whenever someone pushed **or** created a branch/PR/tag
 
-Restrict workflows to be run only on certain Git branches/PRs/tags after someone pushed or created a branch/PR/tag.
-Match/Ignore branches/PRs/tags based on their names.
-
+We name these restrictions `filters` and they are defined in `.obs/workflows.yml`. Beside `event`, all filters support basic regular expressions with `^` (starting with) and `$` (ending with) in their `only`/`ignore` fields. Here's an example of a workflow with filters:
 ```yaml
-filters:
-   # The value is a GitHub/GitLab event
-   event: pull_request
-   branches:
-   only:
-     - master
-     - improvements
-   ignore:
-      - 2.10
-builds:
-architectures:
- ignore:
-    - s390x
-    - ia64
-repositories:
-only:
-  - openSUSE_Tumbleweed
-packages:
-only:
-  - obs-server
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    # Run this workflow only for a specific GitHub/GitLab event, so only for pull requests from GitHub in this case
+    event: pull_request
+    # Matching branches based on their names
+    branches:
+      only: # Replace with `ignore` to run this workflow for all branches, except `master` and those ending with `staging`
+        - master
+        - staging$
+    # Matching pull/merge requests based on the name of the target branch, in which changes will be merged
+    pull_requests: # Interchangeable with `merge_requests`
+      only: # Replace with `ignore` to run this workflow for all pull/merge requests, except those targeting the `release` branch
+        - release
+    # Matching tags based on their names
+    tags:
+      only: # Replace with `ignore` to run this workflow for all tags, except those starting with `staging`
+        - ^staging
+    # Matching architectures based on their names
+    architectures:
+      ignore: # Replace with `only` to run this workflow only for architectures `s390x` and `ia64`
+        - s390x
+        - ia64
+    # Matching repositories based on their names
+    repositories:
+      only: # Replace with `ignore` to run this workflow for all repositories, except `openSUSE_Tumbleweed`
+        - openSUSE_Tumbleweed
+    # Matching packages based on their names
+    packages:
+      only: # Replace with `ignore` to run this workflow for all packages, except those starting with `obs-server`
+        - ^obs-server
 ```
