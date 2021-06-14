@@ -76,4 +76,29 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 1. The `ReportToScmJob` calls `SCMStatusReporter` service and sets the status on the corresponding commit.
    - We pass the `event_id` to the `ReportToScmJob`. Using the `event_id` we are fetching the event object, we search for the event subscriptions that match the given event object (`eventtype` and package), loop over them and call `SCMStatusReporter` for each one.
 
+### Filters in Workflows
 
+TODO: Explain the fields below.
+
+```yaml
+filters:
+   # The value is a GitHub/GitLab event
+   event: pull_request
+   branches:
+   only:
+     - master
+     - improvements
+   ignore:
+      - 2.10
+builds:
+architectures:
+ ignore:
+    - s390x
+    - ia64
+repositories:
+only:
+  - openSUSE_Tumbleweed
+packages:
+only:
+  - obs-server
+```
