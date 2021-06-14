@@ -83,7 +83,9 @@ We want to restrict workflows to run:
 - only for **or** ignore certain architectures/repositories/packages
 - whenever someone pushed **or** created a branch/PR/tag
 
-We name these restrictions `filters` and they are defined in `.obs/workflows.yml`. Beside `event`, all filters support basic regular expressions with `^` (starting with) and `$` (ending with) in their `only`/`ignore` fields. Here's an example of a workflow with filters:
+We name these restrictions `filters` and they are defined in `.obs/workflows.yml`. Beside `event`, all filters support basic regular expressions with `^` (starting with) and `$` (ending with) in their `only`/`ignore` fields. If a filter has both `only` and `ignore` fields, it is not valid and the workflow shouldn't run.
+
+Here's an example of a workflow with filters:
 ```yaml
 workflow:
   steps:
@@ -93,7 +95,7 @@ workflow:
   filters:
     # Run this workflow only for a specific GitHub/GitLab event, so only for pull requests from GitHub in this case
     event: pull_request
-    # Matching branches based on their names
+    # Matching branches based on their names 
     branches:
       only: # Replace with `ignore` to run this workflow for all branches, except `master` and those ending with `staging`
         - master
