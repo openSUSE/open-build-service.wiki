@@ -111,11 +111,10 @@ workflow:
         - s390x
         - ia64
     repositories:
-      only: # Replace with `ignore` to run this workflow for all repositories, except `openSUSE_Tumbleweed`
+      only:
         - openSUSE_Tumbleweed
-    # Matching packages based on their names
     packages:
-      only: # Replace with `ignore` to run this workflow for all packages, except those starting with `obs-server`
+      only:
         - ^obs-server
 ```
 
@@ -127,7 +126,7 @@ For GitHub events, see https://docs.github.com/en/developers/webhooks-and-events
 
 For GitLab events, see https://docs.gitlab.com/ce/user/project/integrations/webhooks.html#events.
 
-Example to run workflow only for the `pull_request` GitHub event:
+_Example to run workflow only for the `pull_request` GitHub event:_
 ```yaml
 workflow:
   steps:
@@ -142,7 +141,7 @@ workflow:
 
 Matching branches based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
-Example to run workflow only for the branch `master`, all branches starting with `staging` and all branches ending with `final`:
+_Example to run workflow only for the branch `master`, all branches starting with `staging` and all branches ending with `final`:_
 ```yaml
 workflow:
   steps:
@@ -157,7 +156,7 @@ workflow:
         - final$
 ```
 
-Example to run workflow for all branches, except `master`, those starting with `staging` and those ending with `final`:
+_Example to run workflow for all branches, except `master`, those starting with `staging` and those ending with `final`:_
 ```yaml
 workflow:
   steps:
@@ -178,7 +177,7 @@ workflow:
 
 Matching pull/merge requests based on the name of the target branch, in which changes will be merged. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
-Example to run workflow only for pull/merge requests targeting the branch `release`, those targeting branches starting with `docu` and those targeting branches ending with `wip`:
+_Example to run workflow only for pull/merge requests targeting the branch `release`, those targeting branches starting with `docu` and those targeting branches ending with `wip`:_
 ```yaml
 workflow:
   steps:
@@ -193,7 +192,7 @@ workflow:
         - wip$
 ```
 
-Example to run workflow for all pull/merge requests, except those targeting the branch `release`, those targeting branches starting with `docu` and those targeting branches ending with `wip`:
+_Example to run workflow for all pull/merge requests, except those targeting the branch `release`, those targeting branches starting with `docu` and those targeting branches ending with `wip`:_
 ```yaml
 workflow:
   steps:
@@ -214,7 +213,7 @@ workflow:
 
 Matching tags based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
-Example to run workflow for all tags starting with `beta` and those ending with `wip`:
+_Example to run workflow only for all tags starting with `beta` and those ending with `wip`:_
 ```yaml
 workflow:
   steps:
@@ -228,7 +227,7 @@ workflow:
         - wip$
 ```
 
-Example to run workflow for all tags, except those starting with `beta` and those ending with `final`:
+_Example to run workflow for all tags, except those starting with `beta` and those ending with `final`:_
 ```yaml
 workflow:
   steps:
@@ -248,7 +247,7 @@ workflow:
 
 Matching architectures based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
-Example to run workflow for architectures `s390x` and `x86_64`:
+_Example to run workflow only for architectures `s390x` and `x86_64`:_
 ```yaml
 workflow:
   steps:
@@ -262,7 +261,7 @@ workflow:
         - x86_64
 ```
 
-Example to run workflow for all architectures, except `s390x` and `x86_64`:
+_Example to run workflow for all architectures, except `s390x` and `x86_64`:_
 ```yaml
 workflow:
   steps:
@@ -280,4 +279,68 @@ workflow:
 
 #### Repositories Filter
 
+Matching repositories based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+
+_Example to run workflow only for repository `openSUSE_Tumbleweed` and repositories starting with `CentOS`:_
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    repositories:
+      only:
+        - openSUSE_Tumbleweed
+        - ^CentOS
+```
+
+_Example to run workflow for all repositories, except `openSUSE_Tumbleweed` and those ending with `beta`:_
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    repositories:
+      ignore:
+        - openSUSE_Tumbleweed
+        - beta$
+```
+
+`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
+
 #### Packages Filter
+
+Matching packages based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+
+_Example to run workflow only for package `obs-server` and packages starting with `ruby`:_
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    packages:
+      only:
+        - obs-server
+        - ^ruby
+```
+
+_Example to run workflow for all packages, except those starting with `alpha` and those ending with `beta`:_
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+  filters:
+    packages:
+      ignore:
+        - ^alpha
+        - beta$
+```
+
+`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
