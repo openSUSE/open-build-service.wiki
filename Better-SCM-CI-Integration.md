@@ -80,6 +80,9 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 
 TODO: Explain the fields below.
 
+Restrict workflows to be run only on certain Git branches/PRs/tags after someone pushed or created a branch/PR/tag.
+Match/Ignore branches/PRs/tags based on their names.
+
 ```yaml
 filters:
    # The value is a GitHub/GitLab event
