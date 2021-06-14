@@ -78,6 +78,8 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 
 ### Filters in Workflows
 
+_:warning: This is not implemented yet. We are still planning this feature. :warning:_
+
 We want to restrict workflows to run:
 - only for **or** ignore certain branches/PRs/tags
 - only for **or** ignore certain architectures/repositories/packages
