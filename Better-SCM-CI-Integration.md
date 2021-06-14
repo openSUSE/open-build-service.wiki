@@ -99,7 +99,7 @@ workflow:
         - master
         - staging$
     # Matching pull/merge requests based on the name of the target branch, in which changes will be merged
-    pull_requests: # Interchangeable with `merge_requests`
+    pull_requests: # TODO: Find generic name
       only: # Replace with `ignore` to run this workflow for all pull/merge requests, except those targeting the `release` branch
         - release
     # Matching tags based on their names
