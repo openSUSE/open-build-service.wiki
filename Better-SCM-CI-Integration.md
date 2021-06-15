@@ -136,9 +136,9 @@ workflow:
 
 #### Branches Filter
 
-Matching branches based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+Matching target branches based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
-_Example to run workflow only for the branch `master`, all branches starting with `staging` and all branches ending with `final`:_
+_Example to run workflow only for the target branch `master`, all target branches starting with `staging` and all target branches ending with `final`:_
 ```yaml
 workflow:
   steps:
@@ -153,7 +153,7 @@ workflow:
         - final$
 ```
 
-_Example to run workflow for all branches, except `master`, those starting with `staging` and those ending with `final`:_
+_Example to run workflow for all target branches, except `master`, those starting with `staging` and those ending with `final`:_
 ```yaml
 workflow:
   steps:
