@@ -61,4 +61,4 @@ cp src/api/Gemfile.lock src/api/Gemfile.next.lock
 ```
 next bundle update rails
 ```
-3. Commit and push the changes to an upstream branch with the `next_rails-` prefix), then submit a pull request.
+3. Commit and push the changes to an upstream branch with the `next_rails-` prefix, then submit a pull request.
