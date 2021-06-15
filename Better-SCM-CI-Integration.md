@@ -100,9 +100,6 @@ workflow:
       only:
         - master
         - staging$
-    pull_requests:
-      only:
-        - release
     tags:
       only:
         - ^staging
@@ -169,42 +166,6 @@ workflow:
         - master
         - ^staging
         - final$
-```
-
-`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
-
-#### Pull Requests Filter
-
-Matching pull/merge requests based on the name of the target branch, in which changes will be merged. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
-
-_Example to run workflow only for pull/merge requests targeting the branch `release`, those targeting branches starting with `docu` and those targeting branches ending with `wip`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-  filters:
-    pull_requests:
-      only:
-        - release
-        - ^docu
-        - wip$
-```
-
-_Example to run workflow for all pull/merge requests, except those targeting the branch `release`, those targeting branches starting with `docu` and those targeting branches ending with `wip`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-  filters:
-    pull_requests:
-      ignore:
-        - release
-        - ^docu
-        - wip$
 ```
 
 `only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
