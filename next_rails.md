@@ -48,3 +48,16 @@ To have the continuous integration test your changes, be sure to prefix your bra
 ## How to Roll Out the Next Rails Version
 
 We can safely upgrade the Rails version in the Gemfile once all issues arising from the next Rails version have been addressed. The code for the newly upgraded Rails version is kept and the guard clauses with its code for the previous Rails version can then be removed.
+
+## How to Keep Gemfile.next.lock Up-to-Date
+
+The version of Rails and other gems tracked in `Gemfile.next.lock` have to be updated from time to time to follow the dependency updates happening on the default `Gemfile.lock`. This is how you can achieve this:
+
+1. Overwrite `Gemfile.next.lock` with a copy of `Gemfile.lock`:
+```
+cp src/api/Gemfile.lock src/api/Gemfile.next.lock
+```
+2. Inside your development environment, update the Rails version:
+```
+next bundle update rails
+```
