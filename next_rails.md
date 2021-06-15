@@ -43,7 +43,7 @@ end
 
 While we are tackling the various issues arising from the next Rails version upgrade, we keep those guard clauses around and everything will keep working as usual in the current Rails version.
 
-To have the continuous integration test your changes, be sure to prefix your branch name with `next_rails-`.
+To have the continuous integration test your changes, be sure to prefix your branch name with `next_rails-`. This branch has to be upstream, so pushed directly to https://github.com/openSUSE/open-build-service, not to your fork.
 
 ## How to Roll Out the Next Rails Version
 
