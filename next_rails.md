@@ -61,3 +61,4 @@ cp src/api/Gemfile.lock src/api/Gemfile.next.lock
 ```
 next bundle update rails
 ```
+3. Submit a pull request with the changes (don't forget the `next_rails-` prefix for the branch name)
