@@ -41,7 +41,9 @@ else
 end
 ```
 
-While we are tackling the various issues arising from the next Rails version upgrade, we keep those guard clauses around and everything will keep working as usual in the current Rails version. 
+While we are tackling the various issues arising from the next Rails version upgrade, we keep those guard clauses around and everything will keep working as usual in the current Rails version.
+
+To have the continuous integration test your changes, be sure to prefix your branch name with `next_rails-`.
 
 ## How to Roll Out the Next Rails Version
 
