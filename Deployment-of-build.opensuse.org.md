@@ -156,6 +156,8 @@ touch tmp/restart.txt
 When you see errors like `SSL_connect SYSCALL returned=5 errno=0 state=unknown state` in Errbit this usually means that there is some issue with the RabbitMQ server / connection.
 The maintenance window of the RabbitMQ server is `Thursday, 8:00am to 10:00am CET`. This can also cause this issue.
 
+Errbit could also report `AMQ::Protocol::EmptyResponseError: Empty response received from the server.` errors. This happened not when the reference server is deployed, but when other machines are updated (regular kernel updates, for example). In this case a deployment of the reference server restored the connection. A reload of apache was not enough.
+
 ### Airbrake/Errbit
 
 To make sure that Airbrake is working, run the following command `run_in_api rake airbrake:test` and it will send an airbrake event to our errbit. It should show up in the OBS frontend App.
