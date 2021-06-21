@@ -15,7 +15,6 @@ Download the appliance you want to test and run it in a Virtual Machine. You can
 Depending on the image you have downloaded, you will need do clone a different git branch:
 * For Unstable: `export GIT_BRANCH=master`
 * For 2.10: `export GIT_BRANCH=2.10`
-* For 2.9: `export GIT_BRANCH=2.9`
 
 Then you can do the following steps:
 ```
