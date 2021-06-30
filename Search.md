@@ -6,7 +6,7 @@ The definition of the indices can be found under the [app/indices/](https://gith
 
 We have two indices defined, one for projects and one for packages. Both have the same fields (defined with `indexes`) and the same attributes (defined with `has`). This allows us to perform searches with the same conditions, and retrieve results with mixed results (both projects and packages).
 
-The indexing is done offline via PopulateToSphinxJob, this improves the search service error recovery.
+The indexing is done offline via [PopulateToSphinxJob](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/jobs/populate_to_sphinx_job.rb), this improves the search service error recovery.
 
 ## Searching
 
