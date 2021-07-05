@@ -59,7 +59,7 @@
    - Calls `Token::Workflow` model and passes the extracted data from the request.
 1. `Token::Workflow`
    - Extract data from the webhook payload using the `TriggerControllerService::ScmExtractor`.
-   - Download the `obs/workflows.yml` file using the `Workflows::YAMLDownloader`.
+   - Download the `obs/workflows.yml` file from the default branch, not from the Pull request, using the `Workflows::YAMLDownloader`.
    - Call the `Workflows::YAMLToWorkflowsService` which returns a collection of `Workflow` objects for each workflow defined in the configuration file.
    - From each `Workflow` object we get the corresponding steps (`Workflow::Step::BranchPackageStep` for now) and execute them.
    - An `Event::Subscription` is created for the token (storing the token ID in the `event_subscriptions.token_id` column) and in that `Event::Subscription`, we store the required information to be able to report back to the SCM (repository owner, etc... see below in Reporting Back to SCM).
