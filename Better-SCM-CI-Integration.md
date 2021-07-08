@@ -78,7 +78,7 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 
 ### Filters in Workflows
 
-_:warning: This is not implemented yet. We are still planning this feature. :warning:_
+_:warning: This is not fully implemented yet. Only architectures and repositories filters are implemented. :warning:_
 
 We want to restrict workflows to run:
 - only for **or** ignore certain branches/PRs/tags
@@ -206,7 +206,7 @@ workflow:
 
 #### Architectures Filter
 
-Matching architectures based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+Matching architectures based on their names.
 
 _Example to run workflow only for architectures `s390x` and `x86_64`:_
 ```yaml
@@ -240,9 +240,9 @@ workflow:
 
 #### Repositories Filter
 
-Matching repositories based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+Matching repositories based on their names.
 
-_Example to run workflow only for repository `openSUSE_Tumbleweed` and repositories starting with `CentOS`:_
+_Example to run workflow only for repositories `openSUSE_Tumbleweed` `CentOS_8`:_
 ```yaml
 workflow:
   steps:
@@ -253,10 +253,10 @@ workflow:
     repositories:
       only:
         - openSUSE_Tumbleweed
-        - ^CentOS
+        - CentOS_8
 ```
 
-_Example to run workflow for all repositories, except `openSUSE_Tumbleweed` and those ending with `beta`:_
+_Example to run workflow for all repositories, except `openSUSE_Tumbleweed`:_
 ```yaml
 workflow:
   steps:
@@ -267,7 +267,6 @@ workflow:
     repositories:
       ignore:
         - openSUSE_Tumbleweed
-        - beta$
 ```
 
 `only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
