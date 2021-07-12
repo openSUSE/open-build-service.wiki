@@ -76,6 +76,22 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 1. The `ReportToScmJob` calls `SCMStatusReporter` service and sets the status on the corresponding commit.
    - We pass the `event_id` to the `ReportToScmJob`. Using the `event_id` we are fetching the event object, we search for the event subscriptions that match the given event object (`eventtype` and package), loop over them and call `SCMStatusReporter` for each one.
 
+### Workflow Steps
+
+#### Link a Package to a Project
+
+_Equivalent of `osc linkpac`_
+
+Providing the source project `home:Admin` and the source package `ctris` will link the package `home:$MY_OBS_USER:$SOURCE_PROJECT:PR-$MY_PR_NUMBER/ctris` to `home:Admin/ctris`.
+
+```yaml
+workflow:
+  steps:
+    - link_package:
+        source_project: home:Admin
+        source_package: ctris
+```
+
 ### Filters in Workflows
 
 _:warning: This is not fully implemented yet. Only architectures and repositories filters are implemented. :warning:_
