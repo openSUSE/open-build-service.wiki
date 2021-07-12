@@ -92,6 +92,29 @@ workflow:
         source_package: ctris
 ```
 
+#### Configure Repositories/Architectures for a Project
+
+Providing the project `home:Admin` and multiple repositories with a name and their architectures will configure the project with the provided repositories, their name and their architectures.
+
+```yaml
+workflow:
+  steps:
+    - configure_repositories:
+        project: home:Admin
+        repositories:
+          - name: openSUSE_Tumbleweed
+            target_project: openSUSE:Factory
+            target_repository: snapshot
+            architectures:
+              - x86_64
+              - i586
+          - name: openSUSE_Leap_15.2
+            project: openSUSE:Leap:15.2
+            repository: standard
+            architectures:
+              - x86_64
+```
+
 ### Filters in Workflows
 
 _:warning: This is not fully implemented yet. Only architectures and repositories filters are implemented. :warning:_
