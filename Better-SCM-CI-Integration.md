@@ -94,7 +94,7 @@ workflow:
 
 #### Configure Repositories/Architectures for a Project
 
-Providing the project `home:Admin` and multiple repositories with a name and their architectures will configure the project with the provided repositories, their name and their architectures.
+Providing the project `home:Admin` and multiple repositories, each repository having a name, a target project, a target repository and their architectures will configure the project with the provided repositories.
 
 ```yaml
 workflow:
@@ -109,8 +109,8 @@ workflow:
               - x86_64
               - i586
           - name: openSUSE_Leap_15.2
-            project: openSUSE:Leap:15.2
-            repository: standard
+            target_project: openSUSE:Leap:15.2
+            target_repository: standard
             architectures:
               - x86_64
 ```
