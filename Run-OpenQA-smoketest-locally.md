@@ -3,7 +3,7 @@
 Here are described the steps to run the [smoketest of the webui](https://github.com/openSUSE/open-build-service/tree/master/dist/t/spec) locally. These tests are used in the [openQA Setup](openQA-Setup) for OBS.
 
 We will replicate the steps done by the following scripts:
-* [schedule-obs.sh](https://github.com/openSUSE/open-build-service/blob/master/dist/schedule-obs.sh)
+* [obs-tools/openqa-trigger/schedule-obs.sh](https://github.com/openSUSE/obs-tools/blob/master/openqa-trigger/schedule-obs.sh)
 * [rspec_webui_tests.pm](https://github.com/os-autoinst/os-autoinst-distri-obs/blob/master/tests/rspec_webui_tests.pm)
 
 ## Run appliance
