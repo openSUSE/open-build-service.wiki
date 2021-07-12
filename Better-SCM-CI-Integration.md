@@ -78,11 +78,23 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 
 ### Workflow Steps
 
+### Branch a Package
+
+Providing the source project `OBS:Server:Unstable` and the source package `obs-server` will branch the package `OBS:Server:Unstable/obs-server` to `home:$MY_OBS_USER:OBS:Server:Unstable:PR-$MY_PR_NUMBER/obs-server`.
+
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: OBS:Server:Unstable
+        source_package: obs-server
+```
+
 #### Link a Package to a Project
 
 _Equivalent of `osc linkpac`_
 
-Providing the source project `home:Admin` and the source package `ctris` will link the package `home:$MY_OBS_USER:$SOURCE_PROJECT:PR-$MY_PR_NUMBER/ctris` to `home:Admin/ctris`.
+Providing the source project `home:Admin` and the source package `ctris` will link the package `home:$MY_OBS_USER:home:Admin:PR-$MY_PR_NUMBER/ctris` to `home:Admin/ctris`.
 
 ```yaml
 workflow:
