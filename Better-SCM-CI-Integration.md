@@ -94,7 +94,7 @@ workflow:
 
 #### Configure Repositories/Architectures for a Project
 
-Providing the project `home:Admin` and multiple repositories, each repository having a name, a target project, a target repository and their architectures will configure the project with the provided repositories.
+Providing the project `home:Admin` and multiple repositories with each repository having a name, a target project, a target repository and their architectures will configure the project with the provided repositories.
 
 ```yaml
 workflow:
