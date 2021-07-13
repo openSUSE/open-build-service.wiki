@@ -1,4 +1,4 @@
-Steps to prepare your design pattern proposal:
+Steps to prepare your design pattern proposal and get it approved by the team:
 1. In the wiki's sidebar, add a link `WIP: My Pattern Proposal` under the `Software Design Patterns` section. 
 2. Click on the newly created link and write down your design pattern proposal. Explain which problem it solves and what the solution is. Include any link which might help understanding this concept.
 3. Once your proposal is complete, mark it open for comments/reviews from the team by replacing the prefix `WIP:` by `RFC:`. Don't forget to change this in both the page title and your proposal's link in the wiki sidebar under the `Software Design Patterns` section.
