@@ -48,7 +48,6 @@
 
 ## Software Design Patterns
 * [[How to Introduce Software Design Patterns]]
-* [[Decorators]]
 * [[Presenters]]
 * [[Query Objects]]
 * [[Services]]
