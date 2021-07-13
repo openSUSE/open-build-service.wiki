@@ -1,5 +1,3 @@
-## Query Objects
-
 The idea is to extract complex SQL queries or scopes to it's own PORO class located under `app/queries`. Where we can better manage and test, removing some code which the implementation isn't so relevant to the models or controllers.
 
 References:
