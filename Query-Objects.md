@@ -1,10 +1,10 @@
 ## Problem
 
-A class has one or multiple complex SQL/ActiveRecord queries or scopes.
+A class has complex ActiveRecord queries/scopes.
 
 ## Solution
 
-Extract those complex SQL/ActiveRecord queries or scopes to query objects located under [src/api/app/queries](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/queries). Those query objects are _plain old Ruby objects (PORO)_, so they are easy to test and they can be reused if needed.
+Extract those complex ActiveRecord queries/scopes to query objects located under [src/api/app/queries](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/queries). Those query objects are _plain old Ruby objects (PORO)_, so they are easy to test and they can be reused if needed.
 
 ## Details
 
