@@ -10,9 +10,11 @@ Replace the partial by a view component located under [src/api/app/components](h
 
 ## Details
  
-### Parent Class - ApplicationComponent
+### Conventions
 
-TODO: All view components must inherit from `ApplicationComponent` since it is setting up
+- All view components must inherit from `ApplicationComponent`. This parent class has commonly used methods to prevent potential errors when using view components.
+- View component names end with `Component`.
+- Name view components for what they render, not what they accept. (`AvatarComponent` instead of `UserComponent`)
 
 ### Specs
 
@@ -20,7 +22,7 @@ Specs of view components are located under [src/api/app/spec/components](https:/
 
 ### How to Preview View Components in Your Browser
 
-TODO: Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews).
+Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are visible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME.
 
 ### How to Use Helpers in View Components
 
@@ -28,7 +30,7 @@ To use [helpers](https://github.com/openSUSE/open-build-service/tree/master/src/
 
 ### Authorization inside View Components with Pundit
 
-TODO: Explain `policy_user` method from `ApplicationComponent` and why some view components need to have this instance variable in their `initialize` method
+To authorize users in view components, use the `policy` method provided by `ApplicationComponent`. Inside the view component or its HAML template, authorization is as simple as doing `policy(my_package).create?`. In this example, it checks if the current user can create the package `my_package`.
 
 ## Links
 
