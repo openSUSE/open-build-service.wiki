@@ -11,4 +11,3 @@ Extract those complex ActiveRecord queries/scopes to query objects located under
 Links:
 - https://www.martinfowler.com/eaaCatalog/queryObject.html
 - https://mkdev.me/en/posts/how-to-use-query-objects-to-refactor-rails-sql-queries
-- https://github.com/infinum/rails-handbook/blob/master/Design%20Patterns/Query%20Objects.md
