@@ -25,8 +25,8 @@
 * [[Search]]
 * [[Links]]
 * [[Better SCM CI Integration]]
-### HOWTOs
 
+### HOWTOs
 * [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
 * [[Ruby Update]]
 * [Rails Profiling](https://github.com/openSUSE/open-build-service/wiki/Profile-page-using-rack-mini-profiler)
@@ -40,16 +40,21 @@
 * [[Setup an OBS Development Environment on macOS]]
 * [[Run OpenQA smoketest locally]]
 * [[Responsive Guidelines]]
-* [[Software Design Patterns]]
 * [[Data Migrations]]
 * [[Importing database dumps]]
 * [Problem Statement & Solution](https://github.com/openSUSE/open-build-service/wiki/Problem-Statement-&-Solution)
 * [[next_rails]]
 * [[Kickoff New Stuff]]
+
+## Software Design Patterns
+* [[How to Introduce Software Design Patterns]]
+* [[Decorators]]
+* [[Presenters]]
+* [[Query Objects]]
+* [[Services]]
 * [[View Components]]
 
 ## Operations
-
 * [[build.o.o Projects]]
 * [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
 * [[Our Testing Server]]
@@ -62,7 +67,6 @@
 * [[Incident Management Protocol]]
 
 ## Releases
-
 * [[build.o.o Projects]]
 * [[Packaging GEMs]]
 * [[OBS Major Release HOWTO]]
