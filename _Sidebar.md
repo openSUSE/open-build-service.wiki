@@ -51,7 +51,7 @@
 * [[Presenters]]
 * [[Query Objects]]
 * [[Services]]
-* [[View Components]]
+* [[WIP: View Components]]
 
 ## Operations
 * [[build.o.o Projects]]
