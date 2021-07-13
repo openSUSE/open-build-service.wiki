@@ -6,4 +6,4 @@ Steps to prepare your design pattern proposal and get it approved by the team:
 5. Introduce your proposal to the team. Implementing it in a PR is a good starting point to discuss about the changes, teach others and gather feedback.
 6. Address feedback and gather approvals for your proposal from every team member by having them add their name at the end of the `Approved by:` line on your proposal's wiki page.
 7. Once everyone in the team approved your proposal, remove the `Approved by:` line at the top of your proposal's wiki page. Remove the prefix `RFC:` both from the page title and your proposal's link under the `Software Design Patterns` section.
-8. Celebrate!
+8. Celebrate! :tada:
