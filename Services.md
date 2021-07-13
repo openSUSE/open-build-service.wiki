@@ -2,7 +2,7 @@
 You have a complex set of operations that need to be executed in a sequence synchronously or asynchronously.
 
 ### Solution
-Concentrate the core logic of a request operation into a separate class which resides under [src/api/app/services](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/services).
+Concentrate the core logic of a request operation into a service class which resides under [src/api/app/services](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/services).
 
 ### Details
 
