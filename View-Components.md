@@ -1,3 +1,5 @@
+:construction: This is a work in progress :construction:
+
 ## Using View Components... or How to Build Reusable, Testable and Encapsulated View Components in Ruby on Rails
 
 ### Structure
