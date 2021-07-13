@@ -40,7 +40,7 @@
 * [[Setup an OBS Development Environment on macOS]]
 * [[Run OpenQA smoketest locally]]
 * [[Responsive Guidelines]]
-* [[Software-Design-Patterns]]
+* [[Software Design Patterns]]
 * [[Data Migrations]]
 * [[Importing database dumps]]
 * [Problem Statement & Solution](https://github.com/openSUSE/open-build-service/wiki/Problem-Statement-&-Solution)
