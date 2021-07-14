@@ -9,14 +9,18 @@ A partial with questionable code quality. It is perhaps complex or huge. It's un
 Replace the partial by a view component located under [src/api/app/components](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/components). View components are _plain old Ruby objects (PORO)_. It makes them reusable, easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method. Replacing pretty much any partial by a view component is beneficial, unless a partial is super simple without any logic and used in multiple views. This is a perfect use case for a partial and using a view component won't be helpful in this case.
 
 ## Details
- 
+
+### Why We Chose The view_component Gem
+
+There are many view component implementations in Ruby, but we decided to use the [view_component](https://rubygems.org/gems/view_component) gem since it integrates nicely with Rails and has increasing support throughout the Rails community. Its open-source development is also backed by GitHub.
+
 ### Conventions
 
 - All view components must inherit from `ApplicationComponent`. This parent class has methods to prevent potential errors in common scenarios when using view components.
 - View component names end with `Component`.
 - Name view components after what they render, not what they accept. (_Example: `AvatarComponent` instead of `UserComponent` if the view component is rendering the avatar of a user._)
 
-### Specs
+### How to Write View Component Specs
 
 Specs of view components are located under [src/api/app/spec/components](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components). They are typical unit tests with a few extra methods and [Capybara](https://github.com/teamcapybara/capybara) matchers like `have_text`, `have_css` (and much more) are available.
 
@@ -39,7 +43,7 @@ end
 
 2. Multiple expectations
 
-The view component is rendered with `render_inline(...).to_html` once in a `before` block to avoid wasting time by rendering it multiple times. The rendered component is stored in `rendered_component` and tested with [Capybara](https://github.com/teamcapybara/capybara) matchers like `have_text`. Setting `User.session = create(:admin_user)` in a `before` block allows you to test how the view component renders for various users based on their permissions.
+The view component is rendered with `render_inline(...).to_html` once in a `before` block to avoid wasting time by rendering it multiple times. The rendered component is stored in `rendered_component`, a method provided by the `view_component` gem. Use [Capybara](https://github.com/teamcapybara/capybara) matchers like `have_text` for your expectations. Setting `User.session = create(:admin_user)` in a `before` block allows you to test how the view component renders for various users based on their permissions.
 
 ```ruby
 require 'rails_helper'
@@ -88,4 +92,5 @@ For example, to check if the current user can create the package `my_package`, w
 
 ## Links
 
+- Gem: https://rubygems.org/gems/view_component
 - Official documentation: https://viewcomponent.org/
