@@ -2,7 +2,7 @@ Approved by: @danidoni
 
 ## Problem
 
-A partial with questionable code quality. It is perhaps complex, huge and/or quite similar to another partial. It's unclear what data it needs since it doesn't have a clear interface. On top of this, it is probably barely tested and even if it is, it's only through slow integration tests of pages in which it is used.
+A partial with questionable code quality. It is perhaps complex or huge. It's unclear what data it needs since it doesn't have a clear interface. On top of this, it is probably barely tested and even if it is, it's only through slow integration tests of pages in which it is used.
 
 ## Solution
 
@@ -23,7 +23,7 @@ Specs of view components are located under [src/api/app/spec/components](https:/
 Specs can be split in two common scenarios:
 1. A single expectation
 
-As you can see in the code below, the view component is rendered with `render_inline(...).to_html()`. We use the `have_text` matcher from [Capybara](https://github.com/teamcapybara/capybara) to verify the result of the rendering.
+In the code below, the view component is rendered with `render_inline(...).to_html()`. We use the `have_text` matcher from [Capybara](https://github.com/teamcapybara/capybara) to verify the result of the rendering.
 
 ```ruby
 require 'rails_helper'
@@ -39,7 +39,7 @@ end
 
 2. Multiple expectations
 
-The view component is rendered with `render_inline(...).to_html` once in a `before` block to avoid wasting time by rendering it multiple times. Verifying the result of the rendering is done with `rendered_component` and using the `have_text` matcher from [Capybara](https://github.com/teamcapybara/capybara). This view component is dealing with authorization, so testing how it renders based on the current user is definitely important. This is easily done by setting `User.session = create(:admin_user)` in a `before` block as you can see below.
+The view component is rendered with `render_inline(...).to_html` once in a `before` block to avoid wasting time by rendering it multiple times. The rendered component is stored in `rendered_component` and tested with [Capybara](https://github.com/teamcapybara/capybara) matchers like `have_text`. Setting `User.session = create(:admin_user)` in a `before` block allows you to test how the view component renders for various users based on their permissions.
 
 ```ruby
 require 'rails_helper'
@@ -65,17 +65,26 @@ end
 
 ### How to Preview View Components in Your Browser
 
-Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are visible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME.
+Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are accessible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME.
+
+```ruby
+class ExampleComponentPreview < ViewComponent::Preview
+  # Accessible at https://my_app.com/rails/view_components/example_component/with_a_title
+  def with_a_title
+    render(ExampleComponent.new(title: "This is my example"))
+  end
+end
+```
 
 ### How to Use Helpers in View Components
 
-To use [helpers](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/helpers) in view components, use the `helpers` proxy. So if you have a helper method named `user_icon`, use it inside a view component with `helpers.user_icon`.
+In view components, [helpers](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/helpers) can be used through the `helpers` proxy. So if you have a helper named `user_icon`, use it inside a view component with `helpers.user_icon`.
 
 ### Authorization inside View Components with Pundit
 
 To authorize users inside view components or their [Haml](https://haml.info/) template, use the `policy` method provided by `ApplicationComponent`. It is exactly the same as the `policy` method you already know from [Pundit](https://github.com/varvet/pundit). Beside the argument provided to the `policy` method, nothing should change when migrating authorization code from a partial to a view component.
 
-For example, to check if the current user can create the package `my_package`, do `policy(my_package).create?`.
+For example, to check if the current user can create the package `my_package`, write `policy(my_package).create?`.
 
 ## Links
 
