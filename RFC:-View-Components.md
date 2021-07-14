@@ -7,7 +7,7 @@ A partial with questionable code quality. It is perhaps complex, huge and/or qui
 
 ## Solution
 
-Replace the partial by a view component located under [src/api/app/components](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/components). View components are _plain old Ruby objects (PORO)_. It makes them reusable, easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method. Replacing pretty much any partial by a view component is beneficial, unless a partial is really, really simple. The question then arises: Why is it even a partial if it's super simple?
+Replace the partial by a view component located under [src/api/app/components](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/components). View components are _plain old Ruby objects (PORO)_. It makes them reusable, easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method. Replacing pretty much any partial by a view component is beneficial, unless a partial is really, really simple. The question then arises: ~Why is it even a partial if it's super simple~ because maybe it's simple, but used in different areas and you want to avoid repetition? (VP)
 
 ## Details
  
