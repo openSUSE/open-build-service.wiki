@@ -3,7 +3,7 @@
   * [Workflow triggering](#workflow-triggering)
   * [Reporting back final build results](#reporting-back-final-build-results)
   * [Workflow Steps](#workflow-steps)
-  * [Branch a Package](#branch-a-package)
+    + [Branch a Package](#branch-a-package)
     + [Link a Package to a Project](#link-a-package-to-a-project)
     + [Configure Repositories/Architectures for a Project](#configure-repositories-architectures-for-a-project)
   * [Filters in Workflows](#filters-in-workflows)
