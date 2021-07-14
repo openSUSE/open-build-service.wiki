@@ -23,7 +23,7 @@ Specs of view components are located under [src/api/app/spec/components](https:/
 Specs can be split in two common scenarios:
 1. A single expectation
 
-In the code below, the view component is rendered with `render_inline(...).to_html()`. We use the `have_text` matcher from [Capybara](https://github.com/teamcapybara/capybara) to verify the result of the rendering.
+In the code below, the view component is rendered with `render_inline(...).to_html()`. We use the `have_text` matcher from [Capybara](https://github.com/teamcapybara/capybara) to test the rendered component.
 
 ```ruby
 require 'rails_helper'
