@@ -1,6 +1,6 @@
 Approved by:
 
-@danidoni
+- @danidoni
 
 ## Problem
 
