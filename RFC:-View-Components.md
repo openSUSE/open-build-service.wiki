@@ -1,5 +1,4 @@
-Approved by:
-@danidoni
+Approved by: @danidoni
 
 ## Problem
 
