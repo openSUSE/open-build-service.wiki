@@ -94,7 +94,7 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 
 ### Workflow Steps
 
-### Branch a Package
+#### Branch a Package
 
 Providing the source project `OBS:Server:Unstable` and the source package `obs-server` will branch the package `OBS:Server:Unstable/obs-server` to `home:$MY_OBS_USER:OBS:Server:Unstable:PR-$MY_PR_NUMBER/obs-server`.
 
