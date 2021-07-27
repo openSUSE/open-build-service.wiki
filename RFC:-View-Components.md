@@ -1,4 +1,4 @@
-Approved by: @danidoni, @vpereira
+Approved by: @dmarcoux, @danidoni, @vpereira
 
 ## Problem
 
