@@ -88,7 +88,7 @@ In view components, [helpers](https://github.com/openSUSE/open-build-service/tre
 
 To authorize users inside view components or their [Haml](https://haml.info/) template, use the `policy` method provided by `ApplicationComponent`. It is exactly the same as the `policy` method you already know from [Pundit](https://github.com/varvet/pundit). Beside the argument provided to the `policy` method, nothing should change when migrating authorization code from a partial to a view component.
 
-For example, to check if the current user can create the package `my_package`, write `policy(my_package).create?`.
+For example, to check in a view component if the current user can create the package `my_package`, write `policy(my_package).create?`.
 
 ## Links
 
