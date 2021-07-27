@@ -5,7 +5,7 @@
   * [Workflow Steps](#workflow-steps)
     + [Branch a Package](#branch-a-package)
     + [Link a Package to a Project](#link-a-package-to-a-project)
-    + [Configure Repositories/Architectures for a Project](#configure-repositories-architectures-for-a-project)
+    + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
   * [Filters in Workflows](#filters-in-workflows)
     + [Event Filter](#event-filter)
     + [Branches Filter](#branches-filter)
