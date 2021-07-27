@@ -94,4 +94,6 @@ For example, to check in a view component if the current user can create the pac
 
 - Gem: https://rubygems.org/gems/view_component
 - Official documentation: https://viewcomponent.org/
-- Talk from a maintainer of the view_component gem: [View Components in the Real World](https://www.youtube.com/watch?v=QoetqsBCsbE)
+- Talks from a maintainer of the view_component gem
+  - [Encapsulating views](https://www.youtube.com/watch?v=YVYRus_2KZM)
+  - [View Components in the Real World](https://www.youtube.com/watch?v=QoetqsBCsbE)
