@@ -122,7 +122,7 @@ workflow:
 
 #### Configure Repositories/Architectures for a Project
 
-Providing the project `home:Admin` and multiple repositories with each repository having a name, a target project, a target repository and their architectures will configure the project with the provided repositories.
+Providing the project `home:Admin` and multiple repositories with each repository having a name, a target project, a target repository and their architectures will configure the project with the provided repositories and architectures.
 
 Please note that the provided project has to be a project which was a source project from a previous step like `link_package` or `branch_package`. From that source project is the destination project created with the name `home:$MY_OBS_USER:$SOURCE_PROJECT_NAME:PR-$MY_PR_NUMBER/$PACKAGE_NAME`.
 
