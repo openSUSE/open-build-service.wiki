@@ -106,8 +106,8 @@ TODO
 
 ### Should We Only Use View Components For New Features?
 
-TODO
+Yes! 
 
 ### Should We Migrate Existing Partials to View Components?
 
-TODO
+Yes! However, a super simple partial without any logic doesn't benefit much from being migrated to a view component since in this case, tests aren't needed and the clear interface of a view component through its `initialize` method isn't helpful if it's empty.
