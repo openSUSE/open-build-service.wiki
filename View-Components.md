@@ -102,6 +102,12 @@ For example, to check in a view component if the current user can create the pac
 
 ### Why view_component Instead of a Frontend Framework like React/Vue?
 
+TODO
+
 ### Should We Only Use View Components For New Features?
 
+TODO
+
 ### Should We Migrate Existing Partials to View Components?
+
+TODO
