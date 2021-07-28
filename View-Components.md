@@ -97,3 +97,11 @@ For example, to check in a view component if the current user can create the pac
 - Talks from a maintainer of the view_component gem
   - [Encapsulating views](https://www.youtube.com/watch?v=YVYRus_2KZM)
   - [View Components in the Real World](https://www.youtube.com/watch?v=QoetqsBCsbE)
+
+## Frequently Asked Questions
+
+### Why view_component Instead of a Frontend Framework like React/Vue?
+
+### Should We Only Use View Components For New Features?
+
+### Should We Migrate Existing Partials to View Components?
