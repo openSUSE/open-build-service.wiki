@@ -51,7 +51,7 @@
 * [[Presenters]]
 * [[Query Objects]]
 * [[Services]]
-* [[RFC: View Components]]
+* [[View Components]]
 
 ## Operations
 * [[build.o.o Projects]]
