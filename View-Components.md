@@ -6,7 +6,7 @@ A partial with questionable code quality. It is perhaps complex or huge. It's un
 
 ## Solution
 
-Replace the partial by a view component located under [src/api/app/components](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/components). View components are _plain old Ruby objects (PORO)_. It makes them reusable, easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method. Replacing pretty much any partial by a view component is beneficial, unless a partial is super simple without any logic and used in multiple views. This is a perfect use case for a partial and using a view component won't be helpful in this case.
+Replace the partial by a view component located under [src/api/app/components](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/components). View components are _plain old Ruby objects (PORO)_. It makes them reusable, easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method. Replacing pretty much any partial by a view component is beneficial, unless a partial is super simple without any logic and used in multiple views. This is a perfect use case for a partial and using a view component won't be very helpful in this case.
 
 ## Details
 
@@ -106,7 +106,7 @@ TODO
 
 ### Should We Only Use View Components For New Features?
 
-Yes! 
+Yes! View components and partials serve the same purpose. Unlike partials though, view components are easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method.
 
 ### Should We Migrate Existing Partials to View Components?
 
