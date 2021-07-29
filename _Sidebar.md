@@ -45,6 +45,7 @@
 * [Problem Statement & Solution](https://github.com/openSUSE/open-build-service/wiki/Problem-Statement-&-Solution)
 * [[next_rails]]
 * [[Kickoff New Stuff]]
+* [[Documentation and Communication]]
 
 ## Software Design Patterns
 * [[How to Introduce Software Design Patterns]]
