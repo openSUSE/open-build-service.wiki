@@ -22,6 +22,17 @@ The following attributes are used to perform searches:
 
 The rest of the Sphinx attributes (`linked_count`, `activity_index`, `linked_projects?`, `devel_packages?`, `last_package_updated_at`) are only used to provide a weight on the results, to present the results sorted. The weights are defined in the `search` method of the model [FullTextSearch](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/full_text_search.rb).
 
+## Rebuild indices
+
+In case a rebuild of the indices is necesary, this are the steps that should be done:
+```
+systemctl stop obs-sphinx.service
+run_in_api rake ts:rebuild
+systemctl start obs-sphinx.service
+```
+After upgrading to Thinking Sphinx 5.2.0 and setting `real_time_tidy` to true, a rebuild of the indices should not be needed any more to clean up real-time indices.
+
 ## References
 
 - [Thinking Sphinx - Indexing](https://freelancing-gods.com/thinking-sphinx/v5/indexing.html)
+- [Thinking Sphinx Release 5.2.0](https://github.com/pat/thinking-sphinx/releases/tag/v5.2.0)
