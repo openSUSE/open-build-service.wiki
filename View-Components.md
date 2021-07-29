@@ -102,7 +102,7 @@ For example, to check in a view component if the current user can create the pac
 
 ### Why view_component Instead of a Frontend Framework like React/Vue?
 
-React and Vue are 2 JavaScript frameworks which also implement view components, they call them components. The main difference with the view_component gem is that this is a client-side approach. For our needs, using a JavaScript framework would be pulling a lot of dependencies and imply a lot of changes only to support view components. Most of the JavaScript we write tends to be boilerplate code and a simpler framework like [Stimulus](https://stimulus.hotwired.dev/) would be a much better choice for OBS. This is why we went with the view_component gem and a server-side approach.
+[React](https://reactjs.org/) and [Vue](https://vuejs.org/) are 2 JavaScript frameworks which also implement view components, they call them components. The main difference with the view_component gem is that this is a client-side approach. For our needs, using a JavaScript framework would be pulling a lot of dependencies and imply a lot of changes only to support view components. Most of the JavaScript we write tends to be boilerplate code, so a simpler framework like [Stimulus](https://stimulus.hotwired.dev/) would be a much better choice for OBS. This is why we went with the view_component gem and a server-side approach.
 
 ### Should We Only Use View Components For New Features?
 
