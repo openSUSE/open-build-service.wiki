@@ -130,7 +130,7 @@ Please note that the provided project has to be a project which was a source pro
 workflow:
   steps:
     - configure_repositories:
-        project: home:Admin
+        source_project: home:Admin
         repositories:
           - name: openSUSE_Tumbleweed
             target_project: openSUSE:Factory
