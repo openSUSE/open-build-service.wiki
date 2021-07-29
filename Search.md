@@ -27,7 +27,8 @@ The rest of the Sphinx attributes (`linked_count`, `activity_index`, `linked_pro
 In case a rebuild of the indices is necesary, this are the steps that should be done:
 ```
 systemctl stop obs-sphinx.service
-run_in_api rake ts:rebuild
+run_in_api rake ts:rebuild # This takes long
+run_in_api rake ts:stop
 systemctl start obs-sphinx.service
 ```
 After upgrading to Thinking Sphinx 5.2.0 and setting `real_time_tidy` to true, a rebuild of the indices should not be needed any more to clean up real-time indices.
