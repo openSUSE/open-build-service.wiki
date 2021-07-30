@@ -28,7 +28,7 @@ https://github.com/openSUSE/open-build-service/wiki
 In GitHub wiki pages we can find the information that is relevant for current developers and future contributors:
 how to configure the development environment, how to deploy, architectural decisions, best practices, etc.
 
-**Readers:** current developers and contributors with a technical background.
+**Readers:** current or upcoming developers and contributors with a technical background.
 
 **Tips:**
 
@@ -37,19 +37,20 @@ how to configure the development environment, how to deploy, architectural decis
 - Give implementation details
 - Add links to relevant parts of the code or technical articles
 
-## Communication and Beta Features' User Documentation
+## Blog Communication
 
 https://openbuildservice.org/blog
 
-The blog is mainly used to communicate the news about OBS. We usually publish a new blog post after each deliverable.
+The blog is mainly used to communicate the news about OBS. We publish new blog posts periodically about meaningful improvements and new features. 
 
-We also use the blog to write user documentation about new features in Beta. Those features are work-in-progress so we don't write official documentation about them until we release the final version. Meanwhile, we share the details of the new features in the blog, so interested users can start using and testing them.
+We also use the blog to write **how-tos** about new features in Beta, so interested users can start testing them.
+Those features are work-in-progress so we don't write official documentation about them until we release the final version. 
 
-**Readers:** experienced users of OBS.
+**Readers:** current users of OBS.
 
 **Tips:**
 
-- Use a medium level of abstraction
+- Use a medium-high level of abstraction
 - Go straight to the point
 - Avoid giving implementation details
 - Add links to other blog posts related to the topic
