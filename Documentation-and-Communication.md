@@ -10,6 +10,8 @@ This is the official documentation where we explain all the functionalities and 
 
 The goal is to teach the users and administrators how to use the application.
 
+**Readers:** experienced and inexperienced users and administrators of the application.
+
 **Tips:**
 
 - Use the highest level of abstraction possible
@@ -26,9 +28,11 @@ https://github.com/openSUSE/open-build-service/wiki
 In GitHub wiki pages we can find the information that is relevant for current developers and future contributors:
 how to configure the development environment, how to deploy, architectural decisions, best practices, etc.
 
+**Readers:** current developers and contributors with a technical background.
+
 **Tips:**
 
-- Use a low level of abstraction, the readers are experienced developers
+- Use a low level of abstraction
 - Go straight to the point
 - Give implementation details
 - Add links to relevant parts of the code or technical articles
@@ -41,9 +45,11 @@ The blog is mainly used to communicate the news about OBS. We usually publish a 
 
 We also use the blog to write user documentation about new features in Beta. Those features are work-in-progress so we don't write official documentation about them until we release the final version. Meanwhile, we share the details of the new features in the blog, so users who are interested can start using and testing them.
 
+**Readers:** mainly, experienced users of the application.
+
 **Tips:**
 
-- Use a medium level of abstraction, the readers are experienced users of OBS
+- Use a medium level of abstraction
 - Go straight to the point
 - Avoid giving implementation details
 - Add links to other blog posts related to the topic
