@@ -6,18 +6,18 @@ Here we give you some tips about the appropriate way to write in those channels.
 
 https://openbuildservice.org/help
 
-This is the official documentation where we explain all the functionalities and workflows provided in OBS.
+This is the official documentation where we explain all the functionalities and workflows provided by OBS.
 
 The goal is to teach the users and administrators how to use the application.
 
-**Readers:** experienced and inexperienced users and administrators of the application.
+**Readers:** experienced and inexperienced users and administrators of OBS.
 
 **Tips:**
 
 - Use the highest level of abstraction possible
 - Give detailed explanations about functionalities and workflows
 - Avoid giving implementation details
-- Use a language that any new user can understand
+- Use a language that any new user, with a technical background, can understand
 - Add examples of use when it is possible
 - Images and workflow diagrams can be helpful
 
@@ -43,9 +43,9 @@ https://openbuildservice.org/blog
 
 The blog is mainly used to communicate the news about OBS. We usually publish a new blog post after each deliverable.
 
-We also use the blog to write user documentation about new features in Beta. Those features are work-in-progress so we don't write official documentation about them until we release the final version. Meanwhile, we share the details of the new features in the blog, so users who are interested can start using and testing them.
+We also use the blog to write user documentation about new features in Beta. Those features are work-in-progress so we don't write official documentation about them until we release the final version. Meanwhile, we share the details of the new features in the blog, so interested users can start using and testing them.
 
-**Readers:** mainly, experienced users of the application.
+**Readers:** experienced users of OBS.
 
 **Tips:**
 
