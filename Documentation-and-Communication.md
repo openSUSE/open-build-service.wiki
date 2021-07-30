@@ -56,21 +56,10 @@ We also use the blog to write user documentation about new features in Beta. Tho
 
 ## References:
 
-Writing a Compelling, Informative News Lede 
-https://www.thoughtco.com/how-to-write-a-great-lede-2074346
-
-20 Killer Web Copywriting Tips
-https://writtent.com/blog/20-killer-web-copywriting-tips/
-
-Journalism Skills for Engaged Citizens
-https://www.coursera.org/learn/journalism-skills
-
-Thoughtco articles about writing
- https://www.thoughtco.com/writing-4133048
-
-Copywriting Dos and Don'ts
-https://copyhackers.com/downloads/worksheets/Copy-Hackers-101-Copywriting-Dos-and-Don'ts.pdf
-
-Refactoring: A developer's guide to writing well (video)
-https://www.youtube.com/watch?v=BbIILUSmSk4&list=PLbHJudTY1K0c8N1-PPyiQxlHNzJIzyJv6&index=43
+- [Writing a Compelling, Informative News Lede](https://www.thoughtco.com/how-to-write-a-great-lede-2074346)
+- [20 Killer Web Copywriting Tips](https://writtent.com/blog/20-killer-web-copywriting-tips)
+- [Journalism Skills for Engaged Citizens](https://www.coursera.org/learn/journalism-skills)
+- [Thoughtco articles about writing](https://www.thoughtco.com/writing-4133048)
+- [Copywriting Dos and Don'ts](https://copyhackers.com/downloads/worksheets/Copy-Hackers-101-Copywriting-Dos-and-Don'ts.pdf)
+- [Refactoring: A developer's guide to writing well (video)](https://www.youtube.com/watch?v=BbIILUSmSk4&list=PLbHJudTY1K0c8N1-PPyiQxlHNzJIzyJv6&index=43)
 
