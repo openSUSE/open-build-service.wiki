@@ -55,6 +55,14 @@ Those features are work-in-progress so we don't write official documentation abo
 - Avoid giving implementation details
 - Add links to other blog posts related to the topic
 
+## Body Text
+
+- Start with a lede, an initial paragraph describing briefly who, what, where, when, why, and how.
+- Be concise: use short sentences, short paragraphs, and short overall messages.
+- Use simple words.
+- Use active voice.
+- Make it easy to skim: use several headings and subheadings, create bulleted and numbered lists, include images, etc.
+
 ## References:
 
 - [Writing a Compelling, Informative News Lede](https://www.thoughtco.com/how-to-write-a-great-lede-2074346)
