@@ -26,6 +26,7 @@
    - EventSubscription
    - Event::Base
    - Workflow
+   - Workflow::Step
    - Workflow::Step::BranchPackageStep
    - Workflow::Step::ConfigureRepositories
    - Workflow::Step::LinkPackageStep
@@ -67,11 +68,12 @@
       - post 'trigger/runservice' - TriggerController
       - post 'trigger/webhook' - TriggerController
       - post 'trigger/workflow' - TriggerWorkflowController
+   - Web UI: _Your Profile_ > _Manage Your Tokens_
 
 ## Workflows inside the App
 
 ### Workflow triggering
-1. SCM triggers a webhook pointing to our `trigger/workflow` endpoint (someone opened a PR or pushed to branch).
+1. SCM triggers a webhook pointing to our `trigger/workflow` endpoint (someone opened or updated a PR).
 1. Inside `TriggerWorkflowController`:
    - We extract the event, SCM, and payload from the incoming request.
    - Calls `Token::Workflow` model and passes the extracted data from the request.
@@ -79,11 +81,14 @@
    - Extract data from the webhook payload using the `TriggerControllerService::ScmExtractor`.
    - Download the `obs/workflows.yml` file from the default branch, not from the Pull request, using the `Workflows::YAMLDownloader`.
    - Call the `Workflows::YAMLToWorkflowsService` which returns a collection of `Workflow` objects for each workflow defined in the configuration file.
-   - From each `Workflow` object we get the corresponding steps (`Workflow::Step::BranchPackageStep` for now) and execute them.
+   - From each `Workflow` object we get the corresponding steps (`Workflow::Step::BranchPackageStep`, `Workflow::Step::LinkPackageStep` and `Workflow::Step::ConfigureRepositoriesStep` for now) and execute them.
    - An `Event::Subscription` is created for the token (storing the token ID in the `event_subscriptions.token_id` column) and in that `Event::Subscription`, we store the required information to be able to report back to the SCM (repository owner, etc... see below in Reporting Back to SCM).
    - Report back to SCM the "pending" state using `SCMStatusReporter` service.
 
+**NOTE:** To make the service run on a linked package (`link_package` step) we had to make it a "project service" by adding a package named `_project` into the target project. The package contains a `_service` file with a correct definition of a service. 
+
 ### Reporting back final build results
+
 1. Whenever a build finishes in the Backend, a new `Event::BuildFail` or `Event::BuildSuccess` is created and a new `ReportToScmJob` is queued in `scm` queue.
 Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) for a better understanding of the Events system.
    - `ReportToScmJob` inherits from `CreateJob`. 
@@ -207,7 +212,7 @@ workflow:
 
 #### Branches Filter
 
-Matching target branches based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+Matching target branches based on their names. A basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
 _Example to run workflow only for the target branch `master`, all target branches starting with `staging` and all target branches ending with `final`:_
 ```yaml
