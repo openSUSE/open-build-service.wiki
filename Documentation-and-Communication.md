@@ -53,7 +53,7 @@ Those features are work-in-progress so we don't write official documentation abo
 - Use a medium-high level of abstraction
 - Go straight to the point
 - Avoid giving implementation details
-- Add links to other blog posts related to the topic
+- Add relative links to other blog posts related to the topic
 
 ## Body Text
 
