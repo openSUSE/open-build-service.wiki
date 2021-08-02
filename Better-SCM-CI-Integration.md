@@ -27,6 +27,8 @@
    - Event::Base
    - Workflow
    - Workflow::Step::BranchPackageStep
+   - Workflow::Step::ConfigureRepositories
+   - Workflow::Step::LinkPackageStep
 - Controllers
    - TriggerController
    - TriggerWorkflowController
