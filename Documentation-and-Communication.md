@@ -1,16 +1,16 @@
 We have three main channels for documenting and communicating any relevant information about [OBS](https://build.opensuse.org) : [the official documentation](https://openbuildservice.org/help), [the GitHub's wiki](https://github.com/openSUSE/open-build-service/wiki) and [the blog](https://openbuildservice.org/blog).
 
-Here we give you some tips about the appropriate way to write in those channels.
+Here are some tips about the appropriate way to write in those channels.
     
-## User and Administrator Documentation
+## OBS User and Administrator Documentation
 
 https://openbuildservice.org/help
 
 This is the official documentation where we explain all the functionalities and workflows provided by OBS.
 
-The goal is to teach the users and administrators how to use the application.
+The goal is to teach users and administrators how to use the application.
 
-**Readers:** experienced and inexperienced users and administrators of OBS.
+**Readers:** experienced and inexperienced users, and administrators of OBS.
 
 **Tips:**
 
@@ -18,39 +18,39 @@ The goal is to teach the users and administrators how to use the application.
 - Give detailed explanations about functionalities and workflows
 - Avoid giving implementation details
 - Use a language that any new user, with a technical background, can understand
-- Add examples of use when it is possible
+- Add usage examples when possible
 - Images and workflow diagrams can be helpful
 
 ## Developer Documentation
 
 https://github.com/openSUSE/open-build-service/wiki
 
-In GitHub wiki pages we can find the information that is relevant for current developers and future contributors:
-how to configure the development environment, how to deploy, architectural decisions, best practices, etc.
+In GitHub wiki pages, we can find the information that is relevant to developers and contributors:
+how to configure the development environment, how to deploy, architectural decisions, best practices, etc...
 
-**Readers:** current or upcoming developers and contributors with a technical background.
+**Readers:** current/future developers, and contributors with a technical background.
 
 **Tips:**
 
 - Use a low level of abstraction
 - Go straight to the point
 - Give implementation details
-- Add links to relevant parts of the code or technical articles
+- Add links to relevant parts of the code, technical articles or talks
 
 ## Blog Communication
 
 https://openbuildservice.org/blog
 
-The blog is mainly used to communicate the news about OBS. We publish new blog posts periodically about meaningful improvements and new features. 
+The blog is mainly used to communicate news about OBS. We publish blog posts periodically about meaningful improvements and new features. 
 
-We also use the blog to write **how-tos** about new features in Beta, so interested users can start testing them.
-Those features are work-in-progress so we don't write official documentation about them until we release the final version. 
+We also use the blog to write **how-tos** about new features in the beta program, so interested users can start testing them.
+Those features are work-in-progress, so we don't write official documentation about them until we release the final version. 
 
-**Readers:** current users of OBS.
+**Readers:** OBS users.
 
 **Tips:**
 
-- Use a medium-high level of abstraction
+- Use a medium/high level of abstraction
 - Go straight to the point
 - Avoid giving implementation details
 - Add relative links to other blog posts related to the topic
@@ -61,7 +61,7 @@ Those features are work-in-progress so we don't write official documentation abo
 - Be concise: use short sentences, short paragraphs, and short overall messages.
 - Use simple words.
 - Use active voice.
-- Make it easy to skim: use several headings and subheadings, create bulleted and numbered lists, include images, etc.
+- Make it easy to skim: use several headings and subheadings, create bulleted and numbered lists, include images, etc...
 
 ## References:
 
@@ -71,4 +71,3 @@ Those features are work-in-progress so we don't write official documentation abo
 - [Thoughtco articles about writing](https://www.thoughtco.com/writing-4133048)
 - [Copywriting Dos and Don'ts](https://copyhackers.com/downloads/worksheets/Copy-Hackers-101-Copywriting-Dos-and-Don'ts.pdf)
 - [Refactoring: A developer's guide to writing well (video)](https://www.youtube.com/watch?v=BbIILUSmSk4&list=PLbHJudTY1K0c8N1-PPyiQxlHNzJIzyJv6&index=43)
-
