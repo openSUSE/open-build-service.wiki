@@ -63,7 +63,7 @@ Those features are work-in-progress, so we don't write official documentation ab
 - Use active voice.
 - Make it easy to skim: use several headings and subheadings, create bulleted and numbered lists, include images, etc...
 
-## References:
+## References
 
 - [Writing a Compelling, Informative News Lede](https://www.thoughtco.com/how-to-write-a-great-lede-2074346)
 - [20 Killer Web Copywriting Tips](https://writtent.com/blog/20-killer-web-copywriting-tips)
