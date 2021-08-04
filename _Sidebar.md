@@ -47,7 +47,7 @@
 * [[Kickoff New Stuff]]
 * [[Documentation and Communication]]
 
-## [Software Design Patterns](#software-design-patterns)
+## Software Design Patterns
 * [[How to Introduce Software Design Patterns]]
 * [[Presenters]]
 * [[Query Objects]]
