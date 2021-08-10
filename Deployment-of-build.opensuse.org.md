@@ -1,115 +1,64 @@
-**Note: We are in the process of migrating our [deployment workflow to ansible-obs](https://github.com/openSUSE/ansible-obs/wiki/Deployment-Workflow)**
+## Prerequisites
 
-## Running the deployment
+You should need to do this only once, unless something in the setup changes.
 
-1. Check get the commit id of the currently deployed code
-   ```
-     osc api /about
-   ```
+1. Set the correct SSH hostname in [inventory/production.yml](https://github.com/openSUSE/ansible-obs/blob/master/inventory/production.yml).
+The SSH hostname needs to match the one that points to the reference instance in your SSH config usually found in `~/.ssh/config`. Ask someone in the team if you don't.
+2. Set the correct credentials and information regarding the GitHub Deployments and Rocket Chat webhooks as described 
+[here](https://github.com/openSUSE/ansible-obs/wiki/Configuration#set-up-credentials-for-github-and-rocketchat).
+3. Ensure `obs` is configured as one of your hosts, so can access the reference server via SSH.
+4. If you are not on openSUSE Tumbleweed/Leap, run the following command to install zypper-related commands for Ansible: `ansible-galaxy collection install community.general`
 
-1. Verify that newly built packages are available on the OBS instance by checking the versions:
-   ```
-     zypper search --details obs-api
-   ```
+## Deploying
 
-   Get the commit id of the currently available (published) packages
+1. Check that your VPN is working and you can access the reference server.
+2. Check the diff of the changes you are going to introduce and if there are database/data migrations or anything requiring special care, it will be easier to solve any possible failure after deployment. Two possible ways to do this, it depends on what you prefer:
+    - `obs_deploy check-diff` (this is from [obs_deploy](https://github.com/vpereira/obs_deploy) and it's in the `bin` directory of `ansible-obs`). 
+    - Directly on GitHub at https://github.com/openSUSE/open-build-service/compare/commit1...commit2. `commit1` is the version currently deployed, you get it from `obs_deploy deployed-version`. `commit2` is the version to be deployed, you get it from `obs_deploy available-package` by taking the commit SHA from the output (as highlighted here: _Available package: obs-api-2.11~alpha.20210623T143055.`cb94d5bb1c`-12578.1.noarch.rpm_)
+3. Check if there is a monkey patch in the server and act accordingly.
+4. Deploy! Use the correct playbook depending on the changes to be deployed:
 
-   NOTE: If new packages don't get published due to running builds, you might want to [disable the GitHub / OBS integration](#disabling-obs-integration-in-github).
+    - Most of the time we deploy only code changes that don't introduce any changes on the database schema or require to stop the Apache Server for other reasons. Ansible will abort the operation in case the package contains one/multiple database/data migration(s). If that is the case, check the other options below.
 
-1. Inspect the code (diff) for migrations and other changes that require attention. You can do this in GitHub with the following url:
+        ```
+        ansible-playbook -i inventory/production.yml deploy_without_migration.yml -vv
+        ```
 
-   ```
-   https://github.com/openSUSE/open-build-service/compare/commit1...commit2
-   ```
-   i.e using curl ```curl -L "https://github.com/openSUSE/open-build-service/compare/80cb3011e...3c1e92ea8.diff"```
+    - Some database/data migrations are non-disruptive and therefore don't cause downtimes. The corresponding Ansible playbook will skip the step of putting the Apache server into maintenance mode. You need to check upfront if the database/data migration is a non-disruptive one, Ansible is not able to distinguish between those two cases. Once you've confirmed that there won't be downtimes, go ahead. Otherwise, see the other option below.
 
-   Go to the "[When there is no migration](#when-there-is-no-migration)" section if there are not migrations, or to the "[When there are migrations](#when-there-are-migrations)" section otherwise.
+        ```
+        ansible-playbook -i inventory/production.yml deploy_with_migration_without_downtime.yml -vv
+        ```
+    
+    - In many cases, database migrations require to stop all interactions of the application with the database while they are getting executed. Therefore causing downtimes. **Database migrations with downtime should run in the maintenance window Thursday 8AM - 10AM CET/CEST**
 
+        ```
+        ansible-playbook -i inventory/production.yml deploy_with_migration.yml -vv
+        ```
+ 
+## Monkey-patching on production
 
-### When there is no migration
+If you need to monkey-patch something you'll want to lock deployments before you have a propper fix. 
 
-1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again. Read [here](#manual-fixing-on-production) to know how to apply them manually.
+To do it, you need to use [ObsGithubDeployments](https://github.com/openSUSE/obs_github_deployments#usage).
 
-1. Update the packages
+Ansible will detect any locks set and refuse to deploy, so you will be safe.
 
-   To avoid the package being accidentally deployed, we add a zypper lock `locks(5)` to the `obs-api` package.
+## Using docker-compose
 
-   To be able to update the package, remove the lock:
+As an alternative you can user docker as explained in the [README](https://github.com/openSUSE/ansible-obs#how-to-run-it-in-production-using-docker)
 
-   ```
-   zypper rl obs-api
-   ```
-   
-   After that you are able to update the package:
+## Extras
 
-   ```
-   zypper update --best-effort --details obs-api
-   (--best-effort is to get the latest version for which dependencies are met)
-   ```
+We can use [obs_deploy](https://github.com/vpereira/obs_deploy) which provides useful information to anyone about to deploy:
 
-   After deployment, please lock the package again:
+* `obs_deploy check-diff` displays the changes that are going to apply.
+* `obs_deploy pending-migrations` will let you know if there is any pending migration.
+* `obs_deploy available-package` Displays the currently available package version. 
+* `obs_deploy systemctl --host=<the host to connect to> --user=<username>` Return the status of some vital systemd services we use for the OBS service. The host should be the same one configured in [inventory/production.yml](https://github.com/openSUSE/ansible-obs/blob/master/inventory/production.yml). The user should be the user configured in your `~/.ssh/config` for that host.
+* `obs_deploy --help` to discover more interesting commands.
 
-   ``` zypper al obs-api```
-
-   To check if there is a lock in place:
-
-   ``` zypper ll```
-
-1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-jobs) are running.
-
-1. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
-
-### When there are migrations
-
-If the migrations are **just data**, you don't need to wait for the maintenance window. You can apply those migrations right away as they won't cause any downtime. You will recognize data migrations when they contain `db/data` in their path, instead of `db/migrate`. To do so, apply just points 5 and 6 on this section and then jump to 9.
-
-
-1. Wait for our maintenance window
-
-     Thursday, 8am to 10am CET / CEST
-
-1. Check `/etc/motd`, it lists all pull requests that manually got applied to the deployment. Either merge them and wait for new packages or make sure you manually apply the changes after deployment again.
-
-1. Put apache into maintenance mode in `/etc/sysconfig/apache2`
-   ```
-     APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
-   ```
-
-1. Restart apache
-   ```
-     rcapache2 restart
-   ```
-
-1. Update the packages
-   ```
-     zypper update --best-effort --details obs-api
-     (--best-effort is to get the latest version for which dependencies are met)
-   ```
-
-1. Migrate the database
-   ```
-     run_in_api rails db:migrate:with_data
-   ```
-
-1. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
-   ```
-     APACHE_SERVER_FLAGS="STATUS"
-   ```
-
-1. Restart apache and delayed jobs
-   ```
-     rcapache2 restart
-   ```
-
-1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-jobs) are running.
-
-1. Apply monkey patches if there are any and modify the Monkey Patch section of /etc/motd accordingly.
-
-## Merging Pull Requests With Migrations
-
-Pull Requests which introduce migrations (which are expected to raise a downtime) are required to get merged on Wednesday morning (Those pull requests are labeled as `Merge on Wednesday`) to make sure the migrations can be run in the maintenance window.
-
-The creator of the pull request is responsible to merge those changes.
+We can use also [obs_github_deployments](https://github.com/openSUSE/obs_github_deployments) to check for deploy locks or to set/unset them. Please, read the [Usage](https://github.com/openSUSE/obs_github_deployments#usage) section to learn how to do it.
 
 ## Troubleshooting
 
