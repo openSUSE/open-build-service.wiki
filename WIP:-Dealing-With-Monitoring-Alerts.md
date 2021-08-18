@@ -3,7 +3,7 @@
 In general the DemoBug Squad is responsible to resolve the causes of an alert reported by our monitoring suite. 
 But it's up to us all to act on incoming alerts. Should you realize an alert might be critical and the DemoBug Squad
 hasn't yet communicated it's awareness, take care of it and communicate it to the team. 
-As soon as the Demobuq Squad is available again a handover of the should occur.
+As soon as the Demobuq Squad is available again a handover of the duty should occur.
 
 ## How and What to Communicate?
 
