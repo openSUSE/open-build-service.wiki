@@ -65,7 +65,7 @@
 * [Troubleshooting](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org#troubleshooting)
 * [Production Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Production-Environment-Tips-&-Tricks)
 * [[Incident Management Protocol]]
-* [[[WIP] Dealing With Monitoring Alerts]]
+* [[WIP: Dealing With Monitoring Alerts]]
 * [[Best practices for monitoring]]
 
 ## Releases
