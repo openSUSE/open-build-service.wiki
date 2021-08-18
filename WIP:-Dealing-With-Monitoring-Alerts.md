@@ -13,7 +13,7 @@ If you start taking care of an alert, communicate this through the chat in a way
 visible and clear. The same should happen as soon as the alert is resolved or an handover to
 someone else occurred.
 In case the alert affects a component of OBS that is out of our area of responsibility, 
-be so kind a let the responsible people/team know!
+be so kind and let the responsible people/team know.
 
 ## What to Do?
 
