@@ -24,3 +24,11 @@ To further simplify the observability platform we can introduce hierarchies wher
 * [ ] it obvious to understand what a graph represents exactly?
 * [ ] Do all the graphs have a meaningful description, title, and name?
 * [ ] Do the alert messages make sense? Do they have the correct corresponding channel?
+
+# Sources
+
+We used the following sources to write this page:
+- https://grafana.com/docs/grafana/latest/best-practices/
+- https://grafana.com/blog/2019/05/29/grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls/
+- https://wikitech.wikimedia.org/wiki/Performance/Runbook/Grafana_best_practices
+- https://www.datadoghq.com/blog/timeseries-metric-graphs-101/
