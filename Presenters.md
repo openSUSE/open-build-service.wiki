@@ -1,3 +1,9 @@
+:warning: **Presenters are retired in favor of [view components](https://github.com/openSUSE/open-build-service/wiki/View-Components)** :warning:
+
+_Presenters and view components are really similar, but the template code (Haml) is testable in view components and not in presenters. View components are also tightly coupled to their template code unlike presenters which are often using a partial. This makes view components easier to maintain. If presenters don't need any template code, they should be helpers._
+
+_Having design patterns which are too similar is confusing. This is why retiring presenters in favor of view components is beneficial._
+
 ## Problem
 
 A view has a lot of logic, making its code harder to understand.
