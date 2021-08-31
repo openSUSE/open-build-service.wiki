@@ -4,6 +4,8 @@ _Presenters and view components are really similar, but the template code (Haml)
 
 _Having design patterns which are too similar is confusing. This is why retiring presenters in favor of view components is beneficial. This wiki page will be deleted once all presenters have been migrated._
 
+---
+
 ## Problem
 
 A view has a lot of logic, making its code harder to understand.
