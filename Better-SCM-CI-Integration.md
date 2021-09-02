@@ -13,6 +13,7 @@
     + [Architectures Filter](#architectures-filter)
     + [Repositories Filter](#repositories-filter)
     + [Packages Filter](#packages-filter)
+- [Testing In Development Environment](#testing-in-development-environment)
 
 **NOTE**: For now we only support local packages (without multibuild).
 
@@ -380,3 +381,27 @@ workflow:
 ```
 
 `only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
+
+## Testing In Development Environment
+
+Most of the functionality can be tested by faking the payload sent by SCM event. You can simply run a `curl` command against a local endpoint. Example:
+
+`curl -iH 'content-type: application/json' -H 'X-GitHub-Event: pull_request' -X POST -d @github_payload_pull_request_json.txt 'http://localhost:3000/trigger/workflow?id=0'`
+
+In case it is extremely needed to connect your local application with a real SCM, use `ngrok` as we describe here:
+
+_**Warning:** always log out your VPN before starting using ngrok._
+
+- Create an account in https://ngrok.com and follow [the instructions](https://ngrok.com/docs), which are basically:
+  - Download ngrok.zip and unzip it
+  - Add the `authtoken` with `./ngrok authtoken <authtoken>`
+- Run `ngrok http 3000` to set the tunnel.
+- A UI will be displayed in your terminal with the public URL of your tunnel, copy it.
+- Add the host of the public URL to `config/environments/development.rb`. Example:
+  `config.hosts << "2406-79-153-113-247.ngrok.io"`
+- Restart the local server.
+- Both `localhost:3000` and the public URL should be accessible from your browser.
+- Follow [this guide](https://openbuildservice.org/2021/05/31/scm-integration/) to integrate your locally-running application with GitHub, keeping this in mind:
+  - Create the OBS workflow token locally
+  - The "Payload URL" field in GitHub webhook should look like: `https://2406-79-153-113-247.ngrok.io/trigger/workflow?id=0`
+- Open a new PR towards the GitHub repository where you configured the webhook, so you will see that the new subproject has been created in the application running locally.
