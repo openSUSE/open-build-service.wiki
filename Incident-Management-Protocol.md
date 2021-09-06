@@ -101,7 +101,7 @@ This does not mean the root cause can't happen again. It means the next time, we
 
 ### Internal Communication Channel
 
-We use Rocket Chat daily, we'll use that channel for internal communication.
+We use Slack daily, we'll use that channel for internal communication.
 
 ### External Communication Channel
 
@@ -109,7 +109,7 @@ The external communication channel will be the existing public mailing list:
 
 * opensuse-buildservice@opensuse.org
 * OBS Announcements
-* Rocket Chat
+* Slack
 * IRC
 
 In each of those channels we point to the [Status Page](https://status.opensuse.org/) that will keep an Timeline of the incident.
