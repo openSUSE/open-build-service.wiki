@@ -387,7 +387,7 @@ workflow:
 Most of the functionality can be tested by faking the payload sent by an SCM event. You can simply run a `curl` command against a local endpoint.
 
 1. [Create a personal access token on GitHub](https://github.com/settings/tokens/new) with the `public_repo` scope.
-2. Create a workflow token on OBS with the `scm_token` containing the token created on GitHub.
+2. [Create a workflow token on OBS](http://localhost:3000/my/tokens/new) with the `scm_token` containing the token created on GitHub.
 3. Replicate the project/package/repositories/architectures we have setup in our [OBS workflow](https://github.com/openSUSE/open-build-service/blob/master/.obs/workflows.yml).  
 4. Take the payload of a recent delivery from one of the [OBS webhooks](https://github.com/openSUSE/open-build-service/settings/hooks/) and save it in a file like `payload.json`.
 5. In `src/api/app/services/trigger_controller_service/token_extractor.rb`, change the `valid_signature?` method to return `true`. This is to circumvent the authentication, unless you want to test that.
