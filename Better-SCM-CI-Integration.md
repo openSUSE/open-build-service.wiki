@@ -384,9 +384,20 @@ workflow:
 
 ## Testing In Development Environment
 
-Most of the functionality can be tested by faking the payload sent by SCM event. You can simply run a `curl` command against a local endpoint. Example:
+Most of the functionality can be tested by faking the payload sent by an SCM event. You can simply run a `curl` command against a local endpoint.
 
-`curl -iH 'content-type: application/json' -H 'X-GitHub-Event: pull_request' -X POST -d @github_payload_pull_request_json.txt 'http://localhost:3000/trigger/workflow?id=0'`
+1. [Create a personal access token on GitHub](https://github.com/settings/tokens/new) with the `public_repo` scope.
+2. Create a workflow token on OBS with the `scm_token` containing the token created on GitHub.
+3. Replicate the project/package/repositories/architectures we have setup in our [OBS workflow](https://github.com/openSUSE/open-build-service/blob/master/.obs/workflows.yml).  
+4. Take the payload of a recent delivery from one of the [OBS webhooks](https://github.com/openSUSE/open-build-service/settings/hooks/) and save it in a file like `payload.json`.
+5. In `src/api/app/services/trigger_controller_service/token_extractor.rb`, change the `valid_signature?` method to return `true`. This is to circumvent the authentication, unless you want to test that.
+6. Send a POST request with `curl`. Change the ALL CAPS to the according values. See the example below:
+
+```
+curl -X POST 'http://localhost:3000/trigger/workflow?id=YOUR_WORKFLOW_TOKEN_ID' --data @payload.json --header 'X-GitHub-Event: SCM_EVENT_YOU_WANT' --header 'Content-Type: application/json' --header 'X-Hub-Signature-256: sha256=something'
+```
+
+### With ngrok
 
 In case it is extremely needed to connect your local application with a real SCM, use `ngrok` as we describe here:
 
