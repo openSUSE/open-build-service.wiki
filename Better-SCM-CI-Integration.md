@@ -4,8 +4,9 @@
   * [Reporting back final build results](#reporting-back-final-build-results)
   * [Workflow Steps](#workflow-steps)
     + [Branch a Package](#branch-a-package)
-    + [Link a Package to a Project](#link-a-package-to-a-project)
     + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
+    + [Link a Package to a Project](#link-a-package-to-a-project)
+    + [Rebuild a Package](#rebuild-a-package)
   * [Filters in Workflows](#filters-in-workflows)
     + [Event Filter](#event-filter)
     + [Branches Filter](#branches-filter)
@@ -151,6 +152,20 @@ workflow:
             target_repository: standard
             architectures:
               - x86_64
+```
+
+#### Rebuild a Package
+
+Providing the source project `home:Admin` and the source package `ctris` will rebuild the package `home:Admin/ctris`.
+
+This is possible only if the user of the token running the workflow has permissions to rebuild the package.
+
+```yaml
+workflow:
+  steps:
+    - rebuild_package:
+        source_project: home:Admin
+        source_package: ctris
 ```
 
 ### Filters in Workflows
