@@ -8,12 +8,10 @@
     + [Link a Package to a Project](#link-a-package-to-a-project)
     + [Rebuild a Package](#rebuild-a-package)
   * [Filters in Workflows](#filters-in-workflows)
-    + [Event Filter](#event-filter)
+    + [Events Filter](#events-filter)
     + [Branches Filter](#branches-filter)
-    + [Tags Filter](#tags-filter)
     + [Architectures Filter](#architectures-filter)
     + [Repositories Filter](#repositories-filter)
-    + [Packages Filter](#packages-filter)
 - [Testing In Development Environment](#testing-in-development-environment)
 
 **NOTE**: For now we only support local packages (without multibuild).
@@ -172,14 +170,13 @@ workflow:
 
 ### Filters in Workflows
 
-_:warning: This is not fully implemented yet. Only architectures and repositories filters are implemented. :warning:_
+_:warning: This is not fully implemented yet. Only Architectures and Repositories filters are implemented. :warning:_
 
-We want to restrict workflows to run:
-- only for **or** ignore certain branches/PRs/tags
-- only for **or** ignore certain architectures/repositories/packages
-- whenever someone pushed **or** created a branch/PR/tag
+There are two types of filters:
+1. _Architectures_ and _Repositories_ filters which affect what we report back to the SCM
+2. _Branch_ and _Event_ filters which restrict workflows to run only for **or** ignore certain branches/events
 
-We name these restrictions `filters` and they are defined in `.obs/workflows.yml`. Please refer to the subsections for details on each filter.
+Filters are defined in `.obs/workflows.yml`. Please refer to the subsections for details on each filter.
 
 Here's an example with all filters:
 ```yaml
@@ -194,9 +191,6 @@ workflow:
       only:
         - master
         - staging$
-    tags:
-      only:
-        - ^staging
     architectures:
       ignore:
         - s390x
@@ -204,14 +198,11 @@ workflow:
     repositories:
       only:
         - openSUSE_Tumbleweed
-    packages:
-      only:
-        - ^obs-server
 ```
 
-#### Event Filter
+#### Events Filter
 
-Run this workflow only for a specific GitHub/GitLab event.
+Run workflow only for a specific GitHub/GitLab event.
 
 For GitHub events, see https://docs.github.com/en/developers/webhooks-and-events/webhooks/webhook-events-and-payloads.
 
@@ -230,7 +221,7 @@ workflow:
 
 #### Branches Filter
 
-Matching target branches based on their names. A basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
+Matching target branches based on their names and run workflow only for those branches. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
 _Example to run workflow only for the target branch `master`, all target branches starting with `staging` and all target branches ending with `final`:_
 ```yaml
@@ -264,45 +255,11 @@ workflow:
 
 `only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
 
-#### Tags Filter
-
-Matching tags based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
-
-_Example to run workflow only for all tags starting with `beta` and those ending with `wip`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-  filters:
-    tags:
-      only:
-        - ^beta
-        - wip$
-```
-
-_Example to run workflow for all tags, except those starting with `beta` and those ending with `final`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-  filters:
-    tags:
-      ignore:
-        - ^beta
-        - final$
-```
-
-`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
-
 #### Architectures Filter
 
-Matching architectures based on their names.
+Matching architectures based on their names and report back to the SCM only for those architectures.
 
-_Example to run workflow only for architectures `s390x` and `x86_64`:_
+_Example of a workflow reporting back to the SCM only for architectures `s390x` and `x86_64`:_
 ```yaml
 workflow:
   steps:
@@ -316,7 +273,7 @@ workflow:
         - x86_64
 ```
 
-_Example to run workflow for all architectures, except `s390x` and `x86_64`:_
+_Example of a workflow reporting back to the SCM for all architectures, except `s390x` and `x86_64`:_
 ```yaml
 workflow:
   steps:
@@ -334,9 +291,9 @@ workflow:
 
 #### Repositories Filter
 
-Matching repositories based on their names.
+Matching repositories based on their names and report back to the SCM only for those repositories.
 
-_Example to run workflow only for repositories `openSUSE_Tumbleweed` `CentOS_8`:_
+_Example of a workflow reporting back to the SCM only for repositories `openSUSE_Tumbleweed` and `CentOS_8`:_
 ```yaml
 workflow:
   steps:
@@ -350,7 +307,7 @@ workflow:
         - CentOS_8
 ```
 
-_Example to run workflow for all repositories, except `openSUSE_Tumbleweed`:_
+_Example of a workflow reporting back to the SCM for all repositories, except `openSUSE_Tumbleweed`:_
 ```yaml
 workflow:
   steps:
@@ -361,40 +318,6 @@ workflow:
     repositories:
       ignore:
         - openSUSE_Tumbleweed
-```
-
-`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
-
-#### Packages Filter
-
-Matching packages based on their names. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
-
-_Example to run workflow only for package `obs-server` and packages starting with `ruby`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-  filters:
-    packages:
-      only:
-        - obs-server
-        - ^ruby
-```
-
-_Example to run workflow for all packages, except those starting with `alpha` and those ending with `beta`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-  filters:
-    packages:
-      ignore:
-        - ^alpha
-        - beta$
 ```
 
 `only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
