@@ -8,7 +8,7 @@
     + [Link a Package to a Project](#link-a-package-to-a-project)
     + [Rebuild a Package](#rebuild-a-package)
   * [Filters in Workflows](#filters-in-workflows)
-    + [Events Filter](#events-filter)
+    + [Event Filter](#event-filter)
     + [Branches Filter](#branches-filter)
     + [Architectures Filter](#architectures-filter)
     + [Repositories Filter](#repositories-filter)
@@ -200,7 +200,7 @@ workflow:
         - openSUSE_Tumbleweed
 ```
 
-#### Events Filter
+#### Event Filter
 
 Run workflow only for a specific GitHub/GitLab event.
 
