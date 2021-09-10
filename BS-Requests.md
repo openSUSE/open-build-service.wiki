@@ -1,5 +1,3 @@
-# General
-
 Requests are always at least against one local project. It's not possible to have a remote project as target, but the source can be a remote package.
 
 Requests cannot get deleted, they only can be `declined` or `revoked` and superseded, so they even exist when their targets or sources were deleted.
