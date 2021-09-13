@@ -156,7 +156,7 @@ workflow:
 
 _:warning: This step isn't implemented. :warning:_
 
-Providing the source project `home:Admin` and the source package `ctris` will rebuild the package `home:Admin/ctris`.
+Providing the project `home:Admin` and the package `ctris` will rebuild the package `home:Admin/ctris`.
 
 This is possible only if the user of the token running the workflow has permissions to rebuild the package.
 
@@ -164,8 +164,8 @@ This is possible only if the user of the token running the workflow has permissi
 workflow:
   steps:
     - rebuild_package:
-        source_project: home:Admin
-        source_package: ctris
+        project: home:Admin
+        package: ctris
 ```
 
 ### Filters in Workflows
