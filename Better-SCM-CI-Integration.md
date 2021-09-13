@@ -103,7 +103,12 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 
 #### Branch a Package
 
-Providing the source project `OBS:Server:Unstable` and the source package `obs-server` will branch the package `OBS:Server:Unstable/obs-server` to `home:$MY_OBS_USER:OBS:Server:Unstable:PR-$MY_PR_NUMBER/obs-server`.
+_:warning: The `target_project` key isn't supported yet. :warning:_
+
+Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server` to `OBS:Server:Unstable:CI/obs-server-$MY_PR_NUMBER-OR-MY_COMMIT_SHA`.
+
+When not providing a target project, the package `OBS:Server:Unstable/obs-server` will be branched to 
+`home:$MY_OBS_USER:OBS:Server:Unstable:PR-$MY_PR_NUMBER-OR-MY_COMMIT_SHA/obs-server`.
 
 ```yaml
 workflow:
@@ -111,13 +116,20 @@ workflow:
     - branch_package:
         source_project: OBS:Server:Unstable
         source_package: obs-server
+        target_project: OBS:Server:Unstable:CI # This is optional
 ```
 
 #### Link a Package to a Project
 
+_:warning: The `target_project` key isn't supported yet. :warning:_
+
 _Equivalent of `osc linkpac`_
 
-Providing the source project `home:Admin` and the source package `ctris` will link the package `home:$MY_OBS_USER:home:Admin:PR-$MY_PR_NUMBER/ctris` to `home:Admin/ctris`.
+
+Providing the source project `home:Admin`, the source package `ctris` and the target project `my_other_home` will branch the package `home:Admin/ctris` to `my_other_home/ctris-$MY_PR_NUMBER-OR-MY_COMMIT_SHA`.
+
+When not providing a target project, the package `home:Admin/ctris` will be branched to 
+`home:$MY_OBS_USER:home:Admin:PR-$MY_PR_NUMBER-OR-MY_COMMIT_SHA/ctris`.
 
 ```yaml
 workflow:
@@ -125,6 +137,7 @@ workflow:
     - link_package:
         source_project: home:Admin
         source_package: ctris
+        target_project: my_other_home # This is optional
 ```
 
 #### Configure Repositories/Architectures for a Project
