@@ -1,4 +1,4 @@
-- [Overview](#overview-)
+- [Overview](#overview)
 - [Workflows inside the App](#workflows-inside-the-app)
   * [Workflow triggering](#workflow-triggering)
   * [Reporting back final build results](#reporting-back-final-build-results)
