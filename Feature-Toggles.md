@@ -163,7 +163,7 @@ This will list all feature gates which tells us which features are toggled for w
 | bootstrap              | Dec. 2018    | Jul. 2019       | Sept. 2019 | Migrate the whole UI to Bootstrap. |
 | responsive_ux          | 27/01/2020   | 14/01/2021      | 17/03/2021 | Redesign of the layout, including typography, new navigation structure and redesign of Build Results and Sponsor sections, among others.  |
 | notifications_redesign | 10/08/2020   |                 |            | Introducing notifications page. |
-| user_profile_redesign  | 21/10/2020   |                 |            | User profile page redesign. |
+| user_profile_redesign  | 21/10/2020   | 29/03/2021      |            | User profile page redesign. |
 | trigger_workflow       | 31/05/2021   |                 |            | Better SCM and CI integration with the trigger workflow. |
 
 ## RPM package releases
