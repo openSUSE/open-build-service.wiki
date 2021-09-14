@@ -30,6 +30,7 @@
    - Workflow::Step::BranchPackageStep
    - Workflow::Step::ConfigureRepositories
    - Workflow::Step::LinkPackageStep
+   - ScmWebhook
 - Controllers
    - TriggerController
    - TriggerWorkflowController
@@ -40,6 +41,11 @@
    - Workflows::YAMLDownloader
    - Workflows::YAMLToWorkflowsService
    - SCMStatusReporter
+   - SCMExceptionHandler
+- Validators
+   - ScmWebhookEventValidator
+   - WorkflowFiltersValidator
+   - WorkflowStepsValidator
 - Jobs
    - ReportToScmJob
 - Migrations
