@@ -111,10 +111,9 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 
 _:warning: The `target_project` key isn't supported yet. :warning:_
 
-Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server` to `OBS:Server:Unstable:CI:$MY_PR_NUMBER-OR-MY_COMMIT_SHA/obs-server`.
-
-When not providing a target project, the package `OBS:Server:Unstable/obs-server` will be branched to 
-`home:$MY_OBS_USER:OBS:Server:Unstable:PR-$MY_PR_NUMBER-OR-MY_COMMIT_SHA/obs-server`.
+Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server`:
+- for a pull request webhook event to `OBS:Server:Unstable:CI:$MY_PR_NUMBER-OR-MY_COMMIT_SHA/obs-server`.
+- for a push webhook event to `OBS:Server:Unstable:CI/obs-server`
 
 ```yaml
 workflow:
@@ -122,7 +121,7 @@ workflow:
     - branch_package:
         source_project: OBS:Server:Unstable
         source_package: obs-server
-        target_project: OBS:Server:Unstable:CI # This is optional
+        target_project: OBS:Server:Unstable:CI
 ```
 
 #### Link a Package to a Project
