@@ -145,18 +145,17 @@ Flipper.disable(:my_feature, :beta)
 
 ### List feature toggles
 
-Connect to the database with the `mysql` command, then `use my_database_name` and run the SQL query: `select * from flipper_features`
+In the Rails console, run: `Flipper::Adapters::ActiveRecord::Feature.all`.
 
-This will list all feature toggles which can be used in the code.
+This lists all feature toggles which can be used in the code.
 
 ### List feature gates
 
-Connect to the database with the `mysql` command, then `use my_database_name` and run the SQL query: `select * from flipper_gates`
+In the Rails console, run: `Flipper::Adapters::ActiveRecord::Gate.all`.
 
-This will list all feature gates which tells us which features are toggled for which users/groups.
+This tells us which features have been enabled for which users/groups and when they have been enabled (look at the `created_at` field).
 
 ### Feature Toggles Planning
-
 
 | Feature Name           | Enabled At   | Rolled Out At   | Deleted At | Description  |
 | -------------          | ----------   | -----           | -----      | -----        |
