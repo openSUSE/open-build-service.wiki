@@ -112,8 +112,8 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 _:warning: The `target_project` key isn't supported yet. :warning:_
 
 Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server`:
-- to `OBS:Server:Unstable:CI:$MY_PR_NUMBER-OR-MY_COMMIT_SHA/obs-server` for a pull request webhook event.
-- to `OBS:Server:Unstable:CI/obs-server` for a push webhook event.
+- to `OBS:Server:Unstable:CI:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
+- to `OBS:Server:Unstable:CI/obs-server$MY_COMMIT_SHA` for a push webhook event.
 
 ```yaml
 workflow:
@@ -130,19 +130,17 @@ _:warning: The `target_project` key isn't supported yet. :warning:_
 
 _Equivalent of `osc linkpac`_
 
-
-Providing the source project `home:Admin`, the source package `ctris` and the target project `my_other_home` will branch the package `home:Admin/ctris` to `my_other_home:$MY_PR_NUMBER-OR-MY_COMMIT_SHA/ctris`.
-
-When not providing a target project, the package `home:Admin/ctris` will be branched to 
-`home:$MY_OBS_USER:home:Admin:PR-$MY_PR_NUMBER-OR-MY_COMMIT_SHA/ctris`.
+Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will link the package `OBS:Server:Unstable/obs-server`:
+- to `OBS:Server:Unstable:CI:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
+- to `OBS:Server:Unstable:CI/obs-server$MY_COMMIT_SHA` for a push webhook event.
 
 ```yaml
 workflow:
   steps:
     - link_package:
-        source_project: home:Admin
-        source_package: ctris
-        target_project: my_other_home # This is optional
+        source_project: OBS:Server:Unstable
+        source_package: obs-server
+        target_project: OBS:Server:Unstable:CI
 ```
 
 #### Configure Repositories/Architectures for a Project
