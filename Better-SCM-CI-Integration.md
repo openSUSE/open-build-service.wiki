@@ -112,8 +112,8 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 _:warning: The `target_project` key isn't supported yet. :warning:_
 
 Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server`:
-- for a pull request webhook event to `OBS:Server:Unstable:CI:$MY_PR_NUMBER-OR-MY_COMMIT_SHA/obs-server`.
-- for a push webhook event to `OBS:Server:Unstable:CI/obs-server`
+- to `OBS:Server:Unstable:CI:$MY_PR_NUMBER-OR-MY_COMMIT_SHA/obs-server` for a pull request webhook event.
+- to `OBS:Server:Unstable:CI/obs-server` for a push webhook event.
 
 ```yaml
 workflow:
