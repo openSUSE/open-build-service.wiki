@@ -113,7 +113,7 @@ _:warning: The `target_project` key isn't supported yet. :warning:_
 
 Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server`:
 - to `OBS:Server:Unstable:CI:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
-- to `OBS:Server:Unstable:CI/obs-server$MY_COMMIT_SHA` for a push webhook event.
+- to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA` for a push webhook event.
 
 ```yaml
 workflow:
@@ -132,7 +132,7 @@ _Equivalent of `osc linkpac`_
 
 Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will link the package `OBS:Server:Unstable/obs-server`:
 - to `OBS:Server:Unstable:CI:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
-- to `OBS:Server:Unstable:CI/obs-server$MY_COMMIT_SHA` for a push webhook event.
+- to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA` for a push webhook event.
 
 ```yaml
 workflow:
@@ -150,8 +150,8 @@ _:warning: The `project` key isn't supported yet, it is currently called `source
 Providing the project `OBS:Server:Unstable:CI` and multiple repositories with each repository having a name, a target project, a target repository and their architectures will configure the project with the provided repositories and architectures.
 
 Please note that the provided project has to be a project which was a target project from a previous step like `link_package` or `branch_package`. The target project will be:
-- `OBS:Server:Unstable:CI:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
-- `OBS:Server:Unstable:CI/obs-server$MY_COMMIT_SHA` for a push webhook event.
+- `OBS:Server:Unstable:CI:PR-$MY_PR_NUMBER` for a pull request webhook event.
+- `OBS:Server:Unstable:CI` for a push webhook event.
 
 ```yaml
 workflow:
