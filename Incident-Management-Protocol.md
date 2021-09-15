@@ -32,13 +32,17 @@ The duties of Ops are:
 - Find the root-cause
 
 ## FAQ 
-### When to Declare an Incident
+### When to Declare an Incident?
 
 It's better to declare an incident early and call it off later, than to spin up an incident response team when everything is messed up by unorganized tinkering.
 
-### When to Close an Incident
+### When to Close an Incident?
 
-The incident is closed when the involved services are back to normal operation. This does not include those long-term tasks created during the incident response. 
+The incident is closed when the involved services are back to normal operation. This does not include those long-term tasks created during the incident response.
+
+### What to do with alerts that are false positive?
+
+Please add a reply to them (in a slack thread) why they are false.
 
 ### What to communicate to people?
 
