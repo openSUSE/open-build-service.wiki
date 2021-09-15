@@ -10,7 +10,7 @@ By default the [DemoBugSquad](https://trello.com/c/UzBj4UUv) is the incident man
 
 The duties of the Incident Manager are:
 
-- Create an incident state document ([template](https://github.com/openSUSE/open-build-service/wiki/Incident-State-Template)) on etherpad.opensuse.org
+- Create an incident state document ([template](https://github.com/openSUSE/open-build-service/wiki/Incident-State-Template)) on https://etherpad.opensuse.org
 - Declare the incident to our team channel (`:warning: We have an incident going on, follow it here: https://etherpad.opensuse.org/p/KaqRIWahiQOthDdf1OeR`)
 - Fulfill all other roles (Communications & OPS)
 - Delegate roles to anyone in the team, according to necessities
