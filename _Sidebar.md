@@ -55,17 +55,16 @@
 * [[View Components]]
 
 ## Operations
+* [[Incident Management Protocol]]
+* [[Deployment|Deployment of build.opensuse.org]]
+* [Production Troubleshooting](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org#troubleshooting)
+* [Production Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Production-Environment-Tips-&-Tricks)
 * [[build.o.o Projects]]
-* [[Deployment of the Reference Server|Deployment of build.opensuse.org]]
 * [[Our Testing Server]]
 * [[Site Reliability]]
 * [[Performance monitoring]]
 * [[Application Health Monitoring]]
 * [[System Health Monitoring]]
-* [Troubleshooting](https://github.com/openSUSE/open-build-service/wiki/Deployment-of-build.opensuse.org#troubleshooting)
-* [Production Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Production-Environment-Tips-&-Tricks)
-* [[Incident Management Protocol]]
-* [[Dealing With Monitoring Alerts]]
 * [[Best practices for monitoring]]
 
 ## Releases
