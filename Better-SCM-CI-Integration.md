@@ -228,7 +228,11 @@ For GitHub events, see https://docs.github.com/en/developers/webhooks-and-events
 
 For GitLab events, see https://docs.gitlab.com/ce/user/project/integrations/webhooks.html#events.
 
-_Example to run workflow only for the `pull_request` GitHub event:_
+We use SCM independant values for events:
+- `pull_request` is for pull/merge requests events from GitHub/GitLab
+- `push` is for push events from GitHub/GitLab
+
+_Example to run workflow only for a pull/merge request event from GitHub/GitLab:_
 ```yaml
 workflow:
   steps:
