@@ -23,7 +23,7 @@ Explain how this incident shows itself. What are the errors our customers are se
 - [ ] File issue about the passenger package
 - [X] Enable flux capacitor to balance load between clusters
 
-# Timeline (most recent first: times are in UTC)
+## Timeline (most recent first: times are in UTC)
 
 * 2021-09-15 17:00 UTC Sary
 
