@@ -241,6 +241,8 @@ workflow:
 
 #### Branches Filter
 
+_:warning: This isn't implemented yet. We won't support basic regular expression for the first version of branches filter. :warning:_
+
 Matching target branches based on their names and run workflow only for those branches. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
 _Example to run workflow only for the target branch `master`, all target branches starting with `staging` and all target branches ending with `final`:_
