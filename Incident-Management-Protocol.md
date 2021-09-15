@@ -1,6 +1,6 @@
 Effective incident management is vital to go back to normal business operation as fast as possible. To be effective it's very important that everybody working in the incident resolution knows their role. The role separation helps in knowing what the role should and should not do in order to avoid confusion and chaos around who's responsible for what.
 
-Here is what needs to be done.
+Here is who needs to do what whenever an alert isn't a false positive, the service is down or there are other major disruptions.
 
 ## Role: The Incident Manager (IM)
 
