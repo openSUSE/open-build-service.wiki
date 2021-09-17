@@ -2,6 +2,7 @@
 - [Workflows inside the App](#workflows-inside-the-app)
   * [Workflow triggering](#workflow-triggering)
   * [Reporting back final build results](#reporting-back-final-build-results)
+  * [Workflows](#workflows)
   * [Workflow Steps](#workflow-steps)
     + [Branch a Package](#branch-a-package)
     + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
