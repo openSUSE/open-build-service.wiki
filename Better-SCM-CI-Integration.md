@@ -105,6 +105,22 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
 1. The `ReportToScmJob` calls `SCMStatusReporter` service and sets the status on the corresponding commit.
    - We pass the `event_id` to the `ReportToScmJob`. Using the `event_id` we are fetching the event object, we search for the event subscriptions that match the given event object (`eventtype` and package), loop over them and call `SCMStatusReporter` for each one.
 
+### Workflows
+The `obs/workflows.yml` file can contain multiple workflows with unique names
+
+```yaml
+test_build:
+  steps:
+    - branch_package
+  filters:
+    event: pull_request
+rebuild_master:
+  steps:
+    - rebuild_package
+  filters:
+    event: push
+```
+
 ### Workflow Steps
 
 #### Branch a Package
