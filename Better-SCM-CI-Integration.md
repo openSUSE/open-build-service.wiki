@@ -120,6 +120,9 @@ rebuild_master:
     - rebuild_package
   filters:
     event: push
+    branches:
+      only:
+        - master
 ```
 
 ### Workflow Steps
