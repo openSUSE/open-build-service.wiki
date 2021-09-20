@@ -165,8 +165,6 @@ workflow:
 
 #### Configure Repositories/Architectures for a Project
 
-_:warning: The `project` key isn't supported yet, it is currently called `source_project`. :warning:_
-
 Providing the project `OBS:Server:Unstable:CI` and multiple repositories with each repository having a name, a target project, a target repository and their architectures will configure the project with the provided repositories and architectures.
 
 Please note that the provided project has to be a project which was a target project from a previous step like `link_package` or `branch_package`. The target project will be:
