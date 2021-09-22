@@ -214,8 +214,6 @@ workflow:
 
 ### Filters in Workflows
 
-_:warning: This is not fully implemented yet. Only Architectures, Event and Repositories filters are implemented. :warning:_
-
 There are two types of filters:
 1. _Architectures_ and _Repositories_ filters which affect what we report back to the SCM
 2. _Branch_ and _Event_ filters which restrict workflows to run only for **or** ignore certain branches/events
@@ -234,7 +232,7 @@ workflow:
     branches:
       only:
         - master
-        - staging$
+        - staging
     architectures:
       ignore:
         - s390x
@@ -269,7 +267,7 @@ workflow:
 
 #### Branches Filter
 
-_:warning: This isn't implemented yet. We won't support basic regular expression for the first version of branches filter. :warning:_
+_:warning: We do not support basic regular expression in the first version of branches filter. :warning:_
 
 Matching target branches based on their names and run workflow only for those branches. Basic regular expression is supported with `^` (_starting with_) and `$` (_ending with_).
 
