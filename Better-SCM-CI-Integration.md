@@ -214,7 +214,7 @@ workflow:
 
 ### Filters in Workflows
 
-_:warning: This is not fully implemented yet. Only Architectures and Repositories filters are implemented. :warning:_
+_:warning: This is not fully implemented yet. Only Architectures, Event and Repositories filters are implemented. :warning:_
 
 There are two types of filters:
 1. _Architectures_ and _Repositories_ filters which affect what we report back to the SCM
