@@ -198,8 +198,6 @@ workflow:
 
 #### Rebuild a Package
 
-_:warning: This step isn't implemented. :warning:_
-
 Providing the project `home:Admin` and the package `ctris` will rebuild the package `home:Admin/ctris`.
 
 This is possible only if the user of the token running the workflow has permissions to rebuild the package.
