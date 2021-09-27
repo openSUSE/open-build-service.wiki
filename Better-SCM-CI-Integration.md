@@ -129,8 +129,6 @@ rebuild_master:
 
 #### Branch a Package
 
-_:warning: The `target_project` key isn't supported yet. :warning:_
-
 Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server`:
 - to `OBS:Server:Unstable:CI:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
 - to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA` for a push webhook event.
@@ -147,8 +145,6 @@ workflow:
 ```
 
 #### Link a Package to a Project
-
-_:warning: The `target_project` key isn't supported yet. :warning:_
 
 _Equivalent of `osc linkpac`_
 
