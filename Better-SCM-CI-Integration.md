@@ -227,6 +227,7 @@ workflow:
     - branch_package:
         source_project: home:jane_doe
         source_package: ctris
+        target_project: games
   filters:
     event: pull_request
     branches:
@@ -261,6 +262,7 @@ workflow:
     - branch_package:
         source_project: home:jane_doe
         source_package: ctris
+        target_project: games
   filters:
     event: pull_request
 ```
@@ -278,6 +280,7 @@ workflow:
     - branch_package:
         source_project: home:jane_doe
         source_package: ctris
+        target_project: games
   filters:
     branches:
       only:
@@ -293,6 +296,7 @@ workflow:
     - branch_package:
         source_project: home:jane_doe
         source_package: ctris
+        target_project: games
   filters:
     branches:
       ignore:
@@ -314,6 +318,7 @@ workflow:
     - branch_package:
         source_project: home:jane_doe
         source_package: ctris
+        target_project: games
   filters:
     architectures:
       only:
@@ -328,6 +333,7 @@ workflow:
     - branch_package:
         source_project: home:jane_doe
         source_package: ctris
+        target_project: games
   filters:
     architectures:
       ignore:
@@ -348,6 +354,7 @@ workflow:
     - branch_package:
         source_project: home:jane_doe
         source_package: ctris
+        target_project: games
   filters:
     repositories:
       only:
@@ -362,6 +369,7 @@ workflow:
     - branch_package:
         source_project: home:jane_doe
         source_package: ctris
+        target_project: games
   filters:
     repositories:
       ignore:
