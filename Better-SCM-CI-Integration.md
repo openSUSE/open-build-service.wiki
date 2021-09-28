@@ -114,11 +114,16 @@ The `.obs/workflows.yml` file can contain multiple workflows with unique names
 test_build:
   steps:
     - branch_package
+        source_project: OBS:Server:Unstable
+        source_package: obs-server
+        target_project: OBS:Server:Unstable:CI
   filters:
     event: pull_request
 rebuild_master:
   steps:
     - rebuild_package
+        project: home:Admin
+        package: ctris
   filters:
     event: push
     branches:
