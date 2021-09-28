@@ -87,7 +87,7 @@
    - Calls `Token::Workflow` model and passes the extracted data from the request.
 1. `Token::Workflow`
    - Extract data from the webhook payload using the `TriggerControllerService::ScmExtractor`.
-   - Download the `obs/workflows.yml` file from the target branch, not from the Pull request, using the `Workflows::YAMLDownloader`.
+   - Download the `.obs/workflows.yml` file from the target branch, not from the Pull request, using the `Workflows::YAMLDownloader`.
    - Call the `Workflows::YAMLToWorkflowsService` which returns a collection of `Workflow` objects for each workflow defined in the configuration file.
    - From each `Workflow` object we get the corresponding steps (`Workflow::Step::BranchPackageStep`, `Workflow::Step::LinkPackageStep` and `Workflow::Step::ConfigureRepositoriesStep` for now) and execute them.
    - An `Event::Subscription` is created for the token (storing the token ID in the `event_subscriptions.token_id` column) and in that `Event::Subscription`, we store the required information to be able to report back to the SCM (repository owner, etc... see below in Reporting Back to SCM).
@@ -108,7 +108,7 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
    - We pass the `event_id` to the `ReportToScmJob`. Using the `event_id` we are fetching the event object, we search for the event subscriptions that match the given event object (`eventtype` and package), loop over them and call `SCMStatusReporter` for each one.
 
 ### Workflows
-The `obs/workflows.yml` file can contain multiple workflows with unique names
+The `.obs/workflows.yml` file can contain multiple workflows with unique names
 
 ```yaml
 test_build:
