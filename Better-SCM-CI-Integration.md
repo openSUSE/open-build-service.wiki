@@ -31,6 +31,7 @@
    - Workflow::Step::BranchPackageStep
    - Workflow::Step::ConfigureRepositories
    - Workflow::Step::LinkPackageStep
+   - Workflow::Step::RebuildPackage
    - ScmWebhook
 - Controllers
    - TriggerController
