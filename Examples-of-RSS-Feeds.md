@@ -1,4 +1,4 @@
-## Examples useful for the [RSS-Feed-for-Notifications](RSS-Feed-for-Notifications) page
+## Examples useful for the [RSS Feed for Notifications](RSS-Feed-for-Notifications) page
 
 Having the users Admin. Iggy and Requestor. 
     
