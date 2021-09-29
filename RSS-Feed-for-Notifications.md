@@ -17,7 +17,7 @@
 * Every time a ReviewWanted gets created, a Notification is created from it.
 * Then every previous notification for this BsRequest are removed, if Web UI is configured.
 
-Examples of current RSS Feeds can be found in https://etherpad.nue.suse.com/p/obs-rss
+Examples of current RSS Feeds can be found in [this wiki page](Examples-of-RSS-Feeds).
 
 ## Consequences?
 
