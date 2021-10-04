@@ -47,3 +47,9 @@ pry which we use as rails console has a nice [history](https://github.com/pry/pr
 ## Toggle admin rights for a user
 
 `run_in_api rake user:toggle_admin_rights theusername`
+
+## Poor mans IP based analytics
+
+Grep the top 15 IPs requesting `Webui::PackageController#view_file`
+
+`zgrep 'controller=Webui::PackageController action=view_file' log/production.log |awk 'match($0,/\yhost=(\S+)/, arr) {print arr[1]}'|sort |uniq -c|sort |tail -n 15`
