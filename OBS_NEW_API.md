@@ -1,0 +1,13 @@
+## New OBS API Documentation
+
+We are rewriting our documentation using Swagger
+
+### How to test it:
+
+start the development environment and point your browser to http://localhost:3000/apidocs-new/index.html
+
+#### CAVEATS
+
+Some people experience problems with Swagger and Rails, specially when a file get changed, Rails doesn't reload it or their browser cache it. To the second issue, normally running the browser in incognito helps.
+
+ 
