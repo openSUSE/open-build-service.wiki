@@ -4,6 +4,8 @@ We are rewriting our documentation using Swagger
 
 As guide, we are using https://swagger.io/docs/specification/about/
 
+The main configuration file is here https://github.com/openSUSE/open-build-service/blob/master/src/api/public/apidocs-new/OBS-v2.10.50.yaml
+
 ### How to test it:
 
 start the development environment and point your browser to http://localhost:3000/apidocs-new/index.html
