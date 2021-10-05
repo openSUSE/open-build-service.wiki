@@ -2,6 +2,8 @@
 
 We are rewriting our documentation using Swagger
 
+As guide, we are using https://swagger.io/docs/specification/about/
+
 ### How to test it:
 
 start the development environment and point your browser to http://localhost:3000/apidocs-new/index.html
