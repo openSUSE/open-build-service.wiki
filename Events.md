@@ -32,39 +32,16 @@ Throughout the app, `Event` instances get created by:
 Most of the events happen in the OBS backend. It exposes them on its `/lastnotifications` API. We poll this API periodically (via `clockwork`) with the `UpdateNotificationEvents` class. That class then creates instances of `Event` in the database.
 
 ## Subscribing to Events
-We subscribe to an event by creating an instance of `EventSubscription` in the database. The code below will, for instance, create an email subscription for the user henne for all `Event::BuildFail` events, concerning packages henne is maintainer of.
 
-```ruby
-EventSubscription.create(eventtype: "Event::BuildFail",
-                         receiver_role: "maintainer",
-                         user: User.find_by(login: 'henne'),
-                         channel: "instant_email",
-                         enabled: true)
-```
+There are several subsystems that subscribe to the publishing of events and then do something.
 
-### App Wide Default Subscriptions
-
-All `EventSubscription` instances that have neither the `user` nor the `group` attribute set are considered for all users and groups.
-Those defaults can only be created by OBS admins via the UI. In a fresh OBS installation there are *no* instances of `EventSubscription`.
-
-## Reacting to Events
-There are several subsystems that react to the publishing of events.
-
-### Based on Subscriptions
-
-- `NotificationService` is creating web notifications and RSS feeds for people who have a subscription
-- `EventMailer` is sending emails to people who have a subscription
-
-Both are triggered by `SendEventEmailsJob` which is scheduled periodically by `clockwork`.
-
-### Without a Subscription
-There are several other things that react to events.
-
+- The [[Notifications]] sub-system is notifying people about events. This sub-system is triggered by many of the events.
 - `CreateProjectLogEntryJob` is filling the [[ProjectLog]] with entries. This job is scheduled by many of the events.
 - `UpdateBackendInfosJob` keeps [[The-BackendPackage-Cache]] fresh. This job is scheduled by commit and service events.
 - `UpdateReleasedBinariesJob` tracks published packages. This job is scheduled by packtrack events.
+- The message bus. This sub-system is triggered by many of the events. See below.
 
-## Publishing Events to the Message Bus
+### Publishing Events to the Message Bus
 Many events are also published on the [RabbitMQ message bus](https://openbuildservice.org/help/manuals/obs-admin-guide/obs.cha.administration.html#_rabbit_mq) when they happen.
 
 `Event` classes that respond to the the `message_bus_routing_key` method are send to the `obs` exchange. `Event` classes that respond to the method `metric_fields` are send to the `metrics` exchange.
