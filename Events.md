@@ -4,7 +4,7 @@ The OBS has a [pub/sub](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_
 - The submit request #12345 was accepted
 - A comment was created in project FOO
 
-Events are published, subscribers express interest in certain events, subsystems then react to published events. For instance:
+Events are published and subsystems then react to published events. For instance the notification system:
 
 1. User henne subscribes for mails about events that concern packages where he is maintainer
 2. An event that concerns the package, where henne is maintainer, is published
