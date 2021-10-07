@@ -1,19 +1,22 @@
-The OBS has a [pub/sub](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) event system built in. Events describe something that happened throughout the OBS (backend and frontend). Things like
+The OBS has a [pub/sub](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) event system built in. 
+
+## Workflow
+OBS sub-systems publish events and other OBS sub-systems then react to published events.
+
+![Pub/Sub System](https://paste.opensuse.org/images/75864530.svg)
+
+## Events
+
+`Event`s describe something that happened throughout the OBS (backend and frontend). Things like
 
 - The build of package FOO in project BAR has failed
 - The submit request #12345 was accepted
 - A comment was created in project FOO
 
-Events are published and subsystems then react to published events. For instance the notification system:
-
-1. User henne subscribes for mails about events that concern packages where he is maintainer
-2. An event that concerns the package, where henne is maintainer, is published
-3. Based on the subscription a mail is sent to henne, containing details about the event
-
 ### Types of Events:
 See `Event::Base` and classes inheriting from it (e.g. `Event::CommentForProject` or `Event::RequestStatechange`).
 
-## Publishing Events
+## *Pub*lishing Events
 We publish an event by creating an instance of `Event` in the database. The code below will, for instance, create an event that describes that a the package `obs-server` was branched by the user `henne`.
 
 ```ruby
@@ -31,17 +34,18 @@ Throughout the app, `Event` instances get created by:
 
 Most of the events happen in the OBS backend. It exposes them on its `/lastnotifications` API. We poll this API periodically (via `clockwork`) with the `UpdateNotificationEvents` class. That class then creates instances of `Event` in the database.
 
-## Subscribing to Events
+## *Sub*scribing to Events
 
 There are several subsystems that subscribe to the publishing of events and then do something.
 
 - The [[Notifications]] sub-system is notifying people about events. This sub-system is triggered by many of the events.
-- `CreateProjectLogEntryJob` is filling the [[ProjectLog]] with entries. This job is scheduled by many of the events.
-- `UpdateBackendInfosJob` keeps [[The-BackendPackage-Cache]] fresh. This job is scheduled by commit and service events.
-- `UpdateReleasedBinariesJob` tracks published packages. This job is scheduled by packtrack events.
-- The message bus. This sub-system is triggered by many of the events. See below.
+- An `ActiveJob` is filling the [[ProjectLog]] with entries based on events. This job is scheduled by many of the events.
+- Another `ActiveJob` keeps [[The-BackendPackage-Cache]] fresh. This job is scheduled by commit and service events.
+- The [`UpdateReleasedBinariesJob`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/jobs/update_released_binaries_job.rb) `ActiveJob` tracks published packages. This job is scheduled by packtrack events.
+- The [`RabbitmqBus`](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/rabbitmq_bus.rb). This sub-system is triggered by many of the events. See below.
 
-### Publishing Events to the Message Bus
+### Publishing Events to the Rabbitmq Message Bus
+
 Many events are also published on the [RabbitMQ message bus](https://openbuildservice.org/help/manuals/obs-admin-guide/obs.cha.administration.html#_rabbit_mq) when they happen.
 
 `Event` classes that respond to the the `message_bus_routing_key` method are send to the `obs` exchange. `Event` classes that respond to the method `metric_fields` are send to the `metrics` exchange.
