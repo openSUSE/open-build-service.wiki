@@ -1,12 +1,12 @@
-Details about our notification sub-system. It is based on the [Event](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event/base.rb), [EventSubscription](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event_subscription.rb) and [Notification](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/notification.rb) classes.
+Details about our notification sub-system.
 
 ## Workflow
-- An `Event` gets stored in the database
+- An [`Event`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event/base.rb) gets stored in the database
 - `clockwork` periodically schedules a [`SendEventEmailsJob`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/jobs/send_event_emails_job.rb) every 30 seconds.
 - `SendEventEmailsJob` goes over the `Event` table and
-  - `EventMailer` sends email all `Event` that have email subscribers
-  - [`NotificationService::Notifier`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/services/notification_service/notifier.rb) creates `Notification` for all `Event` that have web/rss subscribers
-  - Once done `Event.mails_sent` is set to `true`
+  - `EventMailer` sends email about `Event` that have a email [`EventSubscription`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event_subscription.rb)
+  - [`NotificationService::Notifier`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/services/notification_service/notifier.rb) creates [`Notification`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/notification.rb) for all `Event` that have web/rss [`EventSubscription`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event_subscription.rb)
+  - Once done `Event.mails_sent` is set to `true` so the event subsystem knows we are done and can clean up after itself.
 
 ## Event
 An `Event` describes things that happen throughout the whole OBS. See the [[Events]] docu for details.
