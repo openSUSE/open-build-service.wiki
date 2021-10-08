@@ -32,18 +32,22 @@ EventSubscription.create(eventtype: "Event::BuildFail",
 All `EventSubscription` instances that have neither the `user` nor the `group` attribute set are considered for all users and groups.
 Those defaults can only be created by OBS admins via the UI. In a fresh OBS installation there are *no* instances of `EventSubscription`.
 
-### Finding A Subscription For An Event
-`EventSubscription` does not have a direct association with events. OBS uses [EventSubscription::FindForEvent](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event_subscription/find_for_event.rb) to find subscriptions for an event.
+### Finding people subscribed to an Event
+
+`EventSubscription` does not have a direct association with events. OBS uses [EventSubscription::FindForEvent](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event_subscription/find_for_event.rb) to find people who have subscribed to an event.
 
 ```ruby
-EventSubscription::FindForEvent.new(event).subscriptions(channel)
+EventSubscription::FindForEvent.new(@event).subscriptions(:instant_email)
 ```
 
-`EventSubscription::FindForEvent` take event as argument and returns the subscriptions for that event. The process looks like that:
-  - For each role, e.g. `commenter, maintainer, bugowner, watcher`, find the subscribers, e.g. `event.commenters`
-  - Consider the default system wide event subscriptions (`user_id=nil, group_id=nil`)
-  - Skip the the event originator
-  - For each subscriber find the `EventSubscription` and return
+The process looks like that:
+  - For each `Role` (e.g. `commenter`, `maintainer` etc.), find all the people that possibly would get a notification
+  - Filter out the people that don't have a subscription for this type of `Event`, `Role` and "channel"
+    - Also consider the default app wide default subscriptions
+  - Skip the event originator because we consider this too much noise
+  - Return all subscribers
+
+`SendEventEmailsJob` then uses those subscriptions to decide whom to notify.
 
 ## Notifications
 A [`Notification`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/notification.rb) is for a specific `Event`, a specific `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=false`).
