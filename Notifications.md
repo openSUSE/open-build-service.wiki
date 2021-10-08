@@ -29,6 +29,16 @@ EventSubscription.create(eventtype: "Event::BuildFail",
 ### Finding A Subscription For An Event
 `EventSubscription` does not have a direct association with events. OBS uses [EventSubscription::FindForEvent](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event_subscription/find_for_event.rb) to find subscriptions for an event.
 
+```ruby
+EventSubscription::FindForEvent.new(event).subscriptions(channel)
+```
+
+`EventSubscription::FindForEvent` take event as argument and returns the subscriptions for that event. The process looks like that:
+  - For each role, e.g. `commenter, maintainer, bugowner, watcher`, find the subscribers, e.g. `event.commenters`
+  - Consider the default system wide event subscriptions (`user_id=nil, group_id=nil`)
+  - Skip the the event originator
+  - For each subscriber find the `EventSubscription` and return
+
 ### App Wide Default Subscriptions
 
 All `EventSubscription` instances that have neither the `user` nor the `group` attribute set are considered for all users and groups.
@@ -37,4 +47,21 @@ Those defaults can only be created by OBS admins via the UI. In a fresh OBS inst
 ## Notifications
 A [`Notification`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/notification.rb) is for a specific `Event`, a specific `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=false`).
 
-All notifications are triggered with the help of `SendEventEmailsJob`. This job depends on `NotificationService::Notifier` and this class is further using `NotificationService::RSSChannel` and `NotificationService::WebChannel` depending on the subscription channel.
+All notifications are triggered with the help of `SendEventEmailsJob`. This job depends on `NotificationService::Notifier` and this class is further using `NotificationService::WebChannel` and `NotificationService::RSSChannel` depending on the subscription channel.
+
+### NotificationService::WebChannel
+This class takes two arguments an `Event` and `EventSubscription` object.
+```ruby
+NotificationService::WebChannel.new(event, subscription).call
+```
+OBS has two types of notifiables `BsRequest` and `Comment`. The workflow for this service is as follows:
+  - Check if there is an existing notification exists for the notifiable type
+  - If there are existing notifications, delete them
+  - Create new notification and assign that to the projects.
+
+### NotificationService::RSSChannel
+This also takes an `Event` and `EventSubscription` object as an argument.
+```ruby
+NotificationService::RSSChannel.new(event, subscription).call
+```
+The purpose of this class is to check if the notification does not exist already for an RSS channel, then create one and assign it to the notification's projects. 
