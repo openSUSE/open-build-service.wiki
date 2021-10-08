@@ -26,6 +26,8 @@ EventSubscription.create(eventtype: "Event::BuildFail",
                          channel: "instant_email",
                          enabled: true)
 ```
+### Finding A Subscription For An Event
+`EventSubscription` does not have a direct association with events. OBS uses [EventSubscription::FindForEvent](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event_subscription/find_for_event.rb) to find subscriptions for an event.
 
 ### App Wide Default Subscriptions
 
@@ -34,3 +36,5 @@ Those defaults can only be created by OBS admins via the UI. In a fresh OBS inst
 
 ## Notifications
 A [`Notification`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/notification.rb) is for a specific `Event`, a specific `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=false`).
+
+All notifications are triggered with the help of `SendEventEmailsJob`. This job depends on `NotificationService::Notifier` and this class is further using `NotificationService::RSSChannel` and `NotificationService::WebChannel` depending on the subscription channel.
