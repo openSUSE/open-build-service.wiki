@@ -56,7 +56,7 @@ This class takes two arguments an `Event` and `EventSubscription` object.
 NotificationService::WebChannel.new(event, subscription).call
 ```
 OBS has two types of notifiables `BsRequest` and `Comment`. The workflow for this service is as follows:
-  - Check if there is an existing notification exists for the notifiable type
+  - Find the existing notifications for the notifiable type
   - If there are existing notifications, delete them
   - Create new notification and assign that to the projects.
 
