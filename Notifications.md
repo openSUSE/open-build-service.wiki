@@ -50,23 +50,42 @@ The process looks like that:
 `SendEventEmailsJob` then uses those subscriptions to decide whom to notify.
 
 ## Notifications
-A [`Notification`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/notification.rb) is for a specific `Event`, a specific `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=false`).
 
-All notifications are triggered with the help of `SendEventEmailsJob`. This job depends on `NotificationService::Notifier` and this class is further using `NotificationService::WebChannel` and `NotificationService::RSSChannel` depending on the subscription channel.
+A [`Notification`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/notification.rb) collects information about
 
-### NotificationService::WebChannel
-This class takes two arguments an `Event` and `EventSubscription` object.
+- an `Event`
+- that happened to a thing (`BsRequest`, `Comment` etc.) in OBS (`notifiable` association)
+- other things in OBS (`Project` or `Group`) involved with the notifiable (`notified_projects`, `group` associations)
+- a channel to display the notification on (`rss=true`, `web=false` attributes)
+- people (`User` or `Group`) to display them to (`subscriber` association)
+
+The code below will, for instance, create a web notification for the user henne, concerning henne home project.
+
 ```ruby
-NotificationService::WebChannel.new(event, subscription).call
+Notification.create(title: 'A comment was made for home:henne',
+                    event_type: 'Event::CommentForProject',
+                    event_payload: {pay: :load},
+                    subscriber: User.find_by(login: 'henne'),
+                    subscription_receiver_role: 'maintainer',
+                    notifiable: Project.find_by(name: 'home:henne'),
+                    web: true
 ```
-OBS has two types of notifiables `BsRequest` and `Comment`. The workflow for this service is as follows:
-  - Find the existing notifications for the notifiable type
-  - If there are existing notifications, delete them
-  - Create new notification and assign that to the projects.
 
-### NotificationService::RSSChannel
-This also takes an `Event` and `EventSubscription` object as an argument.
+All notifications are created with the help of `SendEventEmailsJob` (yes this is a bad name and should change 😞). This job is using classes in the `NotificationService` module to create `Notification`. Depending on the subscription channel a bit different.
+
+### Creating Notification for the web UI channel
+
 ```ruby
-NotificationService::RSSChannel.new(event, subscription).call
+NotificationService::WebChannel.new(@event, @subscription).call
 ```
-The purpose of this class is to check if the notification does not exist already for an RSS channel, then create one and assign it to the notification's projects. 
+
+1. As we only display the latest state of thing the notification is about we find the existing notifications for the notifiable and delete them
+2. Create/Update the `Notification` and it's associations
+
+### Creating Notification for the RSS channel
+
+```ruby
+NotificationService::RSSChannel.new(@event, @subscription).call
+```
+
+1. Create the `Notification` and it's associations if it does not exist
