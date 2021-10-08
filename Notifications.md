@@ -26,6 +26,12 @@ EventSubscription.create(eventtype: "Event::BuildFail",
                          channel: "instant_email",
                          enabled: true)
 ```
+
+### App Wide Default Subscriptions
+
+All `EventSubscription` instances that have neither the `user` nor the `group` attribute set are considered for all users and groups.
+Those defaults can only be created by OBS admins via the UI. In a fresh OBS installation there are *no* instances of `EventSubscription`.
+
 ### Finding A Subscription For An Event
 `EventSubscription` does not have a direct association with events. OBS uses [EventSubscription::FindForEvent](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event_subscription/find_for_event.rb) to find subscriptions for an event.
 
@@ -38,11 +44,6 @@ EventSubscription::FindForEvent.new(event).subscriptions(channel)
   - Consider the default system wide event subscriptions (`user_id=nil, group_id=nil`)
   - Skip the the event originator
   - For each subscriber find the `EventSubscription` and return
-
-### App Wide Default Subscriptions
-
-All `EventSubscription` instances that have neither the `user` nor the `group` attribute set are considered for all users and groups.
-Those defaults can only be created by OBS admins via the UI. In a fresh OBS installation there are *no* instances of `EventSubscription`.
 
 ## Notifications
 A [`Notification`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/notification.rb) is for a specific `Event`, a specific `User` (`subscriber_id=1`) and one or more places where it should be displayed (`rss=true`, `web=false`).
