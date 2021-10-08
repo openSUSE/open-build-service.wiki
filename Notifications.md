@@ -89,3 +89,10 @@ NotificationService::RSSChannel.new(@event, @subscription).call
 ```
 
 1. Create the `Notification` and it's associations if it does not exist
+
+### Viewing the Notifications
+
+The UI/API then uses the rich data the `Notification` collected to display/filter what's going on in OBS for people on [/my/notifications](https://build.opensuse.org/my/notifications)
+
+![Notification UI](https://paste.opensuse.org/view/raw/35515301)
+
