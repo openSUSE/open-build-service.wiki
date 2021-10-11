@@ -96,3 +96,6 @@ The UI/API then uses the rich data the `Notification` collected to display/filte
 
 ![Notification UI](https://paste.opensuse.org/view/raw/35515301)
 
+### Process Notifications When Testing
+
+If you somehow need to process any pending notifications, execute `SendEventEmailsJob.new.perform_now` in a Rails console. This is especially useful when testing changes in the notifications feature after you've generated a few events like writing a comment in a request or adding a reviewer to a request.
