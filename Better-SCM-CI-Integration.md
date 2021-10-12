@@ -404,7 +404,7 @@ Most of the functionality can be tested by faking the payload sent by an SCM eve
 
 In case it is extremely needed to connect your local application with a real SCM, use `ngrok` as we describe here:
 
-_**Warning:** always log out your VPN before starting using ngrok._
+_**Warning:** always log out of your VPN before starting using ngrok._
 
 - Create an account in https://ngrok.com and follow [the instructions](https://ngrok.com/docs), which are basically:
   - Download ngrok.zip and unzip it
