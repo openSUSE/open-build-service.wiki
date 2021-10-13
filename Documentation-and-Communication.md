@@ -28,6 +28,8 @@ https://github.com/openSUSE/open-build-service/wiki
 In GitHub wiki pages, we can find the information that is relevant to developers and contributors:
 how to configure the development environment, how to deploy, architectural decisions, best practices, etc...
 
+Avoid using other solutions like Etherpad, since it's hard to find documents again and we want to rely on a single solution. 
+
 **Readers:** current/future developers, and contributors with a technical background.
 
 **Tips:**
