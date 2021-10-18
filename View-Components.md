@@ -80,9 +80,9 @@ class ExampleComponentPreview < ViewComponent::Preview
 end
 ```
 
-### How to Use Helpers in View Components
+### How to Use Custom Helpers in View Components
 
-In view components, [helpers](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/helpers) can be used through the `helpers` proxy. So if you have a helper named `user_icon`, use it inside a view component with `helpers.user_icon`.
+In view components, [custom helpers](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/helpers) can be used through the `helpers` proxy. So if you have a custom helper named `user_icon`, use it inside a view component with `helpers.user_icon`. Built-in helpers like [link_to](https://api.rubyonrails.org/classes/ActionView/Helpers/UrlHelper.html#method-i-link_to) shouldn't be prefixed by `helpers`.
 
 ### Authorization inside View Components with Pundit
 
