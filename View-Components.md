@@ -27,7 +27,7 @@ Specs of view components are located under [src/api/app/spec/components](https:/
 Specs can be split in two common scenarios:
 1. A single expectation
 
-In the code below, the view component is rendered with `render_inline(...).to_html()`. We use the `have_text` matcher from [Capybara](https://github.com/teamcapybara/capybara) to test the rendered component.
+In the code below, the view component is rendered with `render_inline(...)`. We use the `have_text` matcher from [Capybara](https://github.com/teamcapybara/capybara) to test the rendered component.
 
 ```ruby
 require 'rails_helper'
@@ -35,7 +35,7 @@ require 'rails_helper'
 RSpec.describe ExampleComponent, type: :component do
   context 'for anonymous user' do
     it do
-      expect(render_inline(described_class.new(title: 'Everything is fine')).to_html).to have_text('Everything is fine')
+      expect(render_inline(described_class.new(title: 'Everything is fine'))).to have_text('Everything is fine')
     end
   end
 end
@@ -43,7 +43,7 @@ end
 
 2. Multiple expectations
 
-The view component is rendered with `render_inline(...).to_html` once in a `before` block to avoid wasting time by rendering it multiple times. The rendered component is stored in `rendered_component`, a method provided by the `view_component` gem. Use [Capybara](https://github.com/teamcapybara/capybara) matchers like `have_text` for your expectations. Setting `User.session = create(:admin_user)` in a `before` block allows you to test how the view component renders for various users based on their permissions.
+The view component is rendered with `render_inline(...)` once in a `before` block to avoid wasting time by rendering it multiple times. The rendered component is stored in `rendered_component`, a method provided by the `view_component` gem. Use [Capybara](https://github.com/teamcapybara/capybara) matchers like `have_text` for your expectations. Setting `User.session = create(:admin_user)` in a `before` block allows you to test how the view component renders for various users based on their permissions.
 
 ```ruby
 require 'rails_helper'
@@ -52,7 +52,7 @@ RSpec.describe ExampleComponent, type: :component do
   context 'for admin user' do
     before do
       User.session = create(:admin_user)
-      render_inline(described_class.new(title: 'Everything is fine for an admin')).to_html
+      render_inline(described_class.new(title: 'Everything is fine for an admin'))
     end
 
     it do
