@@ -109,7 +109,7 @@ rails rollout:all_off
 rails rollout:anonymous_off
 ```
 
-3. Enable the new feature for the `:rollout` group.
+3. Enable the new feature for the `:rollout` group. This step can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and enabling it for the `rollout` group.
 
 ```ruby
 Flipper.enable(:my_feature, :rollout)
