@@ -134,11 +134,10 @@ rails rollout:anonymous_on
 
 6. Once the rollout is finished, remove the feature toggle from the code and merge the feature's code into the codebase.
 
-7. Disable the feature for rollout and beta.
+7. Disable the feature completely by deleting it.
 
 ```ruby
-Flipper.disable(:my_feature, :rollout)
-Flipper.disable(:my_feature, :beta)
+Flipper.remove(:my_feature)
 ```
 
 *NOTE:* It is a good practice to move back all the users out of the rollout at the end of the process. However, it isn't compulsory since this is the first step in the next rollout.
