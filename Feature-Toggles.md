@@ -134,7 +134,7 @@ rails rollout:anonymous_on
 
 6. Once the rollout is finished, remove the feature toggle from the code and merge the feature's code into the codebase.
 
-7. Disable the feature completely by deleting it.
+7. Disable the feature completely by deleting it. This step can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and deleting it.
 
 ```ruby
 Flipper.remove(:my_feature)
