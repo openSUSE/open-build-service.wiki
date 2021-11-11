@@ -15,7 +15,7 @@ We have different CI pipelines, each one with different propose.  They are:
 Let's explain what is involved in each Pipeline: 
 
 
-CircleCI: 
+**CircleCI**: 
 
 The Circleci configuration is located in the directory `.circleci` and it's separated in two files: `config.yml` and `conditional_config.yml`.  
 
@@ -29,16 +29,16 @@ We try to eat our own dog food as much as we can. Therefore, we use OBS to build
 
  
 
-Github Actions: 
+**Github Actions**: 
 
 Since Github introduced the github actions, we started to move some part of the automation that we had too there. The configuration can be found under `.github/workflows`. For now, we have two services running on Github Actions: The Pull Request labeler, used to label a PR accordingly and Brakeman, a static analysis security vulnerability scanner for Ruby on Rails applications 
 
-OpenQA: 
+**OpenQA**: 
 
 OpenQA is used to test a bootable media, go through the install process and test if the UI is up and running. We don't use the bootable ISO in production, but we provide it as installer for people wanting to use. Therefore,a we test it too. The specs for that can be found [here]( https://github.com/openSUSE/open-build-service/tree/master/dist/t)
 
  
 
-Build Service: 
+**Build Service**: 
 
 While building our package [`obs-server`](https://build.opensuse.org/package/show/OBS:Server:Unstable/obs-server), we run some tests and migrate the db, to make sure that nothing broke.  
