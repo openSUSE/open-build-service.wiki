@@ -66,6 +66,7 @@
 * [[Application Health Monitoring]]
 * [[System Health Monitoring]]
 * [[Best practices for monitoring]]
+* [[OBS CI pipelines]]
 
 ## Releases
 * [[build.o.o Projects]]
