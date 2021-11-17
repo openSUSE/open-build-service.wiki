@@ -1,4 +1,4 @@
-We have different CI pipelines, each one with different purpose.  They are: 
+We have different CI pipelines, each one with a different purpose.  They are: 
 
 * [CircleCI](#circleci)
 * [GitHub Actions](#github-actions)
