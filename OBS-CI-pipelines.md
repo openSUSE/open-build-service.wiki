@@ -5,7 +5,7 @@ We have different CI pipelines, each one with a different purpose.  They are:
 * [OpenQA](#openqa)
 * [Build Service](#build-service)
 
-Let's explain what is involved in each Pipeline: 
+Let's explain what is involved in each pipeline: 
 
 ## CircleCI
 
