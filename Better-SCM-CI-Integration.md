@@ -249,11 +249,12 @@ Run workflow only for a specific GitHub/GitLab event.
 
 For GitHub events, see https://docs.github.com/en/developers/webhooks-and-events/webhooks/webhook-events-and-payloads.
 
-For GitLab events, see https://docs.gitlab.com/ce/user/project/integrations/webhooks.html#events.
+For GitLab events, see https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html.
 
-We use SCM independant values for events:
-- `pull_request` is for pull/merge requests events from GitHub/GitLab
-- `push` is for push events from GitHub/GitLab
+We use SCM-independent values for events:
+- `pull_request` for pull/merge requests events
+- `push` for push events related to commits
+- `tag_push` for push events related to tags
 
 _Example to run workflow only for a pull/merge request event from GitHub/GitLab:_
 ```yaml
