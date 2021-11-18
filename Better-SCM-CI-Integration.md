@@ -33,6 +33,7 @@
    - Workflow::Step::LinkPackageStep
    - Workflow::Step::RebuildPackage
    - ScmWebhook
+   - WorkflowRun
 - Controllers
    - TriggerController
    - TriggerWorkflowController
@@ -55,6 +56,7 @@
    - AddScmTokenToTokens
    - AddPayloadToEventSubscriptions
    - AddPackageToEventsAndEventSubscriptions
+   - CreateWorkflowRuns
 - Dist
    - systemd/obs-delayedjob-queue-scm.service (new scm queue for delayed jobs)
 - Policies
