@@ -46,7 +46,7 @@ Ansible will detect any locks set and refuse to deploy, so you will be safe.
 
 ## Using docker-compose
 
-As an alternative you can user docker as explained in the [README](https://github.com/openSUSE/ansible-obs#how-to-run-it-in-production-using-docker)
+As an alternative, you can use Docker as explained in the [README](https://github.com/openSUSE/ansible-obs#how-to-run-it-in-production-using-docker)
 
 ## Extras
 
