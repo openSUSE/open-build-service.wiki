@@ -16,7 +16,7 @@ Producing a problem statement is as easy as:
 
 Please stick to this format so it's easier for all of us to get used to this.
 
-Note: you can search by "Problem Statement & Solution Document" inside this repository to find existing wiki pages following the PS&S format. 
+**NOTE**: you can search by "Problem Statement & Solution Document" inside this repository to find existing wiki pages following the PS&S format. 
 
 ## Reality?
 In this section, you should describe the state of the workflow and user interaction as of today. The more accurate you describe the *reality*, the more exact you will understand the *consequences* in the next section.
