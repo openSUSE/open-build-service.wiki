@@ -2,7 +2,8 @@
 
 You should need to do this only once, unless something in the setup changes.
 
-1. Set the correct SSH hostname in [inventory/production.yml](https://github.com/openSUSE/ansible-obs/blob/master/inventory/production.yml).
+1. Ensure you have your [ansible-obs](https://github.com/openSUSE/ansible-obs) repository up to date.
+2. Set the correct SSH hostname in [inventory/production.yml](https://github.com/openSUSE/ansible-obs/blob/master/inventory/production.yml).
 The SSH hostname needs to match the one that points to the reference instance in your SSH config usually found in `~/.ssh/config`. Ask someone in the team if you don't.
 2. Set the correct credentials and information regarding the GitHub Deployments as described 
 [here](https://github.com/openSUSE/ansible-obs/wiki/Configuration#set-up-credentials-for-github).
