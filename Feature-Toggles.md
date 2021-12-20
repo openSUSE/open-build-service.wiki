@@ -156,13 +156,13 @@ This tells us which features have been enabled for which users/groups and when t
 
 ### Feature Toggles Planning
 
-| Feature Name           | Enabled At   | Rolled Out At   | Deleted At | Description  |
-| -------------          | ----------   | -----           | -----      | -----        |
-| bootstrap              | Dec. 2018    | Jul. 2019       | Sept. 2019 | Migrate the whole UI to Bootstrap. |
-| responsive_ux          | 27/01/2020   | 14/01/2021      | 17/03/2021 | Redesign of the layout, including typography, new navigation structure and redesign of Build Results and Sponsor sections, among others.  |
-| notifications_redesign | 10/08/2020   |                 |            | Introducing notifications page. |
-| user_profile_redesign  | 21/10/2020   | 29/03/2021      | 14/12/2021 | User profile page redesign. |
-| trigger_workflow       | 31/05/2021   |                 |            | Better SCM and CI integration with the trigger workflow. |
+| Feature Name           | Enabled At   | Rolled Out In OBS At | Rolled Out In IBS At | Deleted At | Description  |
+| -------------          | ----------   | -----                | -----                | -----      | -----        |
+| bootstrap              | Dec. 2018    | Jul. 2019            | untracked            | Sept. 2019 | Migrate the whole UI to Bootstrap. |
+| responsive_ux          | 27/01/2020   | 14/01/2021           | untracked            | 17/03/2021 | Redesign of the layout, including typography, new navigation structure and redesign of Build Results and Sponsor sections, among others.  |
+| notifications_redesign | 10/08/2020   | 17/12/202            |                      |            | Introducing notifications page. |
+| user_profile_redesign  | 21/10/2020   | 29/03/2021           | 16/12/2021           | 14/12/2021 | User profile page redesign. |
+| trigger_workflow       | 31/05/2021   |                      |                      |            | Better SCM and CI integration with the trigger workflow. |
 
 ## RPM package releases
 We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
