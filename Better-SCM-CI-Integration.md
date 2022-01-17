@@ -387,10 +387,10 @@ Most of the functionality can be tested by faking the payload sent by an SCM eve
 
 1. [Create a personal access token on GitHub](https://github.com/settings/tokens/new) with the `public_repo` scope.
 2. [Create a workflow token on OBS](http://localhost:3000/my/tokens/new) with the `scm_token` containing the token created on GitHub.
-3. Replicate the project/package/repositories/architectures we have defined in our [OBS workflow](https://github.com/openSUSE/open-build-service/blob/master/.obs/workflows.yml) by creating them in your local OBS instance.
-4. Take the payload of a recent delivery from one of the [OBS webhooks](https://github.com/openSUSE/open-build-service/settings/hooks/) and save it in a file like `payload.json`.
-5. Create a `workflows.yml` file under `src/api/` with the workflows and steps you want to test. Comment the code in `Workflows::YAMLDownloader#call` and change the method to instead return `File.open('workflows.yml')`. This is to avoid having to rely on a real SCM repository.
-6. In `src/api/app/services/trigger_controller_service/token_extractor.rb`, change the content of the `valid_signature?` method to `return true`. This is to circumvent the authentication, unless you want to test that.
+3. Take the payload of a recent delivery from one of the [OBS webhooks](https://github.com/openSUSE/open-build-service/settings/hooks/) and save it in a file like `payload.json`.
+4. Create a `workflows.yml` file under `src/api/` with the workflows and steps you want to test (you can use our [OBS workflow](https://github.com/openSUSE/open-build-service/blob/master/.obs/workflows.yml) if needed). Change the method `Workflows::YAMLDownloader#call` to instead return `File.open('workflows.yml')`. This is to use the `workflows.yml` you created.
+5. In your local OBS instance, create the project/package/repositories/architectures needed for the `workflows.yml` you created in the previous step.
+6. Change the method `TriggerControllerService::TokenExtractor#valid_signature?` to return `true`. This is to circumvent the authentication, unless you want to test that.
 7. Send a POST request with `curl`. Change the ALL CAPS to the according values. See the example below:
 
     GitHub:
