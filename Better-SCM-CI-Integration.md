@@ -389,8 +389,8 @@ Most of the functionality can be tested by faking the payload sent by an SCM eve
 2. [Create a workflow token on OBS](http://localhost:3000/my/tokens/new) with the `scm_token` containing the token created on GitHub.
 3. Replicate the project/package/repositories/architectures we have defined in our [OBS workflow](https://github.com/openSUSE/open-build-service/blob/master/.obs/workflows.yml) by creating them in your local OBS instance.
 4. Take the payload of a recent delivery from one of the [OBS webhooks](https://github.com/openSUSE/open-build-service/settings/hooks/) and save it in a file like `payload.json`.
-5. Create a `workflows.yml` file under `src/api/` with the workflows and steps you want to test. Comment the code in `Workflows::YAMLDownloader#call` and change the method to instead return `workflows.yml`. This is to avoid having to rely on a real SCM repository.
-6. In `src/api/app/services/trigger_controller_service/token_extractor.rb`, change the `valid_signature?` method to return `true`. This is to circumvent the authentication, unless you want to test that.
+5. Create a `workflows.yml` file under `src/api/` with the workflows and steps you want to test. Comment the code in `Workflows::YAMLDownloader#call` and change the method to instead return `File.open('workflows.yml')`. This is to avoid having to rely on a real SCM repository.
+6. In `src/api/app/services/trigger_controller_service/token_extractor.rb`, change the content of the `valid_signature?` method to `return true`. This is to circumvent the authentication, unless you want to test that.
 7. Send a POST request with `curl`. Change the ALL CAPS to the according values. See the example below:
 
     GitHub:
