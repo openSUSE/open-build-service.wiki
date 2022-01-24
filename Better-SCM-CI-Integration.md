@@ -200,7 +200,7 @@ workflow:
               - x86_64
 ```
 
-##### To Be Implemented
+##### configure_repositories - To Be Implemented
 _:warning: We do not support defining multiple path elements. The following step instructions aren't valid yet. :warning:_
 
 ```yaml
