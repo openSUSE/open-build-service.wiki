@@ -15,7 +15,7 @@
     + [Repositories Filter](#repositories-filter)
 - [Testing In Development Environment](#testing-in-development-environment)
 
-**NOTE**: For now we only support local packages (without multibuild).
+**NOTE**: For now we only support local packages.
 
 ## Overview
 - Models
