@@ -200,6 +200,32 @@ workflow:
               - x86_64
 ```
 
+##### To Be Implemented
+_:warning: We do not support defining multiple path elements. The following step instructions aren't valid yet. :warning:_
+
+```yaml
+workflow:
+  steps:
+    - configure_repositories:
+        project: OBS:Server:Unstable:CI
+        repositories:
+          - name: openSUSE_Tumbleweed
+            paths:
+              - target_project: openSUSE:Factory
+                target_repository: snapshot
+              - target_project: openSUSE:Tumbleweed
+                target_repository: standard
+            architectures:
+              - x86_64
+              - i586
+          - name: openSUSE_Leap_15.2
+            paths:
+              - target_project: openSUSE:Leap:15.2
+                target_repository: standard
+            architectures:
+              - x86_64
+```
+
 #### Rebuild a Package
 
 Providing the project `home:Admin` and the package `ctris` will rebuild the package `home:Admin/ctris`.
