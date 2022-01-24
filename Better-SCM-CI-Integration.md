@@ -243,10 +243,17 @@ workflow:
 
 #### Set Flags
 
+TODO: Add short explanation. Should it be possible with package too?
+
 ```yaml
 workflow:
   steps:
     - set_flags:
+      - flag: build
+        project: home:Admin
+        status: disable # or enable
+        repository: openSUSE_Tumbleweed
+        architecture: x86_64   
 ```
 
 ### Filters in Workflows
