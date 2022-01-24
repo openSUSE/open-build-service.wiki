@@ -8,6 +8,7 @@
     + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
     + [Link a Package to a Project](#link-a-package-to-a-project)
     + [Rebuild a Package](#rebuild-a-package)
+    + [Set Flags](#set-flags)
   * [Filters in Workflows](#filters-in-workflows)
     + [Event Filter](#event-filter)
     + [Branches Filter](#branches-filter)
@@ -238,6 +239,14 @@ workflow:
     - rebuild_package:
         project: home:Admin
         package: ctris
+```
+
+#### Set Flags
+
+```yaml
+workflow:
+  steps:
+    - set_flags:
 ```
 
 ### Filters in Workflows
