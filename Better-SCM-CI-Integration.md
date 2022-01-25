@@ -140,7 +140,7 @@ rebuild_master:
 
 Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server`:
 - to `OBS:Server:Unstable:CI:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
-- to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA` for a push webhook event.
+- to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA_OR_TAG_NAME` for a push webhook event.
 
 Check if the token user is allowed to branch a package in the provided target project.
 
@@ -159,7 +159,7 @@ _Equivalent of `osc linkpac`_
 
 Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will link the package `OBS:Server:Unstable/obs-server`:
 - to `OBS:Server:Unstable:CI:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
-- to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA` for a push webhook event.
+- to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA_OR_TAG_NAME` for a push webhook event.
 
 Check if the token user is allowed to link a package in this target project.
 
