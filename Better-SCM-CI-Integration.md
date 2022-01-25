@@ -267,7 +267,7 @@ workflow:
 
 The package, repository and architecture keys are all optional. When provided, they limit the flag to a certain package, repository or architecture.
 
-So in the YAML provided below, builds of the `home:Admin/ctris` package will be disabled for the `openSUSE_Tumbleweed` repository and `x86_64` architecture.
+So with the YAML provided below and a pull request event, builds of the `home:Admin/ctris` package will be disabled for the `openSUSE_Tumbleweed` repository and `x86_64` architecture. For a push event, it's exactly the same, except for the package which is `home:Admin/ctris-$MY_COMMIT_SHA_OR_TAG_NAME`.
 
 ```yaml
 workflow:
