@@ -243,17 +243,40 @@ workflow:
 
 #### Set Flags
 
-TODO: Add short explanation. Should it be possible with package too?
+Providing the flag `build`, the status `enable` and the project `home:Admin` will enable **all** builds for the `home:Admin` project.
+
+The flag has to be one of keys from [FlagHelper::TYPES](https://github.com/openSUSE/open-build-service/blob/ca2ac70b6f5668c2248c373f991da73e93a9c8cb/src/api/app/helpers/flag_helper.rb#L6-L15).
+
+The status is either `disable` or `enable`.
+
+Providing multiple flags is supported as noted in the YAML below.
 
 ```yaml
 workflow:
   steps:
     - set_flags:
       - flag: build
+        status: enable
         project: home:Admin
-        status: disable # or enable
+      - flag: publish
+        status: disable
+        project: home:Admin
+```
+
+The package, repository and architecture keys are all optional. When provided, they limit the flag to a certain package, repository or architecture.
+
+So in the YAML provided below, builds of the `home:Admin/ctris` package will be disabled for the `openSUSE_Tumbleweed` repository and `x86_64` architecture.
+
+```yaml
+workflow:
+  steps:
+    - set_flags:
+      - flag: build
+        status: disable
+        project: home:Admin
+        package: ctris
         repository: openSUSE_Tumbleweed
-        architecture: x86_64   
+        architecture: x86_64
 ```
 
 ### Filters in Workflows
