@@ -243,6 +243,8 @@ workflow:
 
 #### Set Flags
 
+_:warning: This step isn't implemented yet. :warning:_
+
 Providing the flag `build`, the status `enable` and the project `home:Admin` will enable **all** builds for the `home:Admin` project.
 
 The flag has to be one of keys from [FlagHelper::TYPES](https://github.com/openSUSE/open-build-service/blob/ca2ac70b6f5668c2248c373f991da73e93a9c8cb/src/api/app/helpers/flag_helper.rb#L6-L15).
