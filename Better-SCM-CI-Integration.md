@@ -202,7 +202,7 @@ workflow:
 ```
 
 ##### configure_repositories - To Be Implemented
-_:warning: We do not support defining multiple path elements. The following step instructions aren't valid yet. :warning:_
+_:warning: We do not support defining multiple paths. The following step instructions aren't valid yet. :warning:_
 
 ```yaml
 workflow:
