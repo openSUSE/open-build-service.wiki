@@ -257,12 +257,13 @@ Providing multiple flags is supported as noted in the YAML below.
 workflow:
   steps:
     - set_flags:
-      - flag: build
-        status: enable
-        project: home:Admin
-      - flag: publish
-        status: disable
-        project: home:Admin
+        flags:
+          - type: build
+            status: enable
+            project: home:Admin
+          - type: publish
+            status: disable
+            project: home:Admin
 ```
 
 The package, repository and architecture keys are all optional. When provided, they limit the flag to a certain package, repository or architecture. The architecture key depends on the repository key. Other optional keys can be provided by themselves.
@@ -273,12 +274,13 @@ So with the YAML provided below and a **pull request event**, builds of the `hom
 workflow:
   steps:
     - set_flags:
-      - flag: build
-        status: disable
-        project: home:Admin
-        package: ctris
-        repository: openSUSE_Tumbleweed
-        architecture: x86_64
+        flags:
+          - type: build
+            status: disable
+            project: home:Admin
+            package: ctris
+            repository: openSUSE_Tumbleweed
+            architecture: x86_64
 ```
 
 ### Filters in Workflows
