@@ -265,7 +265,7 @@ workflow:
         project: home:Admin
 ```
 
-The package, repository and architecture keys are all optional. When provided, they limit the flag to a certain package, repository or architecture.
+The package, repository and architecture keys are all optional. When provided, they limit the flag to a certain package, repository or architecture. The architecture key depends on the repository key. Other optional keys can be provided by themselves.
 
 So with the YAML provided below and a **pull request event**, builds of the `home:Admin/ctris` package will be disabled for the `openSUSE_Tumbleweed` repository and `x86_64` architecture. For a **push event**, it's exactly the same, except for the package which is `home:Admin/ctris-$MY_COMMIT_SHA_OR_TAG_NAME`.
 
