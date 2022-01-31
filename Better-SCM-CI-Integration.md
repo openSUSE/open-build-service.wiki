@@ -245,7 +245,9 @@ workflow:
 
 _:warning: This step isn't implemented yet. :warning:_
 
-Providing the flag `build`, the status `enable` and the project `home:Admin` will enable **all** builds for the `home:Admin` project.
+Providing the flag `build`, the status `enable` and the project `home:Admin` will enable **all** builds:
+- for the `home:Admin:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER` project when the webhook event is a pull request.
+- for the `home:Admin` when the webhook event is a push.
 
 The flag has to be one of keys from [FlagHelper::TYPES](https://github.com/openSUSE/open-build-service/blob/ca2ac70b6f5668c2248c373f991da73e93a9c8cb/src/api/app/helpers/flag_helper.rb#L6-L15).
 
@@ -268,7 +270,7 @@ workflow:
 
 The package, repository and architecture keys are all optional. When provided, they limit the flag to a certain package, repository or architecture. The architecture key depends on the repository key. Other optional keys can be provided by themselves.
 
-So with the YAML provided below and a **pull request event**, builds of the `home:Admin/ctris` package will be disabled for the `openSUSE_Tumbleweed` repository and `x86_64` architecture. For a **push event**, it's exactly the same, except for the package which is `home:Admin/ctris-$MY_COMMIT_SHA_OR_TAG_NAME`.
+So with the YAML provided below and a **pull request event**, builds of the `home:Admin:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER/ctris` package will be disabled for the `openSUSE_Tumbleweed` repository and `x86_64` architecture. For a **push event**, it's exactly the same, except for the package which is `home:Admin/ctris-$MY_COMMIT_SHA_OR_TAG_NAME`.
 
 ```yaml
 workflow:
