@@ -249,6 +249,8 @@ Providing the flag `build`, the status `enable` and the project `home:Admin` wil
 - for the `home:Admin:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER` project when the webhook event is a pull request.
 - for the `home:Admin` when the webhook event is a push.
 
+Please note that the provided project has to be a project which was a target project from a previous step like `link_package` or `branch_package`. Same for the package, it has to be branched/linked in a previous step.
+
 The flag has to be one of keys from [FlagHelper::TYPES](https://github.com/openSUSE/open-build-service/blob/ca2ac70b6f5668c2248c373f991da73e93a9c8cb/src/api/app/helpers/flag_helper.rb#L6-L15).
 
 The status is either `disable` or `enable`.
