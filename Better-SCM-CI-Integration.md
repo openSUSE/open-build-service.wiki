@@ -189,28 +189,6 @@ workflow:
         project: OBS:Server:Unstable:CI
         repositories:
           - name: openSUSE_Tumbleweed
-            target_project: openSUSE:Factory
-            target_repository: snapshot
-            architectures:
-              - x86_64
-              - i586
-          - name: openSUSE_Leap_15.2
-            target_project: openSUSE:Leap:15.2
-            target_repository: standard
-            architectures:
-              - x86_64
-```
-
-##### configure_repositories - To Be Implemented
-_:warning: We do not support defining multiple paths. The following step instructions aren't valid yet. :warning:_
-
-```yaml
-workflow:
-  steps:
-    - configure_repositories:
-        project: OBS:Server:Unstable:CI
-        repositories:
-          - name: openSUSE_Tumbleweed
             paths:
               - target_project: openSUSE:Factory
                 target_repository: snapshot
