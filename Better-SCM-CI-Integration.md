@@ -221,8 +221,6 @@ workflow:
 
 #### Set Flags
 
-_:warning: This step isn't implemented yet. :warning:_
-
 Providing the flag `build`, the status `enable` and the project `home:Admin` will enable **all** builds:
 - for the `home:Admin:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER` project when the webhook event is a pull request.
 - for the `home:Admin` when the webhook event is a push.
