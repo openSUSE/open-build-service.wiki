@@ -23,7 +23,7 @@ For the rest of this document:
 * `$VERSION`: refers to 2.8
 * `$NEW_MINOR_VERSION`: refers to 2.8.1 
 
-The main reason to publish a new minor release is to fix some security bug, sometimes reported internally by the security team. Check the [issue handling](https://github.com/openSUSE/open-build-service/wiki/OBS-Minor-Release-HOWTO/_edit#issue-handling) procedure.
+The main reason to publish a new minor release is to fix some security bug, sometimes reported internally by the security team. Check the [issue handling](#issue-handling) procedure.
 
 The first step is trying to reproduce the error in the code we maintain: _master_ and the latest release which is X.Y.Z (e.g. 2.10.8). The possible scenarios are:
 
