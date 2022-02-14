@@ -29,7 +29,7 @@ WatchedItem
 
 # Feature flag
 
-Allows the user to use the new watchables.
+We'll enable the `new_watchlist` feature flag. This enables the new watchlist to replace the old one, so the user can handle packages and requests apart from projects.
 
 # User Operations
 
