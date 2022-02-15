@@ -110,6 +110,28 @@ class MyComponent < ViewComponent::Base
 end
 ```
 
+### Most View Component Instance Methods Can Be Private
+
+Most view component instance methods can be private, as they will still be available in the component template:
+
+```ruby
+# good
+class MyComponent < ViewComponent::Base
+  def initialize; end
+
+  private
+
+  def method_used_in_template; end
+end
+
+# bad
+class MyComponent < ViewComponent::Base
+  def initialize; end
+
+  def method_used_in_template; end
+end
+```
+
 ## Links
 
 - Gem: https://rubygems.org/gems/view_component
