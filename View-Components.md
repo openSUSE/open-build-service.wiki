@@ -90,6 +90,26 @@ To authorize users inside view components or their [Haml](https://haml.info/) te
 
 For example, to check in a view component if the current user can create the package `my_package`, write `policy(my_package).create?`.
 
+### Avoid Global State
+
+The more a view component is dependent on global state (such as request parameters or the current URL), the less likely it’s to be reusable. Avoid implicit coupling to global state, instead passing it into the component explicitly. Thorough unit testing is a good way to ensure decoupling from global state.
+
+```ruby
+# good
+class MyComponent < ViewComponent::Base
+  def initialize(name:)
+    @name = name
+  end
+end
+
+# bad
+class MyComponent < ViewComponent::Base
+  def initialize
+    @name = params[:name]
+  end
+end
+```
+
 ## Links
 
 - Gem: https://rubygems.org/gems/view_component
