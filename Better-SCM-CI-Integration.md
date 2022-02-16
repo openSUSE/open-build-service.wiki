@@ -9,6 +9,7 @@
     + [Link a Package to a Project](#link-a-package-to-a-project)
     + [Rebuild a Package](#rebuild-a-package)
     + [Set Flags](#set-flags)
+    + [Trigger Services](#trigger-services)
   * [Filters in Workflows](#filters-in-workflows)
     + [Event Filter](#event-filter)
     + [Branches Filter](#branches-filter)
@@ -261,6 +262,22 @@ workflow:
             package: ctris
             repository: openSUSE_Tumbleweed
             architecture: x86_64
+```
+
+#### Trigger Services
+
+_:warning: This step isn't implemented yet. :warning:_
+
+Providing the project `home:Admin` and the package `ctris` will trigger services for the package `home:Admin/ctris`.
+
+This is possible only if the user of the token running the workflow has permissions to trigger services for the package.
+
+```yaml
+workflow:
+  steps:
+    - trigger_services:
+        project: home:Admin
+        package: ctris
 ```
 
 ### Filters in Workflows
