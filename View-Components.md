@@ -2,11 +2,11 @@ Approved by: @dmarcoux, @danidoni, @vpereira, @rubhanazeem
 
 ## Problem
 
-A partial with questionable code quality. It is perhaps complex or huge. It's unclear what data it needs since it doesn't have a clear interface. On top of this, it is probably barely tested and even if it is, it's only through slow integration tests of pages in which it is used.
+Any view code (helpers, partials, etc...) with questionable code quality. It is perhaps complex or huge. It's unclear what data it needs since it doesn't have a clear interface. On top of this, it is probably barely tested and even if it is, it's only through slow integration tests of pages in which it is used.
 
 ## Solution
 
-Replace the partial by a view component located under [src/api/app/components](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/components). View components are _plain old Ruby objects (PORO)_. It makes them reusable, easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method. Replacing pretty much any partial by a view component is beneficial, unless a partial is super simple without any logic and used in multiple views. This is a perfect use case for a partial and using a view component won't be very helpful in this case.
+Replace the view code by a view component located under [src/api/app/components](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/components). View components are _plain old Ruby objects (PORO)_. It makes them reusable, easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method. Replacing pretty much any view code by a view component is beneficial, unless it is super simple without any logic and used in a single view. Using a view component won't be very helpful in this case.
 
 ## Details
 
@@ -86,7 +86,7 @@ In view components, [custom helpers](https://github.com/openSUSE/open-build-serv
 
 ### Authorization inside View Components with Pundit
 
-To authorize users inside view components or their [Haml](https://haml.info/) template, use the `policy` method provided by `ApplicationComponent`. It is exactly the same as the `policy` method you already know from [Pundit](https://github.com/varvet/pundit). Beside the argument provided to the `policy` method, nothing should change when migrating authorization code from a partial to a view component.
+To authorize users inside view components or their [Haml](https://haml.info/) template, use the `policy` method provided by `ApplicationComponent`. It is exactly the same as the `policy` method you already know from [Pundit](https://github.com/varvet/pundit). Beside the argument provided to the `policy` method, nothing should change when migrating authorization code to a view component.
 
 For example, to check in a view component if the current user can create the package `my_package`, write `policy(my_package).create?`.
 
@@ -146,10 +146,10 @@ end
 
 [React](https://reactjs.org/) and [Vue](https://vuejs.org/) are 2 JavaScript frameworks which also implement view components, they call them components. The main difference with the view_component gem is that this is a client-side approach. For our needs, using a JavaScript framework would be pulling a lot of dependencies and imply a lot of changes only to support view components. Most of the JavaScript we write tends to be boilerplate code, so a simpler framework like [Stimulus](https://stimulus.hotwired.dev/) would be a much better choice for OBS. This is why we went with the view_component gem and a server-side approach.
 
-### Should We Only Use View Components For New Features?
+### Should We Use View Components For New Features?
 
-Yes! View components and partials serve the same purpose. Unlike partials though, view components are easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method.
+Yes and not only for new features! View components are easy to test through unit tests, encapsulated and they have a clear interface defined by their `initialize` method. However, any view code which doesn't need to be tested doesn't benefit much from being a view component.
 
-### Should We Migrate Existing Partials to View Components?
+### Should We Migrate Existing View Code to View Components?
 
-Yes! However, a super simple partial without any logic doesn't benefit much from being migrated to a view component since in this case, tests aren't needed and the clear interface of a view component through its `initialize` method isn't helpful if it's empty.
+Yes! However, a super simple code without any logic doesn't benefit much from being migrated to a view component since in this case, tests aren't needed and the clear interface of a view component through its `initialize` method isn't helpful if it's empty.
