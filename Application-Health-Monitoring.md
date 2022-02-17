@@ -22,7 +22,7 @@ Some of those metrics are:
 
 ## InfluxDB
 
-[InfluxDB](https://www.influxdata.com/) stores the time series data we collect (database `telegraf`).
+[InfluxDB](https://www.influxdata.com/) stores the time series data we collect (data source `InfluxDB-ahm`).
 
 ## Grafana
 
