@@ -9,7 +9,7 @@ Our APM stack consists of:
 
 ## InfluxDB and influxdb-rails gem
 
-The metrics are stored into InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails). 
+The metrics are stored into InfluxDB with the [influxdb-rails gem](https://github.com/influxdata/influxdb-rails). The data source is `InfluxDB-Rails.
 
 The gem consume the events that [Rails instruments by default](https://guides.rubyonrails.org/active_support_instrumentation.html#rails-framework-hooks) and stores them directly to InfluxDB using the [configuration](https://github.com/openSUSE/open-build-service/blob/dd6efc24b9802afe1c376f6aceb1198f14fbcaba/src/api/config/initializers/influxdb_rails.rb) defined in our application.
 
