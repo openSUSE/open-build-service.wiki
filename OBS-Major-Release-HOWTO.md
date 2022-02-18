@@ -184,7 +184,8 @@ For our OBS-Appliances you would edit the `config.xml` of the `OBS-Appliance` pa
 
 ### Release the staging project
 
-1. Release the staging project with `osc release OBS:Server:$VERSION:Staging`:
+1. Release the staging project with `osc release --no-delay OBS:Server:$VERSION:Staging`:
+   * The --no-delay option will make the command to run immediately the release, and wait for a result. Otherwise there is no way to know if it has finished or didn't start yet.
    * Wait until the staging project gets released.
 1. Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
 1. [optional] Write a blog post for our [blog](http://openbuildservice.org/blog/).
