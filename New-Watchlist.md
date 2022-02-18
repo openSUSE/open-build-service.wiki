@@ -71,6 +71,11 @@ Checking permissions to
 - Implement the controllers to manage watchables
 - Implement the new UI behind the feature flag
 
+# Data and migration
+
+Once the feature is rolled out, we'll need to sync the data with data migration. Adding the projects the user had in the old `watched_projects` table to the new `watched_items` table.
+
 # UI Improvements
 
 Bookmark a project, package or request by clicking on an icon near the project name, package name or request name (:fa-bookmark)
+
