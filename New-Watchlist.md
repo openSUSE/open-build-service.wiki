@@ -2,9 +2,9 @@
 
 We can watch Projects, Packages and BsRequest.
 
-polymorphic association Watchable 
+Polymorphic association: watchable.
 
-table watched_items  
+Table `watched_items`  
 * watchable_id
 * watchable_type
 * user_id
@@ -27,9 +27,20 @@ WatchedItem
   belongs_to :user
 ```
 
+# Controller
+
+The action `Webui::WatchedItemsController#toggle` is in charge of adding or removing an item from the watchlist.
+There are three routes (one per each type of object: project, package, request) that end up in this controller action.
+
+```
+'watched_items/package/:project/:package/toggle'
+'watched_items/project/:project/toggle'
+'watched_items/request/:number/toggle'
+```
+
 # Feature flag
 
-We'll enable the `new_watchlist` feature flag. This enables the new watchlist to replace the old one, so the user can handle packages and requests apart from projects.
+We'll enable the `new_watchlist` feature flag. This displays the new watchlist to replace the old one, so the user can handle packages and requests apart from projects.
 
 # User Operations
 
