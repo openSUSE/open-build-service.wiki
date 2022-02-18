@@ -12,7 +12,7 @@ Table of Contents
     * [Let's release!](#lets-release)
         *   [Release the packages](#release-the-packages)
         *   [Announcement](#announcement)
-        *   [Tag the released code:](#tag-the-released-code)
+        *   [Tag the released code](#tag-the-released-code)
     *   [Troubleshooting](#troubleshooting)
 
 # How do we do minor releases?
@@ -124,9 +124,9 @@ You can also check that the new version appears on `http://download.opensuse.org
 
 All steps so far only affect Staging. Before you move forward, ensure that all the tests passed and all the builds succeded. Now you are about to really publish the new minor release.
 
-Release the staging project with
+Release the staging project with:
 
-```osc release OBS:Server:$VERSION:Staging```
+```osc release --no-delay OBS:Server:$VERSION:Staging```
 
 This command simply copies all the sources and binaries from `OBS:Server:$VERSION:Staging` to `OBS:Server:$VERSION`. That behaviour is specified in the `releasetarget` tag inside the meta file of OBS:Server:$VERSION:Staging. Example:
 
@@ -136,6 +136,8 @@ This command simply copies all the sources and binaries from `OBS:Server:$VERSIO
     ...
 </repository>
 ```
+
+The `--no-delay` option will make the command to run immediately the release, and wait for a result. Otherwise there is no way                      to know if it has finished or didn't start yet.
 
 Wait until the Staging project gets released. You can check that the new version appears on `http://download.opensuse.org/repositories/OBS:/Server:/$VERSION/images/`.
 
