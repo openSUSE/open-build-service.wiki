@@ -162,8 +162,8 @@ This tells us which features have been enabled for which users/groups and when t
 | responsive_ux          | 27/01/2020   | 14/01/2021           | untracked            | 17/03/2021        | Redesign of the layout, including typography, new navigation structure and redesign of Build Results and Sponsor sections, among others.  |
 | notifications_redesign | 10/08/2020   | 17/12/2021           | 21/12/2021           |                   | Introducing notifications page. |
 | user_profile_redesign  | 21/10/2020   | 29/03/2021           | 10/11/2021           | 14/12/2021        | User profile page redesign. |
-| trigger_workflow       | 31/05/2021   |                      |                      |                   | Better SCM and CI integration with the trigger workflow. |
-| new_watchlist          | 21/02/2022 |                      |                      |                   | New implementation of watchlist including packages and requests apart from projects. |
+| [trigger_workflow](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration) | 31/05/2021 |                      |                      |                   | Better SCM and CI integration with the trigger workflow. |
+| [new_watchlist](https://github.com/openSUSE/open-build-service/wiki/New-Watchlist) | 21/02/2022 |                      |                      |                   | New implementation of watchlist including packages and requests apart from projects. |
 
 ## RPM package releases
 We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
