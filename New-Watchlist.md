@@ -1,6 +1,6 @@
 # Data model
 
-We can watch Projects, Packages and BsRequest.
+We can watch Projects, Packages and BsRequests.
 
 Polymorphic association: watchable.
 
@@ -38,30 +38,26 @@ There are three routes (one per each type of object: project, package, request) 
 'watched_items/request/:number/toggle'
 ```
 
-# Feature flag
+# Feature Toggle
 
-We'll enable the `new_watchlist` feature flag. This displays the new watchlist to replace the old one, so the user can handle packages and requests apart from projects.
+This feature is behind the `new_watchlist` feature toggle. The watchlist replaces the old one allowing users to watch packages and requests in addition to projects.
 
 # User Operations
 
-Those operations should be behind the feature flag.
+Those operations should be behind the feature toggle.
 
 We could:
 
-- mark project as watched by someone
-- mark package as watched by someone
-- mark request as watched by someone
-- remove watched mark by someone from a project 
-- remove watched mark by someone from a package 
-- remove watched mark by someone from a request
-- list watched items by someone
+- a user watches a project/package/bs_request
+- a user stops watching a project/package/bs_request
+- list projects/packages/bs_requests a user is watching
 
 Checking permissions to
 
-- anybody can create watched items for itself
-- nobody can create watched items for anyone else unless Admin
-- nobody can delete watched items from anybody's watchlist unless Admin
-- only the user can see its own watchlist
+- anyone can watch items for themselves
+- nobody can watch items for anyone else, but admins can
+- nobody can stop watching items from someone else's watchlist, but admins can
+- only the user can see their own watchlist
 
 # Steps
 
