@@ -20,6 +20,9 @@
 **NOTE**: For now we only support local packages.
 
 ## Overview
+
+This feature is part of the beta program with the feature toggle `trigger_workflow`.
+
 - Models
    - Token
    - Token::Workflow
