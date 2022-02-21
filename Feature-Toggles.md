@@ -163,7 +163,7 @@ This tells us which features have been enabled for which users/groups and when t
 | notifications_redesign | 10/08/2020   | 17/12/2021           | 21/12/2021           |                   | Introducing notifications page. |
 | user_profile_redesign  | 21/10/2020   | 29/03/2021           | 10/11/2021           | 14/12/2021        | User profile page redesign. |
 | trigger_workflow       | 31/05/2021   |                      |                      |                   | Better SCM and CI integration with the trigger workflow. |
-| new_watchlist          | 14/02/2022 - 22/02/2022 |                      |                      |                   | New implementation of watchlist including packages and requests apart from projects. |
+| new_watchlist          | 21/02/2022 |                      |                      |                   | New implementation of watchlist including packages and requests apart from projects. |
 
 ## RPM package releases
 We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
