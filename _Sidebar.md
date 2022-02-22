@@ -47,7 +47,6 @@
 * [[Kickoff New Stuff]]
 * [[New Swagger API doc]]
 * [[Documentation and Communication]]
-* [[Instrumentation]]
 
 ## Software Design Patterns
 * [[How to Introduce Software Design Patterns]]
