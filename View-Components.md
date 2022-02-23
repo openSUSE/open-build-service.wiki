@@ -132,6 +132,10 @@ class MyComponent < ViewComponent::Base
 end
 ```
 
+### Avoid Database Queries 
+
+Avoid executing database queries in view components. Be especially careful for view components which are rendered as lists. Any data needed by view components should instead be passed on initialization.
+
 ## Links
 
 - Gem: https://rubygems.org/gems/view_component
