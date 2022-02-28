@@ -1,4 +1,5 @@
 - [Overview](#overview)
+- [Monitoring](#monitoring)
 - [Workflows inside the App](#workflows-inside-the-app)
   * [Workflow triggering](#workflow-triggering)
   * [Reporting back final build results](#reporting-back-final-build-results)
@@ -84,6 +85,10 @@ This feature is part of the beta program with the feature toggle `trigger_workfl
       - post 'trigger/webhook' - TriggerController
       - post 'trigger/workflow' - TriggerWorkflowController
    - Web UI: _Your Profile_ > _Manage Your Tokens_
+
+## Monitoring
+
+This feature is monitored [here](https://obs-measure.opensuse.org/d/GRaKLnm7k/scm-ci-integration?orgId=1).
 
 ## Workflows inside the App
 
