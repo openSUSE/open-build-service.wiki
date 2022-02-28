@@ -88,7 +88,7 @@ This feature is part of the beta program with the feature toggle `trigger_workfl
 
 ## Monitoring
 
-This feature is monitored [here](https://obs-measure.opensuse.org/d/GRaKLnm7k/scm-ci-integration?orgId=1).
+This feature is monitored on [OBS](https://obs-measure.opensuse.org/d/GRaKLnm7k/scm-ci-integration?orgId=1) and IBS.
 
 ## Workflows inside the App
 
