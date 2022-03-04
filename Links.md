@@ -63,7 +63,7 @@ Instantiating a `Package` will follow project-links by default. That means that 
 ```
 
 #### Links to Remote
-The `LinkedProject` association can point to an local `Project` object or to a `String` (see [interconnect link](#interconnect-link))
+The `LinkedProject` association can point to an local `Project` object or to a `String` (see [interconnect link](#interconnect-links))
 
 #### Instantiating returns nil
 If the `LinkedProject` association points to a remote-project then instantiating the package will return nil... :exploding_head: 
@@ -87,7 +87,7 @@ The OBS package sources to OBS package sources link. A package link is a `Packag
 #### There is no association between the two package objects.
 
 #### Remote Packages
-The package it links to might not be an object on our instance (see [interconnect link](#interconnect-link)).
+The package it links to might not be an object on our instance (see [interconnect link](#interconnect-links)).
 
 #### File links are not expanded (followed) by default
 
