@@ -13,7 +13,6 @@ You are strongly encouraged get familiar with those tools!
     - [Run feature spec for mobile (small devices)](#run-feature-spec-for-mobile-small-devices)
   - [Run Minitest](#run-minitest)
   - [Run Linters](#run-linters)
-    - [Run RuboCop autocorrect](#run-rubocop-autocorrect)
 - [Create data to play with in development](#create-data-to-play-with-in-development)
   - [Use FactoryBot](#use-factorybot)
 - [Debugging](#debugging)
@@ -113,9 +112,7 @@ docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm min
 
 `docker-compose run --rm frontend rake dev:lint` 
 
-#### Run RuboCop autocorrect
-
-`docker-compose run --rm frontend rake dev:lint:rubocop:auto_correct`
+More details on RuboCop [here](https://github.com/openSUSE/open-build-service/wiki/Rubocop).
 
 ## Create data to play with in development
 
