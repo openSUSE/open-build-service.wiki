@@ -7,17 +7,33 @@ Make sure people are aware before you disrupt their workday ⚠️⚠️⚠️
 
 ## Packaging
 
-### Ruby Interpreter Package in OBS:Server:Unstable
+### Ruby Interpreter Package
 
 - Create a link to the ruby package you want to use from [devel:languages:ruby](https://build.opensuse.org/project/show/devel:languages:ruby)
 - Make sure it builds at least for the distribution we use on production
 
-### Project Configuration in OBS:Server:Unstable
+### Project Configuration
 
 There is a ruby configuration section at the bottom of the [prjconf](https://build.opensuse.org/projects/OBS:Server:Unstable/prjconf). It defines which ruby version the rubygem packages in O:S:U are built for. We only ever build things for one ruby version.
 
 - Adopt all the versioned macros
 - rebuild of the rubygem packages, make sure they succeed
+
+### Staging Project
+
+If you don't want to do all of the above directly in O:S:U you can create a temporary staging project anywhere and do this in there.
+
+```xml
+<project name="OBS:Server:Unstable:Ruby40">
+  <title/>
+  <description>Testing the ruby 4.0 update</description>
+  <link project="OBS:Server:Unstable"/>
+  <repository name="15.3" linkedbuild="all">
+    <path project="SUSE:SLE-15-SP3:GA" repository="standard"/>
+    <arch>x86_64</arch>
+  </repository>
+</project>
+```
 
 ## Code
 
