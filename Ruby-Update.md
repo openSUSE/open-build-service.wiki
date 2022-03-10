@@ -51,7 +51,7 @@ Fix what needs to be fixed.
 Once you are reasonably sure you have a working code base again:
 
 - adopt the [frontend container](https://build.opensuse.org/package/view_file/OBS:Server:Unstable:Containers/frontend-base-ci/Dockerfile?expand=1) to use/setup the new Ruby interpreter version.
-- send all your code changes from above as PR, the CI will use the adopted container
+- send all your code changes from above as PR and get it merged, the CI will use the adopted container
 
 ## Deployment
 
