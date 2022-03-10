@@ -2,6 +2,20 @@
 
 How to make a Ruby version update happening.
 
+## Packaging
+
+### Ruby Interpreter Package in OBS:Server:Unstable
+
+- Create a link to the ruby package you want to use from [devel:languages:ruby](https://build.opensuse.org/project/show/devel:languages:ruby)
+- Make sure it builds
+
+### Project Configuration in OBS:Server:Unstable
+
+There is a ruby configuration section at the bottom of the [prjconf](https://build.opensuse.org/projects/OBS:Server:Unstable/prjconf). It defines which ruby version the rubygem packages in O:S:U are built for. We only ever build things for one ruby version.
+
+- Adopt all the versioned macros
+- rebuild of the rubygem packages, make sure they succeed
+
 ## Code
 
 ### Interpreter location
@@ -23,36 +37,35 @@ frontend@4757397d3caa:/obs/src/api> bundle.ruby3.1 -v # Set this in Gemfile.lock
 ...
 frontend@4757397d3caa:/obs/src/api> bundle.ruby3.1 install
 ...
-frontend@4757397d3caa:/obs/src/api> bundle.ruby.ruby3.1 exec rails c
+frontend@4757397d3caa:/obs/src/api> bundle.ruby.ruby3.1 exec rspec
 ...
 ```
 
-## Packaging
+Fix what needs to be fixed.
 
-### Ruby Interpreter Package in OBS:Server:Unstable
+## CI Cycle
 
-- Create a link to the ruby package you want to use from [devel:languages:ruby](https://build.opensuse.org/project/show/devel:languages:ruby)
-- Make sure it builds
+Once you are reasonably sure you have a working code base again:
 
-### Project Configuration in OBS:Server:Unstable
+- adopt the [frontend container](https://build.opensuse.org/package/view_file/OBS:Server:Unstable:Containers/frontend-base-ci/Dockerfile?expand=1) to use/setup the new Ruby interpreter version.
+- send all your code changes from above as PR, the CI will use the adopted container
 
-There is a ruby configuration section at the bottom of the [prjconf](https://build.opensuse.org/projects/OBS:Server:Unstable/prjconf). It defines which ruby version the rubygem packages in O:S:U are built for. We only ever build things for one ruby version.
+## Deployment
 
-- Adopt all the versioned macros
-- rebuild of the rubygem packages, make sure they succeed
+Now comes the tricky part...
 
 ### OBS packages
 
-Adopt the version in
+Adopt the Ruby interpreter version in
 
 - `dist/obs-server.spec`
 - `dist/obs-bundled-gems.spec`
 
-## Deployment
+and make them build.
 
 ### build-test.opensuse.org
 
-Once obs-api is built, our [test instance](https://build-test.opensuse.org/) will automatically install it.
+Once obs-api is building, our [test instance](https://build-test.opensuse.org/) will automatically install it.
 
 You need to adopt some files:
 
@@ -63,4 +76,4 @@ Once this works, move on to production.
 
 ### Productions
 
-Repeat what you had to do on the test instance. Good luck!
+Repeat what you had to do on the test instance and deploy everything. Good luck!
