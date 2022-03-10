@@ -50,7 +50,17 @@ Adopt the version in
 
 ## Deployment
 
-Update obs-api on the build-test instance and make it work.
+### build-test.opensuse.org
+
+Once obs-api is built, our [test instance](https://build-test.opensuse.org/) will automatically install it.
+
+You need to adopt some files:
 
 - Update the ruby version in ```/etc/apache2/conf.d/mod_passenger.conf```
 - Update the ruby version in ```/root/.bashrc```
+
+Once this works, move on to production.
+
+### Productions
+
+Repeat what you had to do on the test instance. Good luck!
