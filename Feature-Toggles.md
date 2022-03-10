@@ -109,7 +109,7 @@ rails rollout:all_off
 rails rollout:anonymous_off
 ```
 
-3. Enable the new feature for the `:rollout` group. This step can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and enabling it for the `rollout` group.
+3. Enable the new feature for the `:rollout` group. This step can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.enable(:my_feature, :rollout)
@@ -134,7 +134,7 @@ rails rollout:anonymous_on
 
 6. Once the rollout is finished, remove the feature toggle from the code and merge the feature's code into the codebase. This should happen at a later stage to have the feature rolled out for at least one month, just in case this needs to be reverted. Better safe than sorry! 
 
-7. Disable the feature completely by deleting it. This step can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and deleting it.
+7. Disable the feature completely by deleting it. This step can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and deleting it. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.remove(:my_feature)
