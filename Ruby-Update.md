@@ -2,7 +2,8 @@
 
 How to make a Ruby version update happening.
 
-⚠️⚠️⚠️ Exchanging the Ruby version is a pretty disruptive change. Make sure people are aware before you disrupt their workday ⚠️⚠️⚠️
+⚠️⚠️⚠️ Exchanging the Ruby version is a pretty disruptive change.
+Make sure people are aware before you disrupt their workday ⚠️⚠️⚠️
 
 ## Packaging
 
