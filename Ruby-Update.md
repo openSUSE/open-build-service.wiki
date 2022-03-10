@@ -7,7 +7,7 @@ How to make a Ruby version update happening.
 ### Ruby Interpreter Package in OBS:Server:Unstable
 
 - Create a link to the ruby package you want to use from [devel:languages:ruby](https://build.opensuse.org/project/show/devel:languages:ruby)
-- Make sure it builds
+- Make sure it builds at least for the distribution we use on production
 
 ### Project Configuration in OBS:Server:Unstable
 
