@@ -73,7 +73,7 @@ end
 
 ### You want all OBS developers to see/test your feature on production
 
-You want to try out some features on production before enabling them for customers. For this, you need to enable it for the `:staff` group on the production console of your instance. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `staff` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+You want to try out some features on production before enabling them for customers. For this, you need to enable it for the `staff` group on the production console of your instance. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `staff` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.enable(:my_feature, :staff)
