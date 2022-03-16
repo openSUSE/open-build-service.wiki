@@ -23,7 +23,7 @@ end
 
 For us, features usually go through different phases (new->beta->rollout->released). There are different things you should do for each of those phases.
 
-We use ([Flipper](https://github.com/jnunemaker/flipper)) which supports more sophisticated things and is easily extendable. Please check its documentation to get more information about to use it.
+We use [Flipper](https://github.com/jnunemaker/flipper) which supports more sophisticated things and is easily extendable. Please check its documentation to get more information about to use it.
 
 ### Your feature is new and currently unusable
 
