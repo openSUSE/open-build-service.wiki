@@ -17,7 +17,7 @@ end
 
 ## Best Practices
 
-- Keep features behind a toggle as small as possible. Small feature toggles are easier to handle and faster to go to rollout.
+- Keep features behind a toggle as small as possible. Small features are easier to handle and faster to go to rollout.
 
 ## Workflow
 
