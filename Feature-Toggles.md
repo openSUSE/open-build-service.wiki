@@ -176,5 +176,36 @@ This tells us which features have been enabled for which users/groups and when t
 | [trigger_workflow](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration) | 31/05/2021 |                      |                      |                   | Better SCM and CI integration with the trigger workflow. |
 | [new_watchlist](https://github.com/openSUSE/open-build-service/wiki/New-Watchlist) | 22/02/2022 |                      |                      |                   | New implementation of watchlist including packages and requests apart from projects. |
 
+### Architecture for Management of Beta Features
+
+Whenever a user disables a beta feature, we create a record for this user and beta feature in the table `disabled_beta_features`. Whenever a user enables back a beta feature, we delete the record which was previously created for this user and beta feature in the table `disabled_beta_features`. This way, since we assume most users will have most, if not all beta features enabled, the table footprint stays small.
+
+Here's a class diagram:
+
+[![](https://mermaid.ink/img/pako:eNqVkT1uwzAMha9CcI6NdjUMT-0JugowGItKicqyIVFBgyB3r-zE6R86dCOh771HimccJsvYIMDgKaUnoUOk0QQAK4n2nm2_Z6XeMWmOnMDgo0Foq6pUD3UdSuO8zDPHO9PAG5-gqjoINPL_vHLiWAzErvql68WasJisA_5ldV4IuAfCpxTg8lW_Bmz49R2grutf4M-tNk3b8rsklXAACcoxkAddRgIXp3GTVTSoHLmPPEzRdt1VW_7leyDucOQ4kthygzXAoL5yWQKbUlp2lL0aNGFB82xJ-dmKThEbRz7xDinr9HIKAzYaM2_Q7ZA36vIBv2WjZA)](https://mermaid.live/edit#pako:eNqVkT1uwzAMha9CcI6NdjUMT-0JugowGItKicqyIVFBgyB3r-zE6R86dCOh771HimccJsvYIMDgKaUnoUOk0QQAK4n2nm2_Z6XeMWmOnMDgo0Foq6pUD3UdSuO8zDPHO9PAG5-gqjoINPL_vHLiWAzErvql68WasJisA_5ldV4IuAfCpxTg8lW_Bmz49R2grutf4M-tNk3b8rsklXAACcoxkAddRgIXp3GTVTSoHLmPPEzRdt1VW_7leyDucOQ4kthygzXAoL5yWQKbUlp2lL0aNGFB82xJ-dmKThEbRz7xDinr9HIKAzYaM2_Q7ZA36vIBv2WjZA)
+
+Code for the diagram (GitHub Wiki doesn't render Mermaid diagrams yet, so use [Mermaid Live Editor](https://mermaid.live/)):
+```mermaid
+  classDiagram
+  disabled_beta_features "1" <-- "0..n" flipper_features: key --> name
+  disabled_beta_features "1" <-- "0..n" users: id --> user_id
+
+  class disabled_beta_features {
+    name
+    user_id
+  }
+
+  class users {
+    id
+    ...
+  }
+
+  class flipper_features {
+    <<existing internal table from flipper-active_record>>
+    key
+    ...
+  }
+```
+
 ## RPM package releases
 We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
