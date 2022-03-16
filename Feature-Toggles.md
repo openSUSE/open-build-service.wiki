@@ -86,6 +86,7 @@ Bigger features should be first offered in the [beta program](https://openbuilds
 For this, you need to add your feature to `ENABLED_FEATURE_TOGGLES` in the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb). This will register a group for your feature whenever the changes are deployed. You then need to enable your feature for this group, this is done with:
 
 ```
+# This is already part of our deployment workflow, so only do this in your development environment
 bundle exec rake flipper:enable_features_for_group
 ```
 
