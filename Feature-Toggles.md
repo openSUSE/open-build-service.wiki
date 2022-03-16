@@ -1,4 +1,4 @@
-We are using [feature toggles](https://martinfowler.com/bliki/FeatureToggle.html) with the [flipper](https://github.com/jnunemaker/flipper) gem to control availability of the various components.
+We are using [feature toggles](https://martinfowler.com/bliki/FeatureToggle.html) with the [Flipper](https://github.com/jnunemaker/flipper) gem to control availability of the various components.
 
 ## Toggle Types
 We are making use of two different types of toggles in our application
