@@ -89,7 +89,7 @@ Flipper.enable(:my_feature, :beta)
 
 ### You want to enable your feature, but not for everyone at once.
 
-You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from `:beta` to `:rollout`. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing the `beta` group` by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from `:beta` to `:rollout`. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing the `beta` group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.disable(:my_feature, :beta)
