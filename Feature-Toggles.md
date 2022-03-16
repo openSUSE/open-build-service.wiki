@@ -181,7 +181,9 @@ This tells us which features have been enabled for which users/groups and when t
 
 Whenever a user disables a beta feature, we create a record for this user and beta feature in the table `disabled_beta_features`. Whenever a user enables back a beta feature, we delete the record which was previously created for this user and beta feature in the table `disabled_beta_features`. This way, since we assume most users will have most, if not all beta features enabled, the table footprint stays small.
 
-Here's a class diagram:
+Each feature toggle has its own group. This is how users can enable or disable a specific feature. This logic is defined in the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb) when we register those groups.
+
+Here's a class diagram on how the data is stored:
 
 [![](https://mermaid.ink/img/pako:eNqVkT1uwzAMha9CcI6NdjUMT-0JugowGItKicqyIVFBgyB3r-zE6R86dCOh771HimccJsvYIMDgKaUnoUOk0QQAK4n2nm2_Z6XeMWmOnMDgo0Foq6pUD3UdSuO8zDPHO9PAG5-gqjoINPL_vHLiWAzErvql68WasJisA_5ldV4IuAfCpxTg8lW_Bmz49R2grutf4M-tNk3b8rsklXAACcoxkAddRgIXp3GTVTSoHLmPPEzRdt1VW_7leyDucOQ4kthygzXAoL5yWQKbUlp2lL0aNGFB82xJ-dmKThEbRz7xDinr9HIKAzYaM2_Q7ZA36vIBv2WjZA)](https://mermaid.live/edit#pako:eNqVkT1uwzAMha9CcI6NdjUMT-0JugowGItKicqyIVFBgyB3r-zE6R86dCOh771HimccJsvYIMDgKaUnoUOk0QQAK4n2nm2_Z6XeMWmOnMDgo0Foq6pUD3UdSuO8zDPHO9PAG5-gqjoINPL_vHLiWAzErvql68WasJisA_5ldV4IuAfCpxTg8lW_Bmz49R2grutf4M-tNk3b8rsklXAACcoxkAddRgIXp3GTVTSoHLmPPEzRdt1VW_7leyDucOQ4kthygzXAoL5yWQKbUlp2lL0aNGFB82xJ-dmKThEbRz7xDinr9HIKAzYaM2_Q7ZA36vIBv2WjZA)
 
