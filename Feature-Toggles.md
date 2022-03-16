@@ -73,7 +73,7 @@ end
 
 ### You want all OBS developers to see/test your feature on production
 
-You want to try out some features on production before enabling them for customers. For this, you need to enable it for the `:staff` group on the production console of your instance. This can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and enabling it for the `staff` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+You want to try out some features on production before enabling them for customers. For this, you need to enable it for the `:staff` group on the production console of your instance. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `staff` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.enable(:my_feature, :staff)
@@ -81,7 +81,7 @@ Flipper.enable(:my_feature, :staff)
 
 ### You want customers to test your feature
 
-Bigger features should be first offered in the [beta program](https://openbuildservice.org/2018/10/04/the-beta-program/), so as soon as the users join the beta program, they will be able to test your feature and give you feedback before it goes live. For this, you need to enable it for the `:beta` group on the production console of your instance. This can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and enabling it for the `beta` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+Bigger features should be first offered in the [beta program](https://openbuildservice.org/2018/10/04/the-beta-program/), so as soon as the users join the beta program, they will be able to test your feature and give you feedback before it goes live. For this, you need to enable it for the `:beta` group on the production console of your instance. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `beta` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.enable(:my_feature, :beta)
@@ -89,7 +89,7 @@ Flipper.enable(:my_feature, :beta)
 
 ### You want to enable your feature, but not for everyone at once.
 
-You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from `:beta` to `:rollout`. This can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and replacing the `beta` group` by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from `:beta` to `:rollout`. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing the `beta` group` by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.disable(:my_feature, :beta)
@@ -116,7 +116,7 @@ rails rollout:all_off
 rails rollout:anonymous_off
 ```
 
-3. Enable the new feature for the `:rollout` group. This step can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+3. Enable the new feature for the `:rollout` group. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.enable(:my_feature, :rollout)
@@ -141,7 +141,7 @@ rails rollout:anonymous_on
 
 6. Once the rollout is finished, remove the feature toggle from the code and merge the feature's code into the codebase. This should happen at a later stage to have the feature rolled out for at least one month, just in case this needs to be reverted. Better safe than sorry! 
 
-7. Disable the feature completely by deleting it. This step can also be done in the Flipper UI at https://build.opensuse.org/flipper/features by clicking on the feature and deleting it. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+7. Disable the feature completely by deleting it. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and deleting it. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.remove(:my_feature)
