@@ -81,18 +81,22 @@ Flipper.enable(:my_feature, :staff)
 
 ### You want customers to test your feature
 
-Bigger features should be first offered in the [beta program](https://openbuildservice.org/2018/10/04/the-beta-program/), so as soon as the users join the beta program, they will be able to test your feature and give you feedback before it goes live. For this, you need to enable it for the `:beta` group on the production console of your instance. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `beta` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+Bigger features should be first offered in the [beta program](https://openbuildservice.org/2018/10/04/the-beta-program/), so as soon as the users join the beta program, they will be able to test your feature and give you feedback before it goes live.
 
-```ruby
-Flipper.enable(:my_feature, :beta)
+For this, you need to add your feature to `ENABLED_FEATURE_TOGGLES` in the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb). This will register a group for your feature. You then need to enable your feature for this group, this is done with:
+
 ```
+bundle exec rake flipper:enable_features_for_group
+```
+
+The feature is now part of the beta program and users can [manage their beta features](https://openbuildservice.org/my/beta_features).
 
 ### You want to enable your feature, but not for everyone at once.
 
-You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from `:beta` to `:rollout`. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing the `beta` group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from its feature group to `:rollout`. Feature groups have the same name as their feature. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing its feature group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
-Flipper.disable(:my_feature, :beta)
+Flipper.disable(:my_feature, :my_feature) # Feature groups have the same name as their feature
 Flipper.enable(:my_feature, :rollout)
 ```
 
