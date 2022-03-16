@@ -93,7 +93,7 @@ The feature is now part of the beta program and users can [manage their beta fea
 
 ### You want to enable your feature, but not for everyone at once.
 
-You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from its feature group to `:rollout`. Feature groups have the same name as their feature. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing its feature group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `rollout`. So once your feature is ready to roll out, you can move it from its feature group to `rollout`. Feature groups have the same name as their feature. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing its feature group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.disable(:my_feature, :my_feature) # Feature groups have the same name as their feature
@@ -113,14 +113,14 @@ There are some [rake tasks](https://github.com/openSUSE/open-build-service/blob/
 1. We need to announce the rollout before it starts. Create a status message with the severity `Announcement` which contains a link to a blog post explaining the new feature (which will be visible for everyone from now on).
 
 
-2. Move all the existing users (including `_nobody_`) out of the rollout program before enabling the new feature for the `:rollout` group.
+2. Move all the existing users (including `_nobody_`) out of the rollout program before enabling the new feature for the `rollout` group.
 
 ```
 rails rollout:all_off
 rails rollout:anonymous_off
 ```
 
-3. Enable the new feature for the `:rollout` group. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+3. Enable the new feature for the `rollout` group. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
 ```ruby
 Flipper.enable(:my_feature, :rollout)
