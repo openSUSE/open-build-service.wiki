@@ -4,7 +4,7 @@ We are using [feature toggles](https://martinfowler.com/bliki/FeatureToggle.html
 We are making use of two different types of toggles in our application
 
 ### Release toggles
-Release toggles hide in-progress features from our users. They are supposed to go away once we declare a feature to be "stable". Usually they are accompanied by a feature release like a blog post, documentation updates, other marketing or maybe even a full OBS version release!
+Release toggles hide in-progress features from our users. They are supposed to go away once we declare a feature to be "stable". Usually, they are accompanied by a feature release like a blog post, documentation updates, other marketing or maybe even a full OBS version release!
 
 ### OPS toggles
 Operations toggles are for finished features that might not be interesting for everybody. For instance distribution specific workflows, features that would use many resources or things like that. Which feature needs to be toggle-able is a case by case decision. The toggles however are managed by the `config/options.yml` files and in our code like
@@ -17,15 +17,17 @@ end
 
 ## Best Practices
 
-- Keep features behind a toggle as small as possible. Small they are easier to handle and faster to go to rollout.
+- Keep features behind a toggle as small as possible. Small feature toggles are easier to handle and faster to go to rollout.
 
 ## Workflow
-For us features usually go through different phases (new->beta->rollout->released). There are different things you should do for each of those phases.
 
-The tool we use ([flipper](https://github.com/jnunemaker/flipper)) supports more sophisticated things and is easily extendable, please check the docu to get more information about to use it.
+For us, features usually go through different phases (new->beta->rollout->released). There are different things you should do for each of those phases.
+
+We use ([Flipper](https://github.com/jnunemaker/flipper)) which supports more sophisticated things and is easily extendable. Please check its documentation to get more information about to use it.
 
 ### Your feature is new and currently unusable
-Instead of development branches, we make use of feature toggles to hide *in progress* code paths.
+
+Instead of development branches, we make use of feature toggles to hide *in-progress* code paths.
 You can put the code behind the switch, e.g.
 
 ```ruby
@@ -41,7 +43,8 @@ Flipper.enable(:my_feature)
 ```
 
 ### You want to test your feature additionally to the defaults
-If you have a specific test for your new feature or you want to run an existing spec also with the feature enabled
+
+If you have a specific test for your new feature or you want to run an existing spec also with the feature enabled,
 simply enable it in a `before` block.
 
 ```ruby
@@ -59,7 +62,8 @@ end
 A good example is to look into this [spec](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/lib/feature_toggle/flipper_spec.rb)
 
 ### You want all OBS developers to see/test your feature
-Extend the flipper initializer with something like
+
+Extend the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb) with something like:
 
 ```ruby
 if Rails.env.development?
@@ -68,20 +72,23 @@ end
 ```
 
 ### You want all OBS developers to see/test your feature on production
-Some features you want to try out on production before you want to enable them for customers. For this, you need to enable it for the `:staff` group on the production console of your instance.
+
+You want to try out some features on production before enabling them for customers. For this, you need to enable it for the `:staff` group on the production console of your instance.
 
 ```ruby
 Flipper.enable(:my_feature, :staff)
 ```
 
 ### You want customers to test your feature
-Bigger features should be first offered in [the beta program](https://openbuildservice.org/2018/10/04/the-beta-program/), so as soon as the users join the beta program, they will be able to test your feature and give you feedback before it goes live. For this, you need to enable it for the `:beta` group on the production console of your instance
+
+Bigger features should be first offered in the [beta program](https://openbuildservice.org/2018/10/04/the-beta-program/), so as soon as the users join the beta program, they will be able to test your feature and give you feedback before it goes live. For this, you need to enable it for the `:beta` group on the production console of your instance
 
 ```ruby
 Flipper.enable(:my_feature, :beta)
 ```
 
 ### You want to enable your feature, but not for everyone at once.
+
 You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `:rollout`. So once your feature is ready to roll out, you can move it from `:beta` to `:rollout`
 
 ```ruby
