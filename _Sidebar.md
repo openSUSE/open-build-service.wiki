@@ -50,7 +50,6 @@
 
 ## Software Design Patterns
 * [[How to Introduce Software Design Patterns]]
-* [[Presenters]]
 * [[Query Objects]]
 * [[Services]]
 * [[View Components]]
