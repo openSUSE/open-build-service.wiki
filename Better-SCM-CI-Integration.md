@@ -276,9 +276,9 @@ workflow:
 
 _:warning: This step isn't implemented yet. :warning:_
 
-Providing the project `home:Admin` and the package `ctris` will trigger services for the package `home:Admin/ctris`.
+Providing the project `home:Admin` and the package `ctris` will trigger services of the package `home:Admin/ctris`.
 
-This is possible only if the user of the token running the workflow has permissions to trigger services for the package.
+This is possible only if the user of the token running the workflow has permissions to trigger services of the package.
 
 ```yaml
 workflow:
