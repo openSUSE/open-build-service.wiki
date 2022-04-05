@@ -1,7 +1,6 @@
 We collect metrics about the performance of our Ruby on Rails app, such as throughput, latency or error rates of the various components we use in this app.
 
-
-An entry point to view those metrics is our [Application Performance Overview Dashboard](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?orgId=1&refresh=5m) on https://obs-measure.opensuse.org/
+An entry point to view those metrics is our [Application Performance Overview Dashboard](https://obs-measure.opensuse.org/d/SgGqrOqmz/performance-overview?orgId=1&refresh=5m) on [https://obs-measure.opensuse.org/](https://obs-measure.opensuse.org/).
 
 You can login with your GitHub account and should get the Editor role.
 
