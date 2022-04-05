@@ -22,6 +22,13 @@ Whenever possible, we extract instrumentation code to the [src/api/app/instrumen
 
 In [controllers](https://guides.rubyonrails.org/action_controller_overview.html), rely on [filters](https://guides.rubyonrails.org/action_controller_overview.html#filters) (all filters are listed [here](https://api.rubyonrails.org/classes/AbstractController/Callbacks/ClassMethods.html)). In [ActiveRecord](https://guides.rubyonrails.org/active_record_basics.html) models, rely on callbacks from [ActiveRecord::Callbacks](https://api.rubyonrails.org/classes/ActiveRecord/Callbacks.html). In [ActiveModel](https://guides.rubyonrails.org/active_model_basics.html) models, you can also rely on callbacks, but they are from [ActiveModel::Callbacks](https://api.rubyonrails.org/classes/ActiveModel/Callbacks.html). Using ActiveModel::Callbacks is also possible in other classes by extending the classes with ActiveModel::Callbacks.
 
+Send measurements with:
+```ruby
+# Replace $MEASUREMENT_NAME$, $MEASUREMENT_VALUE$ with the according name/value.
+# Tags are useful to filter measurements, add them as needed as seen below with $TAG_{1,2}$ and their respective value.
+RabbitmqBus.send_to_bus('metrics', "$MEASUREMENT_NAME$,$TAG_1$=$TAG_1_VALUE$,$TAG_2$=$TAG_2_VALUE$ value=$MEASUREMENT_VALUE$")
+```
+
 ## Telegraf
 
 [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) fetches these metrics using the [amqp_consumer input plugin](https://github.com/openSUSE/open-build-service/blob/master/contrib/telegraf.conf#L101) and reports them to InfluxDB using the [influxdb output plugin](https://github.com/openSUSE/open-build-service/blob/master/contrib/telegraf.conf#L74).
