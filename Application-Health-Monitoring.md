@@ -1,6 +1,6 @@
 We collect metrics about the usage of OBS, such as logins of users, creation of packages and projects and alike.
 
-An entry point to view those metrics is our [Application Health Overview Dashboard](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1) on https://obs-measure.opensuse.org/
+An entry point to view those metrics is our [Application Health Overview Dashboard](https://obs-measure.opensuse.org/d/cqzJSqWik/application-health-overview?orgId=1) on [https://obs-measure.opensuse.org/](https://obs-measure.opensuse.org/).
 
 You can login with your GitHub account and should get the ``Editor`` role.
 
@@ -8,7 +8,7 @@ Our AHM stack consists of:
 
 ## RabbitMQ
 
-Metrics are sent by our application to the openSUSE [RabbitMQ](https://www.rabbitmq.com/) running at https://rabbit.opensuse.org/
+Metrics are sent by our application to the openSUSE [RabbitMQ](https://www.rabbitmq.com/) running at [https://rabbit.opensuse.org/](https://rabbit.opensuse.org/).
 
 Some of those metrics are:
 
