@@ -16,6 +16,7 @@
     + [Branches Filter](#branches-filter)
     + [Architectures Filter](#architectures-filter)
     + [Repositories Filter](#repositories-filter)
+  * [Workflow Runs](#workflow-runs)
 - [Testing In Development Environment](#testing-in-development-environment)
 
 **NOTE**: For now we only support local packages.
@@ -452,6 +453,10 @@ workflow:
 ```
 
 `only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
+
+### Workflow Runs
+
+Whenever a workflow is triggered through an incoming webhook, a workflow run is created to track what is happening, thus helping users understand how their workflow behaves. In addition to the headers and payload of the incoming webhook, workflow runs store the response we send back to the SCM and where it's sent. Finally, the status is saved, so users know if the workflow run succeeded or potentially failed due to an error.
 
 ## Testing In Development Environment
 
