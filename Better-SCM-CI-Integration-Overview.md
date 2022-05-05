@@ -1,4 +1,3 @@
-- [Monitoring](#monitoring)
 - [Workflows inside the App](#workflows-inside-the-app)
   * [Workflow triggering](#workflow-triggering)
   * [Reporting back final build results](#reporting-back-final-build-results)
@@ -19,10 +18,6 @@
 - [Testing In Development Environment](#testing-in-development-environment)
 
 **NOTE**: For now we only support local packages.
-
-## Monitoring
-
-This feature is monitored on [OBS](https://obs-measure.opensuse.org/d/GRaKLnm7k/scm-ci-integration?orgId=1) and IBS.
 
 ## Workflows inside the App
 
