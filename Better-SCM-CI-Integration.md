@@ -1,4 +1,3 @@
-- [Overview](#overview)
 - [Monitoring](#monitoring)
 - [Workflows inside the App](#workflows-inside-the-app)
   * [Workflow triggering](#workflow-triggering)
@@ -20,72 +19,6 @@
 - [Testing In Development Environment](#testing-in-development-environment)
 
 **NOTE**: For now we only support local packages.
-
-## Overview
-
-This feature is part of the beta program with the feature toggle `trigger_workflow`.
-
-- Models
-   - Token
-   - Token::Workflow
-   - Token::Rebuild
-   - Token::Service
-   - Token::Release
-   - EventSubscription
-   - Event::Base
-   - Workflow
-   - Workflow::Step
-   - Workflow::Step::BranchPackageStep
-   - Workflow::Step::ConfigureRepositories
-   - Workflow::Step::LinkPackageStep
-   - Workflow::Step::RebuildPackage
-   - ScmWebhook
-   - WorkflowRun
-- Controllers
-   - TriggerController
-   - TriggerWorkflowController
-   - Person::TokenController
-- Services
-   - TriggerControllerService::TokenExtractor
-   - TriggerControllerService::ScmExtractor
-   - Workflows::YAMLDownloader
-   - Workflows::YAMLToWorkflowsService
-   - SCMStatusReporter
-   - SCMExceptionHandler
-- Validators
-   - ScmWebhookEventValidator
-   - WorkflowFiltersValidator
-   - WorkflowStepsValidator
-- Jobs
-   - ReportToScmJob
-- Migrations
-   - AddTokenIdToEventSubscriptions
-   - AddScmTokenToTokens
-   - AddPayloadToEventSubscriptions
-   - AddPackageToEventsAndEventSubscriptions
-   - CreateWorkflowRuns
-- Dist
-   - systemd/obs-delayedjob-queue-scm.service (new scm queue for delayed jobs)
-- Policies
-   - Token::WorkflowPolicy
-   - Token::RebuildPolicy
-   - Token::ReleasePolicy
-   - Token::ServicePolicy
-- Documentation
-   - API controllers (old and new API documentation)
-   - Blog (user documentation)
-- Backend
-   - Backend::Api::Sources::Package.rebuild
-   - Backend::Api::Sources::Package.trigger_service
-
-- Interfaces
-   - Endpoints
-      - post 'trigger/rebuild' - TriggerController
-      - post 'trigger/release' - TriggerController
-      - post 'trigger/runservice' - TriggerController
-      - post 'trigger/webhook' - TriggerController
-      - post 'trigger/workflow' - TriggerWorkflowController
-   - Web UI: _Your Profile_ > _Manage Your Tokens_
 
 ## Monitoring
 
