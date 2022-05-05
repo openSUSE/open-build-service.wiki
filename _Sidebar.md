@@ -24,7 +24,9 @@
 * [[Owner Search]]
 * [[Search]]
 * [[Links]]
-* [[Better SCM CI Integration]]
+
+#### Better SCM/CI Integration
+* [Overview](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration---Overview)
 
 ### HOWTOs
 * [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
