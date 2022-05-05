@@ -27,6 +27,7 @@
 
 #### Better SCM/CI Integration
 * [Overview](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration-Overview)
+* [Monitoring](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration-Monitoring)
 
 ### HOWTOs
 * [Development Environment Tips & Tricks](https://github.com/openSUSE/open-build-service/wiki/Development-Environment-Tips-&-Tricks)
