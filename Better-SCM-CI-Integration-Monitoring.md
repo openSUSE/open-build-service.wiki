@@ -1,0 +1,1 @@
+This _Better SCM/CI Integration_ feature is monitored on [OBS](https://obs-measure.opensuse.org/d/GRaKLnm7k/scm-ci-integration?orgId=1) and IBS.
