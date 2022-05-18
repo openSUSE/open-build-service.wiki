@@ -89,6 +89,32 @@ To get an overview about remaining jobs, you can run:
 run_in_api rails runner script/delayed_job_stats.rb
 ```
 
+### Set Maintenance Mode Manually
+
+1. Put apache into maintenance mode
+   ```
+     APACHE_SERVER_FLAGS="STATUS MAINTENANCE"
+   ```
+1. Restart apache
+   ```
+     rcapache2 restart
+   ```
+
+1. Do whatever you need to do to fix the problem.
+
+1. Put apache out of maintenance mode in `/etc/sysconfig/apache2`
+   ```
+     APACHE_SERVER_FLAGS="STATUS"
+   ```
+1. Restart apache and delayed jobs
+   ```
+     rcapache2 restart
+   ```
+1. Check the state of OBS. Especially the areas that have been touched by code you just deployed. Make sure [delayed jobs](#delayed-jobs) are running.
+
+1. Check that the Factory dashboard still works [https://build.opensuse.org/project/dashboard/openSUSE:Factory](https://build.opensuse.org/project/dashboard/openSUSE:Factory). If not, inform Ludwig / DimStar / Coolo.
+
+
 ### Assets issues
 
 From time to time we have some [issues with the CSS/JS assets](https://openbuildservice.org/2017/07/19/post-mortem-2/). If `application.css` or `application.js` are missing (you will notice it, when you see unusual errors in your javascript console, specially a 404 when trying to retrieve it) then there are probably more than one sprocket manifest in production. Go to the public folder, check which one comes from the package and delete the one which doesn't. After that reload the application.
