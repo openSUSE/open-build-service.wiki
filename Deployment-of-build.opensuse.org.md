@@ -19,19 +19,19 @@ The SSH hostname needs to match the one that points to the reference instance in
 3. Check if there is a monkey patch in the server and act accordingly.
 4. Deploy! Use the correct playbook depending on the changes to be deployed:
 
-    - Most of the time we deploy only code changes that don't introduce any changes on the database schema or require to stop the Apache Server for other reasons. Ansible will abort the operation in case the package contains one/multiple database/data migration(s). If that is the case, check the other options below.
+    - **Deployment without migration**. Most of the time we deploy only code changes that don't introduce any changes on the database schema or require to stop the Apache Server for other reasons. Ansible will abort the operation in case the package contains one/multiple database/data migration(s). If that is the case, check the other options below.
 
         ```
         ansible-playbook -i inventory/production.yml deploy_without_migration.yml -vv
         ```
 
-    - Some database/data migrations are non-disruptive and therefore don't cause downtimes. The corresponding Ansible playbook will skip the step of putting the Apache server into maintenance mode. You need to check upfront if the database/data migration is a non-disruptive one, Ansible is not able to distinguish between those two cases. Once you've confirmed that there won't be downtimes, go ahead. Otherwise, see the other option below.
+    - **Deployment with migration without downtime**. Some database/data migrations are non-disruptive and therefore don't cause downtimes. The corresponding Ansible playbook will skip the step of putting the Apache server into maintenance mode. You need to check upfront if the database/data migration is a non-disruptive one, Ansible is not able to distinguish between those two cases. Once you've confirmed that there won't be downtimes, go ahead. Otherwise, see the other option below.
 
         ```
         ansible-playbook -i inventory/production.yml deploy_with_migration_without_downtime.yml -vv
         ```
     
-    - In many cases, database migrations require to stop all interactions of the application with the database while they are getting executed. Therefore causing downtimes. **Database migrations with downtime should run in the maintenance window Thursday 8AM - 10AM CET/CEST**
+    - **Deployment with migration with downtime**. In many cases, database migrations require to stop all interactions of the application with the database while they are getting executed. Therefore causing downtimes. **Database migrations with downtime should run in the maintenance window Thursday 8AM - 10AM CET/CEST**
 
         ```
         ansible-playbook -i inventory/production.yml deploy_with_migration.yml -vv
@@ -39,7 +39,7 @@ The SSH hostname needs to match the one that points to the reference instance in
  
 ## Monkey-patching on production
 
-If you need to monkey-patch something you'll want to lock deployments before you have a propper fix. 
+If you need to monkey-patch something you'll want to lock deployments before you have a proper fix. 
 
 To do it, you need to use [ObsGithubDeployments](https://github.com/openSUSE/obs_github_deployments#usage).
 
