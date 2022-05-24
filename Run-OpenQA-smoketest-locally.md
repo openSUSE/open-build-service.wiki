@@ -20,14 +20,14 @@ Then you can do the following steps:
 ```
 git clone --single-branch --branch $GIT_BRANCH --depth 1 https://github.com/openSUSE/open-build-service.git /tmp/open-build-service
 cd /tmp/open-build-service/dist/t/                                                                                                                    
-zypper -vv -n --gpg-auto-import-keys install --force-resolution --no-recommends chromedriver xorg-x11-fonts libxml2-devel libxslt-devel ruby2.5-devel 
-bundle.ruby2.5 install                                                                                                                                
+zypper -vv -n --gpg-auto-import-keys install --force-resolution --no-recommends chromedriver xorg-x11-fonts libxml2-devel libxslt-devel ruby2.7-devel 
+bundle.ruby2.7 install                                                                                                                                
 ```
 
 ## Run the tests
 ```
 cd /tmp/open-build-service/dist/t/
-bundle.ruby2.5 exec rspec
+bundle.ruby2.7 exec rspec
 ```
 
 ## Re-run the tests
