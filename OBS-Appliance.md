@@ -2,7 +2,7 @@ We are building an OBS appliance so you can run OBS on a couple of platforms. Th
 
 Among the images we build are Hybrid ISOs and images for VMware, VirtualBox, etc. Our appliances are based on openSUSE LEAP 15.1. You can find more information about them on our [website](https://openbuildservice.org/download/).
 
-All these images are build and configured via KIWI. We have one main [OBS-Appliance](https://build.opensuse.org/package/show/OBS:Server:Unstable/OBS-Appliance) and a couple of **OBS-Appliance-\*** packages that are branched from OBS-Appliance. Each package branch has a slightly adjusted configuration to build the different image types.
+All these images are built and configured via KIWI. We have one main [OBS-Appliance](https://build.opensuse.org/package/show/OBS:Server:Unstable/OBS-Appliance) and a couple of **OBS-Appliance-\*** packages that are branched from OBS-Appliance. Each package branch has a slightly adjusted configuration to build the different image types.
 
 That way we keep the differences between our OBS Appliances minimal and also ensure that changes are applied to appliances.
 
@@ -11,7 +11,7 @@ That way we keep the differences between our OBS Appliances minimal and also ens
 
 ### Installation of `virt-manager`
 
-We will use `virt-manager` to run the downloaded image. Make sure you have `libvirt` and `virt-manager` installed. Make sure the `libvirtd.service` is up und running. On a machine with openSUSE Tumbleweed you should:
+We will use `virt-manager` to run the downloaded image. Make sure you have `libvirt` and `virt-manager` installed. Make sure the `libvirtd.service` is up and running. On a machine with openSUSE Tumbleweed you should:
 1. `sudo zypper install libvirt virt-manager`
 1. `sudo systemctl enable libvirtd --now`
 
@@ -28,11 +28,11 @@ Make sure your user is part of the `libvirt` group, otherwise `virt-manager` nee
     * http://download.opensuse.org/repositories/OBS:/Server:/2.10:/Staging/images/
     * http://download.opensuse.org/repositories/OBS:/Server:/2.9:/Staging/images/
 1. Download the `.qcow2` image:
-    * e.g.: `curl -s http://download.opensuse.org/repositories/OBS:/Server:/2.10:/Staging/images/obs-server.x86_64-2.10.0-qcow2-Build1.17.qcow2`
+    * e.g.: `curl -s http://download.opensuse.org/repositories/OBS:/Server:/2.10:/Staging/images/obs-server.x86_64-2.10.11-qcow2-Build1.17.qcow2`
 
 ### Import the image with `virt-manager`
 
-1. Open virt-manager in you console:
+1. Open virt-manager in your console:
     * `virt-manager`
 1. Import the image:
     1. Click `File | New Virtual Machine | Import existing disk image | Browse Local | Browse`.
@@ -71,9 +71,9 @@ In order to make it easier to access the virtual machine (whichever you chose), 
 
 ## Test the appliance via WebUI.
 
-Inside the Virtual Machine, you can run any command, access the code, run tests, etc. However, if you need to test the WebUI, you can do it from outside.
+Inside the Virtual Machine, you can run any command, access the code, run tests, etc. However, if you need to test the WebUI, you can do it from the outside.
 
-1. Open the browser in your machine (outside the Virtual Machine).
+1. Open the browser on your machine (outside the Virtual Machine).
 1. The output suggests accessing the WebUI via `https://localhost`, to do so, [use the Virtual Machine IP](#enabling-ssh-access) instead.
 
 It can take a few seconds to respond for the first time.
