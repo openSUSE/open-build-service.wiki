@@ -68,10 +68,9 @@ In order to make it easier to access the virtual machine (whichever you chose), 
 1. Try to enter the virtual machine from your local machine:
     * `ssh root@IP_VIRTUAL_MACHINE`
 
-
 ## Test the appliance via WebUI.
 
-Inside the Virtual Machine, you can run any command, access the code, run tests, etc. However, if you need to test the WebUI, you can do it from the outside.
+Inside the Virtual Machine, you can run any command, access the code (/srv/www/obs/api/), run tests, etc. However, if you need to test the WebUI, you can do it from the outside.
 
 1. Open the browser on your machine (outside the Virtual Machine).
 1. The output suggests accessing the WebUI via `https://localhost`, to do so, [use the Virtual Machine IP](#enabling-ssh-access) instead.
