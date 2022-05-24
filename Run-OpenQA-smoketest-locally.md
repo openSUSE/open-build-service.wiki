@@ -10,9 +10,9 @@ We will replicate the steps done by the following scripts:
 
 Download the appliance you want to test and run it in a Virtual Machine. You can find some guidance in [OBS Appliance](https://github.com/openSUSE/open-build-service/wiki/OBS-Appliance) documentation.
                                 
-## Prepare the environment to run the tests
+## Prepare the environment to run the tests inside the appliance
 
-Once inside the appliance and epending on the image you have downloaded, you will need to clone a different git branch:
+Depending on the image you have downloaded, you will need to clone a different git branch:
 * For Unstable: `export GIT_BRANCH=master`
 * For 2.10: `export GIT_BRANCH=2.10`
 
@@ -36,10 +36,10 @@ In case you found an error running the tests, most probably you will need to res
 cd /srv/www/obs/api/
 rake db:drop db:create db:setup RAILS_ENV=production DISABLE_DATABASE_ENVIRONMENT_CHECK=1 SAFETY_ASSURED=1
 ```
-Then you can run the tests again, as described in the [previous section](#run-the-tests).
+Then you can rerun the tests, as described in the [previous section](#run-the-tests).
 
 ## Capybara Screenshots
-When a feature test fails, we generate a `html` and `png` file into the directory
+When a feature test fails, we generate an `html` and `png` file into the directory
 
 ```
 /tmp/rspec_screens
