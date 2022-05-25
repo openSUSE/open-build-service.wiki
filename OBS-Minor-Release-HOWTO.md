@@ -55,7 +55,7 @@ Once you know what the problem is, collect patches for the new release. You have
 1. Add a `ReleaseNotes-$NEW_MINOR_VERSION` file in the root of the git repository.
 1. In the release notes file, mention any important change / bug fix made since the last release. Also mention the newly allocated CVE number if any.
 
-The PR should pass all the CI tests, but the code should also the OpenQA tests. This guide can help you to [run OpenQA smoke tests locally](https://github.com/openSUSE/open-build-service/wiki/Run-OpenQA-smoketest-locally).
+The PR should pass all the CI tests, but the code should also pass the OpenQA tests. This guide can help you to [run OpenQA smoke tests locally](https://github.com/openSUSE/open-build-service/wiki/Run-OpenQA-smoketest-locally).
 
 
 ## Issue fixed. What's next?
