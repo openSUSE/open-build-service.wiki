@@ -68,6 +68,8 @@ In order to make it easier to access the virtual machine (whichever you chose), 
 1. Try to enter the virtual machine from your local machine:
     * `ssh root@IP_VIRTUAL_MACHINE`
 
+Once you access via SSH, you can find the Rails project in `/srv/www/obs/api`.
+
 ## Test the appliance via WebUI.
 
 Inside the Virtual Machine, you can run any command, access the code (/srv/www/obs/api/), run tests, etc. However, if you need to test the WebUI, you can do it from the outside.
