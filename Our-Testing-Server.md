@@ -1,5 +1,3 @@
-## Our Testing Server
-
 We have a test instance at our disposal to test the `master` branch of the open-build-service git repository: https://build-test.opensuse.org
 
 
