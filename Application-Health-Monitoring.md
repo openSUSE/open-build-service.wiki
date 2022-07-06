@@ -23,6 +23,7 @@ Some of those metrics are:
 # Tags are useful to filter metrics, add them as needed as seen below with $TAG_{1,2}$ and their respective value.
 RabbitmqBus.send_to_bus('metrics', "$METRIC_NAME$,$TAG_1$=$TAG_1_VALUE$,$TAG_2$=$TAG_2_VALUE$ value=$METRIC_VALUE$")
 ```
+You find more information about the [line protocol](https://docs.influxdata.com/influxdb/v1.8/write_protocols/line_protocol_tutorial/) in the Influx documentation.
 
 ### Best Practices
 
