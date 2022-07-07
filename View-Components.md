@@ -1,4 +1,22 @@
-Approved by: @dmarcoux, @danidoni, @vpereira, @rubhanazeem
+- [Problem](#problem)
+- [Solution](#solution)
+- [Details](#details)
+  * [Why We Chose The view_component Gem](#why-we-chose-the-view-component-gem)
+  * [Conventions](#conventions)
+  * [How to Write View Component Specs](#how-to-write-view-component-specs)
+  * [How to Preview View Components in Your Browser](#how-to-preview-view-components-in-your-browser)
+  * [How to Use Custom Helpers in View Components](#how-to-use-custom-helpers-in-view-components)
+  * [Authorization inside View Components with Pundit](#authorization-inside-view-components-with-pundit)
+  * [Avoid Global State](#avoid-global-state)
+  * [Most View Component Instance Methods Can Be Private](#most-view-component-instance-methods-can-be-private)
+  * [Avoid Database Queries](#avoid-database-queries)
+- [OBS Components Details](#obs-components-details)
+- [Links](#links)
+- [Frequently Asked Questions](#frequently-asked-questions)
+  * [Why view_component Instead of a Frontend Framework like React/Vue?](#why-view-component-instead-of-a-frontend-framework-like-react-vue-)
+  * [Should We Use View Components For New Features?](#should-we-use-view-components-for-new-features-)
+  * [Should We Migrate Existing View Code to View Components?](#should-we-migrate-existing-view-code-to-view-components-)
+
 
 ## Problem
 
@@ -135,6 +153,12 @@ end
 ### Avoid Database Queries 
 
 Avoid executing database queries in view components. Be especially careful for view components which are rendered as lists. Any data needed by view components should instead be passed when they are instantiated, so in their `.new` call.
+
+## OBS Components Details
+
+Some components implemented in OBS might need some clarification. Here you have links to the details of those components.
+
+- [DeleteConfirmationDialogComponent Details](https://github.com/openSUSE/open-build-service/wiki/DeleteConfirmationDialogComponent-Details)
 
 ## Links
 
