@@ -41,11 +41,14 @@ rebuild_master:
 
 #### Branch a Package
 
-Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch the package `OBS:Server:Unstable/obs-server`:
+_Equivalent of `osc branch`_
+
+Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will branch¹ the package `OBS:Server:Unstable/obs-server`:
+
 - to `OBS:Server:Unstable:CI:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
 - to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA_OR_TAG_NAME` for a push webhook event.
 
-Check if the token user is allowed to branch a package in the provided target project.
+¹ Branching means creating a link, copying over files from the source package and creating configuring all repositories from the source project
 
 ```yaml
 workflow:
@@ -60,11 +63,12 @@ workflow:
 
 _Equivalent of `osc linkpac`_
 
-Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will link the package `OBS:Server:Unstable/obs-server`:
+Providing the source project `OBS:Server:Unstable`, the source package `obs-server` and the target project `OBS:Server:Unstable:CI` will link¹ the package `OBS:Server:Unstable/obs-server`:
+
 - to `OBS:Server:Unstable:CI:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER/obs-server` for a pull request webhook event.
 - to `OBS:Server:Unstable:CI/obs-server-$MY_COMMIT_SHA_OR_TAG_NAME` for a push webhook event.
 
-Check if the token user is allowed to link a package in this target project.
+¹ Linking means creating a link pointing to the source package
 
 ```yaml
 workflow:
@@ -82,8 +86,6 @@ Providing the project `OBS:Server:Unstable:CI` and multiple repositories with ea
 Please note that the provided project has to be a project which was a target project from a previous step like `link_package` or `branch_package`. The target project will be:
 - `OBS:Server:Unstable:CI:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER` for a pull request webhook event.
 - `OBS:Server:Unstable:CI` for a push webhook event.
-
-Check if the token user is allowed to configure repositories/architectures for this project.
 
 ```yaml
 workflow:
@@ -109,6 +111,8 @@ workflow:
 ```
 
 #### Rebuild a Package
+
+_Equivalent of `osc rebuild`_
 
 Providing the project `home:Admin` and the package `ctris` will rebuild the package `home:Admin/ctris`.
 
@@ -167,6 +171,8 @@ workflow:
 ```
 
 #### Trigger Services
+
+_Equivalent of `osc service`_
 
 Providing the project `home:Admin` and the package `ctris` will trigger services of the package `home:Admin/ctris`.
 
