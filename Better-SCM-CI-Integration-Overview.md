@@ -12,18 +12,31 @@ SCM CI Integration helps you to collaborate between OBS and the source code mana
 
 ## Workflows inside the App
 
+![Untitled Diagram drawio](https://user-images.githubusercontent.com/2581944/178330108-14b8b6a4-e38a-4a5f-890d-05b11390b3bd.png)
+
 ### Workflow triggering
 1. SCM triggers a webhook pointing to our `trigger/workflow` endpoint (someone opened or updated a PR).
 1. Inside `TriggerWorkflowController`:
-   - We extract the event, SCM, and payload from the incoming request.
-   - Calls `Token::Workflow` model and passes the extracted data from the request.
-1. `Token::Workflow`
-   - Extract data from the webhook payload using the `TriggerControllerService::ScmExtractor`.
+   - Extract the event, SCM, and payload from the incoming request.
+   - Create a `WorkflowRun`
+   - Create a `ScmWebhook` which contains a new payload created after the payload coming from the request.
+   - Call `Token::Workflow` model passing one instance of `WorkflowRun` and `ScmWebhook`.
+1. `Token::Workflow` model
    - Download the `.obs/workflows.yml` file from the target branch, not from the Pull request, using the `Workflows::YAMLDownloader`.
    - Call the `Workflows::YAMLToWorkflowsService` which returns a collection of `Workflow` objects for each workflow defined in the configuration file.
-   - From each `Workflow` object we get the corresponding steps (`Workflow::Step::BranchPackageStep`, `Workflow::Step::LinkPackageStep` and `Workflow::Step::ConfigureRepositoriesStep` for now) and execute them.
-   - An `Event::Subscription` is created for the token (storing the token ID in the `event_subscriptions.token_id` column) and in that `Event::Subscription`, we store the required information to be able to report back to the SCM (repository owner, etc... see below in Reporting Back to SCM).
-   - Report back to SCM the "pending" state using `SCMStatusReporter` service.
+   - Send the initial report back to the SCM with "pending" state. Using `ScmInitialStatusReporter`.
+   - Call each workflow.
+   - Send the initial report back to the SCM with "success" state. Using `ScmInitialStatusReporter`.
+1. `Workflow` model
+   1. Destroy the existing project in case the SCM closes a PR.
+   1. Restore a previously existing project in case the SCM re-opens a PR.
+   1. Handle the steps in other cases:
+      - Extract the steps from the workflow (`Workflow::Step::BranchPackageStep`, `Workflow::Step::LinkPackageStep` and `Workflow::Step::ConfigureRepositoriesStep` etc.)
+      - Call every step.
+      - Collects the artifacts of each step with `Workflows::ArtifactsCollector`.
+1. `Workflow::Step` model (and its inherited Workflow::Step::*)
+    - Perform the step.
+    - Create two `Event::Subscription` (storing the token ID in the `event_subscriptions.token_id` column) and in that `Event::Subscription`, we store the required information to be able to report back to the SCM (repository owner, etc... see below in Reporting Back to SCM).
 
 **NOTE:** To make the service run on a linked package (`link_package` step) we had to make it a "project service" by adding a package named `_project` into the target project. The package contains a `_service` file with a correct definition of a service. 
 
@@ -36,8 +49,10 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
    - For the jobs to be created, event classes like `Event::BuildFail` and `Event::BuildSuccess` need to have the following code: `create_jobs :report_to_scm_job`. This will then be picked up in the `after_create :perform_create_jobs` callback in the `Event::Base` model. 
    - If the provided symbol in the `create_jobs` method is a valid job inheriting from `CreateJob`, then the corresponding job will be queued. 
    - The `scm` queue service is defined in `systemd/obs-delayedjob-queue-scm.service`
-1. The `ReportToScmJob` calls `SCMStatusReporter` service and sets the status on the corresponding commit.
    - We pass the `event_id` to the `ReportToScmJob`. Using the `event_id` we are fetching the event object, we search for the event subscriptions that match the given event object (`eventtype` and package), loop over them and call `SCMStatusReporter` for each one.
+1. `SCMStatusReporter` service called by `ReportToScmJob`.
+    - Try to communicate with the SCM to report the result (sets the status on the corresponding commit).
+    - Create an instance of `ScmStatusReport`, which represents the communication between OBS and the SCM. It stores the status (success or fail) and the error message in case of failure. It's associated with the workflow run.
 
 ### Workflow Runs
 
