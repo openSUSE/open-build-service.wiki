@@ -12,7 +12,8 @@ SCM CI Integration helps you to collaborate between OBS and the source code mana
 
 ## Workflows inside the App
 
-![Untitled Diagram drawio](https://user-images.githubusercontent.com/2581944/178330108-14b8b6a4-e38a-4a5f-890d-05b11390b3bd.png)
+![Untitled Diagram drawio(1)](https://user-images.githubusercontent.com/2581944/178719976-d9011c1e-1e70-40f4-9285-e67b08d5a034.png)
+
 
 ### Workflow triggering
 1. SCM triggers a webhook pointing to our `trigger/workflow` endpoint (someone opened or updated a PR).
@@ -50,8 +51,8 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
    - If the provided symbol in the `create_jobs` method is a valid job inheriting from `CreateJob`, then the corresponding job will be queued. 
    - The `scm` queue service is defined in `systemd/obs-delayedjob-queue-scm.service`
    - We pass the `event_id` to the `ReportToScmJob`. Using the `event_id` we are fetching the event object, we search for the event subscriptions that match the given event object (`eventtype` and package), loop over them and call `SCMStatusReporter` for each one.
-1. `SCMStatusReporter` service called by `ReportToScmJob`.
-    - Try to communicate with the SCM to report the result (sets the status on the corresponding commit).
+1. `SCMStatusReporter` service, called by `ReportToScmJob`,
+    - Report status back to the SCM for the corresponding commit
     - Create an instance of `ScmStatusReport`, which represents the communication between OBS and the SCM. It stores the status (success or fail) and the error message in case of failure. It's associated with the workflow run.
 
 ### Workflow Runs
