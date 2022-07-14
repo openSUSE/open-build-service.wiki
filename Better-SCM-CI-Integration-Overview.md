@@ -50,8 +50,8 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
    - For the jobs to be created, event classes like `Event::BuildFail` and `Event::BuildSuccess` need to have the following code: `create_jobs :report_to_scm_job`. This will then be picked up in the `after_create :perform_create_jobs` callback in the `Event::Base` model. 
    - If the provided symbol in the `create_jobs` method is a valid job inheriting from `CreateJob`, then the corresponding job will be queued. 
    - The `scm` queue service is defined in `systemd/obs-delayedjob-queue-scm.service`
-   - We pass the `event_id` to the `ReportToScmJob`. Using the `event_id` we are fetching the event object, we search for the event subscriptions that match the given event object (`eventtype` and package), loop over them and call `SCMStatusReporter` for each one.
-1. `SCMStatusReporter` service, called by `ReportToScmJob`,
+   - We pass the `event_id` to the `ReportToScmJob`. Using the `event_id` we are fetching the event object, we search for the event subscriptions that match the given event object (`eventtype` and package), loop over them and call `GitlabStatusReporter` / `GithubStatusReporter` (depending on the SCM) for each one.
+1. `GitlabStatusReporter` / `GithubStatusReporter` service, called by `ReportToScmJob`,
     - Report status back to the SCM for the corresponding commit
     - Create an instance of `ScmStatusReport`, which represents the communication between OBS and the SCM. It stores the status (success or fail) and the error message in case of failure. It's associated with the workflow run.
 
