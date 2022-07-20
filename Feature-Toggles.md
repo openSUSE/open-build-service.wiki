@@ -181,6 +181,7 @@ This tells us which features have been enabled for which users/groups and when t
 | user_profile_redesign  | 21/10/2020   | 29/03/2021           | 10/11/2021           | 14/12/2021        | User profile page redesign. |
 | [trigger_workflow](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration) | 31/05/2021 |                      |                      |                   | Better SCM and CI integration with the trigger workflow. |
 | [new_watchlist](https://github.com/openSUSE/open-build-service/wiki/New-Watchlist) | 22/02/2022 |                      |                      |                   | New implementation of watchlist including packages and requests apart from projects. |
+| [request_workflow_redesign](https://github.com/openSUSE/open-build-service/wiki/Request-Workflow-Redesign) | 20/07/2022 |                      |                      |                   | Redesign the request workflow pages to improve collaboration. |
 
 ### Architecture for Management of Beta Features
 
