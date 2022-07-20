@@ -89,6 +89,7 @@ For this, you need to add your feature to `ENABLED_FEATURE_TOGGLES` in the [Flip
 # This is already part of our deployment workflow, so only do this in your development environment
 bundle exec rake flipper:enable_features_for_group
 ```
+_<sub>It's done [here](https://github.com/openSUSE/ansible-obs/blob/134e6fb1814a835f9ae8f9fd904d16cfeb2fb33c/roles/enable_flipper_features_for_group/tasks/main.yml) in our deployment workflow.</sub>_
 
 The feature is now part of the beta program and users can [manage their beta features](https://openbuildservice.org/my/beta_features).
 
