@@ -14,7 +14,7 @@ Start the development environment and point your browser to http://localhost:300
 
 - Download the latest .tar.gz file from https://github.com/swagger-api/swagger-ui/tags .
 - Repeat the [installation instructions](https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/installation.md#plain-old-htmlcssjs-standalone), overwriting the files from the `dist/` folder of the tar file into `src/api/public/apidocs-new/`
-- Don't forget to replace the URL inside the `index.html` file with `'OBS-v2.10.50.yaml'`.
+- Don't forget to replace the URL inside the `swagger-initializer.js` file with `'OBS-v2.10.50.yaml'`.
 - Create the pull request. Take this one as example: https://github.com/openSUSE/open-build-service/pull/10957
 
 #### CAVEATS
