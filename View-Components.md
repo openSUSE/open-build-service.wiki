@@ -110,7 +110,7 @@ For example, to check in a view component if the current user can create the pac
 
 ### Avoid Global State
 
-The more a view component is dependent on global state (such as request parameters or the current URL), the less likely it’s to be reusable. Avoid implicit coupling to global state, instead passing it into the component explicitly. Thorough unit testing is a good way to ensure decoupling from global state.
+The more a view component is dependent on global state (such as request parameters or the current URL), the less likely it’s to be reusable. Avoid implicit coupling to global state, instead passing it into the component explicitly. Thorough unit testing is a good way to ensure decoupling from global state. We have [custom RuboCop cop](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/rubocop/cop/view_component/avoid_global_state.rb) to enforce this.
 
 ```ruby
 # good
