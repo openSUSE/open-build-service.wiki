@@ -35,7 +35,7 @@ There are many view component implementations in Ruby, but we decided to use the
 ### Conventions
 
 - All view components must inherit from `ApplicationComponent`. This parent class has methods to prevent potential errors in common scenarios when using view components.
-- View component names end with `Component`.
+- View component names end with `Component`, therefore their file names end with `_component.rb`.
 - Name view components after what they render, not what they accept. (_Example: `AvatarComponent` instead of `UserComponent` if the view component is rendering the avatar of a user._)
 
 ### How to Write View Component Specs
@@ -87,7 +87,9 @@ end
 
 ### How to Preview View Components in Your Browser
 
-Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are accessible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME. Previews are enabled by default in development and test environments.
+Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are accessible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME. Their names end with `ComponentPreview` and their file names end with `_component_preview.rb`.
+
+Previews are enabled by default in development and test environments.
 
 ```ruby
 class ExampleComponentPreview < ViewComponent::Preview
