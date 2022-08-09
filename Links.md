@@ -146,6 +146,10 @@ Package.get_by_project_and_name('OBS:Server:Unstable', 'obs-server:thisflavordoe
 => "obs-server"
 ```
 
+## Aggregate Packages
+
+All the previous links we talked about are links about the *sources* of the `Package`. There are also links about the *binaries* a `Package` has produced: aggregates. We only mention this for completeness. They are controlled by the `_aggregate` file. You can find details about them in the [openSUSE wiki](https://en.opensuse.org/openSUSE:Build_Service_Tips_and_Tricks#Examples_for_aggregates).
+
 ## General Pitfalls
 
 #### Combinations/Cycles
