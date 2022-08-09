@@ -10,6 +10,7 @@
   * [Avoid Global State](#avoid-global-state)
   * [Most View Component Instance Methods Can Be Private](#most-view-component-instance-methods-can-be-private)
   * [Avoid Database Queries](#avoid-database-queries)
+  * [Conditional Rendering](#conditional-rendering)
 - [OBS Components Details](#obs-components-details)
 - [Links](#links)
 - [Frequently Asked Questions](#frequently-asked-questions)
@@ -154,6 +155,10 @@ end
 ### Avoid Database Queries 
 
 Avoid executing database queries in view components. Be especially careful for view components which are rendered as lists. Any data needed by view components should instead be passed when they are instantiated, so in their `.new` call.
+
+### Conditional Rendering
+
+View components can implement a `#render?` method which hooks into the view component initialization to determine if it should render. This simplifies the view and avoids code duplication as traditionally, this check is done in the view.
 
 ## OBS Components Details
 
