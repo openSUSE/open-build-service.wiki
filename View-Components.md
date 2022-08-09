@@ -17,7 +17,6 @@
   * [Should We Use View Components For New Features?](#should-we-use-view-components-for-new-features-)
   * [Should We Migrate Existing View Code to View Components?](#should-we-migrate-existing-view-code-to-view-components-)
 
-
 ## Problem
 
 Any view code (helpers, partials, etc...) with questionable code quality. It is perhaps complex or huge. It's unclear what data it needs since it doesn't have a clear interface. On top of this, it is probably barely tested and even if it is, it's only through slow integration tests of pages in which it is used.
