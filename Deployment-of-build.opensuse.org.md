@@ -1,0 +1,1 @@
+Now on the [[build.opensuse.org]] page
