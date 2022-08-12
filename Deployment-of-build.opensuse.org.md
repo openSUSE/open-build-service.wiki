@@ -1,1 +1,1 @@
-Now on the [[build.opensuse.org]] page
+Content is now on the [[build.opensuse.org]] page
