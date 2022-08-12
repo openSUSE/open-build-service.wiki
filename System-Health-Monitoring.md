@@ -18,4 +18,4 @@ Our system health monitoring consists of the following software:
 
 Telegraf is runnning on the production host. Its global configuration is `/etc/telegraf/telegraf.conf` and the configuration files of its input plugins are under `/etc/telegraf/telegraf.d/`. We also have the same setup on the host `obs-test`... to test things!!!
 
-Please mind our [[Best practices for monitoring]]
+Please also mind our general [[Best practices for monitoring]]
