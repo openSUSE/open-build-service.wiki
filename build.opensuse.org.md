@@ -25,7 +25,7 @@ passenger-status # shows an overview
 passenger-status --show=server # shows detailed information
 ```
 
-and you can gracefully restart the Passenger threads like this
+and you can gracefully restart the Passenger threads (they stop once they processed the last request and new ones get booted) like this
 
 ```
 touch tmp/restart.txt
@@ -143,7 +143,9 @@ We also use a couple of services that are somewhere else in the network.
 
 We push a lot of events and metrics to https://rabbit.opensuse.org/
 
-When you see errors like `SSL_connect SYSCALL returned=5 errno=0 state=unknown state` in Errbit this usually means that there is some issue with the RabbitMQ server / connection. The maintenance window of the RabbitMQ server is `Thursday, 8:00am to 10:00am CET`. This can also cause this issue.
+The HTML frontend of that service shows you live events, so click that link to see if it's working in general.
+
+When you see exceptions like `SSL_connect SYSCALL returned=5 errno=0 state=unknown state` this usually means that there is some issue with the RabbitMQ server / connection. The maintenance window of the RabbitMQ server is `Thursday, 8:00am to 10:00am CET`. This can also cause this issue.
 
 Errbit could also report `AMQ::Protocol::EmptyResponseError: Empty response received from the server.` errors. This does not happen when the reference server is deployed, but when the rabbit machine is (regular security updates, for example).
 
