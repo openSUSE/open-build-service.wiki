@@ -155,7 +155,7 @@ To make sure that errbit is working run
 
 ```shell
 run_in_api rake airbrake:test
-``
+```
 
 and it will send an airbrake event to our errbit.
 
