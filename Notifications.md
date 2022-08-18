@@ -9,7 +9,7 @@ Details about our notification sub-system.
   - Once done `Event.mails_sent` is set to `true` so the event subsystem knows we are done and can clean up after itself.
 
 ## Event
-An [`Event`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event/base.rb) describes things that happen throughout the whole OBS. See the [[Events]] docu for details.
+An [`Event`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/event/base.rb) describes things that happen throughout the whole OBS. See the [[Events]] documentation for details.
 
 ## EventSubscription
 
