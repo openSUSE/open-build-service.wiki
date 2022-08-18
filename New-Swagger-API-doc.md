@@ -19,6 +19,6 @@ Start the development environment and point your browser to http://localhost:300
 
 #### CAVEATS
 
-Some people experience problems with Swagger and Rails, specially when a file get changed, either Rails doesn't reload it or browser caches it. To the second issue, normally running the browser in incognito/private mode helps.
+Some people experience problems with Swagger and Rails, specially when a file get changed, either Rails doesn't reload it or browser caches it. To the second issue, normally running the browser in incognito/private mode helps. In Chrome, disabling the cache under the _Network_ tab in the developer tools also helps.
 
  
