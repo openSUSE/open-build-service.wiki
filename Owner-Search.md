@@ -1,4 +1,4 @@
-While we were developing the Involved Projects/Packages section in the user's profile page, we had a look at how the search of owners currently works. This is what we found:
+This is how the _Owner Search_ works:
 
 * There is an attribute called `OBS:OwnerRootProject`
 * There is a class called `Owner` with six attributes:
