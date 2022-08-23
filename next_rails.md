@@ -62,6 +62,8 @@ cp src/api/Gemfile.lock src/api/Gemfile.next.lock
 next bundle update rails
 ```
 3. Cache the new gems from `Gemfile.next.lock`:
+
+_This is needed for the CI since we use `bundler install --local`._
 ```
 next bundle cache
 ```
