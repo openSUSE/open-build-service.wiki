@@ -24,11 +24,11 @@ By default, owners are either maintainers or bugowners, unless the `BugownerOnly
 
 ## OwnerSearch::Assignee
 
-Search for owners by looking at the binaries of packages in projects. _attribute_, _devel_ and _project_ will considerably change how this is done. 
+Search for owners by looking at the binaries of packages in projects, including all their children. _attribute_, _devel_ and _project_ will considerably change how this is done. 
 
 ### attribute
 
-By default when no attribute is provided, only consider projects with the attribute `'OBS:OwnerRootProject'` and all their children. Using a different attribute is possible by providing it to this key-value pair.
+By default when no attribute is provided, only consider projects with the attribute `'OBS:OwnerRootProject'`, including all their children. Using a different attribute is possible by providing it to this key-value pair.
 
 ### devel
 
