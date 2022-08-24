@@ -34,23 +34,11 @@ Search for owners only in this project (like `home:Admin`), thus ignoring the at
 
 When passing a package to `#for`, look for owners in the package's project and its parent projects. When passing a project, look for owners in the project and its parent projects.
 
-### attribute
-
-It does not have any effect.
-
-### devel
-
-It does not have any effect.
-
 ### filter
 
 By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
-### limit
-
-It does not have any effect.
-
-### project
+### attribute, devel, limit and project
 
 It does not have any effect.
 
@@ -62,21 +50,17 @@ Search for projects without owners. _attribute_ and _project_ will considerably 
 
 By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
 
-### devel
-
-It does not have any effect.
-
 ### filter
 
 By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
-### limit
-
-It does not have any effect.
-
 ### project
 
 Only consider the given project (like `home:Admin`)
+
+### devel, limit
+
+It does not have any effect.
 
 ## OwnerSearch::Owned
 
@@ -86,18 +70,14 @@ Search for packages/projects which are owned by a given user/group. In this cont
 
 By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
 
-### devel
-
-It does not have any effect.
-
 ### filter
 
 By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
-### limit
-
-It does not have any effect.
-
 ### project
 
-Search for owners only in this project (like `home:Admin`)
+Search only in this project (like `home:Admin`)
+
+### devel, limit
+
+It does not have any effect.
