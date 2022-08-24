@@ -4,6 +4,8 @@ The _Owner Search_ is returning owners of a given project/package. Owners are us
 
 ## OwnerSearch::Assignee
 
+TODO - General description
+
 ### attribute
 
 ### devel
@@ -24,6 +26,8 @@ A value of `1` or higher will return at most this amount of owners for a given p
 
 ## OwnerSearch::Container
 
+TODO - General description
+
 ### attribute
 
 ### devel
@@ -38,6 +42,7 @@ It does not have any effect.
 
 ## OwnerSearch::Missing
 
+TODO - General description
 
 ### attribute
 
@@ -53,6 +58,7 @@ It does not have any effect.
 
 ## OwnerSearch::Owned
 
+TODO - General description
 
 ### attribute
 
