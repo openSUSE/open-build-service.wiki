@@ -4,16 +4,32 @@ The _Owner Search_ is returning owners of a given project/package. Owners are us
 
 ## OwnerSearch::Assignee
 
-Passing `devel` with a value of `'0'` or `'false'` to the initializer will not consider devel packages when searching for owners.
+### devel
+
+A value of `'0'` or `'false'` will not consider devel packages when searching for owners.
+
+### limit
+
+A value of `-1` will return only the owner of the deepest package in terms of project levels (like `home:Admin/ctris` vs `home:Admin/subproject1/ctris`).
+
+A value of `0` will return all owners.
+
+A value of `1` or higher will return at most this amount of owners for a given project/package. There might not be even that many owners.
 
 ## OwnerSearch::Container
 
-Passing `devel` with any value to the initializer doesn't have any effect.
+### devel
+
+It does not have any effect.
 
 ## OwnerSearch::Missing
 
-Passing `devel` with any value to the initializer doesn't have any effect.
+### devel
 
-## OwnerSearch::Owned 
+It does not have any effect.
 
-Passing `devel` with any value to the initializer doesn't have any effect.
+## OwnerSearch::Owned
+
+### devel
+
+It does not have any effect.
