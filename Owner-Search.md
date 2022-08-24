@@ -4,9 +4,11 @@ The _Owner Search_ is returning owners of a given project/package. Owners are us
 
 ## OwnerSearch::Assignee
 
-TODO - General description
+Search for owners by looking at the binaries of packages in the projects with the attribute `'OBS:OwnerRootProject'`. 
 
 ### attribute
+
+By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
 
 ### devel
 
@@ -24,13 +26,15 @@ A value of `1` or higher will return at most this amount of owners for a given p
 
 ### project
 
-Search for owners only in this project (like `home:Admin`)
+Search for owners only in this project (like `home:Admin`), thus ignoring the attribute.
 
 ## OwnerSearch::Container
 
 TODO - General description
 
 ### attribute
+
+By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
 
 ### devel
 
@@ -50,6 +54,8 @@ TODO - General description
 
 ### attribute
 
+By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
+
 ### devel
 
 It does not have any effect.
@@ -67,6 +73,8 @@ Search for owners only in this project (like `home:Admin`)
 TODO - General description
 
 ### attribute
+
+By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
 
 ### devel
 
