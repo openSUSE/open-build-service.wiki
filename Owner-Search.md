@@ -16,6 +16,8 @@ A value of `'0'` or `'false'` will not consider devel packages when searching fo
 
 ### filter
 
+By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
+
 ### limit
 
 A value of `-1` will return only the owner of the deepest package in terms of project levels (like `home:Admin/ctris` vs `home:Admin/subproject1/ctris`).
@@ -42,6 +44,8 @@ It does not have any effect.
 
 ### filter
 
+By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
+
 ### limit
 
 ### project
@@ -62,6 +66,8 @@ It does not have any effect.
 
 ### filter
 
+By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
+
 ### limit
 
 ### project
@@ -81,6 +87,8 @@ By default when no attribute is provided, search for projects with the attribute
 It does not have any effect.
 
 ### filter
+
+By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
 ### limit
 
