@@ -24,6 +24,8 @@ A value of `1` or higher will return at most this amount of owners for a given p
 
 ### project
 
+Search for owners only in this project. 
+
 ## OwnerSearch::Container
 
 TODO - General description
@@ -58,6 +60,8 @@ It does not have any effect.
 
 ### project
 
+Search for owners only in this project.
+
 ## OwnerSearch::Owned
 
 TODO - General description
@@ -73,3 +77,5 @@ It does not have any effect.
 ### limit
 
 ### project
+
+Search for owners only in this project.
