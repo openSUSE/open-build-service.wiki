@@ -1,6 +1,20 @@
-# Owner Search
+Owners are users/groups with the _maintainer_ or _bugowner_ roles in the given project/package.
 
-Owners are users/groups with the _maintainer_ or _bugowner_ roles in the given project/package. There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `attribute`, `devel`, `filter`, `limit` and `project`. Other key-value pairs are ignored. See below how each class works.
+There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `attribute`, `devel`, `filter`, `limit` and `project`. Other key-value pairs are ignored.
+
+TODO - Attribute OBS:OwnerRootProject
+
+Each `OwnerSearch` class returns instances of [Owner](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/owner.rb), a `ActiveModel` model. It holds the information about the owners of a given project/package, their roles and what is the root project.
+
+`Owner` has six attributes:
+- `rootproject` (the name of the project with the attribute `OBS:OwnerRootProject` or whatever was passed instead)
+- `project` (the name of the project owned by the users/groups)
+- `package` (the name of the package owned by the users/groups)
+- `filter` (the roles of the owners, example: _bugowner_ or _maintainer_)
+- `users` (the users which are the owners of the project/package)
+- `groups` (the groups which are the owners of the project/package)
+
+See below how each `OwnerSearch` class works.
 
 ## OwnerSearch::Assignee
 
