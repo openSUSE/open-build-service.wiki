@@ -8,12 +8,12 @@ Passing `devel` with a value of `'0'` or `'false'` to the initializer will not c
 
 ## OwnerSearch::Container
 
-Passing `devel` with any value to the initializer doesn't have any effect on this class.
+Passing `devel` with any value to the initializer doesn't have any effect.
 
 ## OwnerSearch::Missing
 
-Passing `devel` with any value to the initializer doesn't have any effect on this class.
+Passing `devel` with any value to the initializer doesn't have any effect.
 
 ## OwnerSearch::Owned 
 
-Passing `devel` with any value to the initializer doesn't have any effect on this class.
+Passing `devel` with any value to the initializer doesn't have any effect.
