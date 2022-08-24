@@ -48,6 +48,8 @@ By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` 
 
 ### limit
 
+It does not have any effect.
+
 ### project
 
 It does not have any effect.
@@ -70,6 +72,8 @@ By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` 
 
 ### limit
 
+It does not have any effect.
+
 ### project
 
 Search for owners only in this project (like `home:Admin`)
@@ -91,6 +95,8 @@ It does not have any effect.
 By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
 ### limit
+
+It does not have any effect.
 
 ### project
 
