@@ -1,6 +1,6 @@
 # Owner Search
 
-The _Owner Search_ is returning owners of a given project/package. Owners are users/groups with the maintainers or bugowners roles in the given project/package. There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `attribute`, `devel`, `filter`, `limit` and `project`. Other key-value pairs are ignored. See below how each class works.
+The _Owner Search_ is returning owners of a given project/package. Owners are users/groups with the _maintainer_ or _bugowner_ roles in the given project/package. There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `attribute`, `devel`, `filter`, `limit` and `project`. Other key-value pairs are ignored. See below how each class works.
 
 ## OwnerSearch::Assignee
 
