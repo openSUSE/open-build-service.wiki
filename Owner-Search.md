@@ -14,7 +14,13 @@ Each `OwnerSearch` class returns instances of [Owner](https://github.com/openSUS
 - `users` (the users which are the owners of the project/package)
 - `groups` (the groups which are the owners of the project/package)
 
-See below how each `OwnerSearch` class works.
+See below how each `OwnerSearch` children class works.
+
+## OwnerSearch::*
+
+### filter
+
+By default, owners are either maintainers or bugowners, unless the `BugownerOnly` value is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
 ## OwnerSearch::Assignee
 
@@ -27,10 +33,6 @@ By default when no attribute is provided, only consider projects with the attrib
 ### devel
 
 A value of `'0'` or `'false'` will not consider devel packages when searching for owners.
-
-### filter
-
-By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
 ### limit
 
@@ -48,10 +50,6 @@ Only consider this project (like `home:Admin`), thus ignoring the attribute key-
 
 When passing a package to `#for`, look for owners in the package's project and all its parent projects. When passing a project, look for owners in the project and all its parent projects.
 
-### filter
-
-By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
-
 ### attribute, devel, limit and project
 
 They don't have any effect.
@@ -63,10 +61,6 @@ Search for projects without owners, while going recursively going through all th
 ### attribute
 
 By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'` and recursively go through all their linked projects. Matching projects with a different attribute is possible by providing it to this key-value pair.
-
-### filter
-
-By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
 ### project
 
@@ -83,10 +77,6 @@ Search for packages/projects which are owned by a given user/group. In this cont
 ### attribute
 
 By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing this key-value pair.
-
-### filter
-
-By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
 ### project
 
