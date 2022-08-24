@@ -24,7 +24,7 @@ A value of `-1` will return only the owner of the deepest package in terms of pr
 
 A value of `0` will return all owners.
 
-A value of `1` or higher will return at most this amount of owners for a given project/package. There might not be even that many owners.
+A value of `1` or higher will return at most this amount of owners. There might not be even that many owners.
 
 ### project
 
