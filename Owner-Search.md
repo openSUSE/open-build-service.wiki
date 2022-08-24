@@ -34,7 +34,7 @@ TODO - General description
 
 ### attribute
 
-By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
+It does not have any effect.
 
 ### devel
 
