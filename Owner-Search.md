@@ -2,7 +2,7 @@ Owners are users/groups with the _maintainer_ or _bugowner_ roles in the given p
 
 There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `attribute`, `devel`, `filter`, `limit` and `project`. Other key-value pairs are ignored.
 
-The default attribute for `OwnerSearch` classes is `OBS:OwnerRootProject`. This attribute has two values: `BugownerOnly` and `DisableDevel`. When the `BugownerOnly` value is set, the owner search will, by default, only find owners with the `bugowner` role. Setting the `DisableDevel` value will not consider devel packages when searching for owners.
+Except for `OwnerSearch::Container`, all `OwnerSearch` classes look for projects with, by default, the attribute `OBS:OwnerRootProject`. This attribute has two values: `BugownerOnly` and `DisableDevel`. When the `BugownerOnly` value is set, the owner search will, by default, only find owners with the `bugowner` role. Setting the `DisableDevel` value will not consider devel packages when searching for owners.
 
 Each `OwnerSearch` class returns instances of [Owner](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/owner.rb), a `ActiveModel` model. It holds the information about the owners of a given project/package, their roles and what is the root project.
 
