@@ -48,7 +48,7 @@ Search for projects without owners. _attribute_ and _project_ will considerably 
 
 ### attribute
 
-By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
+By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing this key-value pair.
 
 ### filter
 
@@ -64,11 +64,11 @@ It does not have any effect.
 
 ## OwnerSearch::Owned
 
-Search for packages/projects which are owned by a given user/group. In this context, _owned_ means having a specific role in the package/project. _attribute_ and _filter_ will considerably affect what is returned. As for _project_, it will affect what is searched.
+Search for packages/projects which are owned by a given user/group. In this context, _owned_ means having a specific role in a package/project. _attribute_ and _filter_ will considerably affect what is returned. As for _project_, it will affect what is searched.
 
 ### attribute
 
-By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing one to this key-value pair.
+By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing this key-value pair.
 
 ### filter
 
@@ -76,7 +76,7 @@ By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` 
 
 ### project
 
-Search only in this project (like `home:Admin`)
+Only consider the given project (like `home:Admin`)
 
 ### devel, limit
 
