@@ -54,7 +54,7 @@ By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` 
 
 ### attribute, devel, limit and project
 
-It does not have any effect.
+They don't have any effect.
 
 ## OwnerSearch::Missing
 
@@ -74,7 +74,7 @@ Only consider the given project (like `home:Admin`)
 
 ### devel, limit
 
-It does not have any effect.
+They don't have any effect.
 
 ## OwnerSearch::Owned
 
@@ -94,4 +94,4 @@ Only consider the given project (like `home:Admin`)
 
 ### devel, limit
 
-It does not have any effect.
+They don't have any effect.
