@@ -8,7 +8,7 @@ Search for owners by looking at the binaries of packages in projects. _attribute
 
 ### attribute
 
-By default when no attribute is provided, only consider projects with the attribute `'OBS:OwnerRootProject'`. Consider projects with a different attribute by providing one to this key-value pair.
+By default when no attribute is provided, only consider projects with the attribute `'OBS:OwnerRootProject'`. Consider projects with a different attribute by providing this key-value pair.
 
 ### devel
 
