@@ -4,7 +4,7 @@ The _Owner Search_ is returning owners of a given project/package. Owners are us
 
 ## OwnerSearch::Assignee
 
-Search for owners by looking at the binaries of packages in the projects with the attribute `'OBS:OwnerRootProject'`. 
+Search for owners by looking at the binaries of packages in projects. _attribute_, _devel_ and _project_ will considerably change how this is done. 
 
 ### attribute
 
