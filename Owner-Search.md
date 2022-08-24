@@ -22,7 +22,7 @@ Search for owners by looking at the binaries of packages in projects. _attribute
 
 ### attribute
 
-By default when no attribute is provided, only consider projects with the attribute `'OBS:OwnerRootProject'`. Consider projects with a different attribute by providing this key-value pair.
+By default when no attribute is provided, only consider projects with the attribute `'OBS:OwnerRootProject'` and all their children. Using a different attribute is possible by providing it to this key-value pair.
 
 ### devel
 
@@ -46,7 +46,7 @@ Only consider this project (like `home:Admin`), thus ignoring the attribute key-
 
 ## OwnerSearch::Container
 
-When passing a package to `#for`, look for owners in the package's project and its parent projects. When passing a project, look for owners in the project and its parent projects.
+When passing a package to `#for`, look for owners in the package's project and all its parent projects. When passing a project, look for owners in the project and all its parent projects.
 
 ### filter
 
@@ -58,11 +58,11 @@ They don't have any effect.
 
 ## OwnerSearch::Missing
 
-Search for projects without owners. _attribute_ and _project_ will considerably change how this is done. 
+Search for projects without owners, while going recursively going through all their linked projects. _attribute_ and _project_ will considerably change how this is done. 
 
 ### attribute
 
-By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'`. Search for projects with a different attribute by providing this key-value pair.
+By default when no attribute is provided, search for projects with the attribute `'OBS:OwnerRootProject'` and recursively go through all their linked projects. Matching projects with a different attribute is possible by providing it to this key-value pair.
 
 ### filter
 
@@ -70,7 +70,7 @@ By default, owners are either maintainers or bugowners, unless `'BugownerOnly'` 
 
 ### project
 
-Only consider the given project (like `home:Admin`)
+Only consider the given project (like `home:Admin`) and recursively go through all its linked projects.
 
 ### devel, limit
 
