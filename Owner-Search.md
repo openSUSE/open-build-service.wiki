@@ -1,18 +1,19 @@
-This is how the _Owner Search_ works:
+# Owner Search
 
-* There is an attribute called `OBS:OwnerRootProject`
-* There is a class called `Owner` with six attributes:
-  * `rootproject`: The name of the project with the attribute
-  * `project`
-  * `package`
-  * `filter`
-  * `users`
-  * `groups`
-* There is a class called `OwnerSearch::Owned`, which has a `for` method that return Owner objects for a specific user. It works this way:
-  * It searches all Projects with the `OBS:OwnerRootProject` attribute
-  * For each of those Projects:
-    * it collects all the linked projects, recursively
-    * defines a filter by role:
-      * if `OwnerSearch::Owned` has the value `BugownerOnly`, the filter is the role `bugowner`
-      * if `OwnerSearch::Owned` has not the value `BugownerOnly`, the filter are the roles `maintainer` and `bugowner`.
-  * returns an array of Owner objects, where, for each of the projects with the `OBS:OwnerRootProject` attribute, searches for its descendant linked projects or packages, and this user has "an owner role" (defined by the `OBS:OwnerRootProject` attribute value) in any of them.
+The _Owner Search_ is returning owners of a given project/package. Owners are users/groups with the maintainers or bugowners roles in the given project/package. There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `devel`, `attribute`, `limit`, `project` and `filter`. Other key-value pairs are ignored. See below how each class works.
+
+## OwnerSearch::Assignee
+
+Passing `devel` with a value of `'0'` or `'false'` to the initializer will not consider devel packages when searching for owners.
+
+## OwnerSearch::Container
+
+Passing `devel` to the initializer doesn't have any effect on this class.
+
+## OwnerSearch::Missing
+
+Passing `devel` to the initializer doesn't have any effect on this class.
+
+## OwnerSearch::Owned 
+
+Passing `devel` to the initializer doesn't have any effect on this class.
