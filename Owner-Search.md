@@ -20,7 +20,7 @@ See below how each `OwnerSearch` children class works.
 
 ### filter
 
-By default, owners are either maintainers or bugowners, unless the `BugownerOnly` value is defined on the attribute (see attribute above). Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
+By default, owners are either maintainers or bugowners, unless the `BugownerOnly` value is defined on the `OBS:OwnerRootProject` attribute. Specify in a comma-separated list which roles you are instead looking for (like `bugowner,reviewer`).
 
 ## OwnerSearch::Assignee
 
