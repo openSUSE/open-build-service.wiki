@@ -24,7 +24,7 @@ A value of `1` or higher will return at most this amount of owners for a given p
 
 ### project
 
-Search for owners only in this project. 
+Search for owners only in this project (like `home:Admin`)
 
 ## OwnerSearch::Container
 
@@ -60,7 +60,7 @@ It does not have any effect.
 
 ### project
 
-Search for owners only in this project.
+Search for owners only in this project (like `home:Admin`)
 
 ## OwnerSearch::Owned
 
@@ -78,4 +78,4 @@ It does not have any effect.
 
 ### project
 
-Search for owners only in this project.
+Search for owners only in this project (like `home:Admin`)
