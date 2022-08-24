@@ -1,12 +1,16 @@
 # Owner Search
 
-The _Owner Search_ is returning owners of a given project/package. Owners are users/groups with the maintainers or bugowners roles in the given project/package. There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `devel`, `attribute`, `limit`, `project` and `filter`. Other key-value pairs are ignored. See below how each class works.
+The _Owner Search_ is returning owners of a given project/package. Owners are users/groups with the maintainers or bugowners roles in the given project/package. There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `attribute`, `devel`, `filter`, `limit` and `project`. Other key-value pairs are ignored. See below how each class works.
 
 ## OwnerSearch::Assignee
+
+### attribute
 
 ### devel
 
 A value of `'0'` or `'false'` will not consider devel packages when searching for owners.
+
+### filter
 
 ### limit
 
@@ -16,20 +20,48 @@ A value of `0` will return all owners.
 
 A value of `1` or higher will return at most this amount of owners for a given project/package. There might not be even that many owners.
 
+### project
+
 ## OwnerSearch::Container
+
+### attribute
 
 ### devel
 
 It does not have any effect.
+
+### filter
+
+### limit
+
+### project
 
 ## OwnerSearch::Missing
 
+
+### attribute
+
 ### devel
 
 It does not have any effect.
+
+### filter
+
+### limit
+
+### project
 
 ## OwnerSearch::Owned
 
+
+### attribute
+
 ### devel
 
 It does not have any effect.
+
+### filter
+
+### limit
+
+### project
