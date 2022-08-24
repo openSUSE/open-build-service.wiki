@@ -28,7 +28,7 @@ A value of `1` or higher will return at most this amount of owners. There might 
 
 ### project
 
-Only consider this project (like `home:Admin`), thus ignoring the attribute.
+Only consider this project (like `home:Admin`), thus ignoring the attribute key-pair.
 
 ## OwnerSearch::Container
 
