@@ -16,7 +16,7 @@ Each `OwnerSearch` class returns instances of [Owner](https://github.com/openSUS
 
 See below how each `OwnerSearch` children class works.
 
-## OwnerSearch::*
+## All Children OwnerSearch Classes
 
 ### filter
 
