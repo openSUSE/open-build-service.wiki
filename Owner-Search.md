@@ -1,6 +1,6 @@
 # Owner Search
 
-The _Owner Search_ is returning owners of a given project/package. Owners are users/groups with the _maintainer_ or _bugowner_ roles in the given project/package. There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `attribute`, `devel`, `filter`, `limit` and `project`. Other key-value pairs are ignored. See below how each class works.
+Owners are users/groups with the _maintainer_ or _bugowner_ roles in the given project/package. There are 5 `OwnerSearch` classes with `OwnerSearch::Base` being the parent of the 4 other children classes. They have different behaviors depending on the hash key-value pairs passed to their initializer. The key-value pairs with possible effects are `attribute`, `devel`, `filter`, `limit` and `project`. Other key-value pairs are ignored. See below how each class works.
 
 ## OwnerSearch::Assignee
 
@@ -32,7 +32,7 @@ Search for owners only in this project (like `home:Admin`), thus ignoring the at
 
 ## OwnerSearch::Container
 
-TODO - General description
+When passing a package to `#for`, look for owners in the package's project and its parent projects. When passing a project, look for owners in the project and its parent projects.
 
 ### attribute
 
@@ -56,7 +56,7 @@ It does not have any effect.
 
 ## OwnerSearch::Missing
 
-TODO - General description
+Search for projects without owners. _attribute_ and _project_ will considerably change how this is done. 
 
 ### attribute
 
@@ -76,11 +76,11 @@ It does not have any effect.
 
 ### project
 
-Search for owners only in this project (like `home:Admin`)
+Only consider the given project (like `home:Admin`)
 
 ## OwnerSearch::Owned
 
-TODO - General description
+Search for packages/projects which are owned by a given user/group. In this context, _owned_ means having a specific role in the package/project. _attribute_ and _filter_ will considerably affect what is returned. As for _project_, it will affect what is searched.
 
 ### attribute
 
