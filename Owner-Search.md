@@ -85,3 +85,12 @@ Only consider the given project (like `home:Admin`)
 ### devel, limit
 
 They don't have any effect.
+
+## Owner Search Fun Facts
+
+* Searching by user or group returns the projects/packages the user/group is owner of.
+* Doing the same search through WebUI and API doesn't return the same results (the difference is related to OwnerSearch::Owned which is not called from WebUI whereas OwnerSearch::Assignee is called from both).
+* The owner search will get results only if one of the ancestors or related projects of the searched package/project was set as the root of the search (it contains the OBS:OwnerRootProject attribute or equivalent). Or if the user specifies a project in the search.
+* In production, there is only one project with the attribute OBS:OwnerRootProject:
+  * openSUSE in OBS
+  * SUSE in IBS
