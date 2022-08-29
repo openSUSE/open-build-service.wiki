@@ -93,4 +93,3 @@ They don't have any effect.
 * The owner search will get results only if one of the ancestors or related projects of the searched package/project was set as the root of the search (it contains the OBS:OwnerRootProject attribute or equivalent). Or if the user specifies a project in the search.
 * In production, there is only one project with the attribute OBS:OwnerRootProject:
   * openSUSE in OBS
-  * SUSE in IBS
