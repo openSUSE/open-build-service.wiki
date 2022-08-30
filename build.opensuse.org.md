@@ -190,3 +190,9 @@ We are recording shell commands with timestamps in `/root/.bash_history`. You ca
 Grep the top 15 IPs requesting `Webui::PackageController#view_file`
 
 `grep 'controller=Webui::PackageController action=view_file' log/production.log |awk 'match($0,/\yhost=(\S+)/, arr) {print arr[1]}'|sort |uniq -c|sort |tail -n 15`
+
+### What are people currently accessing?
+
+For instance when some thread is taking a very long time or starts blocking the database you want to see what is happening *now* (threads running) instead of seeing what happened in the past (log entries).
+
+`passenger-status --show server|grep path`
