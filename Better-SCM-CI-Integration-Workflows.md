@@ -9,8 +9,6 @@
 * [Filters in Workflows](#filters-in-workflows)
   + [Event Filter](#event-filter)
   + [Branches Filter](#branches-filter)
-  + [Architectures Filter](#architectures-filter)
-  + [Repositories Filter](#repositories-filter)
 * [Workflow Runs](#workflow-runs)
 
 ### Workflows
@@ -188,13 +186,11 @@ workflow:
 
 ### Filters in Workflows
 
-There are two types of filters:
-1. _Architectures_ and _Repositories_ filters which affect what we report back to the SCM
-2. _Branch_ and _Event_ filters which restrict workflows to run only for **or** ignore certain branches/events
+You can make use of the _Branch_ and _Event_ filters which restrict workflows to run only for **or** ignore certain branches/events.
 
 Filters are defined in `.obs/workflows.yml`. Please refer to the subsections for details on each filter.
 
-Here's an example with all filters:
+Here are some examples with the filters:
 ```yaml
 workflow:
   steps:
@@ -208,13 +204,19 @@ workflow:
       only:
         - master
         - staging
-    architectures:
+```
+```yaml
+workflow:
+  steps:
+    - branch_package:
+        source_project: home:jane_doe
+        source_package: ctris
+        target_project: games
+  filters:
+    event: push
+    branches:
       ignore:
-        - s390x
-        - ia64
-    repositories:
-      only:
-        - openSUSE_Tumbleweed
+        - staging
 ```
 
 #### Event Filter
@@ -278,77 +280,6 @@ workflow:
         - master
         - ^staging
         - final$
-```
-
-`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
-
-#### Architectures Filter
-
-Matching architectures based on their names and report back to the SCM only for those architectures.
-
-_Example of a workflow reporting back to the SCM only for architectures `s390x` and `x86_64`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-        target_project: games
-  filters:
-    architectures:
-      only:
-        - s390x
-        - x86_64
-```
-
-_Example of a workflow reporting back to the SCM for all architectures, except `s390x` and `x86_64`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-        target_project: games
-  filters:
-    architectures:
-      ignore:
-        - s390x
-        - x86_64
-```
-
-`only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
-
-#### Repositories Filter
-
-Matching repositories based on their names and report back to the SCM only for those repositories.
-
-_Example of a workflow reporting back to the SCM only for repositories `openSUSE_Tumbleweed` and `CentOS_8`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-        target_project: games
-  filters:
-    repositories:
-      only:
-        - openSUSE_Tumbleweed
-        - CentOS_8
-```
-
-_Example of a workflow reporting back to the SCM for all repositories, except `openSUSE_Tumbleweed`:_
-```yaml
-workflow:
-  steps:
-    - branch_package:
-        source_project: home:jane_doe
-        source_package: ctris
-        target_project: games
-  filters:
-    repositories:
-      ignore:
-        - openSUSE_Tumbleweed
 ```
 
 `only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
