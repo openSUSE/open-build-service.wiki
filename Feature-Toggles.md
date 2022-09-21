@@ -112,8 +112,37 @@ User.where(in_beta: true).in_batches.update_all(in_rollout: true)
 
 There are some [rake tasks](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/tasks/rollout.rake) that can help us with the rollout.
 
+#### Steps for Rolling Out at Once
+
+If you want to roll out for all the users at once, you should follow these steps:
+
 1. We need to announce the rollout before it starts. Create a status message with the severity `Announcement` which contains a link to a blog post explaining the new feature (which will be visible for everyone from now on).
 
+2. Move all the users to `rollout` group. 
+
+```
+rails rollout:all_on
+rails rollout:anonymous_on
+```
+3. Enable the new feature for the `rollout` group. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+
+```ruby
+Flipper.enable(:my_feature, :rollout)
+```
+
+*NOTE:* New users created from that moment on, will be in the rollout program by default. This is ok, they don't need to see the old version of the feature which is going to disappear soon.
+
+4. Remove the feature group from Flipper. Feature groups have the same name as their feature. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing its feature group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise, you get a 404.
+
+6. Once the rollout is finished, remove the feature toggle from the code and merge the feature's code into the codebase. This should happen at a later stage to have the feature rolled out for at least one month, just in case this needs to be reverted. Better safe than sorry! 
+
+7. Disable the feature completely by deleting it. Follow [these steps](#delete-a-feature-flag).
+
+#### Steps for Rolling Out in Phases
+
+If you don't want to roll out for all the users at once but in phases for different groups of people, you should follow these steps:
+
+1. We need to announce the rollout before it starts. Create a status message with the severity `Announcement` which contains a link to a blog post explaining the new feature (which will be visible for everyone from now on).
 
 2. Move all the existing users (including `_nobody_`) out of the rollout program before enabling the new feature for the `rollout` group.
 
@@ -122,7 +151,7 @@ rails rollout:all_off
 rails rollout:anonymous_off
 ```
 
-3. Enable the new feature for the `rollout` group. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+3. Enable the new feature for the `rollout` group. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise, you get a 404.
 
 ```ruby
 Flipper.enable(:my_feature, :rollout)
