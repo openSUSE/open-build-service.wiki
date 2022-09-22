@@ -221,18 +221,20 @@ workflow:
 
 #### Event Filter
 
-Run workflow only for a specific GitHub/GitLab event.
+Run workflow only for a specific GitHub/GitLab/Gitea event.
 
 For GitHub events, see https://docs.github.com/en/developers/webhooks-and-events/webhooks/webhook-events-and-payloads.
 
 For GitLab events, see https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html.
+
+For Gitea events. see https://docs.gitea.io/en-us/webhooks/
 
 We use SCM-independent values for events:
 - `pull_request` for pull/merge requests events
 - `push` for push events related to commits
 - `tag_push` for push events related to tags
 
-_Example to run workflow only for a pull/merge request event from GitHub/GitLab:_
+_Example to run workflow only for a pull/merge request event from GitHub/GitLab/Gitea:_
 ```yaml
 workflow:
   steps:
