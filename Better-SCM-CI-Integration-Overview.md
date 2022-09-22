@@ -55,6 +55,14 @@ Follow [this link](https://github.com/openSUSE/open-build-service/wiki/Events) f
     - Report status back to the SCM for the corresponding commit
     - Create an instance of `ScmStatusReport`, which represents the communication between OBS and the SCM. It stores the status (success or fail) and the error message in case of failure. It's associated with the workflow run.
 
+### Communication Between OBS and the SCM
+
+We use [Octokit](https://github.com/octokit/octokit.rb) as client for GitHub API.
+
+We use [this wrapper](https://www.rubydoc.info/gems/gitlab/Gitlab/Client) for the GitLab API.
+
+For Gitea we created our own module: GiteaAPI::V1::Client (app/apis/gitea_api/v1/client.rb).
+
 ### Workflow Runs
 
 Whenever a workflow token is triggered by an incoming webhook, a workflow run is created to track what is happening, thus helping users understand how their workflow behaves. In addition to the headers and payload of the incoming webhook, workflow runs store the response we send back to the SCM and to which URL it is sent. Finally, the status is saved, so users know if the workflow run succeeded or potentially failed due to an error.
