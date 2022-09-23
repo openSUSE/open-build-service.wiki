@@ -1,0 +1,27 @@
+# Code flow to get a diff in Webui
+
+
+* Webui::RequestController#show asks
+  * BsRequest.webui_actions for actions. Which asks
+    * BsRequest.action_details for action details in XML. Which asks
+      * BsRequestAction.webui_infos for the diff. Which asks
+        * [BsRequestAction::Differ::ForSource](#bsrequestactiondifferforsource) for the diff. Which asks
+           * [Backend::Api::Sources::Package.source_diff(...view: :xml)](#backendapisourcespackagesource_diff) for the diff.
+        * [ParsePackageDiff](#parsepackagediff) to sort the diff.
+       
+
+## BsRequestAction::Differ::ForSource
+(app/models/bs_request_action/differ/for_source.rb)
+
+Handles superseded and accepted BsRequestActions
+
+superseded: diff between superseded action and the current one
+accepted: The source might be gone, generate the diff by comparing revisions recorded in BsRequestAction.bs_request_action_accept_info
+
+## Backend::Api::Sources::Package.source_diff
+
+Get the diff from the backend in XML
+
+## ParsePackageDiff
+(app/mixins/parse_package_diff.rb)
+Sort the files in the XML by importance
