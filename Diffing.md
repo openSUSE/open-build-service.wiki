@@ -3,11 +3,11 @@
 
 * Webui::RequestController#show asks
   * BsRequest.webui_actions for actions. Which asks
-    * BsRequest.action_details for action details in XML. Which asks
+    * BsRequest.action_details for action details in a hash. Which asks
       * BsRequestAction.webui_infos for the diff. Which asks
         * [BsRequestAction::Differ::ForSource](#bsrequestactiondifferforsource) for the diff. Which asks
            * [Backend::Api::Sources::Package.source_diff(...view: :xml)](#backendapisourcespackagesource_diff) for the diff.
-        * [ParsePackageDiff](#parsepackagediff) to sort the diff.
+        * and let's [ParsePackageDiff](#parsepackagediff) parse the XML diff into a hash.
        
 
 ## BsRequestAction::Differ::ForSource
@@ -26,4 +26,4 @@ Get the diff from the backend in XML
 ## ParsePackageDiff
 [app/mixins/parse_package_diff.rb](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/mixins/parse_package_diff.rb)
 
-Sort the files in the XML by importance
+Makes a hash out of the XML diff and sort the files in the hash by importance
