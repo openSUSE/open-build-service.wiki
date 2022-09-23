@@ -11,18 +11,19 @@
        
 
 ## BsRequestAction::Differ::ForSource
-(app/models/bs_request_action/differ/for_source.rb)
+[app/models/bs_request_action/differ/for_source.rb](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/bs_request_action/differ/for_source.rb)
 
-Handles superseded and accepted BsRequestActions
+Handles superseded and accepted `BsRequestAction`s
 
 * superseded: diff between superseded action and the current one
-* accepted: The source might be gone, generate the diff by comparing revisions recorded in BsRequestAction.bs_request_action_accept_info
+* accepted: The source might be gone, generate the diff by comparing revisions recorded in `BsRequestAction.bs_request_action_accept_info`
 
 ## Backend::Api::Sources::Package.source_diff
+[app/lib/backend/api/sources/package.rb](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/lib/backend/api/sources/package.rb)
 
 Get the diff from the backend in XML
 
 ## ParsePackageDiff
-(app/mixins/parse_package_diff.rb)
+[app/mixins/parse_package_diff.rb](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/mixins/parse_package_diff.rb)
 
 Sort the files in the XML by importance
