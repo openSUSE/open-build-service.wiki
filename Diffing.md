@@ -15,8 +15,8 @@
 
 Handles superseded and accepted BsRequestActions
 
-superseded: diff between superseded action and the current one
-accepted: The source might be gone, generate the diff by comparing revisions recorded in BsRequestAction.bs_request_action_accept_info
+* superseded: diff between superseded action and the current one
+* accepted: The source might be gone, generate the diff by comparing revisions recorded in BsRequestAction.bs_request_action_accept_info
 
 ## Backend::Api::Sources::Package.source_diff
 
@@ -24,4 +24,5 @@ Get the diff from the backend in XML
 
 ## ParsePackageDiff
 (app/mixins/parse_package_diff.rb)
+
 Sort the files in the XML by importance
