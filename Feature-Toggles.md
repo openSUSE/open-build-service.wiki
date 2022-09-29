@@ -1,10 +1,27 @@
+- [Toggle Types](#toggle-types)
+  * [Release/Feature toggles](#releasefeature-toggles)
+  * [Operations toggles](#release-toggles)
+  * [RPM package releases](#rpm-package-releases)
+- [Best Practices](#best-practices)
+- [Feature Toggles Phases](#feature-toggles-phases)
+  * ['New' phase. The feature is only enabled for developers or Staff](#new-phase-the-feature-is-only-enabled-for-developers-or-staff)
+  * ['Beta' phase. You want customers to test your feature](#beta-phase-you-want-customers-to-test-your-feature)
+  * ['Rollout' phase. The feature is enabled out of beta](#rollout-phase-the-feature-is-enabled-out-of-beta)
+  * ['Release' phase. Clean up after ourselves](#release-phase-clean-up-after-ourselves)
+- [Tricks for Feature Toggles](#tricks-for-feature-toggles)
+  * [List feature toggles](#list-feature-toggles)
+  * [List feature gates](#list-feature-gates)
+- [Architecture for Management of Beta Features](#architecture-for-management-of-beta-features)
+- [Feature Toggles Planning](#feature-toggles-planning)
+
+
 We are using [feature toggles](https://martinfowler.com/bliki/FeatureToggle.html) with the [Flipper](https://github.com/jnunemaker/flipper) gem to control availability of the various components.
 
 ## Toggle Types
 We are making use of two different types of toggles in our application
 
-### Release toggles
-Release toggles hide in-progress features from our users. They are supposed to go away once we declare a feature to be "stable". Usually, they are accompanied by a feature release like a blog post, documentation updates, other marketing or maybe even a full OBS version release!
+### Release/Feature toggles
+Release/feature toggles hide in-progress features from our users. They are supposed to go away once we declare a feature to be "stable". Usually, they are accompanied by a feature release like a blog post, documentation updates, other marketing or maybe even a full OBS version release!
 
 ### Operations toggles
 Operations toggles are for finished features that might not be interesting for everybody. For instance distribution specific workflows, features that would use many resources or things like that. Which feature needs to be toggle-able is a case by case decision. The toggles however are managed by the `config/options.yml` files and in our code like
@@ -15,17 +32,22 @@ unless CONFIG['my_feature'] == :off
 end
 ```
 
+### RPM package releases
+We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
+
 ## Best Practices
 
 - Keep features behind a toggle as small as possible. Small features are easier to handle and faster to go to rollout.
 
-## Workflow
+## Feature Toggles Phases
 
-For us, features usually go through different phases (new->beta->rollout->released). There are different things you should do for each of those phases.
+For us, features usually go through different phases (**new** -> **beta** -> **rollout** -> **released**). There are different things you should do for each of those phases.
 
 We use [Flipper](https://github.com/jnunemaker/flipper) which supports more sophisticated things and is easily extendable. Please check its documentation to get more information about to use it.
 
-### Your feature is new and currently unusable
+### 'New' phase. The feature is only enabled for developers or Staff
+
+#### Your feature is new and currently unusable
 
 Instead of development branches, we make use of feature toggles to hide *in-progress* code paths.
 You can put the code behind the switch, e.g.
@@ -42,7 +64,7 @@ Features are by default *off* in all environments. You can enable them on your i
 Flipper.enable(:my_feature)
 ```
 
-### You want to test your feature additionally to the defaults
+#### You want to test your feature additionally to the defaults
 
 If you have a specific test for your new feature or you want to run an existing spec also with the feature enabled,
 simply enable it in a `before` block.
@@ -61,7 +83,7 @@ end
 
 A good example is to look into this [spec](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/lib/feature_toggle/flipper_spec.rb)
 
-### You want all OBS developers to see/test your feature
+#### You want all OBS developers to see/test your feature
 
 Extend the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb) with something like:
 
@@ -71,7 +93,7 @@ if Rails.env.development?
 end
 ```
 
-### You want all OBS developers to see/test your feature on production
+#### You want all OBS developers to see/test your feature on production
 
 You want to try out some features on production before enabling them for customers. For this, you need to enable it for the `staff` group on the production console of your instance. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `staff` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
 
@@ -79,7 +101,7 @@ You want to try out some features on production before enabling them for custome
 Flipper.enable(:my_feature, :staff)
 ```
 
-### You want customers to test your feature
+### 'Beta' phase. You want customers to test your feature
 
 Bigger features should be first offered in the [beta program](https://openbuildservice.org/2018/10/04/the-beta-program/), so as soon as the users join the beta program, they will be able to test your feature and give you feedback before it goes live.
 
@@ -93,73 +115,48 @@ _<sub>It's done [here](https://github.com/openSUSE/ansible-obs/blob/134e6fb1814a
 
 The feature is now part of the beta program and users can [manage their beta features](https://openbuildservice.org/2022/03/17/beta-features-management/). To revert this, thus removing the feature from the beta program, undo the changes you did to the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb).
 
-### You want to enable your feature, but not for everyone at once.
+### 'Rollout' phase. The feature is enabled out of beta
 
-You might also want to avoid to release your big feature to all your users at once because of the support load or other concerns. For this, we have another group called `rollout`. So once your feature is ready to roll out, you can move it from its feature group to `rollout`. Feature groups have the same name as their feature. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing its feature group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+Once the feature is stable, we will push it out of the beta program (roll it out). We can either enable the feature for all users at once or do it in batches.
 
-```ruby
-Flipper.disable(:my_feature, :my_feature) # Feature groups have the same name as their feature
-Flipper.enable(:my_feature, :rollout)
-```
+Follow these steps:
 
-and then change the `in_rollout` attribute for specific users. Like all the beta users.
+- [ ] Write down the blog post announcing the rollout. **Do not merge it yet.**
+- [ ] Write down the texts for the different communication channels (status message, twitter, email, Slack). **Do not publish them yet**. 
+- [ ] Create a PR to remove the feature from `ENABLED_FEATURE_TOGGLES` in the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb). As we did in [this PR](https://github.com/openSUSE/open-build-service/pull/13108). **Don't deploy until everything is prepared.**
+- [ ] [_Optional_] Create a PR with a data migration or rake task(s) if there is something to migrate or run specifically. **Don't deploy until everything is prepared.**
+- [ ] Go to the production instance and move users to the `rollout` group. Learn how to do so [for all users](#move-all-the-users-to-rollout-group) or [in batches](#move-users-to-rollout-group-in-batches).
+- [ ] The following steps should be executed one right after the other with no delay:
+  - [ ] Deploy the two PRs when the packages are built.
+  - [ ] Enable the feature for the `rollout` group in Flipper. As we describe [here](#add-the-rollout-group-to-the-feature-in-flipper).
+  - [ ] [_Optional_] Run the rake task(s) if any (the data migration is run in the deployment process).
+  - [ ] Merge the blog post PR.
+  - [ ] Announce the rollout on the rest of the communication channels. Create the status message with severity `Announcement` and scope `Logged in users`. 
+- [ ] Note down the rollout date [here](#feature-toggles-planning).
 
-```ruby
-User.where(in_beta: true).in_batches.update_all(in_rollout: true)
-```
+#### Move all the users to `rollout` group
 
-### Steps for Rolling Out
-
-There are some [rake tasks](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/tasks/rollout.rake) that can help us with the rollout.
-
-#### Steps for Rolling Out at Once
-
-If you want to roll out for all the users at once, you should follow these steps:
-
-1. We need to announce the rollout before it starts. Create a status message with the severity `Announcement` which contains a link to a blog post explaining the new feature (which will be visible for everyone from now on).
-
-2. Move all the users to `rollout` group. 
+There are some [rake tasks](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/tasks/rollout.rake) that can help us with the rollout. To enable the feature for the `rollout` group we first have to move all users to that group:
 
 ```
 rails rollout:all_on
 rails rollout:anonymous_on
 ```
-3. Enable the new feature for the `rollout` group. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
-
-```ruby
-Flipper.enable(:my_feature, :rollout)
-```
 
 *NOTE:* New users created from that moment on, will be in the rollout program by default. This is ok, they don't need to see the old version of the feature which is going to disappear soon.
 
-4. Remove the feature group from Flipper. Feature groups have the same name as their feature. This can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing its feature group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise, you get a 404.
+#### Move users to `rollout` group in batches
 
-6. Once the rollout is finished, remove the feature toggle from the code and merge the feature's code into the codebase. This should happen at a later stage to have the feature rolled out for at least one month, just in case this needs to be reverted. Better safe than sorry! 
+We might prefer to move batches of users to the `rollout` group, not all at once, because of the support load or other concerns.
 
-7. Disable the feature completely by deleting it. Follow [these steps](#delete-a-feature-flag).
-
-#### Steps for Rolling Out in Phases
-
-If you don't want to roll out for all the users at once but in phases for different groups of people, you should follow these steps:
-
-1. We need to announce the rollout before it starts. Create a status message with the severity `Announcement` which contains a link to a blog post explaining the new feature (which will be visible for everyone from now on).
-
-2. Move all the existing users (including `_nobody_`) out of the rollout program before enabling the new feature for the `rollout` group.
+1. Move all users out of the rollout by running in rails console:
 
 ```
 rails rollout:all_off
 rails rollout:anonymous_off
 ```
 
-3. Enable the new feature for the `rollout` group. This step can also be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and enabling it for the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise, you get a 404.
-
-```ruby
-Flipper.enable(:my_feature, :rollout)
-```
-
-*NOTE:* New users created from that moment on, will be in the rollout program by default. This is ok, they don't need to see the old version of the feature which is going to disappear soon.
-
-4. Start moving batches/groups of users to the rollout program. Depending on the kind of feature, you can decide to wait some period of time between one group and the next one, in case you expect an increase of support load. 
+2. Start moving batches/groups of users to the rollout group. Depending on the kind of feature, you can decide to wait some period of time between one group and the next one, in case you expect an increase of support load. 
 
 ```
 # Examples: 
@@ -168,25 +165,46 @@ rails rollout:recently_logged_users
 
 ```
 
-5. The anonymous user, `_nobody_`, is the last user you should move to the rollout program.
+3. The anonymous user, `_nobody_`, is the last user you should move to the rollout program.
 
 ```
 rails rollout:anonymous_on
 ```
 
-6. Once the rollout is finished, remove the feature toggle from the code and merge the feature's code into the codebase. This should happen at a later stage to have the feature rolled out for at least one month, just in case this needs to be reverted. Better safe than sorry! 
+*NOTE:* New users created from that moment on, will be in the rollout program by default. This is ok, they don't need to see the old version of the feature which is going to disappear soon.
 
-7. Disable the feature completely by deleting it. Follow [these steps](#delete-a-feature-flag).
+#### Add the rollout group to the feature in Flipper
 
-*NOTE:* It is a good practice to move back all the users out of the rollout at the end of the process. However, it isn't compulsory since this is the first step in the next rollout.
+To enable the new feature only for the `rollout` group you can move it from its feature group to `rollout`. Feature groups have the same name as their feature.
 
-### Delete a Feature Flag
+This can be done in the [Flipper UI](https://build.opensuse.org/flipper/features) by clicking on the feature and replacing its feature group by the `rollout` group. You need to have the `Staff` role to access the Flipper UI, otherwise you get a 404.
+
+![trigger_workflow-Features-Flipper](https://user-images.githubusercontent.com/2581944/193070670-9105a2b1-613b-400c-885a-5bb13d48947d.png)
+
+
+This can also be done from rails console in production:
+
+```ruby
+Flipper.disable(:my_feature, :my_feature) # Feature groups have the same name as their feature
+Flipper.enable(:my_feature, :rollout)
+```
+
+### 'Release' phase. Clean up after ourselves
+
+Once the rollout is finished and after a prudencial period of time, we can remove the feature toggle from the code and merge the feature's code into the codebase.
+
+After that, we can safely disable the feature completely by deleting it. Follow [these steps](#delete-a-feature-flag).
+
+
+#### Delete a Feature Flag
 
 Once a feature is rolled out and its code is integrated into the codebase, it's time to remove the feature flag from Flipper. Follow these steps:
 
 - Remove it from `ENABLED_FEATURE_TOGGLES` in the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb).
 - Remove it from Flipper. Through the [Flipper UI](https://build.opensuse.org/flipper/features) (you need to have the Staff role) or running `Flipper.remove(:my_feature)`.
 - Restart the server.
+
+## Tricks for Feature Toggles
 
 ### List feature toggles
 
@@ -200,19 +218,7 @@ In the Rails console, run: `Flipper::Adapters::ActiveRecord::Gate.all`.
 
 This tells us which features have been enabled for which users/groups and when they have been enabled (look at the `created_at` field).
 
-### Feature Toggles Planning
-
-| Feature Name           | Enabled At   | Rolled Out In OBS At | Rolled Out In IBS At | Deleted At | Description  |
-| -------------          | ----------   | -----                | -----                | -----             | -----
-| bootstrap              | Dec. 2018    | Jul. 2019            | untracked            | Sept. 2019        | Migrate the whole UI to Bootstrap. |
-| responsive_ux          | 27/01/2020   | 14/01/2021           | untracked            | 17/03/2021        | Redesign of the layout, including typography, new navigation structure and redesign of Build Results and Sponsor sections, among others.  |
-| notifications_redesign | 10/08/2020   | 17/12/2021           | 21/12/2021           | 16/05/2022                | Introducing notifications page. |
-| user_profile_redesign  | 21/10/2020   | 29/03/2021           | 10/11/2021           | 14/12/2021        | User profile page redesign. |
-| [trigger_workflow](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration) | 31/05/2021 | 21/09/2022 | 22/09/2022 |                   | Better SCM and CI integration with the trigger workflow. |
-| [new_watchlist](https://github.com/openSUSE/open-build-service/wiki/New-Watchlist) | 22/02/2022 |        26/09/2022              |                      |                   | New implementation of watchlist including packages and requests apart from projects. |
-| [request_show_redesign](https://github.com/openSUSE/open-build-service/wiki/Request-Show-Redesign) | 20/07/2022 |                      |                      |                   | Redesign of the request pages to improve the collaboration workflow. |
-
-### Architecture for Management of Beta Features
+## Architecture for Management of Beta Features
 
 Whenever a user disables a beta feature, we create a record for this user and beta feature in the table `disabled_beta_features`. Whenever a user enables back a beta feature, we delete the record which was previously created for this user and beta feature in the table `disabled_beta_features`. This way, since we assume most users will have most, if not all beta features enabled, the table footprint stays small.
 
@@ -242,5 +248,14 @@ Here's a class diagram on how the data is stored:
   }
 ```
 
-## RPM package releases
-We don't do any specific configuration on the RPM package other than the defaults. So no beta or roll-out features are going to be configured in the RPM package.
+## Feature Toggles Planning
+
+| Feature Name           | Enabled At   | Rolled Out In OBS At | Rolled Out In IBS At | Deleted At | Description  |
+| -------------          | ----------   | -----                | -----                | -----             | -----
+| bootstrap              | Dec. 2018    | Jul. 2019            | untracked            | Sept. 2019        | Migrate the whole UI to Bootstrap. |
+| responsive_ux          | 27/01/2020   | 14/01/2021           | untracked            | 17/03/2021        | Redesign of the layout, including typography, new navigation structure and redesign of Build Results and Sponsor sections, among others.  |
+| notifications_redesign | 10/08/2020   | 17/12/2021           | 21/12/2021           | 16/05/2022                | Introducing notifications page. |
+| user_profile_redesign  | 21/10/2020   | 29/03/2021           | 10/11/2021           | 14/12/2021        | User profile page redesign. |
+| [trigger_workflow](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration) | 31/05/2021 | 21/09/2022 | 22/09/2022 |                   | Better SCM and CI integration with the trigger workflow. |
+| [new_watchlist](https://github.com/openSUSE/open-build-service/wiki/New-Watchlist) | 22/02/2022 |        26/09/2022              |                      |                   | New implementation of watchlist including packages and requests apart from projects. |
+| [request_show_redesign](https://github.com/openSUSE/open-build-service/wiki/Request-Show-Redesign) | 20/07/2022 |                      |                      |                   | Redesign of the request pages to improve the collaboration workflow. |
