@@ -203,6 +203,6 @@ In production, some files can differ from what we expect to have after the packa
 Some of those files are permanently modified, as configuration files. But some others can be temporarily modified
 when dealing with monkey patches, for example.
 
-It is helpful to verify the packages and discover which files differ.
+It is helpful to verify the packages and discover which of the installed files differ.
 
 `rpm -V obs-api`
