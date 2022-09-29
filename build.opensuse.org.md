@@ -196,3 +196,13 @@ Grep the top 15 IPs requesting `Webui::PackageController#view_file`
 For instance when some thread is taking a very long time or starts blocking the database you want to see what is happening *now* (threads running) instead of seeing what happened in the past (log entries).
 
 `passenger-status --show server|grep path`
+
+### What files are modified in production?
+
+In production, some files can differ from what we expect to have after the package installation.
+Some of those files are permanently modified, as configuration files. But some others can be temporarily modified
+when dealing with monkey patches, for example.
+
+It is helpful to verify the packages and discover which files differ.
+
+`rpm -V obs-api`
