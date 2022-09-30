@@ -117,7 +117,7 @@ The feature is now part of the beta program and users can [manage their beta fea
 
 ### 'Rollout' phase. The feature is enabled out of beta
 
-Once the feature is stable, we will push it out of the beta program (roll it out). We can either enable the feature for all users at once or do it in batches.
+Once the feature is stable, we push it out of the beta program (roll it out). We can either enable the feature for all users at once or do it in batches.
 
 Follow these steps:
 
