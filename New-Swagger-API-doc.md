@@ -10,7 +10,7 @@ The main configuration file is here: https://github.com/openSUSE/open-build-serv
 
 Start the development environment and point your browser to http://localhost:3000/apidocs-new/index.html
 
-In the development environment, when you introduce some changes in the API documentation you won't see them applied after refreshing the page. That is related to cache and this is our workaround:
+If you introduce any change in the documentation and then refresh the page, you might not see the changes applied. That is related to cache and this is our workaround:
 
 <img src="https://user-images.githubusercontent.com/2581944/193795881-bd7294b7-a7c3-4d74-b7a4-bdd54d524c24.png" width="60%"/>
 
