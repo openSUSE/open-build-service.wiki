@@ -128,8 +128,8 @@ Follow these steps:
 - [ ] Go to the production instance and move users to the `rollout` group. Learn how to do so [for all users](#move-all-the-users-to-rollout-group) or [in batches](#move-users-to-rollout-group-in-batches).
 - [ ] The following steps should be executed one right after the other with no delay:
   - [ ] Deploy the two PRs when the packages are built.
-  - [ ] Enable the feature for the `rollout` group in Flipper. As we describe [here](#add-the-rollout-group-to-the-feature-in-flipper).
   - [ ] [_Optional_] Run the rake task(s) if any (the data migration is run in the deployment process).
+  - [ ] Enable the feature for the `rollout` group in Flipper. As we describe [here](#add-the-rollout-group-to-the-feature-in-flipper).
   - [ ] Merge the blog post PR.
   - [ ] Announce the rollout on the rest of the communication channels. Create the status message with severity `Announcement` and scope `Logged in users`. 
 - [ ] Note down the rollout date [here](#feature-toggles-planning).
