@@ -14,13 +14,12 @@ and enable it again by removing the file
 
 ## Deploy a PR instead
 
-Wait until our workflow has created packages. To deploy the PR with the number 12345 run 
+To deploy the PR with the number 12345
 
-`/usr/local/sbin/update_root.sh -p 12345` 
-
-Once you are done testing you can remove the PR with the number 12345 by running
-
-`/usr/local/sbin/update_root.sh -d 12345`
+1. Wait until our OBS workflow has finished building packages in [home:bs-team:openSUSE:open-build-service:PR-12345](https://build.opensuse.org/project/show/home:bs-team:openSUSE:open-build-service:PR-12345)
+2. Deploy the PR with the number 12345 `/usr/local/sbin/update_root.sh -p 12345` 
+3. test what you want to test
+4. Once you are done, remove the PR with the number 12345 by running `/usr/local/sbin/update_root.sh -d 12345`
 
 ## Publisher hook
 
