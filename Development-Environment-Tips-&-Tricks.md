@@ -110,7 +110,7 @@ docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm min
 
 ### Run Linters
 
-`docker-compose run --rm frontend rake dev:lint` 
+`docker-compose run --rm frontend rake dev:lint:all` 
 
 More details on RuboCop [here](https://github.com/openSUSE/open-build-service/wiki/Rubocop).
 
