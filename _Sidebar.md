@@ -58,7 +58,6 @@
 * [[Query Objects]]
 * [[Services]]
 * [[View Components]]
-* [[WIP: Strategy]]
 
 ## Operations
 * [[Incident Management Protocol]]
