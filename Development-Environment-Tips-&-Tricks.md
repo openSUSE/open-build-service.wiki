@@ -118,7 +118,7 @@ More details on RuboCop [here](https://github.com/openSUSE/open-build-service/wi
 
 This will create some projects, a submit request, an interconnect to build.o.o and a maintenance project.
 
-`docker-compose run --rm frontend rake dev:development_testdata:create`
+`docker-compose run --rm frontend rake dev:test_data:create`
 
 ### Use FactoryBot
 
