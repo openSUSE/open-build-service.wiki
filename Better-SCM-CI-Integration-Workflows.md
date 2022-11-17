@@ -1,5 +1,4 @@
 * [Workflows](#workflows)
-  + [Modes](#modes)
 * [Workflow Steps](#workflow-steps)
   + [Branch a Package](#branch-a-package)
   + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
@@ -35,32 +34,6 @@ rebuild_master:
       only:
         - master
 ```
-
-#### Modes
-
-_:warning: This is **NOT** implemented yet. :warning:_
-
-With workflow modes, you can alter how a workflow processes its steps. Here are the various modes and what they do:
-
-- single_repository
-
-  Default mode whenever no mode is set for a workflow. This is to be backward compatible with workflows created before modes were introduced.
-
-  ```yaml
-  TODO YAML example
-  ```
-
-- organization
-
-  ```yaml
-  TODO YAML example
-  ```
-
-- subdirectories
-
-  ```yaml
-  TODO YAML example
-  ```
 
 ### Workflow Steps
 
