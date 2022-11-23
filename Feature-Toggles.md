@@ -205,7 +205,7 @@ Once a feature is rolled out and its code is integrated into the codebase, it's 
 
 Additional steps:
 
-- Set the date of the `Deleted At` field in the [Feature Toggles Planning table](https://github.com/openSUSE/open-build-service/wiki/Feature-Toggles#feature-toggles-planning).
+- Set the date of the `Deleted At` field for the deleted feature toggle in the [_Feature Toggles Planning_ table](https://github.com/openSUSE/open-build-service/wiki/Feature-Toggles#feature-toggles-planning).
 - Inform the BuildOps team about this for the internal SUSE instance.
 
 ## Tricks for Feature Toggles
