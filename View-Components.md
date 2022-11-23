@@ -61,7 +61,7 @@ end
 
 2. Multiple expectations
 
-The view component is rendered with `render_inline(...)` once in a `before` block to avoid wasting time by rendering it multiple times. The rendered component is stored in `rendered_component`, a method provided by the `view_component` gem. Use [Capybara](https://github.com/teamcapybara/capybara) matchers like `have_text` for your expectations. Setting `User.session = create(:admin_user)` in a `before` block allows you to test how the view component renders for various users based on their permissions.
+The view component is rendered with `render_inline(...)` once in a `before` block to avoid wasting time by rendering it multiple times. The rendered component is stored in `rendered_content`, a method provided by the `view_component` gem. Use [Capybara](https://github.com/teamcapybara/capybara) matchers like `have_text` for your expectations. Setting `User.session = create(:admin_user)` in a `before` block allows you to test how the view component renders for various users based on their permissions.
 
 ```ruby
 require 'rails_helper'
@@ -74,11 +74,11 @@ RSpec.describe ExampleComponent, type: :component do
     end
 
     it do
-      expect(rendered_component).to have_text('Everything is fine for an admin')
+      expect(rendered_content).to have_text('Everything is fine for an admin')
     end
 
     it do
-      expect(rendered_component).to have_text('Delete this example?')
+      expect(rendered_content).to have_text('Delete this example?')
     end
   end
 end
