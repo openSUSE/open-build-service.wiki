@@ -193,8 +193,7 @@ Flipper.enable(:my_feature, :rollout)
 
 Once the rollout is finished and after a prudencial period of time, we can remove the feature toggle from the code and merge the feature's code into the codebase.
 
-After that, we can safely disable the feature completely by deleting it. Follow [these steps](#delete-a-feature-flag).
-
+After that, we can safely disable the feature completely by deleting it. Follow the steps below.
 
 #### Delete a Feature Flag
 
@@ -203,6 +202,11 @@ Once a feature is rolled out and its code is integrated into the codebase, it's 
 - Remove it from `ENABLED_FEATURE_TOGGLES` in the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb).
 - Remove it from Flipper. Through the [Flipper UI](https://build.opensuse.org/flipper/features) (you need to have the Staff role) or running `Flipper.remove(:my_feature)`.
 - Restart the server.
+
+Additional steps:
+
+- Set the date of the `Deleted At` field in the [Feature Toggles Planning table](https://github.com/openSUSE/open-build-service/wiki/Feature-Toggles#feature-toggles-planning).
+- Inform the BuildOps team about this for the internal SUSE instance.
 
 ## Tricks for Feature Toggles
 
