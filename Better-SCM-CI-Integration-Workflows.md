@@ -45,7 +45,15 @@ With workflow strategies, you can alter how a workflow processes its steps. Here
   The SCM repository has **only** the `.obs/workflows.yml` file. Default strategy whenever no strategy is set for a workflow. This is to be backward compatible with workflows created before strategies were introduced.
 
   ```yaml
-  TODO YAML example
+  test_build:
+    steps:
+      - branch_package
+          source_project: OBS:Server:Unstable
+          source_package: obs-server
+          target_project: OBS:Server:Unstable:CI
+    filters:
+      event: pull_request
+    strategy: repository
   ```
 
 - _subdirectories_
