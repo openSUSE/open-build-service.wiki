@@ -42,7 +42,7 @@ With workflow strategies, you can alter how a workflow processes its steps. Here
 
 - _repository_
 
-  The SCM repository has *one* `.obs/workflows.yml` file. Default strategy whenever no strategy is set for a workflow. This is to be backward compatible with workflows created before strategies were introduced.
+  The SCM repository has **only** the `.obs/workflows.yml` file. Default strategy whenever no strategy is set for a workflow. This is to be backward compatible with workflows created before strategies were introduced.
 
   ```yaml
   TODO YAML example
@@ -50,7 +50,7 @@ With workflow strategies, you can alter how a workflow processes its steps. Here
 
 - _subdirectories_
 
-  The SCM repository has one `.obs/workflows.yml` file at the root, and one or more in its subdirectories. 
+  The SCM repository has the `.obs/workflows.yml` file at the repository's root, and one or more extra `.obs/workflows.yml` files in its subdirectories.
   
 
   ```yaml
