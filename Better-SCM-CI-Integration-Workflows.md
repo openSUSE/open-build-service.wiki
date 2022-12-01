@@ -36,7 +36,9 @@ rebuild_master:
         - master
 ```
 
-#### Strategies
+#### Workflow Strategies
+
+_:warning: This is **NOT** implemented yet. :warning:_
 
 With workflow strategies, you can alter how a workflow processes its steps. Here are the various strategies and what they do:
 
