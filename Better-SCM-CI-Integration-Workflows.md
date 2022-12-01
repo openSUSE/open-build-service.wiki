@@ -1,4 +1,5 @@
 * [Workflows](#workflows)
+  + [Strategies](#strategies)
 * [Workflow Steps](#workflow-steps)
   + [Branch a Package](#branch-a-package)
   + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
@@ -34,6 +35,27 @@ rebuild_master:
       only:
         - master
 ```
+
+#### Strategies
+
+With workflow strategies, you can alter how a workflow processes its steps. Here are the various strategies and what they do:
+
+- _repository_
+
+  The SCM repository has *one* `.obs/workflows.yml` file. Default strategy whenever no strategy is set for a workflow. This is to be backward compatible with workflows created before strategies were introduced.
+
+  ```yaml
+  TODO YAML example
+  ```
+
+- _subdirectories_
+
+  The SCM repository has one `.obs/workflows.yml` file at the root, and one or more in its subdirectories. 
+  
+
+  ```yaml
+  TODO YAML example
+  ```
 
 ### Workflow Steps
 
