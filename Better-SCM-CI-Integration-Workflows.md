@@ -39,7 +39,13 @@ rebuild_master:
 
 #### Placeholder Variables
 
+With placeholder variables, workflows are now dynamic. Whenever a webhook event comes in, OBS downloads the workflows file and parses it. This is when the placeholder variables are replaced by the data they refer to in the webhook event payload.
 
+Here's a list of supported placeholder variables and their mapping:
+- `$SCM_ORGANIZATION_NAME$`: The name of the SCM organization, like `openSUSE` for the GitHub repository `openSUSE/open-build-service`
+- `$SCM_REPOSITORY_NAME$`: The name of the SCM repository, like `open-build-service` for the GitHub repository `openSUSE/open-build-service` 
+- `$SCM_PR_NUMBER$`: The number of the pull request
+- `$SCM_COMMIT_SHA$`: The commit SHA
 
 #### Workflow Strategies
 
