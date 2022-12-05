@@ -1,4 +1,5 @@
 * [Workflows](#workflows)
+  + [Placeholder Variables](#placeholder-variables)
   + [Strategies](#workflow-strategies)
 * [Workflow Steps](#workflow-steps)
   + [Branch a Package](#branch-a-package)
@@ -35,6 +36,10 @@ rebuild_master:
       only:
         - master
 ```
+
+#### Placeholder Variables
+
+
 
 #### Workflow Strategies
 
