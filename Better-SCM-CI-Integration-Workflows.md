@@ -47,6 +47,19 @@ Here's a list of supported placeholder variables and their mapping:
 - `$SCM_PR_NUMBER$`: The number of the pull request
 - `$SCM_COMMIT_SHA$`: The commit SHA
 
+Example of workflows with some placeholder variables:
+
+```yaml
+test_build:
+  steps:
+    - branch_package
+        source_project: OBS:Server:Unstable
+        source_package: $SCM_REPOSITORY_NAME$
+        target_project: OBS:Server:Unstable:CI
+  filters:
+    event: pull_request
+```
+
 #### Workflow Strategies
 
 _:warning: This is **NOT** implemented yet. :warning:_
