@@ -71,7 +71,7 @@ With workflow strategies, you can alter how a workflow processes its steps. Here
           target_project: OBS:Server:Unstable:CI
     filters:
       event: pull_request
-    strategy: repository
+    strategy: organization
   ```
 
 ### Workflow Steps
