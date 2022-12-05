@@ -1,5 +1,5 @@
 * [Workflows](#workflows)
-  + [Strategies](#strategies)
+  + [Strategies](#workflow-strategies)
 * [Workflow Steps](#workflow-steps)
   + [Branch a Package](#branch-a-package)
   + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
