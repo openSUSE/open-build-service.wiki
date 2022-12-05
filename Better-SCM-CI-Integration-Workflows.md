@@ -45,7 +45,7 @@ Here's a list of supported placeholder variables and their mapping:
 - `$SCM_ORGANIZATION_NAME$`: The name of the SCM organization, like `openSUSE` for the GitHub repository `openSUSE/open-build-service`
 - `$SCM_REPOSITORY_NAME$`: The name of the SCM repository, like `open-build-service` for the GitHub repository `openSUSE/open-build-service` 
 - `$SCM_PR_NUMBER$`: The number of the pull request
-- `$SCM_COMMIT_SHA$`: The commit SHA
+- `$SCM_COMMIT_SHA$`: The SHA of the commit which was pushed
 
 Example of workflows with some placeholder variables:
 
