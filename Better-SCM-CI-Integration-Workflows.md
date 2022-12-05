@@ -60,7 +60,7 @@ With workflow strategies, you can alter how a workflow processes its steps. Here
 
 - _organization_
 
-  In this mode webhooks are about *all* repositories in an organization and all the `package` keys in the workflow file correspond to the repository name. Like if you have the organization `openSUSE` and the repository `aaa_base` and `vim` then `source_package` will be set accordingly.
+  In this strategy, webhooks are about *all* SCM repositories in an SCM organization and all the `package` keys in the workflows file correspond to an SCM repository name. Like if you have the organization `openSUSE` and the repository `aaa_base` and `vim` then `source_package` will be set accordingly.
 
   ```yaml
   test_build:
