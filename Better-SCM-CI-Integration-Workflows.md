@@ -67,7 +67,7 @@ With workflow strategies, you can alter how a workflow processes its steps. Here
     steps:
       - branch_package
           source_project: OBS:Server:Unstable
-          source_package: $PACKAGE$
+          source_package: $SCM_REPOSITORY_NAME
           target_project: OBS:Server:Unstable:CI
     filters:
       event: pull_request
