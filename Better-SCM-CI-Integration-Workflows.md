@@ -50,6 +50,7 @@ Here's a list of supported placeholder variables and their mapping:
 Example of workflows with some placeholder variables:
 
 ```yaml
+# test_build will branch a package based on the SCM repository name from which the webhook event came from.
 test_build:
   steps:
     - branch_package
