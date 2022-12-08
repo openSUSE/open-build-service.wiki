@@ -44,10 +44,10 @@ _:warning: This is **NOT** implemented yet. :warning:_
 With placeholder variables, workflows are now dynamic. Whenever a webhook event comes in, OBS downloads the workflows file and parses it. This is when the placeholder variables are replaced by the data they refer to in the webhook event payload.
 
 Here's a list of supported placeholder variables and their mapping:
-- `$SCM_ORGANIZATION_NAME$`: The name of the SCM organization, like `openSUSE` for the GitHub repository `openSUSE/open-build-service`
-- `$SCM_REPOSITORY_NAME$`: The name of the SCM repository, like `open-build-service` for the GitHub repository `openSUSE/open-build-service` 
-- `$SCM_PR_NUMBER$`: The number of the pull request
-- `$SCM_COMMIT_SHA$`: The SHA of the commit which was pushed
+- `%{SCM_ORGANIZATION_NAME}`: The name of the SCM organization, like `openSUSE` for the GitHub repository `openSUSE/open-build-service`
+- `%{SCM_REPOSITORY_NAME}`: The name of the SCM repository, like `open-build-service` for the GitHub repository `openSUSE/open-build-service` 
+- `%{SCM_PR_NUMBER}`: The number of the pull request
+- `%{SCM_COMMIT_SHA}`: The SHA of the commit which was pushed
 
 Example of workflows with some placeholder variables:
 
@@ -57,7 +57,7 @@ test_build:
   steps:
     - branch_package
         source_project: OBS:Server:Unstable
-        source_package: $SCM_REPOSITORY_NAME$
+        source_package: %{SCM_REPOSITORY_NAME}
         target_project: OBS:Server:Unstable:CI
   filters:
     event: pull_request
