@@ -123,11 +123,10 @@ Follow these steps:
 
 - [ ] Write down the blog post announcing the rollout. **Do not merge it yet.**
 - [ ] Write down the texts for the different communication channels (status message, twitter, email, Slack). **Do not publish them yet**. 
-- [ ] Create a PR to remove the feature from `ENABLED_FEATURE_TOGGLES` in the [Flipper initializer](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/initializers/flipper.rb). As we did in [this PR](https://github.com/openSUSE/open-build-service/pull/13108). **Don't deploy until everything is prepared.**
 - [ ] [_Optional_] Create a PR with a data migration or rake task(s) if there is something to migrate or run specifically. **Don't deploy until everything is prepared.**
 - [ ] Go to the production instance and move users to the `rollout` group. Learn how to do so [for all users](#move-all-the-users-to-rollout-group) or [in batches](#move-users-to-rollout-group-in-batches).
 - [ ] The following steps should be executed one right after the other with no delay:
-  - [ ] Deploy the two PRs when the packages are built.
+  - [ ] Deploy the PR when the packages are built.
   - [ ] [_Optional_] Run the rake task(s) if any (the data migration is run in the deployment process).
   - [ ] Enable the feature for the `rollout` group in Flipper. As we describe [here](#add-the-rollout-group-to-the-feature-in-flipper).
   - [ ] Merge the blog post PR.
