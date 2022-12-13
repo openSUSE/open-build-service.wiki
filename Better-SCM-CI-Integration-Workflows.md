@@ -39,8 +39,6 @@ rebuild_master:
 
 #### Placeholder Variables
 
-_:warning: This is **NOT** implemented yet. :warning:_
-
 With placeholder variables, workflows are now dynamic. Whenever a webhook event comes in, OBS downloads the workflows file and parses it. This is when the placeholder variables are replaced by the data they refer to in the webhook event payload.
 
 Here's a list of supported placeholder variables and their mapping:
