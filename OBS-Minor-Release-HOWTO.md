@@ -143,7 +143,7 @@ Wait until the Staging project gets released. You can check that the new version
 
 ### Announcement
 
-Write a mail [like this](http://lists.opensuse.org/opensuse-buildservice/2015-10/msg00016.html) to our [public mailing list](http://lists.opensuse.org/opensuse-buildservice/).
+Write a mail [like this](https://lists.opensuse.org/archives/list/buildservice@lists.opensuse.org/thread/DEPOI3PHNZ3BEOGO6IE7UF3THX6YQDFZ/) to our [public mailing list](https://lists.opensuse.org/archives/list/buildservice@lists.opensuse.org/).
 
 ### Tag the released code
 
