@@ -1,5 +1,6 @@
 * [Workflows](#workflows)
   + [Placeholder Variables](#placeholder-variables)
+  + [Configuration File Location](#configuration-file-location)
 * [Workflow Steps](#workflow-steps)
   + [Branch a Package](#branch-a-package)
   + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
@@ -59,6 +60,10 @@ test_build:
   filters:
     event: pull_request
 ```
+
+#### Configuration File Location
+
+TODO: Explain how path and URL behave for this.
 
 ### Workflow Steps
 
