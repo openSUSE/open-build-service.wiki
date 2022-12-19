@@ -63,7 +63,17 @@ test_build:
 
 #### Configuration File Location
 
-TODO: Explain how path and URL behave for this.
+Whenever a webhook event comes in, OBS expects the workflows configuration file to be at a specific location in the SCM repository which generated that webhook event. Anything else will prevent OBS from proceeding further. Users can customize in their workflow tokens where OBS expects this file to be located.
+
+Below are the two options:
+
+- Path
+
+  Instead of looking for `.obs/workflows.yml` in the SCM repository, OBS will use the path defined in the `workflow_configuration_path` attribute of the workflow token. It can be anything, the user decides.
+
+- URL
+
+  OBS will download the workflows configuration file from the URL defined in the `workflow_configuration_url` attribute of the workflow token. The URL has to be reachable by OBS. The URL has precedence over the path if both are configured in the workflow token.
 
 ### Workflow Steps
 
