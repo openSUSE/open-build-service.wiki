@@ -1,6 +1,5 @@
 * [Workflows](#workflows)
   + [Placeholder Variables](#placeholder-variables)
-  + [Strategies](#workflow-strategies)
 * [Workflow Steps](#workflow-steps)
   + [Branch a Package](#branch-a-package)
   + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
@@ -60,44 +59,6 @@ test_build:
   filters:
     event: pull_request
 ```
-
-#### Workflow Strategies
-
-_:warning: This is **NOT** implemented yet. :warning:_
-
-With workflow strategies, you can alter how a workflow processes its steps. Here are the various strategies and what they do:
-
-- _repository_
-
-  The SCM repository has **only** the `.obs/workflows.yml` file. Default strategy whenever no strategy is set for a workflow. This is to be backward compatible with workflows created before strategies were introduced.
-
-  ```yaml
-  test_build:
-    steps:
-      - branch_package
-          source_project: OBS:Server:Unstable
-          source_package: obs-server
-          target_project: OBS:Server:Unstable:CI
-    filters:
-      event: pull_request
-    strategy: repository
-  ```
-
-- _organization_
-
-  In this strategy, webhooks are about *all* SCM repositories in an SCM organization and all the `package` keys in the workflows file correspond to an SCM repository name. Like if you have the organization `openSUSE` and the repository `aaa_base` and `vim` then `source_package` will be set accordingly.
-
-  ```yaml
-  test_build:
-    steps:
-      - branch_package
-          source_project: OBS:Server:Unstable
-          source_package: $SCM_REPOSITORY_NAME
-          target_project: OBS:Server:Unstable:CI
-    filters:
-      event: pull_request
-    strategy: organization
-  ```
 
 ### Workflow Steps
 
