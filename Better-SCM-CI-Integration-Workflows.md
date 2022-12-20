@@ -19,7 +19,7 @@ The `.obs/workflows.yml` file can contain multiple workflows with unique names
 ```yaml
 test_build:
   steps:
-    - branch_package
+    - branch_package:
         source_project: OBS:Server:Unstable
         source_package: obs-server
         target_project: OBS:Server:Unstable:CI
@@ -27,7 +27,7 @@ test_build:
     event: pull_request
 rebuild_master:
   steps:
-    - rebuild_package
+    - rebuild_package:
         project: home:Admin
         package: ctris
   filters:
@@ -53,7 +53,7 @@ Example of workflows with some placeholder variables:
 # test_build will branch a package based on the SCM repository name from which the webhook event came from.
 test_build:
   steps:
-    - branch_package
+    - branch_package:
         source_project: OBS:Server:Unstable
         source_package: %{SCM_REPOSITORY_NAME}
         target_project: OBS:Server:Unstable:CI
