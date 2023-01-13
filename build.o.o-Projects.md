@@ -3,7 +3,32 @@ Of course we make use of the OBS reference server https://build.opensuse.org to 
 For this we have our own top level project OBS:Server and some projects below it and of course (RPM) packages and (KIWI) appliances. 
 
 ## Unstable
-[OBS:Server:Unstable](https://build.opensuse.org/project/show/OBS:Server:Unstable) contains binary packages of our master branch and all dependencies needed to build/run those. We use it for instance to deploy production.
+[OBS:Server:Unstable](https://build.opensuse.org/project/show/OBS:Server:Unstable) contains binary packages of our master branch and all dependencies needed to build/run those. Packages from O:S:U we deploy in production:
+
+App:
+
+* obs-api 
+* obs-api-deps
+* obs-bundled-gems
+* ruby3.1-rubygem-rack
+* perl-GD (used in Webui::Projects::RebuildTimesController.call_diststats)
+* sphinx (used by obs-sphinx.service)
+* memcached
+* telegraf
+
+Ruby:
+
+* ruby3.1
+* ruby-common
+* ruby3.1-rubygem-gem2rpm
+* libruby3_1-3_1
+
+Application Server
+
+* rubygem-passenger
+* ruby3.1-rubygem-passenger
+* apache2-mod_xforward
+* rubygem-passenger-apache2
 
 ## $VERSION
 [OBS:Server:$VERSION](https://build.opensuse.org/project/show/OBS:Server:2.9) contains binary packages of our release branch (e.g. 2.8 or 2.9) and all dependencies needed to build/run those. This is the repository our users should enable on their base OS. 
