@@ -117,8 +117,9 @@ The more a view component is dependent on global state (such as request paramete
 ```ruby
 # good
 class MyComponent < ViewComponent::Base
-  def initialize(name:)
+  def initialize(name:, user:)
     @name = name
+    @user = user
   end
 end
 
@@ -126,6 +127,7 @@ end
 class MyComponent < ViewComponent::Base
   def initialize
     @name = params[:name]
+    @user = User.session
   end
 end
 ```
