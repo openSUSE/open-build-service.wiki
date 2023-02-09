@@ -14,7 +14,7 @@
 - [OBS Components Details](#obs-components-details)
 - [Links](#links)
 - [Frequently Asked Questions](#frequently-asked-questions)
-  * [Why view_component Instead of a Frontend Framework like React/Vue?](#why-view-component-instead-of-a-frontend-framework-like-react-vue-)
+  * [Why view_component Instead of a Frontend Framework like React/Vue?](#why-view_component-instead-of-a-frontend-framework-like-reactvue)
   * [Should We Use View Components For New Features?](#should-we-use-view-components-for-new-features-)
   * [Should We Migrate Existing View Code to View Components?](#should-we-migrate-existing-view-code-to-view-components-)
 
