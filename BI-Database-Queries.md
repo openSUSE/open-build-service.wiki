@@ -8,7 +8,7 @@ end_date = DateTime.parse('2023-01-31').end_of_day
 ## Users
 
 - Active: `User.where(last_logged_in_at: start_date..end_date).count`
-- Sign Ups: `User.where(last_logged_in_at: start_date..end_date).count`
+- Sign Ups: `User.where(created_at: start_date..end_date).count`
 
 ## Commits
 
