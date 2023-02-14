@@ -1,4 +1,4 @@
-Some interesting queries you can run for various OBS features
+Some interesting business intelligence queries you can run for various OBS features
 
 ```
 start_date = DateTime.parse('2022-11-01').beginning_of_day
