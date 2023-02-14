@@ -12,16 +12,13 @@ end_date = DateTime.parse('2023-01-31').end_of_day
 
 ## Commits
 
-- `ProjectLogEntry.where(event_type: :commit).where(datetime: start_date..end_date).first`
+- `ProjectLogEntry.where(event_type: :commit).where(datetime: start_date..end_date).count`
 
 ## Collaboration
 
-- Accepted: `HistoryElement::RequestAccepted.where(created_at: start_date..end_date).count`
-- Declined: `HistoryElement::RequestDeclined.where(created_at: start_date..end_date).count`
+- Requests reached final state: `HistoryElement::Base.where(created_at: start_date..end_date).where(type: ['HistoryElement::RequestAccepted', 'HistoryElement::RequestDeclined']).count`
 - Reviews finished: `HistoryElement::Base.where(created_at: start_date..end_date).where(type: ['HistoryElement::ReviewAccepted', 'HistoryElement::ReviewDeclined']).count`
-- Reviews Accepted: `HistoryElement::ReviewAccepted.where(created_at: start_date..end_date).count`
-- Reviews Declined: `HistoryElement::ReviewDeclined.where(created_at: start_date..end_date).count`
-- Comments: `Comment.where(created_at: start_date..end_date).count`
+- Comments given: `Comment.where(created_at: start_date..end_date).count`
 
 ## Maintenance
 
