@@ -10,7 +10,7 @@ Try not to add too many panels in a single dashboard if they are not related. In
 ### Settings
 * Preferred timezone: UTC.
 * Preferred range: Last 3 hours for most dashboards.
-* Auto-refresh: Provide options for 5min and 15min. If on by default, use 5min as the default interval. Avoid smaller intervals due to unexpected load.
+* Auto-refresh: Provide options for 5min and 15min. If on by default, use 5min as the default interval. Avoid smaller intervals to not cause high load.
 
 # Panel
 When creating a graph, keep in mind what question you want the graph to answer. If possible, try to focus on a single metric only. More metrics are usually a sign that a graph may be attempting to answer too many questions at once. 
@@ -21,7 +21,7 @@ To further simplify the observability platform we can introduce hierarchies wher
 
 # Panel high-level checklist
 * [ ] Do all graphs have a left Y with a useful and correct unit?
-* [ ] it obvious to understand what a graph represents exactly?
+* [ ] Is it obvious and easy to understand what a graph represents exactly?
 * [ ] Do all the graphs have a meaningful description, title, and name?
 * [ ] Do the alert messages make sense? Do they have the correct corresponding channel?
 
