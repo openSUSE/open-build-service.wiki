@@ -87,7 +87,7 @@ end
 
 ### Create Previews for Your View Components
 
-Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are accessible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME. Their names end with `ComponentPreview` and their file names end with `_component_preview.rb`. We have a [custom RuboCop cop](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/rubocop/cop/view_component/missing_preview_file.rb) to enforce the creation of previews for every view component.
+Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are accessible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME. Their names end with `ComponentPreview` and their file names end with `_component_preview.rb`. We have a [custom RuboCop cop](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/rubocop/cop/view_component/missing_preview_file.rb) to enforce the presence of previews for every view component.
 
 Previews are enabled by default in development and test environments.
 
