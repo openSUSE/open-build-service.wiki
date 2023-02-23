@@ -4,7 +4,7 @@
   * [Why We Chose The view_component Gem](#why-we-chose-the-view-component-gem)
   * [Conventions](#conventions)
   * [How to Write View Component Specs](#how-to-write-view-component-specs)
-  * [How to Preview View Components in Your Browser](#how-to-preview-view-components-in-your-browser)
+  * [Create Previews for Your View Components](#create-previews-for-your-view-components)
   * [How to Use Custom Helpers in View Components](#how-to-use-custom-helpers-in-view-components)
   * [Authorization inside View Components with Pundit](#authorization-inside-view-components-with-pundit)
   * [Avoid Global State](#avoid-global-state)
@@ -85,9 +85,9 @@ end
 ```
 
 
-### How to Preview View Components in Your Browser
+### Create Previews for Your View Components
 
-Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are accessible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME. Their names end with `ComponentPreview` and their file names end with `_component_preview.rb`.
+Previews of view components are located under [src/api/app/spec/components/previews](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/spec/components/previews). They are accessible at https://$HOST:$PORT/rails/view_components/$COMPONENT_NAME/$METHOD_NAME. Their names end with `ComponentPreview` and their file names end with `_component_preview.rb`. We have a [custom RuboCop cop](https://github.com/openSUSE/open-build-service/blob/master/src/api/lib/rubocop/cop/view_component/missing_preview_file.rb) to enforce the creation of previews for every view component.
 
 Previews are enabled by default in development and test environments.
 
