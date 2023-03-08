@@ -14,7 +14,6 @@
 * [[Maintenance classes]]
 * [[Cloud uploader]]
 * [[Development Environment Overview]]
-* [[GEM bundle]]
 * [[Delayed Jobs]]
 * [[OBS Appliance]]
 * [[Staging Workflow]]
