@@ -57,6 +57,8 @@ If there is  a `rack` update you will have to
 - Wait until the dependent CI containers in (`OBS:Server:Unstable:Containers`) have finished building
 - Re-trigger the CI run on the depfu PR and get the PR merged once finished
 
+**Please note**: It might be needed to re-trigger some other [CI pipeline](https://app.circleci.com/pipelines/github/openSUSE/open-build-service) so they pick up the new CI containers images.
+
 ### Rake update
 
 `rake` updates, on the other hand, rarely happen and you usually don't have to do them. If they only bring functional updates we usually omit them, if they bring security update we rely on the fixes being backported by the openSUSE `ruby` package maintainer in [devel:languages:ruby](https://build.opensuse.org/project/show/devel:languages:ruby). If there is  a `rake` update you will have to
