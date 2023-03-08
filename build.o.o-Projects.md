@@ -42,9 +42,11 @@ The full release process is documented in our [minor](https://github.com/openSUS
 
 **NOTE**: Changes to the OBS project configuration (*prjconf* or *repositories* etc.) should be done in both [OBS:Server:$VERSION:Staging](https://build.opensuse.org/project/show/OBS:Server:2.10:Staging) and [OBS:Server:$VERSION](https://build.opensuse.org/project/show/OBS:Server:2.10) so users can base their branches in OBS on the released project.
 
-### Updating rake or rack
+## Updating rake or rack
 
 Whenever Depfu is sending a PR about updating `rake` or `rack` [the CI workflow passenger_tests will fail](https://app.circleci.com/pipelines/github/openSUSE/open-build-service/10658/workflows/545ce46e-1265-4a46-a6d7-7aad5d151503/jobs/117710) because we are consuming those two gems from the system and not our bundle. This is because the application server we use (phusion passenger) via packages requires rake / rack too. So we can't have a `rake` or `rack` version in our bundle that does not come from the system. Exactly this is what the CI workflow `passenger_tests` tests.
+
+### Rack update
 
 If there is  a `rack` update you will have to
 
@@ -54,6 +56,8 @@ If there is  a `rack` update you will have to
 - Wait until the package has finished building in `OBS:Server:Unstable`
 - Wait until the dependent CI containers in (`OBS:Server:Unstable:Containers`) have finished building
 - Re-trigger the CI run on the depfu PR and get the PR merged once finished
+
+### Rake update
 
 `rake` updates, on the other hand, rarely happen and you usually don't have to do them. If they only bring functional updates we usually omit them, if they bring security update we rely on the fixes being backported by the openSUSE `ruby` package maintainer in [devel:languages:ruby](https://build.opensuse.org/project/show/devel:languages:ruby). If there is  a `rake` update you will have to
 
