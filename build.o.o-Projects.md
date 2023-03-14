@@ -50,9 +50,10 @@ Whenever Depfu is sending a PR about updating `rake` or `rack` [the CI workflow 
 
 If there is  a `rack` update you will have to
 
-- Branch the [rubygem-rack](https://build.opensuse.org/package/show/OBS:Server:Unstable/rubygem-rack) package
+- Branch the [rubygem-rack](https://build.opensuse.org/package/show/devel:languages:ruby:extensions/rubygem-rack-2.2) package
 - Update the package to the version that depfu wants to update to
-- Submit Request the package and get it merged to `OBS:Server:Unstable`
+- Submit Request the package and get it merged to [devel:languages:ruby:extensions](https://build.opensuse.org/project/show/devel:languages:ruby:extensions).
+- Point [OBS:Server:Unstable](https://build.opensuse.org/package/show/OBS:Server:Unstable/rubygem-rack) to the new version with `osc setlinkrev`.
 - Wait until the package has finished building in `OBS:Server:Unstable`
 - Wait until the dependent CI containers in (`OBS:Server:Unstable:Containers`) have finished building
 - Re-trigger the CI run on the depfu PR and get the PR merged once finished
