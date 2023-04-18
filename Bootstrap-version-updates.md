@@ -9,7 +9,54 @@ This is a good first step, you need to learn about the changes that occurred bet
 ## 2. Preparing the shims
 This is much easier if you do it in one go instead of trying to modify CSS and HTML at the same time. Prepare the CSS classes with names from the newer version of Bootstrap, using the code from the [old Bootstrap version](https://github.com/twbs/bootstrap/). This will function as our shim between the new version and the old version, so that we can use class names from newer version of Bootstrap while using the old version.
 
-*TODO: Little example of shims*
+### 2.1 Simple shim example
+Let's take [#13628](https://github.com/openSUSE/open-build-service/pull/13628) as an example. Upstream changed `.no-gutters` class to `.g-0`, so a shim is a matter of using @extend function in the new class name as follows:
+
+```css
+.g-0 { @extend .no-gutters; }
+```
+
+### 2.2 Complex shim example
+Let's take [#13625](https://github.com/openSUSE/open-build-service/pull/13625) as an example. Upstream changed the padding and margin classes from `.m{l,r}` and `.p{l,r}` to `.m{s,e}` and `.p{s,e}`. Bootstrap 4 SCSS for generating margin and padding classes, taken from https://github.com/twbs/bootstrap/blob/v4-dev/scss/utilities/_spacing.scss#L5-L29, was as follows (truncated for the example):
+
+```css
+@each $breakpoint in map-keys($grid-breakpoints) {
+  @include media-breakpoint-up($breakpoint) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+    @each $prop, $abbrev in (margin: m, padding: p) {
+      @each $size, $length in $spacers {
+        .#{$abbrev}r#{$infix}-#{$size} {
+          #{$prop}-right: $length !important;
+        }
+        .#{$abbrev}l#{$infix}-#{$size} {
+          #{$prop}-left: $length !important;
+        }
+      }
+    }
+  }
+}
+```
+All that needs to be done to this is changing `l` to `s` and `r` to `e`, as follows:
+```css
+@each $breakpoint in map-keys($grid-breakpoints) {
+  @include media-breakpoint-up($breakpoint) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+    @each $prop, $abbrev in (margin: m, padding: p) {
+      @each $size, $length in $spacers {
+        .#{$abbrev}s#{$infix}-#{$size} {
+          #{$prop}-right: $length !important;
+        }
+        .#{$abbrev}e#{$infix}-#{$size} {
+          #{$prop}-left: $length !important;
+        }
+      }
+    }
+  }
+}
+```
+For most cases, this is overkill, and so you should follow the simple example instead.
 
 ### 2.5. Unshimmable
 Write down the things you weren't able to shim, as well as js changes together, we will come back to those.
