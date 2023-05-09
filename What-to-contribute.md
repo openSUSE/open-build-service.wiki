@@ -30,7 +30,7 @@ If you are a Ruby on Rails expert this is a good starting point to find things w
 
 Ruby on Rails is an [actively maintained](https://rubyonrails.org/category/releases) framework we are trying to stay up to date with. So multiple times a year there are major/minor upgrades with new features and potentially the need for some [manual steps/fixes](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html). Luckily we have a documented way to doing this with [[next_rails]] and [[our ruby packages|Ruby-Update]] to follow.
 
-## Which ideas to contribute?
+## Which UI/UX design to contribute?
 
 ## Which writing to contribute?
 
