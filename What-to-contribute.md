@@ -4,8 +4,8 @@ In particular, this community seeks the following types of contributions:
 
 * code: bug-fix and expand the features of the Open Build Service
 * UI/UX design: Improve the look of the OBS UI and enhance how the UI elements work together to create a seamless user experience
-* ideas: participate in an issues thread or start your own to have your voice heard
 * copy editing: fix typos, clarify language, and generally improve the quality of the content of the Open Build Service
+* beta testing: review what the OBS team is working on
 
 Read this guide to understand **what** you can contribute to do that.
 
