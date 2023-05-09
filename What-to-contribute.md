@@ -33,6 +33,12 @@ If you are a Ruby on Rails expert this is a good starting point to find things w
 
 ## Which UI/UX design to contribute?
 
+### Improve UI / UX design
+
+The OBS UI has evolved for over a decade (we started in 2006 the year [Taylor Swift](https://en.wikipedia.org/wiki/Taylor_Swift) released her first single!), it's dragging lots of UI cruft and UX problems. And as OBS is a tool for developers, more contributors are also developers which not necessarily are the best UI/UX designers, there we said it! 🙊 
+
+Improve the look of the OBS UI elements and enhance how those elements work together to create a seamless user experience. We also maintain a not-very comprehensive list of UI / UX Design issues that we think are [easy to start with](https://github.com/openSUSE/open-build-service/issues?q=is%3Aopen+is%3Aissue+label%3ADesign+label%3A%22good+first+issue%22) for the OBS user interface.
+
 ### Web Content Accessibility
 
 We would ❤️ to comply to the [Web Content Accessibility Guidelines (WCAG) international standard](https://www.w3.org/WAI/standards-guidelines/wcag/) on each and every page in our UI. But we have many issues and no automated accessibility testing.
@@ -65,8 +71,7 @@ This can include:
 * [reporting bugs](https://github.com/openSUSE/open-build-service/issues/new?template=Bug_report.md)
 * feedback on design decisions
 * feedback on your experience using the feature
-* missing functionality
-* and more...
+* missing pieces
 
 #### How To Give Us Feedback
 
