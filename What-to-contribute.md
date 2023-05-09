@@ -19,16 +19,15 @@ We maintain a list of bugs and features that we think are [easy to start with](h
 
 If you are new to OBS and/or new to Ruby on Rails this is a good starting point to become a regular contributor to this part of the OBS.
 
-### Ruby on Rails / Ruby Upgrades (intermediate difficulty)
+### Address Ruby Static Code Analysis / Linter TODOs (intermediate difficulty)
 
-Ruby on Rails is an [actively maintained](https://rubyonrails.org/category/releases) framework we are trying to stay up to date with. So multiple times a year there are major/minor upgrades with new features and potentially the need for some [manual steps/fixes](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html). Luckily we have a documented way to doing this with [[next_rails]] and [[our ruby packages|Ruby-Update]] to follow.
+Our CI cycle includes static code analysis for our Ruby code. We only bypass it (take on technical debt) seldomly. But of course at the point we introduced this checking we have not been free of problems. So you find a long TODO list about cognitive/cyclomatic complexity, code duplication etc. in [codeclimate](https://codeclimate.com/github/openSUSE/open-build-service/issues) that needs addressing.
+
+The same is true for our Ruby style linter [[Rubocop]]. We track a [TODO list](https://github.com/openSUSE/open-build-service/blob/master/src/api/.rubocop_todo.yml) about lots of linter violations that either need (automatic) fixing and review or someone starting a discussion among the OBS developers to agree on a default.
 
 ### Address Ruby on Rails Technical Debt / Anti-Patterns (expert difficulty)
 
-We maintain a list of technical debt we took on and have have the obligation repay some time...
-
-https://trello.com/b/yLs6IuoT
-
+We maintain a [list of technical debt](https://trello.com/b/yLs6IuoT) we took on and have have the obligation repay some time...
 If you are a Ruby on Rails expert this is a good starting point to find things worth working on. Many of them include [[introducing new software design patterns|How-to-Introduce-Software-Design-Patterns]] to the code base, major architectural changes and fixing complicated issues. Very good opportunities to get exposure for your Rails kung-fu!
 
 ## Which UI/UX design to contribute?
