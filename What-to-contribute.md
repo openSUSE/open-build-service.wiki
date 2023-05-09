@@ -26,6 +26,10 @@ https://trello.com/b/yLs6IuoT
 
 If you are a Ruby on Rails expert this is a good starting point to find things worth working on. Many of them include [[introducing new software design patterns|How-to-Introduce-Software-Design-Patterns]] to the code base, major architectural changes and fixing complicated issues. Very good opportunities to get exposure for your Rails kung-fu!
 
+### Ruby on Rails / Ruby Upgrades
+
+Ruby on Rails is an [actively maintained](https://rubyonrails.org/category/releases) framework we are trying to stay up to date with. So multiple times a year there are major/minor upgrades with new features and potentially the need for some [manual steps/fixes](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html). Luckily we have a documented way to doing this with [[next_rails]] and [[our ruby packages|Ruby-Update]] to follow.
+
 ## Which ideas to contribute?
 
 ## Which writing to contribute?
