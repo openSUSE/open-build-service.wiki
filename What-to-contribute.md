@@ -16,7 +16,9 @@ Once you are clear on [how to contribute code](https://github.com/openSUSE/open-
 
 We maintain a list of bugs and features that we think are [easy to start with](https://github.com/openSUSE/open-build-service/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22%2CFrontend) for the [Ruby on Rails](https://rubyonrails.org/) application that serves the user and the API interface of the OBS.
 
-If you are new to OBS or new to Ruby on Rails this is a good starting point.
+If you are new to OBS and/or new to Ruby on Rails this is a good starting point to become a regular contributor to this part of the OBS.
+
+### Ruby on Rails Refactoring
 
 
 
