@@ -18,9 +18,13 @@ We maintain a list of bugs and features that we think are [easy to start with](h
 
 If you are new to OBS and/or new to Ruby on Rails this is a good starting point to become a regular contributor to this part of the OBS.
 
-### Ruby on Rails Refactoring
+### Ruby on Rails Refactoring / Anti-Patterns
 
+We maintain a list of technical debt we took on and have have the obligation repay some time...
 
+https://trello.com/b/yLs6IuoT
+
+If you are familiar with Ruby on Rails this is a good starting point to find things worth working on.
 
 ## Which ideas to contribute?
 
