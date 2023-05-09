@@ -66,26 +66,10 @@ We aim for the OBS UI to provide a fully responsive web experience. We have the 
 
 ## Which testing to contribute?
 
-### Beta program
+### Manual Feature Testing in the beta program
 
 When we are introducing new features or bigger redesigns of existing patterns in the Open Build Service, we do this as part of the [beta program](https://openbuildservice.org/2018/10/04/the-beta-program/). In order to push those features in the right direction, we rely on the feedback of users. You can contribute by joining the beta program and help with us with your feedback.
-This can include: 
 
-* [reporting bugs](https://github.com/openSUSE/open-build-service/issues/new?template=Bug_report.md)
-* feedback on design decisions
-* feedback on your experience using the feature
-* missing pieces
+### Improving Ruby on Rails Test Coverage 
 
-#### How To Give Us Feedback
-
-There are two ways to reach us:
-
-- On GitHub, by [opening an
-  issue](https://github.com/openSUSE/open-build-service/issues/new/choose)
-  and / or [commenting on an already opened
-  issue](https://github.com/openSUSE/open-build-service/issues).
-- On IRC, by talking directly to us. We are in the channel
-  `#opensuse-buildservice` on *Libera.Chat*.
-
-Please note that we favor GitHub to gather feedback as it allows us to easily
-keep track of the discussions.
+We are running an extensive automated test suite in our CI cycle. Overall coverage is already at a whooping [![Test Coverage](https://api.codeclimate.com/v1/badges/55631fe5d71e5b36da33/test_coverage)](https://codeclimate.com/github/openSUSE/open-build-service/test_coverage) but of that means there are some code paths and workflows [not covered](https://codeclimate.com/github/openSUSE/open-build-service/code?sort=test_coverage) yet. If you are knowledgeable in Ruby on Rails and [RSpec](https://relishapp.com/rspec) please help us to improve this.
