@@ -43,6 +43,10 @@ But we also don't mind page by page reviews, re-designs and mock ups... The OBS 
 
 We would ❤️ to comply to the [Web Content Accessibility Guidelines (WCAG) international standard](https://www.w3.org/WAI/standards-guidelines/wcag/) on each and every page in our UI. But we have many issues and no automated accessibility testing.
 
+### Improve Responsive Web Design
+
+We aim for the OBS UI to provide a fully responsive web experience. We have the basics covered by using a [responsive UI framework](https://getbootstrap.com/) and have re-designed a couple of workflows already. But for sure there are many UI elements / pages / workflows left that do not follow our [[Responsive-Guidelines]] and the general best practices.
+
 ## Which writing to contribute?
 
 ### OBS Books
