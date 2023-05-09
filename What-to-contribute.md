@@ -65,7 +65,8 @@ This can include:
 * [reporting bugs](https://github.com/openSUSE/open-build-service/issues/new?template=Bug_report.md)
 * feedback on design decisions
 * feedback on your experience using the feature
-* missing pieces
+* missing functionality
+* and more...
 
 #### How To Give Us Feedback
 
