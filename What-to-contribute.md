@@ -9,7 +9,7 @@ In particular, this community seeks the following types of contributions:
 
 Read this guide to understand **what** you can contribute to do that.
 
-## What code to contribute?
+## Which code to contribute?
 
 Once you are clear on [how to contribute code](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md#how-to-contribute-code) here's a list of things the Open Build Service especially will benefit from.
 
