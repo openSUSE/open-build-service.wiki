@@ -33,3 +33,18 @@ Ruby on Rails is an [actively maintained](https://rubyonrails.org/category/relea
 ## Which ideas to contribute?
 
 ## Which writing to contribute?
+
+### OBS Books
+
+- Proofread
+- Update screenshots
+- Add chapters
+
+### Blog Posts for openbuildservice.org
+
+- Introduction to workflows / features
+- How to do XYZ... articles
+
+### Developer Wiki
+
+- Document sub-systems
