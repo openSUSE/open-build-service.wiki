@@ -33,6 +33,10 @@ If you are a Ruby on Rails expert this is a good starting point to find things w
 
 ## Which UI/UX design to contribute?
 
+### Web Content Accessibility
+
+We would ❤️ to comply to the [Web Content Accessibility Guidelines (WCAG) international standard](https://www.w3.org/WAI/standards-guidelines/wcag/) on each and every page in our UI. But we have many issues and no automated accessibility testing.
+
 ## Which writing to contribute?
 
 ### OBS Books
