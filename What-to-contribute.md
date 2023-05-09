@@ -1,4 +1,4 @@
-We are always looking for contributions to the Open Build Service.
+We are always looking for contributions to the Open Build Service. 
 
 In particular, this community seeks the following types of contributions:
 
@@ -6,8 +6,20 @@ In particular, this community seeks the following types of contributions:
 * ideas: participate in an issues thread or start your own to have your voice heard.
 * copy editing: fix typos, clarify language, and generally improve the quality of the content of the Open Build Service
 
-Read this guide on how to do that.
+Read this guide to understand **what** you can contribute to do that.
 
-1. What code to contribute?
-2. Which ideas to contribute?
-3. Which writing to contribute?
+## What code to contribute?
+
+Once you are clear on [how to contribute code](https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md#how-to-contribute-code) here's a list of things the Open Build Service especially will benefit from.
+
+### Good first Ruby on Rails contributions
+
+We maintain a list of bugs and features that we think are [easy to start with](https://github.com/openSUSE/open-build-service/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22%2CFrontend) for the [Ruby on Rails](https://rubyonrails.org/) application that serves the user and the API interface of the OBS.
+
+If you are new to OBS or new to Ruby on Rails this is a good starting point.
+
+
+
+## Which ideas to contribute?
+
+## Which writing to contribute?
