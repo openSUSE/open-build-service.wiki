@@ -35,9 +35,9 @@ If you are a Ruby on Rails expert this is a good starting point to find things w
 
 ### Improve UI / UX design
 
-The OBS UI has evolved for over a decade (we started in 2006 the year [Taylor Swift](https://en.wikipedia.org/wiki/Taylor_Swift) released her first single!), it's dragging lots of UI cruft and UX problems. And as OBS is a tool for developers, more contributors are also developers which not necessarily are the best UI/UX designers, there we said it! 🙊 
+So we always need help to mprove the look of the OBS UI elements and enhance how those elements work together to create a seamless user experience. We maintain a not-very comprehensive list of UI / UX Design issues that we think are [easy to start with](https://github.com/openSUSE/open-build-service/issues?q=is%3Aopen+is%3Aissue+label%3ADesign+label%3A%22good+first+issue%22) for the OBS user interface which is a good starting point.
 
-Improve the look of the OBS UI elements and enhance how those elements work together to create a seamless user experience. We also maintain a not-very comprehensive list of UI / UX Design issues that we think are [easy to start with](https://github.com/openSUSE/open-build-service/issues?q=is%3Aopen+is%3Aissue+label%3ADesign+label%3A%22good+first+issue%22) for the OBS user interface.
+But we also don't mind page by page reviews... The OBS UI has evolved for over a decade (we started in 2006 the year [Taylor Swift](https://en.wikipedia.org/wiki/Taylor_Swift) released her first single!), it's dragging lots of UI cruft and UX problems. And as OBS is a tool for developers, most contributors are also developers who are not necessarily the best UI/UX designers out there, there we said it! 🙊 
 
 ### Web Content Accessibility
 
