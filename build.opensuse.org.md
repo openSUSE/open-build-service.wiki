@@ -197,6 +197,8 @@ Grep the exceptions we saw in the log file (minus the boring ones we've filtered
 
 `grep -A 1 FATAL log/production.log |grep -v "ActiveRecord::RecordNotFound\|ActionController::RoutingError\|ActionController::InvalidAuthenticityToken\|ActionController::UnknownFormat\|ActiveRecord::RecordNotUnique"|grep -v FATAL|grep -v -- '--'`
 
+Grep the request UUID for the full backtrace.
+
 ### What are people currently accessing?
 
 For instance when some thread is taking a very long time or starts blocking the database you want to see what is happening *now* (threads running) instead of seeing what happened in the past (log entries).
