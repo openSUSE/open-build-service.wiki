@@ -191,6 +191,12 @@ Grep the top 15 IPs requesting `Webui::PackageController#view_file`
 
 `grep 'controller=Webui::PackageController action=view_file' log/production.log |awk 'match($0,/\yhost=(\S+)/, arr) {print arr[1]}'|sort |uniq -c|sort |tail -n 15`
 
+### See Exceptions 
+
+Grep the exceptions we saw in the log file (minus the boring ones we've filtered out).
+
+`grep -A 1 FATAL log/production.log |grep -v "ActiveRecord::RecordNotFound\|ActionController::RoutingError\|ActionController::InvalidAuthenticityToken\|ActionController::UnknownFormat\|ActiveRecord::RecordNotUnique"|grep -v FATAL|grep -v -- '--'`
+
 ### What are people currently accessing?
 
 For instance when some thread is taking a very long time or starts blocking the database you want to see what is happening *now* (threads running) instead of seeing what happened in the past (log entries).
