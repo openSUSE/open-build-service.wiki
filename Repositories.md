@@ -10,7 +10,6 @@ Repositories that have some connection to the Open Build Service, probably incom
 * https://github.com/openSUSE/obs-service-kiwi_import
 * https://github.com/openSUSE/ansible-obs
 * https://github.com/openSUSE/kurren
-* https://github.com/openSUSE/errbit
 * https://github.com/openSUSE/obs-review-apps
 * https://github.com/openSUSE/obs_github_deployments
 
