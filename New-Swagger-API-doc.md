@@ -28,4 +28,13 @@ If you introduce any change in the documentation and then refresh the page, you 
 
 Some people experience problems with Swagger and Rails, specially when a file get changed, either Rails doesn't reload it or browser caches it. To the second issue, normally running the browser in incognito/private mode helps. In Chrome, disabling the cache under the _Network_ tab in the developer tools also helps.
 
+### How we resolve the swagger yaml references to speed up rendering times in production
+
+For development purposes it is handy to split up the docs into many `yaml` files and then reference to those, in order to keep the diffs small and reviewable. But it turned out to lead to slow rendering times over time, since we have one http request for each `yaml` file. Thats why we resolve those references during the build of the `obs-server` package that we use in production scenarios, and create one big yaml file that the swagger-ui loads and renders.
+We created a custom script for this purposes which can be found [here](https://github.com/openSUSE/open-build-service/blob/52859bcc068deff42ab51cb92fb3c7f4057db736/dist/resolve_swagger_yaml.rb).
+It is called during the build process from [here](https://github.com/openSUSE/open-build-service/blob/52859bcc068deff42ab51cb92fb3c7f4057db736/dist/obs-server.spec#L501) and replaces the development version of the https://github.com/openSUSE/open-build-service/blob/52859bcc068deff42ab51cb92fb3c7f4057db736/src/api/public/apidocs/OBS-v2.10.50.yaml we point to from [swagger-initializer.js](https://github.com/openSUSE/open-build-service/blob/52859bcc068deff42ab51cb92fb3c7f4057db736/src/api/public/apidocs/swagger-initializer.js#L6).
+
+
+
+
  
