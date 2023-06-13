@@ -4,11 +4,11 @@ We are rewriting our documentation using Swagger.
 
 As a guide, we are using: https://swagger.io/docs/specification/about/
 
-The main configuration file is here: https://github.com/openSUSE/open-build-service/blob/master/src/api/public/apidocs-new/OBS-v2.10.50.yaml
+The main configuration file is here: https://github.com/openSUSE/open-build-service/blob/master/src/api/public/apidocs/OBS-v2.10.50.yaml
 
 ### How to test it
 
-Start the development environment and point your browser to http://localhost:3000/apidocs-new/index.html
+Start the development environment and point your browser to http://localhost:3000/apidocs/index.html
 
 If you introduce any change in the documentation and then refresh the page, you might not see the changes applied. That is related to cache and this is our workaround:
 
@@ -17,7 +17,7 @@ If you introduce any change in the documentation and then refresh the page, you 
 ### How to update
 
 - Download the latest .tar.gz file from https://github.com/swagger-api/swagger-ui/tags .
-- Repeat the [installation instructions](https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/installation.md#plain-old-htmlcssjs-standalone), overwriting the files from the `dist/` folder of the tar file into `src/api/public/apidocs-new/`
+- Repeat the [installation instructions](https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/installation.md#plain-old-htmlcssjs-standalone), overwriting the files from the `dist/` folder of the tar file into `src/api/public/apidocs/`
 - Don't forget, inside the `swagger-initializer.js` file:
   - replace the URL with `url: "OBS-v2.10.50.yaml",`, and
   - prevent from showing the file explorer, replacing `layout: "StandaloneLayout"` with `showExplorer: false,`, and
