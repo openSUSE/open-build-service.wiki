@@ -14,6 +14,7 @@ The duties of the Incident Manager are:
 - Declare the incident to our team channel (`:warning: We have an incident going on, follow it here: https://etherpad.opensuse.org/p/....`)
 - **Fulfill** all the other roles (Communications & OPS)
 - **OR** delegate roles to anyone in the team
+- Declare the incident as resolved
 
 ## Role: Communications
 
@@ -21,7 +22,6 @@ The duties of the communications are:
 
 - Continuous update of the incident state document
 - Continuous communication to keep stakeholders up to date (IRC/Slack/Mail/Status Messages etc.)
-- Declare the incident as resolved
 - Write the Post Mortem Report
 
 ## Role: Ops
