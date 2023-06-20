@@ -1,6 +1,6 @@
 Effective incident management is vital to go back to normal business operation as fast as possible. To be effective it's very important that everybody working in the incident resolution knows their role. The role separation helps in knowing what the role should and should not do in order to avoid confusion and chaos around who's responsible for what.
 
-Here is **who** needs to do **what**, **when** in the case an alert isn't a false positive, the service is down or there are other major disruptions.
+Here is **who** needs to do **what**, **when** the service is down or there are other major disruptions.
 
 ## Role: The Incident Manager (IM)
 
@@ -10,10 +10,10 @@ By default the [DemoBugSquad](https://trello.com/c/UzBj4UUv) is the incident man
 
 The duties of the Incident Manager are:
 
-- Create an incident state document ([template](https://github.com/openSUSE/open-build-service/wiki/Incident-State-Template)) on https://etherpad.opensuse.org
-- Declare the incident to our team channel (`:warning: We have an incident going on, follow it here: https://etherpad.opensuse.org/p/KaqRIWahiQOthDdf1OeR`)
-- Fulfill all other roles (Communications & OPS)
-- Delegate roles to anyone in the team, according to necessities
+- Create an incident state document
+- Declare the incident to our team channel (`:warning: We have an incident going on, follow it here: https://etherpad.opensuse.org/p/....`)
+- **Fulfill** all the other roles (Communications & OPS)
+- **OR** delegate roles to anyone in the team
 
 ## Role: Communications
 
@@ -22,7 +22,7 @@ The duties of the communications are:
 - Continuous update of the incident state document
 - Continuous communication to keep stakeholders up to date (IRC/Slack/Mail/Status Messages etc.)
 - Declare the incident as resolved
-- Write a [post mortem](https://github.com/openSUSE/open-build-service/wiki/Post-Mortem-Template) on our [blog](https://openbuildservice.org/categories/deployments/)
+- Write the Post Mortem Report
 
 ## Role: Ops
 
@@ -30,6 +30,14 @@ The duties of Ops are:
 
 - Stop the bleeding and restore the service
 - Find the root-cause
+
+## Deliverable: Incident State Document
+
+For the time the incident is unresolved, we are updating an Incident State Document ([template](https://github.com/openSUSE/open-build-service/wiki/Incident-State-Template)) on https://etherpad.opensuse.org. We do this to keep people, who are affected by the incident, updated on what is going on.
+
+## Deliverable: Post Mortem Report
+
+After the incident is under control and we have understood what has happened, we are writing a Post Mortem Report ([template](https://github.com/openSUSE/open-build-service/wiki/Post-Mortem-Template)) on our [blog](https://openbuildservice.org/categories/deployments/). We do this to share our learnings with our community of OBS admins, users and contributors.
 
 ## FAQ 
 ### When to Declare an Incident?
