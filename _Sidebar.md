@@ -23,6 +23,7 @@
 * [[Owner Search]]
 * [[Search]]
 * [[Links]]
+* [[Distributions]]
 
 #### Better SCM/CI Integration
 * [Overview](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration-Overview)
