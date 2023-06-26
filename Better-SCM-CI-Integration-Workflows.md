@@ -343,6 +343,7 @@ We expose this data [in the UI](https://openbuildservice.org/help/manuals/obs-us
 The attributes make it easy to debug what was going on. For instance what happened to the PR that introduces this?
 
 ```
+WorkflowRun.where(scm_vendor: :github, repository_owner: 'openSUSE', repository_name: 'open-build-service', event_source_name: '14527').map { |workflow_run| [ workflow_run.updated_at, workflow_run.hook_action ] }
 => [[Fri, 23 Jun 2023 14:51:33.493152000 UTC +00:00, "opened"],
  [Fri, 23 Jun 2023 14:51:34.143576000 UTC +00:00, "synchronize"],
  [Fri, 23 Jun 2023 14:51:34.345667000 UTC +00:00, "synchronize"],
