@@ -343,13 +343,14 @@ We expose some of this data [in the UI](https://openbuildservice.org/help/manual
 The rest of the attributes make it easy to debug what was going on. For instance what happened to [the PR that introduced this feature](https://github.com/openSUSE/open-build-service/pull/14527)?
 
 ```
-WorkflowRun.where(scm_vendor: :github, repository_owner: 'openSUSE', repository_name: 'open-build-service', event_source_name: '14527').map { |workflow_run| [ workflow_run.updated_at, workflow_run.hook_action ] }
-=> [[Fri, 23 Jun 2023 14:51:33.493152000 UTC +00:00, "opened"],
- [Fri, 23 Jun 2023 14:51:34.143576000 UTC +00:00, "synchronize"],
- [Fri, 23 Jun 2023 14:51:34.345667000 UTC +00:00, "synchronize"],
+WorkflowRun.where(scm_vendor: :github, repository_owner: 'openSUSE', repository_name: 'open-build-service', event_source_name: '14527').map { |workflow_run| [ workflow_run.created_at, workflow_run.hook_action ] }
+=> => [[Wed, 21 Jun 2023 08:06:17.363658000 UTC +00:00, "opened"],
+ [Wed, 21 Jun 2023 13:15:07.511126000 UTC +00:00, "synchronize"],
+ [Wed, 21 Jun 2023 15:00:35.663343000 UTC +00:00, "synchronize"],
  ...
- [Mon, 26 Jun 2023 14:01:44.782214000 UTC +00:00, "synchronize"],
- [Mon, 26 Jun 2023 14:01:44.812535000 UTC +00:00, "closed"]]
+ [Mon, 26 Jun 2023 10:58:02.635911000 UTC +00:00, "synchronize"],
+ [Mon, 26 Jun 2023 11:27:58.969067000 UTC +00:00, "closed"]]
+
 ```
 
 Or who are our top 10 customers on github
