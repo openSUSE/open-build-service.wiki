@@ -330,8 +330,13 @@ workflow:
 
 Every time we run a `Workflow` we create a `WorkflowRun` in the DB to capture what has happened. It captures:
 
-- HTTP headers of the webhook request
-- HTTP body of the webhook request
+- various attributes extracted from the header/body like the name of the SCM (github), the name of the repository (openSUSE/open-build-service) and the name of the SCM event that triggered this workflow for debugging purposes.
+- our response to the webhook HTTP request and where we sent it to
+- the content of the workflow YAML file and where we got it from
+- all headers of the webhook HTTP request
+- the whole body of the webhook HTTP request
 - many associated `WorkflowArtifactsPerStep` object that captures what happened on OBS
 - many `SCMStatusReport` objects that capture what we reported back to the SCM
+
+We expose this data [in the UI](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.scm_ci_workflow_integration.html#sec.obs.obs_scm_ci_workflow_integration.setup.workflow_runs) to help people to debug their workflows themselves. 
 
