@@ -343,4 +343,16 @@ We expose this data [in the UI](https://openbuildservice.org/help/manuals/obs-us
 The attributes make it easy to debug what was going on. For instance what happened to the PR that introduces this?
 
 ```
+=> [[Fri, 23 Jun 2023 14:51:33.493152000 UTC +00:00, "opened"],
+ [Fri, 23 Jun 2023 14:51:34.143576000 UTC +00:00, "synchronize"],
+ [Fri, 23 Jun 2023 14:51:34.345667000 UTC +00:00, "synchronize"],
+ ...
+ [Mon, 26 Jun 2023 14:01:44.782214000 UTC +00:00, "synchronize"],
+ [Mon, 26 Jun 2023 14:01:44.812535000 UTC +00:00, "closed"]]
+```
 
+Or who are our top 10 customers on github
+
+```
+WorkflowRun.where(scm_vendor: :github).group(:repository_owner).count.sort_by {|k,v| v}.reverse.first(10)
+```
