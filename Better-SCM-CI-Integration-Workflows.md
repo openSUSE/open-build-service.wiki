@@ -326,5 +326,12 @@ workflow:
 
 `only` has precedence over `ignore`, so if both are defined, `ignore` is not considered.
 
-# Workflow Runs
+## Workflow Runs
+
+Every time we run a `Workflow` we create a `WorkflowRun` in the DB to capture what has happened. It captures:
+
+- HTTP headers of the webhook request
+- HTTP body of the webhook request
+- many associated `WorkflowArtifactsPerStep` object that captures what happened on OBS
+- many `SCMStatusReport` objects that capture what we reported back to the SCM
 
