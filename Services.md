@@ -12,3 +12,4 @@ Services can easily become a code smell if not handled properly. If you find you
 
 Links:
 - http://brewhouse.io/blog/2014/04/30/gourmet-service-objects.html
+- https://blog.appsignal.com/2020/06/17/using-service-objects-in-ruby-on-rails.html
