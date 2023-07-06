@@ -8,6 +8,7 @@
   + [Rebuild a Package](#rebuild-a-package)
   + [Set Flags](#set-flags)
   + [Trigger Services](#trigger-services)
+  + [Submit Request](#submit-request)
 * [Filters in Workflows](#filters-in-workflows)
   + [Event Filter](#event-filter)
   + [Branches Filter](#branches-filter)
@@ -223,6 +224,26 @@ workflow:
         project: home:Admin
         package: ctris
 ```
+
+#### Submit Request
+_Equivalent of `osc createrequest`_
+
+Providing the source project `home:Admin`, the source package `ctris` and the target project `openSUSE:Factory` it will create a submit request with those.
+
+```yaml
+workflow:
+  steps:
+    - submit_request:
+        source_project: home:Admin
+        source_package: ctris
+        target_project: openSUSE:Factory
+        target_package: ctris-2 (optional, will use source_package by default)
+        description: 'This is the description of the submit request' (optional, will use a message containing webhook event details by default)      
+```
+
+- create the BsRequest if there is a `pull_request` event with the action `open` or a `push`/`push_tag` event
+- wait for services on `source_package` to finish, create a new `BsReqest` superseding all previous `BsRequest` from `source_package` to `target_package` if there is a `pull_request` event with action `synchronized`
+- revoke all `BsRequest` from `source_package` to `target_package` if there is a `pull_request` event with the action `closed`
 
 ### Filters in Workflows
 
