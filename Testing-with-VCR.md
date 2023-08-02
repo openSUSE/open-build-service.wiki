@@ -1,10 +1,42 @@
 In our CI environment, we don't have the backend running and therefore we are using [VCR](https://github.com/vcr/vcr) to replay previous recorded HTTP sessions between frontend and backend.
 
-### `global_write_through`
+# VCR configuration
 
-We have a configuration global named `global_write_through` which controls if data will be sent to backend or not. This configuration is controlled on `spec/support/vcr.rb`. To be able to generate or refresh an already generated cassette, you will need to enable the `global_write_through` before to run a spec. *Important* do not run the whole suite with `global_write_through` enabled. Instead run just the specific spec needing a new cassette. 
+We have a configuration global named `global_write_through` which controls if data will be sent to backend or not. When set to `true`, data goes to the backend (therefore a backend is expected to be there up and running). This configuration is controlled in [`vcr.rb`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/support/vcr.rb).
 
-### Flushing the backend
+Simultaneously specs they use recorded cassettes have `vcr: true` (e.g. [`branch_package_spec.rb`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/models/branch_package_spec.rb#L3)) defined in the Class description. When enabled, tests will make use of cassettes instead of considering using backend responses and data.
+
+**Important:** do not run the whole suite with `global_write_through` enabled. Instead run just the specific spec needing a new cassette.
+
+## Run specs
+
+### Using VCR cassettes
+With `vcr: true` set in the `spec` Class description, simply run the spec as normal:
+```
+rspec spec/models/workflow_spec.rb
+```
+
+### Using the backend (bypassing VCR)
+Make sure `vcr: false` is set in the `spec` Class description, then run the spec with the `GLOBAL_WRITE_THROUGH` prefix to override the one described in [`vcr.rb`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/support/vcr.rb):
+```
+GLOBAL_WRITE_THROUGH=true rspec spec/models/workflow_spec.rb
+```
+
+## Record
+
+### New cassette
+Set [`default_cassette_options`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/support/vcr.rb#L7) to `:new_episodes` instead of `:once`, then enable `vcr: true` in the spec file and run:
+```
+GLOBAL_WRITE_THROUGH=true rspec spec/models/workflow_spec.rb
+```
+With `GLOBAL_WRITE_THROUGH` enabled it will use the backend, but with `vcr: true` and `:new_episodes` it will record everything run by the spec to cassettes.
+
+### Update cassette
+Same as [#Record a new cassette](#record-a-new-cassette), but this time it will add the new episode recorded to the existing cassette instead.
+ 
+
+
+# Flushing the backend
 
 In the process, of developing tests with cassettes, the backend doesn't get flushed between test runs. If cassettes are recorded without flushing the backend, they will contain responses from a backend filled up with previous data.
 
