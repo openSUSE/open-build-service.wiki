@@ -32,7 +32,7 @@ GLOBAL_WRITE_THROUGH=true rspec spec/models/workflow_spec.rb
 With `GLOBAL_WRITE_THROUGH` enabled it will use the backend, but with `vcr: true` and `:new_episodes` it will record everything run by the spec to cassettes.
 
 ### Update cassette
-Same as [#Record a new cassette](#record-a-new-cassette), but this time it will add the new episode recorded to the existing cassette instead.
+Same as [#New cassette](#new-cassette), but this time it will add the new episode recorded to the existing cassette instead.
  
 
 
