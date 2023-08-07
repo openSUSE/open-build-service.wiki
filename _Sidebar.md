@@ -66,6 +66,7 @@
 * [[Site Reliability]]
 * [[Our Testing Server]]
 * [[OBS CI pipelines]]
+* [[Base OS Update]]
 
 ## Releases
 * [[build.o.o Projects]]
