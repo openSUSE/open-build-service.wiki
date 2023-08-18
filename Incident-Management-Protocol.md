@@ -10,9 +10,9 @@ By default the [Production-Squad](https://trello.com/c/IKZgDuaD/503-production-s
 
 The duties of the Incident Manager are:
 
-- Create an [incident state document](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol/_edit#deliverable-incident-state-document)
+- Create an [incident state document](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#deliverable-incident-state-document)
 - Declare the incident to our team channel (`:warning: We have an incident going on, follow it here: https://etherpad.opensuse.org/p/....`)
-- **Fulfill** all the other roles ([Communications](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol/_edit#role-communications) & [OPS](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol/_edit#role-ops)) **OR** delegate roles to anyone in the team
+- **Fulfill** all the other roles ([Communications](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#role-communications) & [OPS](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#role-ops)) **OR** delegate roles to anyone in the team
 - Declare the incident as resolved
 
 ## Role: Communications
@@ -20,8 +20,8 @@ The duties of the Incident Manager are:
 The duties of the communications are:
 
 - Continuous update of the incident state document
-- Continuous update of stakeholders through [the communication channels](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol/_edit#where-to-communicate-with-people)
-- Write the [Post Mortem Report](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol/_edit#deliverable-post-mortem-report)
+- Continuous update of stakeholders through [the communication channels](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#where-to-communicate-with-people)
+- Write the [Post Mortem Report](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#deliverable-post-mortem-report)
 
 ## Role: Ops
 
