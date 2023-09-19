@@ -49,6 +49,16 @@ Found local project openSUSE.org for I:dont:exist with remoteurl https://api.ope
 => "openSUSE.org:I:dont:exist"
 ```
 
+## SCM Bridge Links
+
+The [OBS instance to SCM instance](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.scm_bridge) link. If a `Project` has the attribute `scmsync` it acts as an read only interface to the SCM API behind this URL.
+
+### Pitfalls
+
+#### Spotty Support
+
+The support in the *frontend* for scmsync-projects is spotty. Some features, workflows etc. will simply not work for them. Most prominent: You can not view their packages in the UI.
+
 ## Project Links
 The OBS project to OBS project links. A project-link is a `Project` that has a `LinkedProject` associated. This association points to the project this `Project` gets its packages from.
 
