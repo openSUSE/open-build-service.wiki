@@ -89,6 +89,19 @@ You can have more than one project link. In this case the order in which package
 #### Local package trumps linked package
 If you create a `Package` inside a `Project` it will supersede the `Package` from the project-link.
 
+## Update Instance Project Links
+A special variant of the OBS project to OBS project links. An _update instance project-link_ is a `Project` that has a `OBS:UpdateProject` [[Attribute|Attrib-classes]] associated. This association points to the `Project` the [maintenance updates](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.maintenance_setup) are released.
+
+### Pitfalls
+
+#### "Wrong" Project Association
+Instantiating a `Package` with the option `check_update_project: true` follow the _update instance project-link_. That means that the `Package` object you get *might* have a different `Project` associated with it than the project name you used for instantiation... :exploding_head: 
+
+```ruby
+[1] pry(main)> Package.get_by_project_and_name('openSUSE:Leap:15.5', 'virtualbox', { check_update_project: true }).project.name
+=> "openSUSE:Leap:15.5:Update"
+```
+
 ## Package Links
 The OBS package sources to OBS package sources link. A package link is a `Package` that has a `PackageKind` with the attribute `kind: 'link'` associated. This association is created as soon as the package has a file called `_link` in it's sources. Package links get their sources from the package they link to.
 
