@@ -218,6 +218,8 @@ It is helpful to verify the packages and discover which of the installed files d
 
 ## Troubleshooting
 
+### Update Email in OBS
+
 The reference server uses a proxy (IDP) to handle users.
 Sometimes users have problems updating their email. These are the steps:
 - Change the email in IDP.
