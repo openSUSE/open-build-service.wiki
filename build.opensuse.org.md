@@ -4,6 +4,7 @@
 - [Local Services](#local-services)
 - [Remote Services](#remote-services)
 - [Linux](#linux)
+- [Troubleshooting](#troubleshooting)
 
 ## Deploying
 
@@ -214,3 +215,13 @@ when dealing with monkey patches, for example.
 It is helpful to verify the packages and discover which of the installed files differ.
 
 `rpm -V obs-api`
+
+## Troubleshooting
+
+The reference server uses a proxy (IDP) to handle users.
+Sometimes users have problems updating their email. These are the steps:
+- Change the email in IDP.
+- Verify the email in the account system entering your username into
+https://idp-portal.suse.com/univention/self-service/#page=verifyaccount
+(In a perfect world, this would be automatically triggered by the request to change emails, but it is not yet).
+- Wait a few minutes to sync and then log into OBS for it to pick up the update. 
