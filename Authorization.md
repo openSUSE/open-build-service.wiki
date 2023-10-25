@@ -1,5 +1,11 @@
 This is a description of the OBS authorization (who can do what) architecture.
 
+## Pundit
+
+We actually have two architectures. The newer one is quickly explained, go read the [pundit documentation](https://github.com/varvet/pundit). 
+
+Read on to understand the old system.
+
 ## `Role`
 
 A `User` or a `Group` can have many `Role`.
