@@ -1,11 +1,5 @@
 This is a description of the OBS authorization (who can do what) architecture.
 
-## Pundit
-
-We actually have two architectures. The newer one is quickly explained, go read the [pundit documentation](https://github.com/varvet/pundit). 
-
-Read on to understand the old system.
-
 ## `Role`
 
 A `User` or a `Group` can have many `Role`.
@@ -110,3 +104,7 @@ default_scope { where.not('projects.id' => Relationship.forbidden_project_ids) }
 ```
 
 Where `Relationship.forbidden_project_ids` is a method that runs (and caches) a complicated query per `User` of all the `Project` with `Flag.where(flag: :access, status: :disable)` that they are *NOT* having a `Relationship` with.
+
+## Pundit policies
+
+Most of our pundit policies make use of the above checks too. Go read the [pundit documentation](https://github.com/varvet/pundit) to understand the rest.
