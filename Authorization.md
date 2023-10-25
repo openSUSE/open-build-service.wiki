@@ -105,6 +105,6 @@ default_scope { where.not('projects.id' => Relationship.forbidden_project_ids) }
 
 Where `Relationship.forbidden_project_ids` is a method that runs (and caches) a complicated query per `User` of all the `Project` with `Flag.where(flag: :access, status: :disable)` that they are *NOT* having a `Relationship` with.
 
-## Pundit policies
+### Pundit policies
 
 Most of our pundit policies make use of the above checks too. Go read the [pundit documentation](https://github.com/varvet/pundit) to understand the rest.
