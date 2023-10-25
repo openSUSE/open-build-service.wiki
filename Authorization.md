@@ -39,7 +39,7 @@ The association between `Project` or `Package` and ``User` or `Group` is called 
 
 ## `Flag`
 
-Many aspects of a `Project` be configured by attaching `Flag` to it.
+Many aspects of a `Project` be configured by attaching [[Flags]] to it.
 
 A `Flag` has a `position`, `flag` (name) and `status`
 
@@ -89,10 +89,18 @@ end
 
 ### `Flag` Check
 
-```
+```ruby
 if project.flags.any? { |flag| flag.flag == 'sourceaccess' && flag.status == 'disable' }
   ...
 end
 ```
 
+### Project.default_scope
 
+This is slightly more complicated. We apply a [`default_scope`](https://api.rubyonrails.org/classes/ActiveRecord/Scoping/Default/ClassMethods.html#method-i-default_scope) to avoid instantiating `Project` that have an "access" `Flag`.
+
+```
+default_scope { where.not('projects.id' => Relationship.forbidden_project_ids) }
+```
+
+Where `Relationship.forbidden_project_ids` is a method that runs (and caches) a complicated query per `User` of all the `Project` with `Flag.where(flag: :access, status: :disable)` that they are *NOT* having a `Relationship` with.
