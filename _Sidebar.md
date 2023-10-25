@@ -1,6 +1,7 @@
 ## [[Development|Home]]
 
 ### Subsystems
+* [[Authorization]]
 * [[Autocomplete]]
 * [[BS Requests]]
 * [[Events]]
