@@ -31,7 +31,7 @@ A `Role` has many `StaticPermission`. A `StaticPermission` is an "action" like:
 
 ## `Relationship`
 
-The association between `Project` or `Package` and ``User` or `Group` is called `Relationship`
+The association between `Project` or `Package` and `User` or `Group` is called `Relationship`
 
 * A `Project` or a `Package` can have many `Relationship`
 * A `Relationship` can have one `User` or `Group`
