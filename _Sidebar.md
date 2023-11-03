@@ -59,7 +59,7 @@
 * [[Query Objects]]
 * [[Services]]
 * [[View Components]]
-* [[WIP: Core Components]]
+* [[RFC: Core Components]]
 
 ## Operations
 * [[Incident Management Protocol]]
