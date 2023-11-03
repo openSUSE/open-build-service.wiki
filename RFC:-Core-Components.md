@@ -26,4 +26,3 @@ A modal component: https://github.com/openSUSE/open-build-service/pull/15032
 
 ## How it would look like?
 Here it is an example of what would mean to get rid of different ways of generating a button, and using the button core component instead: https://github.com/openSUSE/open-build-service/pull/15074/commits/b7cf2958db7ee011104b112a22787bcf94624cc4
-https://github.com/openSUSE/open-build-service/pull/15074
