@@ -3,6 +3,9 @@ Former kickoff discussion: https://trello.com/c/UYp45jP5/29-create-a-set-of-core
 ## Proposal
 Use [View Components](https://viewcomponent.org/) to create a set of core components to be reused across the project in order to standardize the implementation of similar objects.
 
+#### View Component Insights
+A View Component has all the properties a reusable component need to have: **slots** to pass custom content but keep it organized in the same scaffolding shape, **previews** in order to have a static visual way of understanding what would be the outcome, **testing** that might also be done on top of **previews**, **conditional rendering** that makes it dynamically adaptable, and more (for reference see the official guide https://viewcomponent.org/guide/ or the obs internal one too https://github.com/openSUSE/open-build-service/wiki/View-Components)
+
 ## Definition of a Core Component
 A core component is meant to be a composition of elements that can be considered reusable for the same purpose in multiple circumstances, it doesn't matter the level of the internal complexity: it might be a single atomic element or a nested connection of multiples.
 
