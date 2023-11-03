@@ -3,6 +3,17 @@ Approved by:
 
 Former kickoff discussion: https://trello.com/c/UYp45jP5/29-create-a-set-of-core-view-components
 
+
+- [Proposal](#proposal)
+  - [Definition of a Core Component](#definition-of-a-core-component)
+  - [View Component Insights](#view-component-insights)
+- [Pros and Cons](#pros-and-cons)
+  - [Pros](#pros)
+  - [Cons](#cons)
+- [POC](#poc)
+- [How it would look like?](#how-it-would-look-like)
+
+
 ## Proposal
 Use [View Components](https://viewcomponent.org/) to create a set of core components to be reused across the project in order to standardize the implementation of similar objects.
 
@@ -19,13 +30,13 @@ A View Component has all the properties a reusable component need to have:
 
 ## Pros and Cons
 
-#### Pros
+### Pros
 - **consistency**: all the same category elements aligned and shaped in the same way
 - **unified reusable** implementation
 - view components [tests](https://viewcomponent.org/guide/testing.html), [previews](https://viewcomponent.org/guide/previews.html) and more **built-in mechanisms**
 - **prevent overlapping** between different implementation of the same things on different occurrences
 
-#### Cons
+### Cons
 - in some case it might seem to be a re-implementation of utilities and helpers they already exist, especially if the core component is an atomic one, or it might feel like an HTML element wrapping implementation (helpers like `content_tag`, or `link_to`, `button_tag`, etc already exist)
 - hard to move and reach to a state where core components are the only implementation in place
 
