@@ -22,8 +22,7 @@ Inside our Ruby on Rails app, we make use of [bunny](https://rubygems.org/gems/b
 More details in [[Application Health Monitoring]].
 
 ## Exception Tracking
-Inside our Ruby on Rails app, we make use of [airbrake](https://rubygems.org/gems/airbrake) which sends application exceptions to an [errbit](https://github.com/errbit/errbit) error catcher service at https://errbit-opensuse.herokuapp.com
-
+Inside our Ruby on Rails app, we make use of [airbrake](https://rubygems.org/gems/airbrake) which sends application exceptions to an [errbit](https://github.com/errbit/errbit) error catcher service at https://errbit.opensuse.org
 ## Web Analytics
 
 We don't do analytics
