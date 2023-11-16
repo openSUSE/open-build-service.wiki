@@ -25,6 +25,7 @@
 * [[Search]]
 * [[Links]]
 * [[Distributions]]
+* [[Repository]]
 
 #### Better SCM/CI Integration
 * [Overview](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration-Overview)
