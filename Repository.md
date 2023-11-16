@@ -4,13 +4,13 @@ Linux distributions consist of one or more collections (repositories) of Linux b
 
 If you build a Linux binary package you build it (usually) to run on a specific Linux distribution.
 
-## OBS Repository
+## OBS `Repository`
 
 A OBS `Project` can have two types of build setups. It can build **only** against the binary packages it produces itself or the `Project` can be setup to build against the binary packages it produces itself **and** the binaries one or more *other* OBS `Project` produce.
 
 Confusingly the name of this "build setup" is also `Repository` on OBS.
 
-## Repository that only builds for itself
+## `Repository` that builds only for itself
 
 - A `Project` has a `Repository`
 - A `Repository` has a `.name`
@@ -29,7 +29,7 @@ Or in xml:
 
 If you build for a `Repository` like that, it needs to provide *everything* the build needs. So at least the package manager you build with  (RPM, deb etc.) *and all* of it's dependencies down to the C library and whatnot. If you have a repository like that, the `Project` is most likely a Linux distribution.
 
-## Repository that builds for itself and other projects `Repository`
+## `Repository` that builds for itself and `Repository` from other `Project`
 
 - A `Project` has a `Repository` (with `.name` and `Architecture`)
 - A `Repository` has many `PathElement`
