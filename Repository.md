@@ -47,6 +47,6 @@ Or in xml:
 </project>
 ```
 
-If you build for a `Repository` like that, the `Repository` and the `Repository` with the name `standard` of the `Project` `some:linux` need to provide *everything* the build needs. 
+If you build for a `Repository` like that, the `Repository` and the `Repository` with the name `standard` of the `Project` `some:linux` need to provide *everything* the build needs.
 
 
