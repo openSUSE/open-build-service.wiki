@@ -1,12 +1,33 @@
-Effective incident management is vital to go back to normal business operation as fast as possible. To be effective it's very important that everybody working in the incident resolution knows their role. The role separation helps in knowing what the role should and should not do in order to avoid confusion and chaos around who's responsible for what.
+> [!IMPORTANT]
+> To quote [a SRE book](https://sre.google/sre-book/managing-incidents/): 
+> Effective incident management is key to limiting the disruption caused by an incident and restoring normal business operations as quickly as possible.
 
+<details>
+<summary>About our incident management...</summary>
+
+## Limiting the disruption to *everyone* involved:
+
+The people operating production, the other developers and also the users affected by the problem. *Managing* an incident means documenting and resolving a service disruption in an orderly and stress free fashion **despite** the serious problem going on. It's the equivalent of the emergency evacuation plan for real-life buildings. It's the *plan* you can rely on to get out of this bad situation without having to think too much about *how*.
+
+There are 3 things needed for effective incident management:
+
+- Everybody managing the incident knows their roles
+- The Incident State Document is kept up to date during the ongoing incident
+- The Post Mortem Report is written after the incident is resolved
+
+You can probably guess from the amount of work: This is seldomly something you can do alone, incident management is a team sport!
+</details>
+
+## Roles
+
+To be effective it's very important that everybody working in the incident resolution knows their role. The role separation helps in knowing what the role should and should not do in order to avoid confusion and chaos around who's responsible for what.
 Here is **who** needs to do **what**, **when** the service is down or there are other major disruptions.
 
-## Role: The Incident Manager (IM)
+### The Incident Manager
 
 By default the [Production-Squad](https://trello.com/c/IKZgDuaD/503-production-squad) is the incident manager.
 
-*However*, everybody can declare themselves incident manager, especially if they notice that the Production-Squad is not responding for any reason.
+*However*, everybody can declare themselves incident manager, especially if they notice that the Production-Squad is not responding for some reason.
 
 The duties of the Incident Manager are:
 
@@ -15,28 +36,38 @@ The duties of the Incident Manager are:
 - **Fulfill** all the other roles ([Communications](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#role-communications) & [OPS](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#role-ops)) **OR** delegate roles to anyone in the team
 - Declare the incident as resolved
 
-## Role: Communications
+### The Communications Role
 
-The duties of the communications are:
+The duties of the communications role are:
 
 - Continuous update of the incident state document
 - Continuous update of stakeholders through [the communication channels](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#where-to-communicate-with-people)
 - Write the [Post Mortem Report](https://github.com/openSUSE/open-build-service/wiki/Incident-Management-Protocol#deliverable-post-mortem-report)
 
-## Role: Ops
+### The Operator Role
 
-The duties of Ops are:
+The duties of operator role are:
 
 - Stop the bleeding and restore the service
 - Find the root-cause
 
-## Deliverable: Incident State Document
+## Deliverables
 
-For the time the incident is unresolved, we are updating an Incident State Document ([template](https://github.com/openSUSE/open-build-service/wiki/Incident-State-Template)) on https://etherpad.opensuse.org. We do this to keep people, who are affected by the incident, updated on what is going on.
+### The Incident State Document
 
-## Deliverable: Post Mortem Report
+For the time the incident is ongoing, we are updating an Incident State Document ([template](https://github.com/openSUSE/open-build-service/wiki/Incident-State-Template)) on https://etherpad.opensuse.org. We do this to build a timeline and to keep people, who are affected by the incident, updated on what is going on.
 
-After the incident is under control and we have understood what has happened, we are writing a Post Mortem Report ([template](https://github.com/openSUSE/open-build-service/wiki/Post-Mortem-Template)) on our [blog](https://openbuildservice.org/categories/deployments/). We do this to share our learnings with our community of OBS admins, users and contributors.
+### The Post Mortem Report
+
+After the incident is under control and we have understood what has happened, we are writing a Root Cause Analysis/Post Mortem Report on our [blog](https://openbuildservice.org/categories/deployments/) to institutionalize improvement.
+
+We do this to assure we...
+
+- investigate the root cause of the failure
+- determine and track follow-up action items
+- create a continuous, transparent feedback loop for ourselves, our users/customers and all people in the wider community
+
+To write up these reports we use out [[Post Mortem Template]]. We usually start with building the timeline, then derive the rest from this conversation. Check out the already published reports for inspiration.
 
 ## FAQ 
 ### When to Declare an Incident?
