@@ -59,15 +59,13 @@ For the time the incident is ongoing, we are updating an Incident State Document
 
 ### The Post Mortem Report
 
-After the incident is under control and we have understood what has happened, we are writing a Root Cause Analysis/Post Mortem Report on our [blog](https://openbuildservice.org/categories/deployments/) to institutionalize improvement.
+To institutionalize improvement after the incident is under control, and we understood what has happened, we are writing a Post Mortem Report on our [blog](https://openbuildservice.org/categories/deployments/). Those reports are based on our [Post Mortem Template](https://github.com/openSUSE/obs-landing/blob/master/_posts/deployments/MARKDOWN_TEMPLATE) and the Incident State Document.
 
 We do this to assure we...
 
 - investigate the root cause of the failure
 - determine and track follow-up action items
 - create a continuous, transparent feedback loop for ourselves, our users/customers and all people in the wider community
-
-To write up these reports we use out [[Post Mortem Template]]. We usually start with building the timeline, then derive the rest from this conversation. Check out the already published reports for inspiration.
 
 ## FAQ 
 ### When to Declare an Incident?
