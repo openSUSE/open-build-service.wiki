@@ -1,1 +1,1 @@
-This move to https://github.com/openSUSE/obs-landing/blob/master/_posts/deployments/MARKDOWN_TEMPLATE
+This moved to https://github.com/openSUSE/obs-landing/blob/master/_posts/deployments/MARKDOWN_TEMPLATE
