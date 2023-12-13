@@ -41,4 +41,4 @@ We use it like [this](https://github.com/openSUSE/open-build-service/blob/84e5ef
 
 ## Future plans
 
-We would like to replace our custom code with something else, probably with the [OmniAuth gem](https://github.com/omniauth/omniauth), which supports almost all authentications strategies listed here.
+We would like to replace our custom code with something else, probably with the [OmniAuth gem](https://github.com/omniauth/omniauth), which supports almost all authentications strategies listed here and would support modern authentication strategies like OAuth2, SAML, etc.
