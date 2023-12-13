@@ -1,12 +1,33 @@
-In our CI environment, we don't have the backend running and therefore we are using [VCR](https://github.com/vcr/vcr) to replay previous recorded HTTP sessions between frontend and backend.
+In our CI environment, we don't want to run the OBS backend and therefore we are using [VCR](https://github.com/vcr/vcr) to replay previous recorded HTTP sessions between frontend and backend. 
 
-# VCR configuration
+## `Backend::Api` Configuration
+
+- In the test environment HTTP requests to the OBS backend are by default **disabled**.
+  You can change this by setting the environment variable `GLOBAL_WRITE_THROUGH=true` before running your spec.
+- In CI HTTP requests to the backend are by default **enabled** 
+
+## VCR configuration
+
+- VCR is configured to only record a cassette once.
+- VCR mocks responses to HTTP requests by comparing the requested `request.uri` with the URL from cassettes.
+  That means if you have random parts (like project/package names) in the URL requested the cassette will not contain a match and VCR will refuse to change any existing cassette.
+- VCR can be enabled/disabled per example with
+  ```
+    RSpec.describe Package, vcr: false do
+      ...
+    end
+  ```
+- VCR cassettes are **NEVER** edited manually please
+
+### Backend Commuication
+
+
+
+     
+
+
 
 We have a configuration global named `global_write_through` which controls if data will be sent to backend or not. When set to `true`, data goes to the backend (therefore a backend is expected to be there up and running). This configuration is controlled in [`vcr.rb`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/support/vcr.rb).
-
-Simultaneously specs they use recorded cassettes have `vcr: true` (e.g. [`branch_package_spec.rb`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/models/branch_package_spec.rb#L3)) defined in the Class description. When enabled, tests will make use of cassettes instead of considering using backend responses and data.
-
-**Important:** do not run the whole suite with `global_write_through` enabled. Instead run just the specific spec needing a new cassette.
 
 ## Run specs
 
