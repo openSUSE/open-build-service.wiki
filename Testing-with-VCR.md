@@ -1,63 +1,54 @@
-In our CI environment, we don't want to run the OBS backend and therefore we are using [VCR](https://github.com/vcr/vcr) to replay previous recorded HTTP sessions between frontend and backend. 
+In our CI environment, we don't want to run the OBS backend and therefore we are using [VCR](https://github.com/vcr/vcr) to replay previously recorded HTTP sessions between OBS frontend and OBS backend.
 
 ## `Backend::Api` Configuration
 
-- In the test environment HTTP requests to the OBS backend are by default **disabled**.
-  You can change this by setting the environment variable `GLOBAL_WRITE_THROUGH=true` before running your spec.
-- In CI HTTP requests to the backend are by default **enabled** 
-
-## VCR configuration
-
-- VCR is configured to only record a cassette once.
-- VCR mocks responses to HTTP requests by comparing the requested `request.uri` with the URL from cassettes.
-  That means if you have random parts (like project/package names) in the URL requested the cassette will not contain a match and VCR will refuse to change any existing cassette.
-- VCR can be enabled/disabled per example with
+- In the test environment HTTP requests to the OBS backend are _disabled_ by default 
+- You can _enable_ requests to the OBS backend by setting the environment variable `GLOBAL_WRITE_THROUGH=true` before running your spec
   ```
-    RSpec.describe Package, vcr: false do
-      ...
+  GLOBAL_WRITE_THROUGH=true rspec spec/models/workflow_spec.rb
+  ```
+
+## `VCR` configuration
+
+VCR:
+- is disabled by default
+- can be enabled/disabled per example group (describe/context) or individual example with
+  ```
+    RSpec.describe Package, :vcr do
+      context 'blah', vcr: false do
+        ...
+        it 'blubb', :vcr do
+        end
+      end
     end
   ```
-- VCR cassettes are **NEVER** edited manually please
+- will replay previously recorded HTTP sessions from cassette files
+- record new HTTP sessions if there is no cassette file
+- cause an error to be raised for new requests if there is a cassette file
+- compare the requested URL with the URL (`request.uri`) from cassette files. So if some part of the URL you request is random (like a `Project.name` string from Faker) it will be considered a new request every time you run the spec and it will fail.
 
-### Backend Commuication
+- VCR cassettes should **NEVER** be edited manually
 
+## Recording
 
+### New Cassette
 
-     
+If you have vcr enabled for an example/example group just run your spec and new cassettes will be created.
 
+### New Request to an existing Cassette
 
-
-We have a configuration global named `global_write_through` which controls if data will be sent to backend or not. When set to `true`, data goes to the backend (therefore a backend is expected to be there up and running). This configuration is controlled in [`vcr.rb`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/support/vcr.rb).
-
-## Run specs
-
-### Using VCR cassettes
-With `vcr: true` set in the `spec` Class description, simply run the spec as normal:
-```
-rspec spec/models/workflow_spec.rb
-```
-
-### Using the backend (bypassing VCR)
-Make sure `vcr: false` is set in the `spec` Class description, then run the spec with the `GLOBAL_WRITE_THROUGH` prefix to override the one described in [`vcr.rb`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/support/vcr.rb):
-```
-GLOBAL_WRITE_THROUGH=true rspec spec/models/workflow_spec.rb
-```
-
-## Record
-
-### New cassette
 Set [`default_cassette_options`](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/support/vcr.rb#L7) to `:new_episodes` instead of `:once`, then enable `vcr: true` in the spec file and run:
 ```
 GLOBAL_WRITE_THROUGH=true rspec spec/models/workflow_spec.rb
 ```
-With `GLOBAL_WRITE_THROUGH` enabled it will use the backend, but with `vcr: true` and `:new_episodes` it will record everything run by the spec to cassettes.
 
-### Update cassette
-Same as [#New cassette](#new-cassette), but this time it will add the new episode recorded to the existing cassette instead.
- 
+### Re-Record Cassette
+
+- To re-record an example, remove the yml file that is called like your example from `spec/cassettes`
+- To re-record an example group, remove the directory called like it from `spec/cassettes`
 
 
-# Flushing the backend
+### Flushing the backend
 
 In the process, of developing tests with cassettes, the backend doesn't get flushed between test runs. If cassettes are recorded without flushing the backend, they will contain responses from a backend filled up with previous data.
 
