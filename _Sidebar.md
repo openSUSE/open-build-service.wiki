@@ -62,7 +62,7 @@
 * [[Services]]
 * [[View Components]]
 * [[RFC: Core Components]]
-* [[RFC: Decorator Pattern]]
+* [[WIP: Decorator Pattern]]
 
 ## Operations
 * [[Incident Management Protocol]]
