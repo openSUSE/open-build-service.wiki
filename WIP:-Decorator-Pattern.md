@@ -12,7 +12,7 @@ Ok. Those code pieces are part of the implementation of a notification for an ev
 
 ## Consequences?
 
-Every time we need to implement a new notification, we need to change several files. We need to add a description in one file, add the link to the notified thing in another, then the avatar, then the excerpt (if it has one), etc.
+Every time we need to implement a new notification, we need to change several files. We need to add a description in one file, add the link to the notified thing in another, then the avatar in another one, then the excerpt in yet another one, etc.
 
 You need to remember how many files do you have to change to implement one thing. 
 
