@@ -8,7 +8,7 @@ We do the same again [some lines below](https://github.com/openSUSE/open-build-s
 
 And we do [the same](https://github.com/openSUSE/open-build-service/blob/354fef0811c556f7bfd63a79cb6c43569895fb5d/src/api/app/components/notification_action_description_component.rb#L32) again.
 
-This is part of the implementation of a notification for an event. 
+Ok. Those code pieces are part of the implementation of a notification for an event. 
 
 ## Consequences?
 
