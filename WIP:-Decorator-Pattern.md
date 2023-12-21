@@ -18,7 +18,9 @@ You need to remember how many files do you have to change to implement one thing
 
 ## Future?
 
-Wouldn't be easier to just open a _new_ file to implement a _new_ feature? Just one file. And more important, you don't need to change existing code (remember the [Open-Closed principle](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle)).
+Wouldn't be easier to just open a _new_ file to implement a _new_ feature? Just one file. 
+
+And more important, you don't need to change existing code (remember the [Open-Closed principle](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle)).
 
 Alright, then we move all the logic for one event type into one class. What about moving it into the event itself? Okay, that could work, each one of the events would know how to create a notification. But we have a problem: the event is now tied to the notification.
 
