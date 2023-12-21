@@ -22,10 +22,15 @@ Wouldn't be easier to just open a _new_ file to implement a _new_ feature? Just 
 
 And more important, you don't need to change existing code (remember the [Open-Closed principle](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle)).
 
-Alright, then we move all the logic for one event type into one class. What about moving it into the event itself? Okay, that could work, each one of the events would know how to create a notification. But we have a problem: the event is now tied to the notification.
+Alright, then we move all the logic for one event type into one class. What about moving it into the event itself? Okay, that could work, each one of the events would know how to create a notification. But we have a problem: the event is now having code related to the rendering of the notifications.
+
+What's better is to use the Decorator pattern to dynamically add more features to the Notification model without polluting the model with rendering related code. 
 
 So, how can we do that?
 
-1. Move the branches of the several cases into a class, every single piece of code dealing with `Event::BuildFailed` into just one place/
-Proposal!
+1. We move all specific code regarding a notification type into a decorator class. Now that object has all the code related to rendering the specific notification.
+2. The Notification knows which type it is, so it can dynamically choose the appropriate decorator object.
+
+So, in the end we have an object (the Decorator) that knows how to render a notification type, the Notification is free of code regarding rendering, the Component is simpler because it does not know how to render all the notifications types, it just uses one decorator.
+
 
