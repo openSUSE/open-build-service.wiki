@@ -1,3 +1,5 @@
+[What is this?](https://github.com/openSUSE/open-build-service/wiki/How-to-Introduce-Software-Design-Patterns)
+
 Approved by:
 
 ## Reality?
