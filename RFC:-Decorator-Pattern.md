@@ -1,3 +1,5 @@
+Approved by:
+
 ## Reality?
 
 We have several hidden objects in OBS code base that are spread around several classes. Let me explain:
