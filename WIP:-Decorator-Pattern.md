@@ -24,7 +24,7 @@ And more important, you don't need to change existing code (remember the [Open-C
 
 Alright, then we move all the logic for one event type into one class. What about moving it into the event itself? Okay, that could work, each one of the events would know how to create a notification. But we have a problem: the event is now having code related to the rendering of the notifications.
 
-What's better is to use the Decorator pattern[^1] to dynamically add more features to the Notification model without polluting the model with rendering related code. 
+What's better is to use the [Decorator pattern](https://thoughtbot.com/blog/evaluating-alternative-decorator-implementations-in#the-quotplain-old-ruby-objectquot-poro-decorator) to dynamically add more features to the Notification model without polluting the model with rendering related code. 
 
 So, how can we do that?
 
@@ -32,5 +32,3 @@ So, how can we do that?
 2. The Notification knows which type it is, so it can dynamically choose the appropriate decorator object.
 
 So, in the end we have an object (the Decorator) that knows how to render a notification type, the Notification is free of code regarding rendering, the Component is simpler because it does not know how to render all the notifications types, it just uses one decorator.
-
-[^1]: https://thoughtbot.com/blog/evaluating-alternative-decorator-implementations-in#the-quotplain-old-ruby-objectquot-poro-decorator
