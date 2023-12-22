@@ -29,6 +29,6 @@ What's better is to use the [Decorator pattern](https://thoughtbot.com/blog/eval
 So, how can we do that?
 
 1. We move all specific code regarding a notification type into a decorator class. Now that object has all the code related to rendering the specific notification.
-2. The Notification knows which type it is, so it can dynamically choose the appropriate decorator object.
+2. Now, the Notification knows which type it is, so it can dynamically choose the appropriate decorator object.
 
 So, in the end we have an object (the Decorator) that knows how to render a notification type, the Notification is free of code regarding rendering, the Component is simpler because it does not know how to render all the notifications types, it just uses one decorator.
