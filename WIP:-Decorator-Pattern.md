@@ -26,6 +26,7 @@ Alright, then we move all the logic for one event type into one class. What abou
 
 What's better is to use the [Decorator pattern](https://thoughtbot.com/blog/evaluating-alternative-decorator-implementations-in#the-quotplain-old-ruby-objectquot-poro-decorator) to dynamically add more features to the Notification model without polluting the model with rendering related code. 
 
+[Here](https://github.com/openSUSE/open-build-service/pull/15412) it is a PR demonstrating the implementation of a Notification decorator and it's usage.
 So, how can we do that?
 
 1. We move all specific code regarding a notification type into a decorator class. Now that object has all the code related to rendering the specific notification.
