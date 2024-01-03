@@ -38,3 +38,10 @@ So, how can we do that?
 So, in the end we have an object (the Decorator) that knows how to render a notification type, the Notification is free of code regarding rendering, the Component is simpler because it does not know how to render all the notifications types, it just uses one decorator.
 
 [Here](https://github.com/openSUSE/open-build-service/pull/15412) it is a PR demonstrating the implementation of a Notification decorator and it's usage.
+
+## More Opportunities?
+
+There are some other places like this where we could use the Decorator Pattern to refactor existing code:
+
+- Abstracting out the differences between Gitlab, Github and Gitea
+- Refactoring the actions we perform when detecting the different SCM's events. For example, what we do when we receive a pull request is scattered between SCMWebhookEventValidator, SCMWebhook, WorkflowRun, Workflow, Workflow::Step::TriggerServices and the TriggerControllerService::SCMExtractor
