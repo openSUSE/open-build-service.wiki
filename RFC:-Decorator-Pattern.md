@@ -44,4 +44,4 @@ So, in the end we have an object (the Decorator) that knows how to render a noti
 There are some other places like this where we could use the Decorator Pattern to refactor existing code:
 
 - Abstracting out the differences between Gitlab, Github and Gitea
-- Refactoring the actions we perform when detecting the different SCM's events. For example, what we do when we receive a pull request is scattered between SCMWebhookEventValidator, SCMWebhook, WorkflowRun, Workflow, Workflow::Step::TriggerServices and the TriggerControllerService::SCMExtractor
+- Refactoring the actions we perform when detecting the different SCM's events. For example, what we do when we receive a pull request is scattered between [SCMWebhookEventValidator](https://github.com/openSUSE/open-build-service/blob/708250153b28dd4e85f93e4d5cb592ca36805beb/src/api/app/validators/scm_webhook_event_validator.rb#L21), SCMWebhook, WorkflowRun, Workflow, Workflow::Step::TriggerServices and the TriggerControllerService::SCMExtractor
