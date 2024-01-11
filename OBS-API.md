@@ -39,7 +39,7 @@ XmlBody: about
 
 In development environment, these are the steps to add and build the API docu:
 - Update the text in [api.txt](https://github.com/openSUSE/open-build-service/blob/master/docs/api/api/api.txt).
-- Access the frontend container. For example by `docker-compose exec frontend /bin/bash -l` after running `docker-compose up`.
+- Access the frontend container. For example by `docker compose exec frontend /bin/bash -l` after running `docker compose up`.
 - Move to `open-build-service/docs/api` inside the container.
 - Call `make`. If the syntax is ok then the HTML output, including an index file, will be generated in `docs/api/html/`.
 

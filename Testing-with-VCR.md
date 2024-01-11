@@ -56,6 +56,6 @@ So, for example, when in your test you use a factory to create a package `packag
 
 To assure this doesn't happen when creating the cassettes, just delete the docker backend container, and wake up it again. This can be done with the following commands:
 ```
-docker-compose rm -s -f backend
-docker-compose up -d backend
+docker compose rm -s -f backend
+docker compose up -d backend
 ```

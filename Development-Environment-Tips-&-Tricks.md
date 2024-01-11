@@ -32,38 +32,38 @@ You are strongly encouraged get familiar with those tools!
 
 You can bring up/tear down services
 
-- `docker-compose up -d`
-- `docker-compose stop backend`
-- `docker-compose restart`
+- `docker compose up -d`
+- `docker compose stop backend`
+- `docker compose restart`
 
 check their status
 
-`docker-compose ps`
+`docker compose ps`
 
 or view the output of services
 
-`docker-compose logs`
+`docker compose logs`
 
 ### Rebuild the frontend image
 
 If you need to update the *frontend* service you can rebuild your local image with
 
 ```bash
-docker-compose build --pull frontend
+docker compose build --pull frontend
 ```
 
 ## Run commands in service
 
 You can run any command in a service by calling `exec`. This command needs two parameters, the service you want to use and the command you want to execute.
 
-`docker-compose exec frontend hostname`
+`docker compose exec frontend hostname`
 
 ### Attach to a running service
 
 You can also start an interactive shell inside the service and run
 any command you like from it.
 
-`docker-compose exec frontend /bin/bash -l`
+`docker compose exec frontend /bin/bash -l`
 
 ## Test Suites
 
@@ -75,17 +75,17 @@ If you want to start with a fresh test database, run `RAILS_ENV=test bundle exec
 
 Run all specs
 
-`docker-compose exec frontend rspec`
+`docker compose exec frontend rspec`
 
 or just a single spec
 
-`docker-compose exec frontend rspec spec/models/package_spec.rb`
+`docker compose exec frontend rspec spec/models/package_spec.rb`
 
 #### Run feature spec for mobile (small devices)
 
 While working on feature specs, by default the tests are running for desktop (large viewport). If you want to run it for mobile (small viewport), you need to set the environment variable `CAPYBARA_DRIVER` to `mobile`.
 
-- `docker-compose exec frontend /bin/bash -l`
+- `docker compose exec frontend /bin/bash -l`
 - `CAPYBARA_DRIVER=mobile rspec spec/feature/beta/something_spec.rb`
 
 ### Run Minitest
@@ -93,24 +93,24 @@ While working on feature specs, by default the tests are running for desktop (la
 You can run all tests (including spider)
 
 ```bash
-docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec rake test
+docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec rake test
 ```
 
 Run a single test file
 
 ```bash
-docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb
+docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb
 ```
 
 Or run a single test from a test file
 
 ```bash
-docker-compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb -n test_method_name
+docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb -n test_method_name
 ```
 
 ### Run Linters
 
-`docker-compose run --rm frontend rake dev:lint:all` 
+`docker compose run --rm frontend rake dev:lint:all` 
 
 More details on RuboCop [here](https://github.com/openSUSE/open-build-service/wiki/Rubocop).
 
@@ -118,7 +118,7 @@ More details on RuboCop [here](https://github.com/openSUSE/open-build-service/wi
 
 This will create some projects, a submit request, an interconnect to build.o.o and a maintenance project.
 
-`docker-compose run --rm frontend rake dev:test_data:create`
+`docker compose run --rm frontend rake dev:test_data:create`
 
 ### Use FactoryBot
 
@@ -134,13 +134,13 @@ If you need some random objects to play around, you can use our factories. For t
 ### Debugging a spec with pry
 
 1. Add binding.pry to some spec
-1. `docker-compose run --rm frontend rspec spec/mixins/statistics_calculations_spec.rb`
+1. `docker compose run --rm frontend rspec spec/mixins/statistics_calculations_spec.rb`
 
 ### Debugging the rails app with pry
 
 Debugging the running rails application will start the `pry` session in the `rails` output so you need to start the `rails server` on it's own.
 
-1. `docker-compose run --rm --service-ports frontend bash -c "bundle exec rake ts:start && bundle exec rails s -b 0.0.0.0"`
+1. `docker compose run --rm --service-ports frontend bash -c "bundle exec rake ts:start && bundle exec rails s -b 0.0.0.0"`
 1. Add binding.pry to some code path
 1. Access your code path and `pry` will run
 
@@ -148,7 +148,7 @@ Debugging the running rails application will start the `pry` session in the `rai
 
 ### (Re)create your database
 
-`docker-compose run --rm frontend rake db:drop dev:bootstrap`
+`docker compose run --rm frontend rake db:drop dev:bootstrap`
 
 ### Remove images
 
@@ -164,11 +164,11 @@ or all of them
 
 Sometimes you just have to go back to where you have started....
 
-1. `docker-compose stop`
-1. `docker-compose rm`
+1. `docker compose stop`
+1. `docker compose rm`
 1. `docker image prune -a`
 1. `rake docker:build`
-1. `docker-compose up`
+1. `docker compose up`
 
 ## Troubleshooting
 
@@ -205,7 +205,7 @@ openbuildservice_frontend_1 exited with code 1
 That can happen if you or someone else changed our bundle by updating a gem version or introducing a new gem. You have to `bundle install` again in your frontend container. You can do this simply by 
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 ### Error in Sphinx
@@ -219,10 +219,10 @@ Traceback (most recent call last):
 ThinkingSphinx::ConnectionError (Error connecting to Sphinx via the MySQL protocol. Can't connect to MySQL server on '127.0.0.1' (115))
 ```
 
-Please make sure that you didn't start the frontend with `docker-compose up` but with the following command:
+Please make sure that you didn't start the frontend with `docker compose up` but with the following command:
 
 ```
-docker-compose run --rm --service-ports frontend bash -c "(bundle exec rails sphinx:start_for_development &) && rails s -b 0.0.0.0"
+docker compose run --rm --service-ports frontend bash -c "(bundle exec rails sphinx:start_for_development &) && rails s -b 0.0.0.0"
 ```
 
 Be sure to have the latest Thinking Sphinx [configuration](https://github.com/openSUSE/open-build-service/blob/master/src/api/config/thinking_sphinx.yml.example).

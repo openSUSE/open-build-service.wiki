@@ -46,7 +46,7 @@ Find (`grep -Hril ruby.ruby2.5`) and replace all interpreter locations you find 
 Install the new ruby interpreter in your dev-env and try to boot the app. Fix any problems...
 
 ```
-docker-compose run --rm --service-ports frontend /bin/bash -l
+docker compose run --rm --service-ports frontend /bin/bash -l
 ...
 frontend@4757397d3caa:/obs/src/api> sudo zypper rm '*ruby*'
 # You may need to install the following repo before installing ruby3.1-devel

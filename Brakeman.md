@@ -10,7 +10,7 @@ Doing this manually is a lot of work, so brakeman offers an interactive way to g
 Just run brakeman with...
 
 ```bash
-docker-compose run --rm frontend brakeman -I
+docker compose run --rm frontend brakeman -I
 ```
 
 Choose the default config file as suggested (`Input file: |/obs/src/api/config/brakeman.ignore|`) and continue with option number two (Hide previously ignored warnings), to only display new warnings. Double check if it is really a 'false positive', and ignore it by choosing 'i' when brakeman asks you to select an action.

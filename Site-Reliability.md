@@ -47,9 +47,9 @@ You can run OBS and all the tools we use in our SRE stack in your development en
 
 `rake docker:sre:build`
 
-This will fetch all images and configure them. Afterward you can issue any `docker-compose` command you would normally use by appending the `docker-compose.sre.yml` file. So for instance to boot up OBS including the SRE stack you would use
+This will fetch all images and configure them. Afterward you can issue any `docker compose` command you would normally use by appending the `docker-compose.sre.yml` file. So for instance to boot up OBS including the SRE stack you would use
 
-`docker-compose -f docker-compose.sre.yml -f docker-compose.yml up`
+`docker compose -f docker-compose.sre.yml -f docker-compose.yml up`
 
 ### Configure Grafana
 

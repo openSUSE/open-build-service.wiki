@@ -56,7 +56,7 @@ The services also have their dependencies defined so they will bring up everythi
 
 
 ## Images & Services
-There are many different `docker` images and `docker-compose` services that our development environment is based upon.
+There are many different `docker` images and `docker compose` services that our development environment is based upon.
 
 ### `base` 
 [This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/base) is the basis of all the other images. It adds our repositories, installs shared packages and sets up our user on top of our operating system (openSUSE Leap). 
@@ -68,7 +68,7 @@ There are many different `docker` images and `docker-compose` services that our 
 [This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/memcached) installs all the packages needed to run `memached` on top the [base image](#base) and is used to run the `cache` service with `docker-compose`. This image only needs to be changed if want to run `memcached` differently.
 
 ### `mariadb` 
-[This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/mariadb) installs the `mariadb` package on top the [base image](#base) and is used to run the `db` service with `docker-compose`. This image only needs to be changed if want to run `mariadb` differently.
+[This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/mariadb) installs the `mariadb` package on top the [base image](#base) and is used to run the `db` service with `docker compose`. This image only needs to be changed if want to run `mariadb` differently.
 
 ### `frontend-base`
 [This image](https://build.opensuse.org/package/show/OBS:Server:Unstable:container:Leap151/frontend-base) installs all packages needed for our `ruby on rails` app on top of the [base image](#base). Additionally it serves as a kind of *cache* for the `gem bundle`. This image gets automatically rebuild on every commit by the `docker` hub so the `gem bundle` *cache* is up to date.

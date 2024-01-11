@@ -12,7 +12,7 @@ To run native on Windows 10:
 - You will need `docker-compose`for Windows using https://docs.docker.com/compose/install/
 - Follow the document: https://github.com/openSUSE/open-build-service/blob/master/CONTRIBUTING.md, git checkout, submodule init and update
 - If you don't have ruby installed in your windows machine, then you will have to run the commands from `rake docker:build`manually
-- After that `docker-compose up`should work
+- After that `docker compose up`should work
 
 To run on WSL2:
 
