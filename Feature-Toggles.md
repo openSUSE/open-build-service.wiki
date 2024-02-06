@@ -262,3 +262,5 @@ Here's a class diagram on how the data is stored:
 | [trigger_workflow](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration) | 31/05/2021 | 21/09/2022 | 22/09/2022 |                   14/02/2023| Better SCM and CI integration with the trigger workflow. |
 | [new_watchlist](https://github.com/openSUSE/open-build-service/wiki/New-Watchlist) | 22/02/2022 | 26/09/2022 | 05/10/2022 |                   | New implementation of watchlist including packages and requests apart from projects. |
 | [request_show_redesign](https://github.com/openSUSE/open-build-service/wiki/Request-Show-Redesign) | 20/07/2022 |                      |                      |                   | Redesign of the request pages to improve the collaboration workflow. |
+| [content_moderation](https://github.com/openSUSE/open-build-service/wiki/Content-Moderation) | 15/09/2023 | | | | Moderation of various user generated content. |
+| [color_themes](https://etherpad.opensuse.org/p/obs-dark) | 19/01/2024 | | | | Integrating the color theme feature with the dark mode. |
