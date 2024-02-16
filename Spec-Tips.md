@@ -1,4 +1,4 @@
-A collection of tips & tricks for our rspec test suite.
+A collection of tips & tricks for our [rspec test suite](https://github.com/openSUSE/open-build-service/tree/master/src/api/spec).
 
 ## Mock a remote package link
 
@@ -9,3 +9,4 @@ before do
  allow(Package).to receive(:get_by_project_and_name).and_return(nil)
 end
 ```
+
