@@ -1,3 +1,5 @@
+A collection of tips & tricks for our rspec test suite.
+
 ## Mock a remote package link
 
 Mock that a [`Package` is on a remote project-link](https://github.com/openSUSE/open-build-service/wiki/Links#instantiating-returns-nil) instead of re-creating the `Project` setup for this situation.
