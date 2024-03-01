@@ -66,3 +66,7 @@ If there is  a `rack` update you will have to
 
 - In case of a security problem, make sure the openSUSE ruby maintainer is aware
 - In case of "only" functional update, close the PR.
+
+### Base64
+
+We apply the approach we use with Rake with the base64 gem. 
