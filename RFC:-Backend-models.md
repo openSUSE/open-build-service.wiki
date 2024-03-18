@@ -26,7 +26,7 @@ This happens everywhere within the code base.
 
 # Proposal!
 
-Code wise, this is one possible POC: https://github.com/openSUSE/open-build-service/compare/master...hellcp-work:open-build-service:backend-models-poc. Besides introducing the gem and the structure, the aim of it was to present an initial, more readable replacement for https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/local_build_result/for_package.rb
+Code wise, this is the POC: https://github.com/openSUSE/open-build-service/compare/master...hellcp-work:open-build-service:backend-models-poc. Besides introducing the gem and the structure, the aim of it was to present an initial, more readable replacement for https://github.com/openSUSE/open-build-service/blob/master/src/api/app/models/local_build_result/for_package.rb
 
 Introducing this more widely into the code base would require:
 
