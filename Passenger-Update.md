@@ -6,11 +6,7 @@ Steps:
 * Log into the reference server
 * `zypper ref`
 * Put apache in [maintenance mode](https://github.com/openSUSE/open-build-service/wiki/build.opensuse.org#apache)
-* Update passenger-related packages:
-```
-zypper in ruby3.1-rubygem-passenger rubygem-passenger rubygem-passenger-apache2
-# Use zypper up --allow-vendor-change or zypper in -f if it requires vendor change (once in blue moon)
-```
+* Update passenger-related packages: `ypper up`
 * Deploy as usual (with ansible-obs)
 * Re-apply monkey-patched changes, if any.
 * Remove apache [maintenance mode](https://github.com/openSUSE/open-build-service/wiki/build.opensuse.org#apache)
