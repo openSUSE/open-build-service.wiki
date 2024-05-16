@@ -6,7 +6,7 @@ Steps:
 * Log into the reference server
 * `zypper ref`
 * Put apache in [maintenance mode](https://github.com/openSUSE/open-build-service/wiki/build.opensuse.org#apache)
-* Update passenger-related packages: `ypper up`
+* Update packages: `zypper up`
 * Deploy as usual (with ansible-obs)
 * Re-apply monkey-patched changes, if any.
 * Remove apache [maintenance mode](https://github.com/openSUSE/open-build-service/wiki/build.opensuse.org#apache)
