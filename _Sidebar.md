@@ -41,6 +41,7 @@
 
 ### HOWTOs
 * [[next_rails]]
+* [[Passenger Update]]
 * [[Ruby Update]]
 * [Rails Profiling](https://github.com/openSUSE/open-build-service/wiki/Profile-page-using-rack-mini-profiler)
 * [[Installing a local LDAP-server]]
