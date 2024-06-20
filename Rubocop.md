@@ -36,7 +36,7 @@ rake dev:lint:rubocop:auto_gen_config:root
 #### Autocorrecting offenses
 
 ```bash
-rake dev:lint:rubocop:auto_correct # Autocorrects offenses for both configurations
+rake dev:lint:rubocop:autocorrect # Autocorrects offenses for both configurations
 ```
 
 ### Running Rubocop in your own
