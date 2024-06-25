@@ -22,7 +22,7 @@ The support in the *frontend* for remote-projects is spotty. Some features, work
 If you try to instantiate a `Project` from an interconnect you will get a string and not an `Project` object... :exploding_head: 
 
 ```ruby
-[1] pry(main)> Project.get_by_name('home:Admin').class.name
+[1] pry(main)> Project.get_by_name('home:hennevogel').class.name
 => "Project"
 [2] pry(main)> Project.get_by_name('openSUSE.org:home:hennevogel').class.name
 Found local project openSUSE.org for home:hennevogel with remoteurl https://api.opensuse.org/public
@@ -33,11 +33,11 @@ Found local project openSUSE.org for home:hennevogel with remoteurl https://api.
 You can create sub-projects of interconnect links which will supersede the remote projects. This will turn those into "real" projects so you can have a mixture of local and remote projects below an interconnect-link.
 
 ```ruby
-[1] pry(main)> Project.get_by_name('openSUSE.org:home').class.name
+[1] pry(main)> Project.get_by_name('openSUSE.org:home:hennevogel').class.name
 => "String"
-[2] pry(main)> Project.get_by_name('openSUSE.org:home:hennevogel').class.name
+[2] pry(main)> Project.get_by_name('openSUSE.org:real-project').class.name
 => "Project"
-[3] pry(main)> Project.get_by_name('openSUSE.org:home:dmarcoux').class.name
+[3] pry(main)> Project.get_by_name('openSUSE.org:home:adrianSuSE').class.name
 => "String"
 ```
 
@@ -48,6 +48,10 @@ You can create sub-projects of interconnect links which will supersede the remot
 Found local project openSUSE.org for I:dont:exist with remoteurl https://api.opensuse.org/public
 => "openSUSE.org:I:dont:exist"
 ```
+
+## Example Setup
+
+https://build-test.opensuse.org/project/show/openSUSE.org
 
 ## Project SCM Bridge Links
 
@@ -63,13 +67,13 @@ The support in the *frontend* for scmsync-projects is spotty. Some features, wor
 If the project points to an SCM, then instantiating the package will return nil... :exploding_head: 
 
 ```ruby
-[1] pry(main)> Package.get_by_project_and_name('home:hennevogel:test:scmsync-project', 'ctris')
+[1] pry(main)> Package.get_by_project_and_name('home:hennevogel:scmsync-project', 'ctris')
 => nil
 ```
 
 ## Example Setup
 
-https://build.opensuse.org/project/show/home:hennevogel:test:scmsync-project
+https://build-test.opensuse.org/project/show/home:hennevogel:scmsync-project
 
 ## Project Links
 The OBS project to OBS project links. A project-link is a `Project` that has a `LinkedProject` associated. This association points to the project this `Project` gets its packages from.
@@ -80,8 +84,8 @@ The OBS project to OBS project links. A project-link is a `Project` that has a `
 Instantiating a `Package` will follow project-links by default. That means that the `Package` object you get *might* have a different `Project` associated with it than the project name you used for instantiation... :exploding_head: 
 
 ```ruby
-[1] pry(main)> Package.get_by_project_and_name('openSUSE:Factory:Staging:O', 'aaa_base').project.name
-=> "openSUSE:Factory:Rings:0-Bootstrap"
+[1] pry(main)> Package.get_by_project_and_name('home:hennevogel:project-link', 'ctris').project.name
+=> "home:hennevogel"
 ```
 
 #### Links to Remote
@@ -91,14 +95,14 @@ The `LinkedProject` association can point to an local `Project` object or to a `
 If the `LinkedProject` association points to a remote-project then instantiating the package will return nil... :exploding_head: 
 
 ```ruby
-[1] pry(main)> Package.get_by_project_and_name('home:hennevogel:hans', 'ctris')
+[1] pry(main)> Package.get_by_project_and_name('home:hennevogel:remote-project-link', 'ctris')
 => nil
 ```
 
 ## Example Setup
 
-- Project Link: https://build.opensuse.org/project/show/home:hennevogel:test:project-link
-- Remote Project Link: https://build-test.opensuse.org/project/show/home:hennevogel:test:remote-project-link
+- Project Link: https://build-test.opensuse.org/project/show/home:hennevogel:project-link
+- Remote Project Link: https://build-test.opensuse.org/project/show/home:hennevogel:remote-project-link
 
 #### .position
 You can have more than one project link. In this case the order in which packages are searched is defined by the attribute `LinkedProject.position`.
