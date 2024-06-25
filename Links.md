@@ -67,6 +67,10 @@ If the project points to an SCM, then instantiating the package will return nil.
 => nil
 ```
 
+## Example Setup
+
+https://build.opensuse.org/project/show/home:hennevogel:test:scmsync-project
+
 ## Project Links
 The OBS project to OBS project links. A project-link is a `Project` that has a `LinkedProject` associated. This association points to the project this `Project` gets its packages from.
 
@@ -90,6 +94,11 @@ If the `LinkedProject` association points to a remote-project then instantiating
 [1] pry(main)> Package.get_by_project_and_name('home:hennevogel:hans', 'ctris')
 => nil
 ```
+
+## Example Setup
+
+- Project Link: https://build.opensuse.org/project/show/home:hennevogel:test:project-link
+- Remote Project Link: https://build-test.opensuse.org/project/show/home:hennevogel:test:remote-project-link
 
 #### .position
 You can have more than one project link. In this case the order in which packages are searched is defined by the attribute `LinkedProject.position`.
