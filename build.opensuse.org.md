@@ -162,11 +162,20 @@ run_in_api rake airbrake:test
 
 and it will send an airbrake event to our errbit.
 
-#### Removing a bunch of exceptions from Errbit
+#### Manipulating Data on Errbit
 
-Remember:
-- https://www.mongodb.com/docs/mongoid/current/reference/text-search/
-- https://www.mongodb.com/docs/mongoid/current/reference/crud/
+Just use the standard MongoDB [text search](https://www.mongodb.com/docs/mongoid/current/reference/text-search/) and
+[crud operations](https://www.mongodb.com/docs/mongoid/current/reference/crud/).
+
+```ruby
+ssh obs-errbit
+cd /srv/www/vhosts/errbit
+bin/rails c -e p
+finder = Problem.for_apps(App.where(_id: '58c94e2eeb6526000a000000')).search('Event')
+finder.each do |problem|
+  problem.destroy
+end
+```
 
 ### Github
 
