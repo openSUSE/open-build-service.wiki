@@ -164,7 +164,7 @@ and it will send an airbrake event to our errbit.
 
 #### Removing a bunch of exceptions from Errbit
 
-Remeber:
+Remember:
 - https://www.mongodb.com/docs/mongoid/current/reference/text-search/
 - https://www.mongodb.com/docs/mongoid/current/reference/crud/
 
