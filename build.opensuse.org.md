@@ -162,6 +162,12 @@ run_in_api rake airbrake:test
 
 and it will send an airbrake event to our errbit.
 
+#### Removing a bunch of exceptions from Errbit
+
+Remeber:
+- https://www.mongodb.com/docs/mongoid/current/reference/text-search/
+- https://www.mongodb.com/docs/mongoid/current/reference/crud/
+
 ### Github
 
 OBS packages are build whenever a PR get's merged to master. This might delay publishing of built packages.
