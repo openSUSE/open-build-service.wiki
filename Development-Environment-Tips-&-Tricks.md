@@ -150,6 +150,12 @@ Debugging the running rails application will start the `pry` session in the `rai
 
 `docker compose run --rm frontend rake db:drop dev:bootstrap`
 
+### Recreate your Backend
+
+`docker-compose stop backend; docker-compose rm -f backend; docker-compose up -d backend`
+
+You want to recreate your database too afterward...
+
 ### Remove images
 
 You can remove a single image
