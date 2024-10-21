@@ -20,6 +20,7 @@ You are strongly encouraged get familiar with those tools!
   - [Debugging the rails app with pry](#debugging-the-rails-app-with-pry)
 - [Reset your Environment](#reset-your-environment)
   - [(Re)create your database](#recreate-your-database)
+  - [(Re)create your backend](#recreate-your-backend)
   - [Remove images](#remove-images)
   - [Reset everything and start from scratch 💣](#reset-everything-and-start-from-scratch-)
 - [Troubleshooting](#troubleshooting)
