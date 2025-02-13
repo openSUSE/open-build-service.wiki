@@ -242,7 +242,7 @@ workflow:
 ```
 
 - create the BsRequest if there is a `pull_request` event with the action `open` or a `push`/`push_tag` event
-- wait for services on `source_package` to finish, create a new `BsReqest` superseding all previous `BsRequest` from `source_package` to `target_package` if there is a `pull_request` event with action `synchronized`
+- wait for services on `source_package` to finish, create a new `BsRequest` superseding all previous `BsRequest` from `source_package` to `target_package` if there is a `pull_request` event with action `synchronized`
 - revoke all `BsRequest` from `source_package` to `target_package` if there is a `pull_request` event with the action `closed`
 
 ### Filters in Workflows
