@@ -241,9 +241,9 @@ workflow:
         description: 'This is the description of the submit request' (optional, will use a message containing SCM event details by default)      
 ```
 
-- when receiving a `pull_request` event with the action `opened`. `reopened`, `push` or `push_tag`, it will wait for services on `source_package` to finish, and then create the BsRequest.
-- when receiving a `pull_request` event with the `synchronized` action, it will wait for services on `source_package` to finish again, create a new `BsRequest` superseding all previous `BsRequest` from `source_package` to `target_package`.
-- when receiving a `pull_request` event with the `closed` action, it will revoke all `BsRequest` from `source_package` to `target_package`.
+- when receiving a `pull_request` event (with the action `opened` or `reopened`), a `push` or `push_tag` event, the step will wait for running services (like the `obs_scm` service) on the `source_package` to be finished, and afterwards create the `BsRequest`.
+- when receiving a `pull_request` event with the `synchronized` action, it will wait for running services on the `source_package` to be finished, and afterwards create a new `BsRequest` superseding all previous `BsRequest` from the `source_package` to the `target_package`.
+- when receiving a `pull_request` event with the `closed` action, it will revoke all `BsRequest` from the `source_package` to the `target_package`.
 
 ### Filters in Workflows
 
