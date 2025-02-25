@@ -96,6 +96,7 @@ There, set all the version tags to `$NEW_MINOR_VERSION`:
     <version>$NEW_MINOR_VERSION</version>
 
     ```
+2. Make sure the image repositories configured in file `config.sh` of `OBS:Server:$VERSION:Staging/OBS-Appliance` are up to the correct base version [see here how-to](https://github.com/openSUSE/open-build-service/wiki/OBS-Major-Release-HOWTO#adapt-the-appliance-and-get-it-building)
 1. Watch the package `OBS-Appliance` to succeed for all distributions.
 
 ### Test the new release with openQA
