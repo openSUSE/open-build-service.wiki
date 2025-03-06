@@ -56,6 +56,8 @@ If there is  a `rack` update you will have to
 - Point [OBS:Server:Unstable](https://build.opensuse.org/package/show/OBS:Server:Unstable/rubygem-rack) to the new version with `osc setlinkrev`.
 - Wait until the package has finished building in `OBS:Server:Unstable`
 - Wait until the dependent CI containers in (`OBS:Server:Unstable:Containers`) have finished building
+- Only in the case of updating the 2.10 branch:
+   - add a commit to modify the rack version in line `%define rack_version ...` of the `dist/obs-bundled-gems.spec` file.
 - Re-trigger the CI run on the depfu PR and get the PR merged once finished
 
 **Please note**: It might be needed to re-trigger some other [CI pipeline](https://app.circleci.com/pipelines/github/openSUSE/open-build-service) so they pick up the new CI containers images.
