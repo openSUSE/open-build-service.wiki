@@ -65,6 +65,7 @@
 * [[RFC: Core Components]]
 * [[RFC: Decorator Pattern]]
 * [[RFC: Backend models]]
+* [[RFC: Hotwire Turbo Frames Pattern]]
 
 ## Operations
 * [[Incident Management Protocol]]
