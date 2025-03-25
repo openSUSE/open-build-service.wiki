@@ -17,3 +17,5 @@ There needs to be one way to go about writing this kind of code. The simpler the
 
 ## Proposal! 
 Replace all of this functionality with [Turbo Frames](https://turbo.hotwired.dev/reference/frames). Turbo Frames allow us to render partials for pages using `turbo-frame` tag. It mimics functionality of the old html frame tags, by allowing you to navigate within the frame, including submitting forms and displaying the modified contents of the data after submission. It also allows you to break out of the frame to perform a full page navigation if required.
+
+Turbo documentation has a more in depth breakdown of the features of Frames, you should follow the guidance of the [Turbo Frames Reference](https://turbo.hotwired.dev/reference/frames) for documentation on how to use them, as well as check out [Turbo Frames Handbook](https://turbo.hotwired.dev/handbook/frames) for more guidance about the individual features.
