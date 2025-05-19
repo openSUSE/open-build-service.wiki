@@ -27,18 +27,6 @@ It works like this:
 
 We use it like [this](https://github.com/openSUSE/open-build-service/blob/762500370bebb840aa219bb077da0a14c41b7937/src/api/app/lib/authenticator.rb#L152C17-L152C17)
 
-## Kerberos
-
-https://en.wikipedia.org/wiki/Kerberos_(protocol)
-
-We use it like [this](https://github.com/openSUSE/open-build-service/blob/84e5efcf27334ed26872620a45de9d21e2e099e1/src/api/app/lib/authenticator.rb#L112)
-
-## LDAP
-
-https://en.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol
-
-We use it like [this](https://github.com/openSUSE/open-build-service/blob/84e5efcf27334ed26872620a45de9d21e2e099e1/src/api/app/models/user.rb#L195)
-
 ## Future plans
 
 We would like to replace our custom code with something else, probably with the [OmniAuth gem](https://github.com/omniauth/omniauth), which supports almost all authentications strategies listed here and would support modern authentication strategies like OAuth2, SAML, etc.
