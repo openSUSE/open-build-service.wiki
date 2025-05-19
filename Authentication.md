@@ -2,8 +2,6 @@ OBS uses several strategies to authenticate incoming users:
 
 - Basic Authentication
 - What we call Proxy Mode/Access Manager
-- Kerberos
-- LDAP
 - Local database
 
 ## Basic Authentication
