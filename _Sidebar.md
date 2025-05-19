@@ -43,7 +43,6 @@
 * [[next_rails]]
 * [[Ruby Update]]
 * [Rails Profiling](https://github.com/openSUSE/open-build-service/wiki/Profile-page-using-rack-mini-profiler)
-* [[Installing a local LDAP-server]]
 * [[Remote Pairing Setup Guide]]
 * [[Factory Dashboard]]
 * [[osc]]
