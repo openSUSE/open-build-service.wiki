@@ -263,5 +263,5 @@ Here's a class diagram on how the data is stored:
 | [new_watchlist](https://github.com/openSUSE/open-build-service/wiki/New-Watchlist) | 22/02/2022 | 26/09/2022 | 05/10/2022 |                   | New implementation of watchlist including packages and requests apart from projects. |
 | [request_show_redesign](https://github.com/openSUSE/open-build-service/wiki/Request-Show-Redesign) | 20/07/2022 |                      |                      |                   | Redesign of the request pages to improve the collaboration workflow. |
 | [content_moderation](https://github.com/openSUSE/open-build-service/wiki/Content-Moderation) | 15/09/2023 | | | | Moderation of various user generated content. |
-| [color_themes](https://etherpad.opensuse.org/p/obs-dark) | 19/01/2024 | | | | Integrating the color theme feature with the dark mode. |
+| [color_themes](https://etherpad.opensuse.org/p/obs-dark) | 19/01/2024 | 22/05/2025 | | 22/05/2025 | Integrating the color theme feature with the dark mode. |
 | request_index| 17/07/2024|||| Redesign of listing requests|
