@@ -115,10 +115,11 @@ If they don't run because of missing gems, go into the container
 docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest  /bin/bash -l
 ```
 
-and install the gems first.
+and install the gems before you run the tests.
 
 ```
 bin/bundle install
+bundle exec ruby test/mytest_test.rb
 ```
 ### Run Linters
 
