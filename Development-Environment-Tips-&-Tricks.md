@@ -109,6 +109,17 @@ Or run a single test from a test file
 docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb -n test_method_name
 ```
 
+If they don't run because of missing gems, go into the container 
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest  /bin/bash -l
+```
+
+and install the gems first.
+
+```
+bin/bundle install
+```
 ### Run Linters
 
 `docker compose run --rm frontend rake dev:lint:all` 
