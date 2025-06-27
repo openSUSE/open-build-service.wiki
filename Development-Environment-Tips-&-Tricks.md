@@ -91,36 +91,32 @@ While working on feature specs, by default the tests are running for desktop (la
 
 ### Run Minitest
 
-You can run all tests (including spider)
+Run the frontend container and install the required packages
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec rake test
+docker compose run --rm frontend  /bin/bash -l
+...
+frontend@8c431f34257d:/obs/src/api> rake dev:minitest:install_backend
 ```
 
-Run a single test file
+And then run all tests
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb
+bundle exec rake test
+```
+
+Or run a single test file
+
+```bash
+bundle exec ruby test/mytest_test.rb
 ```
 
 Or run a single test from a test file
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest bundle exec ruby test/mytest_test.rb -n test_method_name
+bundle exec ruby test/mytest_test.rb -n test_method_name
 ```
 
-If they don't run because of missing gems, go into the container 
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.minitest.yml run --rm minitest  /bin/bash -l
-```
-
-and install the gems before you run the tests.
-
-```
-bin/bundle install
-bundle exec ruby test/mytest_test.rb
-```
 ### Run Linters
 
 `docker compose run --rm frontend rake dev:lint:all` 
