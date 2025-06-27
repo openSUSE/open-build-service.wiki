@@ -19,7 +19,7 @@ We try to eat our own dog food as much as we can. Therefore, we use OBS to build
 
 ## GitHub Actions
 
-Since GitHub introduced the GitHub actions, we started to move some part of the automation there. The configuration can be found in the directory [`.github/workflows`](https://github.com/openSUSE/open-build-service/tree/master/.github/workflows). For now, we have two GitHub Actions workflow: The Pull Request labeler, used to automatically labels PR based on [rules](https://github.com/openSUSE/open-build-service/blob/master/.github/labeler.yml) we defined and Brakeman, a static analysis security vulnerability scanner for Ruby on Rails applications. 
+Since GitHub introduced the GitHub actions, we started to move some part of the automation there. The configuration can be found in the directory [`.github/workflows`](https://github.com/openSUSE/open-build-service/tree/master/.github/workflows). For now, we have two GitHub Actions workflow: The Pull Request labeler, used to automatically labels PR based on [rules](https://github.com/openSUSE/open-build-service/blob/master/.github/labeler.yml) we defined and [[Brakeman]], a static analysis security vulnerability scanner for Ruby on Rails applications. 
 
 ## OpenQA
 
