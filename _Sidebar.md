@@ -55,6 +55,7 @@
 * [[New Swagger API doc]]
 * [[Documentation and Communication]]
 * [[GitHub Actions]]
+* [[Brakeman]]
 
 ## Software Design Patterns
 * [[How to Introduce Software Design Patterns]]
