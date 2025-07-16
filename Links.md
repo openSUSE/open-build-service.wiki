@@ -130,6 +130,44 @@ The OBS package sources to OBS package sources link. A package link is a `Packag
 
 #### There is no association between the two package objects.
 
+Only the backend knows where a package links to. There is [[The-BackendPackage-Cache]] of this information in the database.
+
+```
+[1] pry(main)> @package = Project.find_by(name: 'home:hennevogel').packages.find_by(name: 'ctris'); @package.id
+=> 18519
+[2] pry(main)> @link_package = Project.find_by(name: 'home:hennevogel:link').packages.find_by(name: 'ctris'); @link_package.id
+=> 18537
+[3] pry(main)> BackendPackage.find_by(package_id: 18537)
+=> #<BackendPackage:0x00007f5789bed358
+ package_id: 18537,
+ links_to_id: 18519,
+ updated_at: "2025-07-16 11:15:33.148426000 +0000",
+ srcmd5: "1f915412934cf80a50e8bddcf420dc17",
+ changesmd5: nil,
+ verifymd5: "1eb7778a58373a372bc3eab3e5a4b152",
+ expandedmd5: "e5388af87cba31d1802e5dcb65d506fa",
+ error: nil,
+ maxmtime: nil>
+```
+
+#### Local Links
+The package it links to might be an object in our instance *and* it might be in the same project. We call this "local link". It is kind of the predecessor of multibuild as it is used to control which build description is build by default.
+
+```
+[69] pry(main)> @package = Project.find_by(name: 'home:hennevogel:local-link').packages.find_by(name: 'ctris'); nil
+=> nil
+[70] pry(main)> @link_package = Project.find_by(name: 'home:hennevogel:local-link').packages.find_by(name: 'hans'); nil
+=> nil
+[71] pry(main)> @link_package.linkinfo
+=> {"project" => "home:hennevogel:local-link",
+ "package" => "ctris",
+ "srcmd5" => "b0f073d638832e646a670028ff566480",
+ "xsrcmd5" => "70e40dcbcc84a901ad80723684ef1eab",
+ "lsrcmd5" => "c118618eb2d5609407777718ceb7ded1"}
+```
+
+`@package` will build `ctris.spec` by default and `@link_package` will build `hans.spec` by default.
+
 #### Remote Packages
 The package it links to might not be an object on our instance (see [interconnect link](#interconnect-links)).
 
