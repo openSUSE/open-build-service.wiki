@@ -1,5 +1,43 @@
 This is developer documentation about the different types of "links" that exist in the OBS
 
+- [Interconnect Links](#interconnect-links)
+  * [Pitfalls](#pitfalls)
+    + [Spotty Support](#spotty-support)
+    + [Instantiation returns string](#instantiation-returns-string)
+    + [Remote vs. Sub-Project](#remote-vs-sub-project)
+    + [Remote projects are not checked for existence](#remote-projects-are-not-checked-for-existence)
+  * [Example Setup](#example-setup)
+- [Project SCM Bridge Links](#project-scm-bridge-links)
+  * [Pitfalls](#pitfalls-1)
+    + [Spotty Support](#spotty-support-1)
+    + [Instantiating returns nil](#instantiating-returns-nil)
+  * [Example Setup](#example-setup-1)
+- [Project Links](#project-links)
+  * [Pitfalls](#pitfalls-2)
+    + ["Wrong" Project Association](#-wrong--project-association)
+    + [Links to Remote](#links-to-remote)
+    + [Instantiating returns nil](#instantiating-returns-nil-1)
+    + [Multiple Project Links](#multiple-project-links)
+    + [Local package trumps linked package](#local-package-trumps-linked-package)
+  * [Example Setup](#example-setup-2)
+- [Update Instance Project Links](#update-instance-project-links)
+  * [Pitfalls](#pitfalls-3)
+    + ["Wrong" Project Association](#-wrong--project-association-1)
+- [Package Links](#package-links)
+  * [Pitfalls](#pitfalls-4)
+    + [There is no association between the two package objects.](#there-is-no-association-between-the-two-package-objects)
+    + [Local Links](#local-links)
+    + [Remote Packages](#remote-packages)
+    + [File links are not expanded (followed) by default](#file-links-are-not-expanded--followed--by-default)
+- [Multibuild Packages](#multibuild-packages)
+  * [Pitfalls](#pitfalls-5)
+    + [follow_multibuild](#follow-multibuild)
+    + [Flavors are not validated for existence :exploding_head:](#flavors-are-not-validated-for-existence--exploding-head-)
+- [Aggregate Packages](#aggregate-packages)
+- [General Pitfalls](#general-pitfalls)
+    + [Combinations/Cycles](#combinations-cycles)
+    + [Spotty Support](#spotty-support-2)
+
 ## Interconnect Links
 The OBS instance to OBS instance link. If a `Project` has the attribute `remoteurl` it acts as an read only interface to the OBS API behind this URL.
 
@@ -49,7 +87,7 @@ Found local project openSUSE.org for I:dont:exist with remoteurl https://api.ope
 => "openSUSE.org:I:dont:exist"
 ```
 
-## Example Setup
+### Example Setup
 
 https://build-test.opensuse.org/project/show/openSUSE.org
 
@@ -71,7 +109,7 @@ If the project points to an SCM, then instantiating the package will return nil.
 => nil
 ```
 
-## Example Setup
+### Example Setup
 
 https://build-test.opensuse.org/project/show/home:hennevogel:scmsync-project
 
@@ -98,17 +136,16 @@ If the `LinkedProject` association points to a remote-project then instantiating
 [1] pry(main)> Package.get_by_project_and_name('home:hennevogel:remote-project-link', 'ctris')
 => nil
 ```
-
-## Example Setup
-
-- Project Link: https://build-test.opensuse.org/project/show/home:hennevogel:project-link
-- Remote Project Link: https://build-test.opensuse.org/project/show/home:hennevogel:remote-project-link
-
-#### .position
+#### Multiple Project Links
 You can have more than one project link. In this case the order in which packages are searched is defined by the attribute `LinkedProject.position`.
 
 #### Local package trumps linked package
 If you create a `Package` inside a `Project` it will supersede the `Package` from the project-link.
+
+### Example Setup
+
+- Project Link: https://build-test.opensuse.org/project/show/home:hennevogel:project-link
+- Remote Project Link: https://build-test.opensuse.org/project/show/home:hennevogel:remote-project-link
 
 ## Update Instance Project Links
 A special variant of the OBS project to OBS project links. An _update instance project-link_ is a `Project` that has a `OBS:UpdateProject` [[Attribute|Attrib-classes]] associated. This association points to the `Project` the [maintenance updates](https://openbuildservice.org/help/manuals/obs-user-guide/cha.obs.maintenance_setup) are released.
