@@ -121,6 +121,7 @@ Once the feature is stable, we push it out of the beta program (roll it out). We
 
 Follow these steps:
 
+- [ ] Make sure all the users are out of the rollout: `rails rollout:all_off`
 - [ ] Write down the blog post announcing the rollout. **Do not merge it yet.**
 - [ ] Write down the texts for the different communication channels (status message, twitter, email, Slack). **Do not publish them yet**. 
 - [ ] [_Optional_] Create a PR with a data migration or rake task(s) if there is something to migrate or run specifically. **Don't deploy until everything is prepared.**
