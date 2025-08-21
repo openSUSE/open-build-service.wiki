@@ -6,6 +6,7 @@
 * [[Code Style]]
 * [[Rubocop]]
 * [[Testing with VCR]]
+* [[Test in kanku]]
 
 ### Subsystems
 * [[Authentication]]
