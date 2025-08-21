@@ -33,7 +33,7 @@ We are testing the following images:
 - upgrade-26-latest
   - Base installation of OBS-Appliance 2.6
   - Upgrade step by step each major release (2.7/2.8/2.9/2.10)
-  - Finally install obs-server from OBS:Server:Unstable
+  - Finally upgrade to obs-server from OBS:Server:Unstable
 - upgrade-29to210
   - Install previous stable OBS-Appliance
   - Upgrade obs-server packages to current stable release
