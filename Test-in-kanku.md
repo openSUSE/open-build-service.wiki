@@ -15,7 +15,7 @@ in our internal [kanku](https://github.com/M0ses/kanku.git) instance.
 
 ### obs-server-($stable|unstable)-*
 
-[Stable appliances](https://build.opensuse.org/package/show/OBS:Server:2.10/OBS-Appliance)/
+[Stable appliances](https://build.opensuse.org/package/show/OBS:Server:2.10/OBS-Appliance) /
 [Unstable appliances](https://build.opensuse.org/package/show/OBS:Server:Unstable/OBS-Appliance)
 
 Current $stable = 2.10
