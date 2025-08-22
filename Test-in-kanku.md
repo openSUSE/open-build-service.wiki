@@ -82,6 +82,6 @@ Our test cases only cover the current SLE/openSUSE releases.
 ### Kanku::Handler::OBSServerFrontendTests [Code](https://github.com/M0ses/kanku/blob/master/lib/Kanku/Handler/OBSServerFrontendTests.pm)
 
 - executed on a configurable jump host
-- simulate real user interaction
-- do not modify the target system
-- save logs/screenshot in jump host's webroot
+- simulates real user interaction
+- does not modify the target system
+- saves logs/screenshot in jump host's webroot
