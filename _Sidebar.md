@@ -33,6 +33,7 @@
 * [[Distributions]]
 * [[Repository]]
 * [[Data Migrations]]
+* [[Package Versions]]
 
 #### Better SCM/CI Integration
 * [Overview](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration-Overview)
