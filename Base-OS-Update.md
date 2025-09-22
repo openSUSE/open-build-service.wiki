@@ -1,5 +1,13 @@
 Just a checklist about what we have to do to update the base operating system of https://build.opensuse.org
 
+- [Update Builds: OBS:Server:Unstable and CI Cycle](#update-builds--obs-server-unstable-and-ci-cycle)
+- [Tasks to be performed after the update](#tasks-to-be-performed-after-the-update)
+  * [Test suite](#test-suite)
+  * [Kurren](#kurren)
+  * [Test Server](#test-server)
+  * [Deployment](#deployment)
+- [References](#references)
+
 ## Update Builds: OBS:Server:Unstable and CI Cycle
 
 - [ ] Change manually: https://build.opensuse.org/projects/OBS:Server:Unstable:Containers/meta
