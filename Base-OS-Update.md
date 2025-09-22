@@ -13,7 +13,7 @@ Just a checklist about what we have to do to update the base operating system of
    - `.obs/workflows.yml`
    - `README.md`
 
-## Remaining tasks
+## Tasks to be performed after the update
 
 ### Test suite
 
