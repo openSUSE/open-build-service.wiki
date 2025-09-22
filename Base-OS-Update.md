@@ -32,9 +32,9 @@ Just a checklist about what we have to do to update the base operating system of
 [[Our Testing Server]]
 
 - [ ] Update distribution in base system repositories, upgrade distribution and restart. Last time this was a task performed by BuildOPS following [Upgrade hosts to next service pack](https://buildops.io.suse.de/documentation/howdoi/upgrade_hosts_to_next_service_pack/).
-- Adapt definition of `$publishedhook` in `/usr/lib/obs/server/BSConfig.pm`
-- Enable new repository in https://build-test.opensuse.org/projects/OBS:Server:Unstable/distributions/new
-- Adjust https://build-test.opensuse.org/projects/OBS:Server:Unstable/prjconf
+- [ ] Adapt definition of `$publishedhook` in `/usr/lib/obs/server/BSConfig.pm`
+- [ ] Enable new repository in https://build-test.opensuse.org/projects/OBS:Server:Unstable/distributions/new
+- [ ] Adjust https://build-test.opensuse.org/projects/OBS:Server:Unstable/prjconf
 
 ### Deployment
 
