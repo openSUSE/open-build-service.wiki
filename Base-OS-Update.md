@@ -43,6 +43,7 @@ Just a checklist about what we have to do to update the base operating system of
 - [ ] Adapt definition of `$publishedhook` in `/usr/lib/obs/server/BSConfig.pm`
 - [ ] Enable new repository in https://build-test.opensuse.org/projects/OBS:Server:Unstable/distributions/new
 - [ ] Adjust https://build-test.opensuse.org/projects/OBS:Server:Unstable/prjconf
+- [ ] Adapt `/usr/local/sbin/update_root.sh` accordingly for the updated version
 
 ### Deployment
 
