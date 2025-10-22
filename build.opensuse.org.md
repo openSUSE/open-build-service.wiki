@@ -67,13 +67,6 @@ Put apache into maintenance mode
 - Apache: `/srv/www/obs/api/log/apache_access.log` and `/srv/www/obs/api/log/error.log`
 - Passenger: `/var/log/apache2/passenger_log`
 
-#### Log File Format
-
-```
-I, [$TIMESTAMP #$PID]  $LOG_LEVEL -- : [$REQUEST_ID] [$PID:$(Time.now - Thread.current[:timestamp_formatter_timestamp])] method=$METHOD path=$PATH format=$FORMAT controller=$CONTROLLER_NAME action=$ACTION_NAME status=$HTTP_STATUS allocations=$ALLOCATIONS¹ duration=$DURATION_MILISECONDS view=$VIEW_MILISECONDS db=$DATABASE_MILISECONDS params=$PARAMS host=$SOURCE_IP backend=$BACKEND_MILISECONDS user=$USER bot=$(voight_kampff result)
-```
-¹ https://api.rubyonrails.org/classes/ActiveSupport/Notifications/Event.html#method-i-allocations
-
 ## Ruby on Rails
 
 We are running the rails application as the user `wwwrun`. So whatever you want to do you should also do this as this user to avoid creating files/running services with the wrong permissions. For this just prepend
@@ -92,6 +85,13 @@ You can toggle admin rights for a user with
 
 - Ruby on Rails: `/srv/www/obs/api/log/production.log`
 - Ruby on Rails calling the backend: `/srv/www/obs/api/log/backend_access.log`
+
+#### Log File Format
+
+```
+I, [$TIMESTAMP #$PID]  $LOG_LEVEL -- : [$REQUEST_ID] [$PID:$(Time.now - Thread.current[:timestamp_formatter_timestamp])] method=$METHOD path=$PATH format=$FORMAT controller=$CONTROLLER_NAME action=$ACTION_NAME status=$HTTP_STATUS allocations=$ALLOCATIONS¹ duration=$DURATION_MILISECONDS view=$VIEW_MILISECONDS db=$DATABASE_MILISECONDS params=$PARAMS host=$SOURCE_IP backend=$BACKEND_MILISECONDS user=$USER bot=$(voight_kampff result)
+```
+¹ https://api.rubyonrails.org/classes/ActiveSupport/Notifications/Event.html#method-i-allocations
 
 ### Troubleshooting Assets
 
