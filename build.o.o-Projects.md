@@ -59,6 +59,7 @@ If there is  a `rack` update you will have to
 - Only in the case of updating the 2.10 branch:
    - add a commit to modify the rack version in line `%define rack_version ...` of the `dist/obs-bundled-gems.spec` file.
 - Re-trigger the CI run on the depfu PR and get the PR merged once finished
+- Once the depfu PR is merged, check everything is running in build-test.opensuse.org before deploying to build.opensuse.org
 
 **Please note**: It might be needed to re-trigger some other [CI pipeline](https://app.circleci.com/pipelines/github/openSUSE/open-build-service) so they pick up the new CI containers images.
 
