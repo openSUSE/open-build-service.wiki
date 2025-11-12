@@ -4,6 +4,7 @@
 - [Local Services](#local-services)
 - [Remote Services](#remote-services)
 - [Linux](#linux)
+- [Sphinx](#sphinx)
 - [Troubleshooting](#troubleshooting)
 
 ## Deploying
@@ -237,6 +238,13 @@ when dealing with monkey patches, for example.
 It is helpful to verify the packages and discover which of the installed files differ.
 
 `rpm -V obs-api`
+
+## Sphinx
+
+To restart the Sphinx daemon:
+
+`run_in_api rake ts:restart`
+`systemctl restart obs-sphinx.service`
 
 ## Troubleshooting
 
