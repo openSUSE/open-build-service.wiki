@@ -244,6 +244,7 @@ It is helpful to verify the packages and discover which of the installed files d
 To restart the Sphinx daemon:
 
 `run_in_api rake ts:restart`
+
 `systemctl restart obs-sphinx.service`
 
 ## Troubleshooting
