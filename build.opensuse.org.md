@@ -214,6 +214,21 @@ Grep the top 15 IPs requesting `Webui::PackageController#view_file`
 
 `grep 'controller=Webui::PackageController action=view_file' log/production.log |awk 'match($0,/\yhost=(\S+)/, arr) {print arr[1]}'|sort |uniq -c|sort -n|tail -n 15`
 
+Find the log entries for the first two minutes of the day and sort them by duration:
+
+`grep 'T00:00\|T00:01' log/production.log |awk 'match($0,/\yduration=(\S+)/, arr) {print arr[1]}'|sort |uniq -c|sort -n|tail -n 15`
+
+Find the requests performed by users who were not logged in and happening on the first minute of the day. Then sort them by duration and display the top 10. Both the duration and controller are displayed: 
+
+`grep 'T00:00' log/production.log | grep 'user=_nobody_' | awk 'match($0,/controller=(\S+).*duration=(\S+)/, arr) {print arr[2], arr[1]}' | sort -nr | head -n10`
+
+Output example:
+
+```
+2067024.96 StatusProjectController
+1269978.67 Webui::Packages::BinariesController
+```
+
 ### See Exceptions 
 
 Grep the exceptions we saw in the log file (minus the boring ones we've filtered out).
