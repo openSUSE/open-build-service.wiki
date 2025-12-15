@@ -19,8 +19,12 @@ If you introduce any change in the documentation and then refresh the page, you 
 - Download the latest .tar.gz file from https://github.com/swagger-api/swagger-ui/tags .
 - Repeat the [installation instructions](https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/installation.md#plain-old-htmlcssjs-standalone), overwriting the files from the `dist/` folder of the tar file into `src/api/public/apidocs/`
 - Don't forget, inside the `swagger-initializer.js` file:
-  - replace the URL with `url: "OBS-v2.10.50.yaml",`, and
-  - prevent from showing the file explorer, replacing `layout: "StandaloneLayout"` with `showExplorer: false,`, and
+  - replace the `url: ...` line with:
+   ```
+   urls: [
+      { url: "OBS-v2.10.50.yaml", name: 'OBS v2.10.50'},
+    ],
+   ```
   - disable the validator, adding: `validatorUrl: "none",`
 - Create the pull request. Take this one as example: https://github.com/openSUSE/open-build-service/pull/10957
 
