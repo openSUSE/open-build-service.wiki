@@ -255,6 +255,10 @@ It is helpful to verify the packages and discover which of the installed files d
 
 ## Troubleshooting
 
+### Problems in the Reference Server
+
+Is something wrong in production? We have collected the most common issues and proposed actions and solutions in [Production Squad Tips and Tricks](https://github.com/openSUSE/open-build-service/wiki/Production-Squad-Tips-and-Tricks).
+
 ### Update Email in OBS
 
 The reference server uses a proxy (IDP) to handle users.
