@@ -51,6 +51,8 @@ The duties of operator role are:
 - Stop the bleeding and restore the service
 - Find the root-cause
 
+We have collected the most common issues and proposed actions and solutions in [Production Squad Tips and Tricks](https://github.com/openSUSE/open-build-service/wiki/Production-Squad-Tips-and-Tricks).
+
 ## Deliverables
 
 ### The Incident State Document
