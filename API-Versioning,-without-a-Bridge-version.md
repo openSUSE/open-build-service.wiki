@@ -17,7 +17,7 @@ Our API should evolve to support new business requirements and improved data str
 We will implement an immediate versioning jump to move away from technical debt. This involves:
 
 * Retaining the current unversioned endpoints in their "legacy" state to prevent breaking existing users.
-* Directly introducing `/api/v1/` as the new standard, which will immediately incorporate the necessary breaking changes and optimized data structures.
+* Directly introducing `/v1/` as the new standard, which will immediately incorporate the necessary breaking changes and optimized data structures.
 
 ```ruby
 # config/routes.rb
