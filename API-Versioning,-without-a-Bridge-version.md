@@ -29,7 +29,6 @@ Rails.application.routes.draw do
   end
 
   # 2. Legacy Support A.K.A. the "Frozen" API
-  # These point to the original controllers before the refactor.
   resources :users, only: [:index, :show], controller: 'legacy_users'
 end
 
