@@ -29,7 +29,7 @@ Rails.application.routes.draw do
   end
 
   # 2. Legacy Support A.K.A. the "Frozen" API
-  resources :users, only: [:index, :show], controller: 'legacy_users'
+  resources :users, only: [:index, :show]
 end
 
 # app/controllers/users_controller.rb
