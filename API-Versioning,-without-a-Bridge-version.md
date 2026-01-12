@@ -46,7 +46,7 @@ class UsersController < ApplicationController
 end
 
 # app/controllers/v1/users_controller.rb
-module V1
+module v1
   class UsersController < ApplicationController
     def index
       User.not_deleted
