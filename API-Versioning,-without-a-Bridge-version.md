@@ -23,40 +23,35 @@ We will implement an immediate versioning jump to move away from technical debt.
 # config/routes.rb
 Rails.application.routes.draw do
   
-  # 1. Modern API (New standard with breaking changes)
-  namespace :api do
-    namespace :v1 do
-      resources :users # New logic, optimized structures
-    end
+  # 1. Modern API, A.K.A. new standard with breaking changes
+  namespace :v1 do
+    resources :users # New logic, optimized structures
   end
 
-  # 2. Legacy Support (The "Frozen" API)
+  # 2. Legacy Support A.K.A. the "Frozen" API
   # These point to the original controllers before the refactor.
-  # We add the legacy_flag to trigger deprecation warnings.
-  scope defaults: { legacy_route: true } do
-    resources :users, only: [:index, :show], controller: 'legacy_users'
+  resources :users, only: [:index, :show], controller: 'legacy_users'
+end
+
+# app/controllers/users_controller.rb
+class UsersController < ApplicationController
+  def index
+    @list = if params[:prefix]
+              User.where('login LIKE ?', "#{params[:prefix]}%")
+            elsif params[:confirmed]
+              User.confirmed
+            else
+              User.not_deleted
+            end
   end
 end
 
-# app/controllers/legacy_users_controller.rb
-class LegacyUsersController < ApplicationController
-  before_action :add_deprecation_headers
-
-  # This endpoint maintains the OLD data structure
-  def index
-    @users = User.all
-    # Returning the old, unoptimized JSON format
-    render json: @users.map { |u| { id: u.id, full_name: u.name } }
-  end
-
-  private
-
-  def add_deprecation_headers
-    response.headers['Deprecation'] = 'true'
-    response.headers['Warning'] = '299 - "Legacy API. Please migrate to /api/v1/ for the modernized experience."'
-
-    new_v1_url = "#{request.base_url}/api/v1#{request.path}"
-    response.headers['Link'] = "<#{new_v1_url}>; rel='alternate'"
+# app/controllers/v1/users_controller.rb
+module V1
+  class UsersController < ApplicationController
+    def index
+      User.not_deleted
+    end
   end
 end
 ```
