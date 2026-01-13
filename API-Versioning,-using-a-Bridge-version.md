@@ -17,6 +17,12 @@ Our API should evolve to support new business requirements and improved data str
 We will introduce a non-obtrusive versioning layer. This involves:
 
 * Mapping all current legacy endpoints to a new `/api/v1/` prefix to establish a formal versioning standard without altering existing logic.
+* Marking legacy routes as deprecated via HTTP headers to nudge users toward the `/api/v1/` path.
+* Introducing an `/api/v2beta/` namespace to test breaking changes and new features with early adopters before they are finalized.
+
+## Notes
+
+One possible implementation could be:
    ```ruby
    # config/routes.rb
    Rails.application.routes.draw do
@@ -38,9 +44,7 @@ We will introduce a non-obtrusive versioning layer. This involves:
        resources :users, only: [:index, :show]
      end
    end
-   ```
-* Marking legacy routes as deprecated via HTTP headers to nudge users toward the `/api/v1/` path.
-   ```ruby
+
    # app/controllers/api/v1/base_controller.rb
    module Api
      module V1
@@ -66,4 +70,3 @@ We will introduce a non-obtrusive versioning layer. This involves:
      end
    end
    ```
-* Introducing an `/api/v2beta/` namespace to test breaking changes and new features with early adopters before they are finalized.
