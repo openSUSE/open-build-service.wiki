@@ -1,3 +1,10 @@
+- [Using next_rails... or How to Stay Sane While Upgrading Rails to the Next Major/Minor Version](#using-next_rails-or-how-to-stay-sane-while-upgrading-rails-to-the-next-majorminor-version)
+- [How next_rails Works](#how-next_rails-works)
+- [How to Write Code for the Next Rails Version](#how-to-write-code-for-the-next-rails-version)
+- [Use continuous integration with the new next version](#use-continuous-integration-with-the-new-next-version)
+- [How to Roll Out the Next Rails Version](#how-to-roll-out-the-next-rails-version)
+- [How to Keep Gemfile.next.lock Up-to-Date](#how-to-keep-gemfilenextlock-up-to-date)
+
 ## Using next_rails... or How to Stay Sane While Upgrading Rails to the Next Major/Minor Version
 
 With the help of [next_rails](https://github.com/fastruby/next_rails), a toolkit to upgrade Rails application, we can easily upgrade Rails to the next major/minor version. In Rails version upgrades, issues are often arising due to upstream changes like the removal of deprecated features. Instead of addressing issues in a single pull request, `next_rails` allows us to do so in multiple pull requests. It makes the whole upgrade process easier to review and more approachable.
