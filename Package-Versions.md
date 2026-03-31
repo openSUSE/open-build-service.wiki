@@ -3,14 +3,9 @@ The core functionality of this feature is to track and manage package versions. 
 ## Components
 * A `Project` has the `anitya_distribution_name` attribute and has many `Packages`
 * A `Package` has many...
-* `PackageVersion`:
-  * has a `version` string
-* `PackageVersionLocal`:
-  * inherits from `PackageVersion`.
-  * They represent the current package versions
-* `PackageVersionUpstream`
-  * inherits from `PackageVersion`.
-  * They represent the package versions found on https://release-monitoring.org
+* `PackageVersion` with a `version` string
+* `PackageVersionLocal` (STI) represent the current package versions
+* `PackageVersionUpstream` (STI) represent the package versions found on https://release-monitoring.org
 
 ## Workflow
 
