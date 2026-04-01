@@ -32,3 +32,12 @@ our $publishedhook = {
 ```
 
 which then runs `/usr/local/sbin/update_root.sh -u` with sudo
+
+Publisher logs are at
+
+`/srv/obs/log/publisher.log`
+
+and
+
+`journalctl -u obspublisher`
+
