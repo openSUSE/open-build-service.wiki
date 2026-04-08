@@ -33,6 +33,13 @@ systemctl start obs-sphinx.service
 ```
 After upgrading to Thinking Sphinx 5.2.0 and setting `real_time_tidy` to true, a rebuild of the indices should not be needed any more to clean up real-time indices.
 
+## Rebuild only one index
+
+It could be useful to only re-index one particular index. This can be done without stopping the obs-sphinx systemd service. For example:
+```
+run_in_api rails ts:rt:index INDEX_FILTER=project_core INDEX_ONLY=true
+```
+
 ## References
 
 - [Thinking Sphinx - Indexing](https://freelancing-gods.com/thinking-sphinx/v5/indexing.html)
