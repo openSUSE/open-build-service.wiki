@@ -25,6 +25,10 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
    ```
      gem2rpm --fetch foo
    ```
+   You can fetch an specific version, not the latest, with:
+   ```
+     gem fetch rack -v 2.2.23
+   ```
 
 3. Add the new gem and remove the old one.
    ```
@@ -35,6 +39,11 @@ In case that you don't have [gem2rpm](https://github.com/fedora-ruby/gem2rpm) in
 4. Update the spec file.
    ```
      gem2rpm foo-1.2.3.gem --config gem2rpm.yml > rubygem-foo.spec
+   ```
+
+   Sometimes you'll need to specify the version on the spec file name:
+   ```
+     gem2rpm foo-1.2.3.gem --config gem2rpm.yml > rubygem-foo-VERSION.spec
    ```
 
 5. Try a local build to see if it works
@@ -106,6 +115,7 @@ When packaging GEMs it might happen that you need to adjust the spec file, eg. t
    ```
      gem2rpm foo-1.2.3.gem --config gem2rpm.yml > rubygem-foo.spec
    ```
+
 
 ## Upstream packaging guide
 
