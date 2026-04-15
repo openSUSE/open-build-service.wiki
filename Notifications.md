@@ -4,6 +4,7 @@
    * [App Wide Default Subscriptions](#app-wide-default-subscriptions)
    * [Finding people subscribed to an Event](#finding-people-subscribed-to-an-event)
 - [Notifications](#notifications)
+   * [Notifications STI models](#notifications-sti-models)
    * [Creating Notification for the web UI channel](#creating-notification-for-the-web-ui-channel)
    * [Creating Notification for the RSS channel](#creating-notification-for-the-rss-channel)
    * [Viewing the Notifications](#viewing-the-notifications)
@@ -77,7 +78,7 @@ The code below will, for instance, create a web notification for the user henne,
 
 ```ruby
 Notification.create(title: 'A comment was made for home:henne',
-                    type: "NotificationComment"
+                    type: "NotificationComment",
                     event_type: 'Event::CommentForProject',
                     event_payload: {pay: :load},
                     subscriber: User.find_by(login: 'henne'),
@@ -87,6 +88,48 @@ Notification.create(title: 'A comment was made for home:henne',
 ```
 
 All notifications are created with the help of `SendEventEmailsJob` (yes this is a bad name and should change 😞). This job is using classes in the `NotificationService` module to create `Notification`. Depending on the subscription channel a bit different.
+
+### Notifications STI models
+
+List of models and event_types they handle
+
+* NotificationPackage (notifiable_type: 'Package')
+  * Event::RelationshipCreate
+  * Event::RelationshipDelete
+  * Event::BuildFail
+  * Event::UpstreamPackageVersionChanged
+
+* NotificationProject (notifiable_type: 'Project')
+  * Event::RelationshipCreate
+  * Event::RelationshipDelete
+
+* NotificationComment (notifiable_type: 'Comment')
+  * Event::CommentForRequest
+  * Event::CommentForProject
+  * Event::CommentForPackage
+  * Event::CommentForReport
+
+* NotificationGroup (notifiable_type: 'Group')
+  * Event::AddedUserToGroup
+  * Event::RemovedUserFromGroup
+
+* NotificationReport (notifiable_type: 'Report')
+  * Event::ReportForProject
+  * Event::ReportForPackage
+  * Event::ReportForRequest
+  * Event::ReportForComment
+  * Event::ReportForUser
+  * Event::FavoredDecision
+  * Event::ClearedDecision
+  * Event::AppealCreated
+
+* NotificationBsRequest (notifiable_type: 'BsRequest')
+
+  Doesn't take event_type into account.
+
+* NotificationWorkflowRun (notifiable_type: 'WorkflowRun')
+
+  Doesn't take event_type into account.
 
 ### Creating Notification for the web UI channel
 
