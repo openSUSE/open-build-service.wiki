@@ -77,6 +77,7 @@ The code below will, for instance, create a web notification for the user henne,
 
 ```ruby
 Notification.create(title: 'A comment was made for home:henne',
+                    type: "NotificationComment"
                     event_type: 'Event::CommentForProject',
                     event_payload: {pay: :load},
                     subscriber: User.find_by(login: 'henne'),
