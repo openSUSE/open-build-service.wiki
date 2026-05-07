@@ -131,3 +131,18 @@ passenger-status | grep pool
 
 **NOTE**: restarting is necessary. https://www.phusionpassenger.com/library/admin/apache/restart_app.html#why-restarts-are-necessary
 
+### Bunny::ChannelAlreadyClosed error
+
+*PROBLEM:*
+
+Errbit tracks errors related to Bunny like:
+
+> cannot use a closed channel! Channel id: 1, closed due to a server-reported channel error: PRECONDITION_FAILED - inequivalent arg 'durable' for exchange 'pubsub' in vhost '/': received 'false' but current is 'true'
+
+*ACTIONS:*
+
+```
+systemctl restart obs-api-support.target
+touch tmp/restart.txt
+
+```
