@@ -146,3 +146,43 @@ systemctl restart obs-api-support.target
 touch tmp/restart.txt
 
 ```
+
+### Monitoring: "No data" or gaps in monitoring
+
+*PROBLEM:*
+
+The monitoring panels in https://obs-measurement.opensuse.org show "No data" or there are gaps in the charts.
+
+*EXPLANATION:*
+
+That means the monitoring tools stopped recording data. Either they crashed or the services were restarted.
+
+*ACTIONS:*
+
+Log into errbit2 using your credentials and look for the docker compose logs
+
+```
+docker-compose logs influxdb|grep 2026-05-20T11:15|grep -v "Executing query"|less
+```
+
+Look for lines like this one:
+
+```
+influxdb_1  | ts=2026-05-20T11:15:31.679717Z lvl=info msg="Signal received, initializing clean shutdown..." log_id=12hLhck0000
+```
+
+Also:
+
+```
+grep '2026-05-20 11:' /var/log/zypp/history
+```
+
+And look for lines from docker, when upgrading it restarts the services and thus, the containers.
+
+```
+2026-05-20 11:15:22|command|root@errbit2|'zypper' '--non-interactive' 'patch' '--skip-interactive' '--with-optional'|
+...
+2026-05-20 11:15:24|install|docker-buildx|0.29.0-150000.247.1|x86_64||SLE-Module-Basesystem-Update|b995103b13f7361b2e8e9b4b67978754550d6f93b1852adcdbdb52285c0ba26e|
+# 2026-05-20 11:15:41 docker-28.5.1_ce-150000.247.1.x86_64.rpm installed ok
+2026-05-20 11:15:41|install|docker|28.5.1_ce-150000.247.1|x86_64||SLE-Module-Basesystem-Update|b56ef55acbffa62ba4fa63747cf399751b8d8e5316d115bfbdd4cfd43d88ad3b|
+```
