@@ -52,8 +52,12 @@ You should see a new window with a text console booting a system. It takes a whi
     * http://download.opensuse.org/repositories/OBS:/Server:/2.10:/Staging/images/
     * http://download.opensuse.org/repositories/OBS:/Server:/2.9:/Staging/images/
 1. Download the `.vdi` image.
-1. Run the image in VirtualBox.
-1. Enable Virtual Network as `Bridged Adapter`.
+1. Open VirtualBox and create a new virtual machine for the downloaded `.vdi` image.
+1. Under `System` settings, ensure only `Hard Disk` is checked under the `Boot Device Order`.
+1. Under the `Storage` settings -> Devices, add `Controller:SATA` and add attachment the `.vdi` image from stem 3.
+1. Under `Network` settings -> `Adapter 1` check `Enable Network Adapter`. Select `NAT`. To access the machine via web and SSH, click Port Forwarding and add these two rules:
+    * Name: ssh, Protocol: TCP, Host Port: 222, Guest Port: 22
+    * Name: web, Protocol: TCP, Host Port: 8443, Guest Port: 442
 
 ## Enabling ssh access
 
@@ -61,20 +65,18 @@ In order to make it easier to access the virtual machine (whichever you chose), 
 1. In the terminal open inside the virtual machine, log in as root with de default password provided in the appliance:
     * Login: `root`
     * Password: `opensuse`
+1. In `/usr/etc/ssh/sshd_config` set `PermitRootLogin yes`
 1. Enable the sshd service:
-    * `systemctl enable sshd --now`
-1. Retrieve the ip of your virtual machine:
-    * `ip a | grep inet | grep eth0`
-1. Try to enter the virtual machine from your local machine:
-    * `ssh root@IP_VIRTUAL_MACHINE`
+    * `systemctl enable sshd --now` or restart `sshd` if it's already enabled.
 
+Now you can access the machine via SSH. From your host, run: `ssh -p 2222 root@127.0.0.1` (Password: `opensuse`).
 Once you access via SSH, you can find the Rails project in `/srv/www/obs/api`.
 
 ## Test the appliance via WebUI.
 
 Inside the Virtual Machine, you can run any command, access the code (/srv/www/obs/api/), run tests, etc. However, if you need to test the WebUI, you can do it from the outside.
 
-1. Open the browser on your machine (outside the Virtual Machine).
-1. The output suggests accessing the WebUI via `https://localhost`, to do so, [use the Virtual Machine IP](#enabling-ssh-access) instead.
+1. Open the browser on your host.
+1. Access the WebUI via `https://127.0.0.1:8443`.
 
 It can take a few seconds to respond for the first time.
