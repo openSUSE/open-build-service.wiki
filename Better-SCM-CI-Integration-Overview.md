@@ -20,8 +20,7 @@ SCM CI Integration helps you to collaborate between OBS and the source code mana
 1. Inside `TriggerWorkflowController`:
    - Extract the event, SCM, and payload from the incoming request.
    - Create a `WorkflowRun`
-   - Create a `ScmWebhook` which contains a new payload created after the payload coming from the request.
-   - Call `Token::Workflow` model passing one instance of `WorkflowRun` and `ScmWebhook`.
+   - Call `Token::Workflow` model passing one instance of `WorkflowRun`.
 1. `Token::Workflow` model
    - Download the `.obs/workflows.yml` file from the target branch, not from the Pull request, using the `Workflows::YAMLDownloader`.
    - Call the `Workflows::YAMLToWorkflowsService` which returns a collection of `Workflow` objects for each workflow defined in the configuration file.
@@ -29,15 +28,16 @@ SCM CI Integration helps you to collaborate between OBS and the source code mana
    - Call each workflow.
    - Send the initial report back to the SCM with "success" state. Using `ScmInitialStatusReporter`.
 1. `Workflow` model
-   1. Destroy the existing project in case the SCM closes a PR.
-   1. Restore a previously existing project in case the SCM re-opens a PR.
    1. Handle the steps in other cases:
       - Extract the steps from the workflow (`Workflow::Step::BranchPackageStep`, `Workflow::Step::LinkPackageStep` and `Workflow::Step::ConfigureRepositoriesStep` etc.)
       - Call every step.
       - Collects the artifacts of each step with `Workflows::ArtifactsCollector`.
 1. `Workflow::Step` model (and its inherited Workflow::Step::*)
-    - Perform the step.
-    - Create two `Event::Subscription` (storing the token ID in the `event_subscriptions.token_id` column) and in that `Event::Subscription`, we store the required information to be able to report back to the SCM (repository owner, etc... see below in Reporting Back to SCM).
+   - Only `Workflow::Step::BranchPackageStep` and `Workflow::Step::LinkPackageStep` via `TargetProjectLifeCycleSupport` concern.
+      - Destroy the existing project in case the SCM closes a PR.
+      - Restore a previously existing project in case the SCM re-opens a PR.
+   - Perform the step.
+   - Create two `Event::Subscription` (storing the token ID in the `event_subscriptions.token_id` column) and in that `Event::Subscription`, we store the required information to be able to report back to the SCM (repository owner, etc... see below in Reporting Back to SCM).
 
 **NOTE:** To make the service run on a linked package (`link_package` step) we had to make it a "project service" by adding a package named `_project` into the target project. The package contains a `_service` file with a correct definition of a service. 
 
