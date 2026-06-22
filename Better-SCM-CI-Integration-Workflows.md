@@ -120,7 +120,18 @@ workflow:
 
 #### Configure Repositories/Architectures for a Project
 
-Providing the project `OBS:Server:Unstable:CI` and multiple repositories with each repository having a name, a target project, a target repository and their architectures will configure the project with the provided repositories and architectures.
+Providing the project `OBS:Server:Unstable:CI` and multiple repository descriptions will configure the build target.
+
+Each repository description supports the following keys:
+- `name` (required): describes the repository
+- `architectures` (required): defines one or more architectures
+- `rebuild` (optional): defines the rebuilding policy for packages in this repository. The allowed values are: `transitive`, `direct` and `local`.
+- linkedbuild (optional): defines how linked packages are built. The allowed values are: `off`, `all`, `localdep`, `alldirect`, `alldirect_or_localdep`.
+- paths (required): defines one or more repository paths. Each path requires:
+  - `target_project` (required), e.g.: `openSUSE:Factory`
+  - `target_repository` (required), e.g.: `standard`
+
+Each repository path needs:
 
 Please note that the provided project has to be a project which was a target project from a previous step like `link_package` or `branch_package`. The target project will be:
 - `OBS:Server:Unstable:CI:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER` for a pull request webhook event.
