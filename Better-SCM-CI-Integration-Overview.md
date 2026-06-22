@@ -12,8 +12,29 @@ SCM CI Integration helps you to collaborate between OBS and the source code mana
 
 ## Workflows inside the App
 
+```mermaid
+stateDiagram
+    state "TriggerWorkflowController" as A
+    state "TriggerControllerService::TokenExtractor.call" as B
+    state "Token::Workflow.call" as C
+    state "Workflow.call" as D
+    state "Workflow::Step.call" as E
+    state "SCMStatusReporter" as F
+    state "ReportToSCMJob" as G
+    A --> B
+    B --> C
+    C --> D
+    C --> F: Initial reporting status pending
+    D --> E
+    E --> F: Initial reporting status success
+    
+    G --> F: Final reporting status success, failure or pending
+    
+```
+<!--
+DISABLE TEMPORARILY
 ![Untitled Diagram drawio(1)](https://user-images.githubusercontent.com/2581944/178719976-d9011c1e-1e70-40f4-9285-e67b08d5a034.png)
-
+-->
 
 ### Workflow triggering
 1. SCM triggers a webhook pointing to our `trigger/workflow` endpoint (someone opened or updated a PR).
