@@ -42,7 +42,7 @@
 * [Monitoring](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration-Monitoring)
 
 ### HOWTOs
-* [[next_rails]]
+* [[Rails update with next_rails]]
 * [[Ruby Update]]
 * [Rails Profiling](https://github.com/openSUSE/open-build-service/wiki/Profile-page-using-rack-mini-profiler)
 * [[Remote Pairing Setup Guide]]
