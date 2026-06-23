@@ -1,5 +1,6 @@
 - [Using next_rails... or How to Stay Sane While Upgrading Rails to the Next Major/Minor Version](#using-next_rails-or-how-to-stay-sane-while-upgrading-rails-to-the-next-majorminor-version)
 - [How next_rails Works](#how-next_rails-works)
+- [First Steps](#first-steps)
 - [How to Write Code for the Next Rails Version](#how-to-write-code-for-the-next-rails-version)
 - [Use continuous integration with the new next version](#use-continuous-integration-with-the-new-next-version)
 - [How to Roll Out the Next Rails Version](#how-to-roll-out-the-next-rails-version)
@@ -26,6 +27,31 @@ end
 ```
 
 To run Bundler with the next Rails version, you can prefix any Bundler call with `next` like `next bundle install` or `next bundle exec rails s`. This will use the gems defined in `Gemfile.next.lock`, not in `Gemfile.lock`.
+
+## First Steps
+
+- create a new branch upstream which name starts with `next_rails-` 
+- docker compose run --rm frontend /bin/bash
+- sudo gem install next_rails
+- rm Gemfile.next Gemfile.next.lock
+- next_rails.ruby3.4 –init 
+  - NOTE: The next --init command is deprecated. Please use the next_rails --init command instead.
+Be careful, might introduce lines that were already in the file
+```
+    def next?
+	File.basename(FILE) == 'Gemfile.next'
+    end
+```
+- Add the correct versions to Gemfile
+```
+  if next?
+    gem 'rails', '~> 8.0.0'
+  else
+    gem 'rails', '~> 7.2.3.1'
+  end
+```
+
+- next.ruby3.4 bundle install
 
 ## How to Write Code for the Next Rails Version
 
