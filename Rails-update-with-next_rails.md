@@ -7,7 +7,7 @@
 
 ## Using next_rails... or How to Stay Sane While Upgrading Rails to the Next Major/Minor Version
 
-With the help of [next_rails](https://github.com/fastruby/next_rails), a toolkit to upgrade Rails application, we can easily upgrade Rails to the next major/minor version. In Rails version upgrades, issues are often arising due to upstream changes like the removal of deprecated features. Instead of addressing issues in a single GIANT pull request, all of the below allows us to do so in multiple small pull requests until the Rails upgrade is in a usable state without affecting the current Rails version. It makes the whole upgrade process easier to review and more approachable.
+With the help of [next_rails](https://github.com/fastruby/next_rails), a toolkit to upgrade Rails application, we can easily upgrade Rails to the next major/minor version. In Rails version upgrades, issues often arise due to removal of deprecated Rails features and similar. Instead of addressing issues in a single GIANT pull request, all of the below allow us to do so in multiple small pull requests until the Rails upgrade is in a usable state without affecting the current Rails version. It makes the whole upgrade upgrade easier to review and more approachable.
 
 ## Choosing a bundle 
 
