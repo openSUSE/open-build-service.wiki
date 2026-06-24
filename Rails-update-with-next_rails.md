@@ -62,6 +62,8 @@ Those CI jobs are **NOT** required to be green to get merged.
 
 ## How to get to a usable new Rails version
 
+### Updating the bundle
+
 Usually you start with getting the bundle for the next Rails version updated. 
 
 1. Create a branch: `git checkout -b next_rails-bundle-update`
@@ -71,9 +73,24 @@ Usually you start with getting the bundle for the next Rails version updated.
 1. Install the bundle: `next bundle install`
 1. Commit changes: `git add -A; git commit -av -m 'Updated Gemfile.next.lock'`
 1. Push branch upstream: `git push upstream next_rails-bundle-update`
+1. Create the PR and get it merged (example [#19867](https://github.com/openSUSE/open-build-service/pull/19867))
+
+That PR will most likely already show you a bunch of failing `next_rails...` CI jobs, that's fine as they are not required to be green.
+
+### Make `next_rails...` CI jobs turn green without breaking the usual CI jobs.
+
+1. Create another branch: `git checkout -b next_rails-fix-rubocop`
+1. Start the dev-env: `docker compose run --rm frontend /bin/bash -l`
+1. Install `next_rails`: `sudo gem install --no-format-executable next_rails`
+1. Fix the CI error using the methods above
+1. Push branch upstream: `git push upstream next_rails-fix-rubocop`
 1. Create the PR and get it merged
 
-That PR will most likely already show you a bunch of failing `next_rails...` CI jobs. Which you can address (using the methods above) in more pull requests until those jobs turn green. Once those `next_rails...` jobs are green you can make the new bundle the default in `Gemfile`
+Repeat until the `next_rails...` CI jobs turn green.
+
+### Make the new Rails version the default
+
+Once those `next_rails...` jobs are green you can make the new bundle the default in `Gemfile`
 
 ```ruby
 if next?
