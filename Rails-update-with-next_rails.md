@@ -3,7 +3,7 @@
 - [Choosing gems to install](#choosing-gems-to-install)
 - [Choosing code to run](#choosing-code-to-run)
 - [Choosing CI Jobs to run](#choosing-ci-jobs-to-run)
-- [How to Keep Gemfile.next.lock Up-to-Date](#how-to-keep-gemfilenextlock-up-to-date)
+- [How to get to a usable new Rails version](#how-to-get-to-a-usable-new-rails-version)
 
 ## Using next_rails... or How to Stay Sane While Upgrading Rails to the Next Major/Minor Version
 
@@ -60,22 +60,28 @@ with the bundle for the next Ruby on Rails version.
 
 Those CI jobs are **NOT** required to be green to get merged.
 
-## How to Keep Gemfile.next.lock Up-to-Date
+## How to get to a usable new Rails version
 
-The version of Rails and other gems tracked in `Gemfile.next.lock` have to be updated from time to time to follow the dependency updates happening on the default `Gemfile.lock`. This is how you can achieve this:
+Usually you start with getting the bundle for the next Rails version updated. 
 
-1. Overwrite `Gemfile.next.lock` with a copy of `Gemfile.lock`:
-```
-cp src/api/Gemfile.lock src/api/Gemfile.next.lock
-```
-2. Inside your development environment, update the Rails version:
-```
-next bundle update rails
-```
-3. Cache the new gems from `Gemfile.next.lock`:
+1. `git checkout -b next_rails-bundle-update`
+1. `docker compose run --rm frontend /bin/bash -l`
+1. `sudo gem install --no-format-executable next_rails`
+1. Make sure to [choose the right gems to install](#choosing-gems-to-install)
+1. `next bundle install`
+1. `git add -A; git commit -av -m 'Updated Gemfile.next.lock'`
+1. Create the PR and get it merged
 
-_This is needed for the CI since we use `bundler install --local`._
+That PR will most likely already show you a bunch of failing `next_rails...` CI jobs. Which you can address (using the methods above) in more pull requests until those jobs turn green. Once those `next_rails...` jobs are green you can make the new bundle the default in `Gemfile`
+
+```ruby
+if next?
+  gem 'rails', '~> 9.0.0'
+else
+  gem 'rails', '~> ~> 8.0.0'
+  gem 'foo'
+  gem 'bar'
+end
 ```
-next bundle cache
-```
-4. Commit and push the changes to an upstream branch with the `next_rails-` prefix, then submit a pull request.
+
+Drop all code guarded by `RailsVersion.is_7_2?` and change [`RailsVersion`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/lib/rails_version.rb) to point to the current version. Submit this as PR, get it merged and we are on the new Rails version by default.
