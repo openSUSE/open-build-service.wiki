@@ -34,17 +34,25 @@ This way you can add different gems to one bundle without affecting the other.
 
 ## Choosing code to run
 
-We have a module ([`RailsVersion`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/lib/rails_version.rb) that you use to guard code to run only with the current Rails version. Like
+You may need to branch application code as well:
 
 ```ruby
-if RailsVersion.is_7_2?
-  # code for Rails 7.2
+if NextRails.next?
+  # Do things "the Rails 8.0 way"
 else
-  # Rails 8.x code that would break with Rails 7.2
+  # Do things "the Rails 7.2 way"
 end
 ```
 
-This way you can add different code for each bundle without affecting the other.
+Or use `NextRails.current?` for the inverse check:
+
+```ruby
+if NextRails.current?
+  # Do things "the Rails 7.2 way"
+else
+  # Do things "the Rails 8.0 way"
+end
+```
 
 ## Choosing CI jobs to run
 
