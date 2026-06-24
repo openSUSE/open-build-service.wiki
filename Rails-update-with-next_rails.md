@@ -1,88 +1,64 @@
 - [Using next_rails... or How to Stay Sane While Upgrading Rails to the Next Major/Minor Version](#using-next_rails-or-how-to-stay-sane-while-upgrading-rails-to-the-next-majorminor-version)
-- [How next_rails Works](#how-next_rails-works)
-- [First Steps](#first-steps)
-- [How to Write Code for the Next Rails Version](#how-to-write-code-for-the-next-rails-version)
-- [Use continuous integration with the new next version](#use-continuous-integration-with-the-new-next-version)
-- [How to Roll Out the Next Rails Version](#how-to-roll-out-the-next-rails-version)
+- [Choosing a bundle](#choosing-a-bundle )
+- [Choosing gems to install](#choosing-gems-to-install)
+- [Choosing code to run](#choosing-code-to-run)
+- [Choosing CI Jobs to run](#choosing-ci-jobs-to-run)
 - [How to Keep Gemfile.next.lock Up-to-Date](#how-to-keep-gemfilenextlock-up-to-date)
 
 ## Using next_rails... or How to Stay Sane While Upgrading Rails to the Next Major/Minor Version
 
-With the help of [next_rails](https://github.com/fastruby/next_rails), a toolkit to upgrade Rails application, we can easily upgrade Rails to the next major/minor version. In Rails version upgrades, issues are often arising due to upstream changes like the removal of deprecated features. Instead of addressing issues in a single pull request, `next_rails` allows us to do so in multiple pull requests. It makes the whole upgrade process easier to review and more approachable.
+With the help of [next_rails](https://github.com/fastruby/next_rails), a toolkit to upgrade Rails application, we can easily upgrade Rails to the next major/minor version. In Rails version upgrades, issues are often arising due to upstream changes like the removal of deprecated features. Instead of addressing issues in a single GIANT pull request, all of the below allows us to do so in multiple small pull requests until the Rails upgrade is in a usable state without affecting the current Rails version. It makes the whole upgrade process easier to review and more approachable.
 
-## How next_rails Works
+## Choosing a bundle 
 
-`next_rails` is just like any other gem in the `Gemfile`. Once installed, we set it up with `next --init` and this command slightly changed the `Gemfile` while also creating a new file `Gemfile.next`. This new file is a symlink to `Gemfile`. The following changes were introduced:
+`next_rails` allows us to boot our app against two dependency bundles. Our current bundle (`Gemfile` + `Gemfile.lock`) and a bundle for the *next* Ruby on Rails version (`Gemfile.next` + `Gemfile.next.lock`). If you prefix any `bundler` command with `next` then it's using the bundle for the next Ruby on Rails version. Like...
+
+- `next bundle install`
+- `next bundle exec rails c`
+
+## Choosing gems to install
+
+Inside our `Gemfile` you can use the `next?` method to distinguish between bundles. Like `Gemfile` contains by default this:
 
 ```ruby
-def next?
-  File.basename(__FILE__) == 'Gemfile.next'
-end
-
 if next?
-  gem 'rails', '~> 6.1'
+  gem 'rails', '~> 8.0.0'
 else
-  gem 'rails', '~> 6.0'
+  gem 'rails', '~> ~> 7.2.0'
 end
 ```
 
-To run Bundler with the next Rails version, you can prefix any Bundler call with `next` like `next bundle install` or `next bundle exec rails s`. This will use the gems defined in `Gemfile.next.lock`, not in `Gemfile.lock`.
+If we are using the bundle for the next Ruby on Rails version we install the `rails` GEM with the version 8.0.0 (or similar), if we are using our normal bundle it's using the version 7.2.0 (or similar).
 
-## First Steps
+This way you can add different gems to one bundle without affecting the other.
 
-- create a new branch upstream which name starts with `next_rails-` 
-- docker compose run --rm frontend /bin/bash
-- sudo gem install next_rails
-- rm Gemfile.next Gemfile.next.lock
-- next_rails.ruby3.4 –init 
-  - NOTE: The next --init command is deprecated. Please use the next_rails --init command instead.
-Be careful, might introduce lines that were already in the file
-```
-    def next?
-	File.basename(FILE) == 'Gemfile.next'
-    end
-```
-- Add the correct versions to Gemfile
-```
-  if next?
-    gem 'rails', '~> 8.0.0'
-  else
-    gem 'rails', '~> 7.2.3.1'
-  end
-```
+## Choosing code to run
 
-- next.ruby3.4 bundle install
-
-## How to Write Code for the Next Rails Version
-
-In the [_RailsVersion_ module](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/lib/rails_version.rb), we define a module method for the next Rails version:
+We have a module ([`RailsVersion`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/lib/rails_version.rb) that you use to guard code to run only with the current Rails version. Like
 
 ```ruby
-# Example for Rails 6.1.x
-def self.is_6_1?
-  Rails::VERSION::MAJOR == 6 && Rails::VERSION::MINOR == 1
-end
-``` 
-
-With this module, we can then check in a guard clause if the application is currently running with the next Rails version:
-
-```ruby
-if RailsVersion.is_6_1?
-  # code for the next Rails version
+if RailsVersion.is_7_2?
+  # code for Rails 7.2
 else
-  # code for the current Rails version
+  # Rails 8.x code that would break with Rails 7.2
 end
 ```
 
-While we are tackling the various issues arising from the next Rails version upgrade, we keep those guard clauses around and everything will keep working as usual in the current Rails version.
+This way you can add different code for each bundle without affecting the other.
 
-## Use continuous integration with the new next version
+## Choosing CI jobs to run
 
-To have the continuous integration test your changes, be sure to prefix your branch name with `next_rails-`. This branch has to be upstream, so pushed directly to https://github.com/openSUSE/open-build-service, not to your fork.
+By default our CI does not run jobs with the next Ruby on Rails version.
 
-## How to Roll Out the Next Rails Version
+If your PR comes from a branch that starts with the string `next_rails-` then our CI will run... 
 
-We can safely upgrade the Rails version in the Gemfile once all issues arising from the next Rails version have been addressed. The code for the newly upgraded Rails version is kept and the guard clauses with its code for the previous Rails version can then be removed.
+- next_rails-linters: `rubocop`, `haml_lint`, `database_consistency` etc.
+- next_rails-rspec: all `rspec` spec
+- next_rails-minitest: all `minitest` tests
+
+with the bundle for the next Ruby on Rails version.
+
+Those CI jobs are **NOT** required to be green to get merged.
 
 ## How to Keep Gemfile.next.lock Up-to-Date
 
