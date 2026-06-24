@@ -24,7 +24,7 @@ Inside our `Gemfile` you can use the `next?` method to distinguish between bundl
 if next?
   gem 'rails', '~> 8.0.0'
 else
-  gem 'rails', '~> ~> 7.2.0'
+  gem 'rails', '~> 7.2.0'
 end
 ```
 
