@@ -50,7 +50,7 @@ This way you can add different code for each bundle without affecting the other.
 
 By default our CI does not run jobs with the next Ruby on Rails version.
 
-If your PR comes from a branch that starts with the string `next_rails-` then our CI will run... 
+If your PR comes from a **upstream** branch that starts with the string `next_rails-` then our CI will run... 
 
 - next_rails-linters: `rubocop`, `haml_lint`, `database_consistency` etc.
 - next_rails-rspec: all `rspec` spec
@@ -64,12 +64,13 @@ Those CI jobs are **NOT** required to be green to get merged.
 
 Usually you start with getting the bundle for the next Rails version updated. 
 
-1. `git checkout -b next_rails-bundle-update`
-1. `docker compose run --rm frontend /bin/bash -l`
-1. `sudo gem install --no-format-executable next_rails`
+1. Create a branch: `git checkout -b next_rails-bundle-update`
+1. Start the dev-env: `docker compose run --rm frontend /bin/bash -l`
+1. Install `next_rails`: `sudo gem install --no-format-executable next_rails`
 1. Make sure to [choose the right gems to install](#choosing-gems-to-install)
-1. `next bundle install`
-1. `git add -A; git commit -av -m 'Updated Gemfile.next.lock'`
+1. Install the bundle: `next bundle install`
+1. Commit changes: `git add -A; git commit -av -m 'Updated Gemfile.next.lock'`
+1. Push branch upstream: `git push upstream next_rails-bundle-update`
 1. Create the PR and get it merged
 
 That PR will most likely already show you a bunch of failing `next_rails...` CI jobs. Which you can address (using the methods above) in more pull requests until those jobs turn green. Once those `next_rails...` jobs are green you can make the new bundle the default in `Gemfile`
