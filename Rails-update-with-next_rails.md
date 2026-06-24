@@ -110,4 +110,4 @@ else
 end
 ```
 
-Drop all code guarded by `RailsVersion.is_7_2?` and change [`RailsVersion`](https://github.com/openSUSE/open-build-service/blob/master/src/api/app/lib/rails_version.rb) to point to the current version. Submit this as PR, get it merged and we are on the new Rails version by default.
+Drop all code guarded by `NextRails.next?`, submit this as PR, get it merged and we are on the new Rails version by default.
