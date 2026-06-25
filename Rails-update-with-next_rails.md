@@ -104,7 +104,7 @@ Once those `next_rails...` jobs are green you can make the new bundle the defaul
 if next?
   gem 'rails', '~> 9.0.0'
 else
-  gem 'rails', '~> ~> 8.0.0'
+  gem 'rails', '~> 8.0.0'
   gem 'foo'
   gem 'bar'
 end
