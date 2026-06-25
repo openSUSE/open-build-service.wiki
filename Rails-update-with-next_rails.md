@@ -76,20 +76,20 @@ Usually you start with getting the bundle for the next Rails version updated.
 
 1. Create a branch: `git checkout -b next_rails-bundle-update`
 1. Start the dev-env: `docker compose run --rm frontend /bin/bash -l`
-1. Install `next_rails`: `sudo gem install --no-format-executable next_rails`
 1. Make sure to [choose the right gems to install](#choosing-gems-to-install)
 1. Install the bundle: `next bundle install`
 1. Commit changes: `git add -A; git commit -av -m 'Updated Gemfile.next.lock'`
 1. Push branch upstream: `git push upstream next_rails-bundle-update`
-1. Create the PR and get it merged (example [#19867](https://github.com/openSUSE/open-build-service/pull/19867))
+1. Create the PR and get it merged
 
 That PR will most likely already show you a bunch of failing `next_rails...` CI jobs, that's fine as they are not required to be green.
 
 ### Make `next_rails...` CI jobs turn green without breaking the usual CI jobs.
 
+Now the fun starts 🥳 You need to follow the [Rails Upgrade Guide](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) and get all `next_rails...` CI jobs green.
+
 1. Create another branch: `git checkout -b next_rails-fix-rubocop`
 1. Start the dev-env: `docker compose run --rm frontend /bin/bash -l`
-1. Install `next_rails`: `sudo gem install --no-format-executable next_rails`
 1. Fix the CI error using the methods above
 1. Push branch upstream: `git push upstream next_rails-fix-rubocop`
 1. Create the PR and get it merged
@@ -110,4 +110,4 @@ else
 end
 ```
 
-Drop all code guarded by `NextRails.next?`, submit this as PR, get it merged and we are on the new Rails version by default.
+And drop all old code guarded by `NextRails.next?`, submit this as PR, get it merged and we are on the new Rails version by default.
