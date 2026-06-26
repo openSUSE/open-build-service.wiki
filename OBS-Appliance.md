@@ -57,7 +57,7 @@ You should see a new window with a text console booting a system. It takes a whi
 1. Under the `Storage` settings -> Devices, add `Controller:SATA` and add attachment the `.vdi` image from stem 3.
 1. Under `Network` settings -> `Adapter 1` check `Enable Network Adapter`. Select `NAT`. To access the machine via web and SSH, click Port Forwarding and add these two rules:
     * Name: ssh, Protocol: TCP, Host Port: 222, Guest Port: 22
-    * Name: web, Protocol: TCP, Host Port: 8443, Guest Port: 442
+    * Name: web, Protocol: TCP, Host Port: 8443, Guest Port: 443
 
 ## Enabling ssh access
 
