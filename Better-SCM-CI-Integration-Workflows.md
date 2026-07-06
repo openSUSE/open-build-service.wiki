@@ -5,6 +5,7 @@
   + [Branch a Package](#branch-a-package)
   + [Configure Repositories/Architectures for a Project](#configure-repositoriesarchitectures-for-a-project)
   + [Link a Package to a Project](#link-a-package-to-a-project)
+  + [Link Projects](#link-projects)
   + [Rebuild a Package](#rebuild-a-package)
   + [Set Flags](#set-flags)
   + [Trigger Services](#trigger-services)
@@ -116,6 +117,21 @@ workflow:
         source_project: OBS:Server:Unstable
         source_package: obs-server
         target_project: OBS:Server:Unstable:CI
+```
+
+#### Link Projects
+
+Providing the source project `openSUSE:Factory`, and a target project called `home:user`, the step will create a link from the first project to (like with Branch a Package):
+
+- `home:user:$MY_SCM_ORG:$MY_SCM_PROJECT:PR-$MY_PR_NUMBER` for a pull request webhook event.
+- `home:user-$MY_COMMIT_SHA_OR_TAG_NAME` for a push webhook event.
+
+```yaml
+workflow:
+  steps:
+    - link_project:
+      source_package: openSUSE:Factory
+      target_package: home:user
 ```
 
 #### Configure Repositories/Architectures for a Project
