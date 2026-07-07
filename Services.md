@@ -15,7 +15,9 @@ Services can easily become a code smell if not handled properly. If you find you
 - Each service should do only one thing.
 - Name a service after what they do: if a service creates event subscriptions, then `EventSubscriptionCreator` would be a good name.
 - The main entry point for a service is the `call` method, with no parameters. All parameters should come via the constructor.
+- Use result object pattern via resonad gem to get errors from the object without the need for raising exceptions.
 
 Links:
 - http://brewhouse.io/blog/2014/04/30/gourmet-service-objects.html
 - https://blog.appsignal.com/2020/06/17/using-service-objects-in-ruby-on-rails.html
+- https://www.rubypigeon.com/posts/result-objects-errors-without-exceptions/
