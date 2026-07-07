@@ -142,8 +142,8 @@ Each repository description supports the following keys:
 - `name` (required): describes the repository
 - `architectures` (required): defines one or more architectures
 - `rebuild` (optional): defines the rebuilding policy for packages in this repository. The allowed values are: `transitive`, `direct` and `local`.
-- linkedbuild (optional): defines how linked packages are built. The allowed values are: `off`, `all`, `localdep`, `alldirect`, `alldirect_or_localdep`.
-- paths (required): defines one or more repository paths. Each path requires:
+- `linkedbuild` (optional): defines how linked packages are built. The allowed values are: `off`, `all`, `localdep`, `alldirect`, `alldirect_or_localdep`.
+- `paths` (required): defines one or more repository paths. Each path requires:
   - `target_project` (required), e.g.: `openSUSE:Factory`
   - `target_repository` (required), e.g.: `standard`
 
