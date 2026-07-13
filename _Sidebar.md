@@ -72,7 +72,7 @@
 ## Operations
 * [[Incident Management Protocol]]
 * [[Production|build.opensuse.org]]
-* [[Production Squad Tips and Tricks]]
+* [[Production Squad Runbook]]
 * [[Packaging|build.o.o Projects]]
 * [[Site Reliability]]
 * [[Review apps]]
