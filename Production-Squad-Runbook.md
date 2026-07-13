@@ -1,5 +1,3 @@
-# Production Squad Runbook
-
 > **Stay calm.** If you are Production Squad and facing a production issue, use this high-scannability guide to diagnose, isolate, and mitigate the failure step-by-step.
 
 ---
