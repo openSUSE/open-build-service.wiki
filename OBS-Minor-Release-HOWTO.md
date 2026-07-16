@@ -83,7 +83,7 @@ The next step is to update `obs-server` package inside OBS:Server:X.Y:Staging (e
     ```
 1. Run `osc vc obs-server.changes` and paste the `ReleaseNotes-$NEW_MINOR_VERSION` file.
 1. Run `osc ci` so `OBS:Server:$VERSION:Staging / obs-server` will start building again.
-1. Watch the package `obs-server` to succeed for all distributions.
+1. [Watch](https://build.opensuse.org/project/monitor/OBS:Server:2.10:Staging?defaults=0&failed=1&unresolvable=1&broken=1&blocked=1&dispatching=1&scheduled=1&building=1&finished=1&signing=1&locked=1&deleting=1&arch_x86_64=1&repo_15_6=1&repo_15_7=1&repo_16_0=1&repo_containment=1&repo_images=1) the package `obs-server` to succeed for all distributions.
 
 ### Change version in the appliance for Staging
 
