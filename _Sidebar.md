@@ -42,23 +42,22 @@
 * [Monitoring](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration-Monitoring)
 
 ### HOWTOs
-* [[Rails update with next_rails]]
+* [[Rails Update]]
 * [[Ruby Update]]
-* [Rails Profiling](https://github.com/openSUSE/open-build-service/wiki/Profile-page-using-rack-mini-profiler)
-* [[Remote Pairing Setup Guide]]
-* [[Factory Dashboard]]
-* [[osc]]
-* [[Setup an OBS Development Environment on macOS]]
+* [[Updating-rake-or-rack]]
+* [[Brakeman]]
 * [[Run OpenQA smoketest locally]]
+* [[Factory Dashboard]]
 * [[Responsive Guidelines]]
+* [[osc]]
 * [[Importing database dumps]]
 * [Problem Statement & Solution](https://github.com/openSUSE/open-build-service/wiki/Problem-Statement-&-Solution)
 * [[Kickoff New Stuff]]
 * [[New Swagger API doc]]
 * [[Documentation and Communication]]
 * [[GitHub Actions]]
-* [[Brakeman]]
-
+* [[Setup an OBS Development Environment on macOS]]
+* [[Remote Pairing Setup Guide]]
 ## Software Design Patterns
 * [[How to Introduce Software Design Patterns]]
 * [[Query Objects]]
