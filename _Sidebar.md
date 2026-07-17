@@ -72,11 +72,11 @@
 * [[Incident Management Protocol]]
 * [[Production|build.opensuse.org]]
 * [[Production Squad Runbook]]
-* [[Packaging|build.o.o Projects]]
 * [[Site Reliability]]
+* [[OBS CI pipelines]]
+* [[OBS Projects|build.o.o Projects]]
 * [[Review apps]]
 * [[Our Testing Server]]
-* [[OBS CI pipelines]]
 * [[Base OS Update]]
 
 
