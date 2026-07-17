@@ -74,15 +74,12 @@
 * [[Production Squad Runbook]]
 * [[Site Reliability]]
 * [[OBS CI pipelines]]
-* [[OBS Projects|build.o.o Projects]]
 * [[Review apps]]
 * [[Our Testing Server]]
 * [[Base OS Update]]
 
-
 ## Releases
 * [[build.o.o Projects]]
 * [[OBS Appliance]]
-* [[Packaging GEMs]]
 * [[OBS Major Release HOWTO]]
 * [[OBS Minor Release HOWTO]]
