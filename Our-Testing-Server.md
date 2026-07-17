@@ -41,35 +41,3 @@ and
 
 `journalctl -u obspublisher`
 
-## Troubleshooting
-
-After experimenting with different gem versions, like rack ones, in build-test.o.o you might end up with a mismatch between the versions between bundler and the system. Specially if you ran `zypper up rubygem-passenger` and the rack dependency was installed in the highest version.
-
-The application will set maintenance mode and Passenger log will show something like this:
-
-```
-Could not spawn process for application /srv/www/obs/api: The application encountered the following error: You have already activated rack 3.2.6, but your Gemfile requires rack 2.2.23. Prepending `bundle exec` to your command may solve this. (Gem::LoadError)
-```
-These are the steps you need to follow:
-
-- Removing the changes related to a [specific PR](https://github.com/openSUSE/open-build-service/wiki/Our-Testing-Server/_edit#deploy-a-pr-instead)
-- Set the right vendor again
-```
-sudo zypper lr # OBS:Server:Unstable or OSU will be in the list
-sudo zypper in --from OBS:Server:Unstable --oldpackage ruby3.4-rubygem-rack ruby3.4-rubygem-rackup
-sudo systemctl restart apache2
-```
-
-If this is not enough
-
-- Check if there is more than one version of the same gem installed in the system:
-
-```
-zypper se -s ruby3.4-rubygem-rack
-```
-- Remove the highest version, which will be the one chosen by the system by default:
-
-```
-sudo zypper rm "ruby3.4-rubygem-rack==3.2.6"
-sudo zypper rm "ruby3.4-rubygem-rackup==3.2.6"
-```
