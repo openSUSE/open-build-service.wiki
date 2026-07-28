@@ -86,20 +86,22 @@ That PR will most likely already show you a bunch of failing `next_rails...` CI 
 
 ### Make `next_rails...` CI jobs turn green without breaking the usual CI jobs.
 
-Now the fun starts 🥳 You need to follow the [Rails Upgrade Guide](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) and get all `next_rails...` CI jobs green.
+Now the fun starts 🥳 You need to follow the [Rails Upgrade Guide](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) and get all `next_rails...` CI jobs green. This usually at least means running [`next bundle exec rails app:update`](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html#the-update-task) and deciding what to do with the proposed changes.
 
-1. Create another branch: `git checkout -b next_rails-fix-rubocop`
-1. Start the dev-env: `docker compose run --rm frontend /bin/bash -l`
+For each of the changes you can submit individual PRs
+
+1. Create another branch: `git checkout -b next_rails-fix-something-rails-app-update-told-me`
 1. Fix the CI error using the methods above
-1. Push branch upstream: `git push upstream next_rails-fix-rubocop`
+1. Push branch upstream: `git push upstream next_rails-fix-something-rails-app-update-told-me`
 1. Create the PR and get it merged
 
-Repeat until the `next_rails...` CI jobs turn green.
+Repeat until all the `next_rails...` CI jobs turn green while the 
 
 ### Make the new Rails version the default
 
-Once those `next_rails...` jobs are green you can make the new bundle the default in `Gemfile`
+Once those `next_rails...` jobs are green you...
 
+1. make the new bundle the default in `Gemfile`
 ```ruby
 if next?
   gem 'rails', '~> 9.0.0'
@@ -109,5 +111,8 @@ else
   gem 'bar'
 end
 ```
-
-And drop all old code guarded by `NextRails.next?`, submit this as PR, get it merged and we are on the new Rails version by default.
+1. Drop all old code guarded by `NextRails.next?`
+1. Configure the [new framework defaults](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html#configure-framework-defaults)
+1. Create another branch: `git checkout -b next_rails-8.0`
+1. Push branch upstream: `git push upstream next_rails-8.0`
+1. Create the PR and get it merged
