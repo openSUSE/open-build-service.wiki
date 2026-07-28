@@ -102,15 +102,15 @@ Repeat until all the `next_rails...` CI jobs turn green while the
 Once those `next_rails...` jobs are green you...
 
 1. make the new bundle the default in `Gemfile`
-```ruby
-if next?
-  gem 'rails', '~> 9.0.0'
-else
-  gem 'rails', '~> 8.0.0'
-  gem 'foo'
-  gem 'bar'
-end
-```
+   ```ruby
+   if next?
+     gem 'rails', '~> 9.0.0'
+   else
+     gem 'rails', '~> 8.0.0'
+     gem 'foo'
+     gem 'bar'
+   end
+   ```
 1. Drop all old code guarded by `NextRails.next?`
 1. Configure the [new framework defaults](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html#configure-framework-defaults)
 1. Create another branch: `git checkout -b next_rails-8.0`
