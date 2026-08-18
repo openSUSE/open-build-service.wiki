@@ -53,7 +53,7 @@
 * [[Importing database dumps]]
 * [Problem Statement & Solution](https://github.com/openSUSE/open-build-service/wiki/Problem-Statement-&-Solution)
 * [[Kickoff New Stuff]]
-* [[Mob-Programming Sessions]]
+* [Mob-Programming Sessions](https://github.com/openSUSE/open-build-service/wiki/Mob%E2%80%90Programming-Sessions)
 * [[New Swagger API doc]]
 * [[Documentation and Communication]]
 * [[GitHub Actions]]
