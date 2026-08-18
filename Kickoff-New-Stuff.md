@@ -15,4 +15,6 @@ The tools we have to build up a Shared Plan:
 
 - Write Architecture overview upfront.
 - Write Developer Documentation altogether.
-- Document the decisions we make.
+- Write User Documentation altogether.
+- Document all the decisions we make.
+- Document all the technical debt we take on.
