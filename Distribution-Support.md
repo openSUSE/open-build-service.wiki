@@ -78,19 +78,6 @@ This is easy to get wrong in either direction.
 
 **Not repositories alone.** Repository is still a set of architectures, and a release does not necessarily ship all of them. A repository may build `x86_64`, `aarch64` and `i586` while the release in question only ships the first two.
 
-`RepositoryArchitecture` is the finest grain that is still a real, existing OBS object — it is the row that a build actually targets. Anchoring there means the composition of a release is exact, and the coarser views come for free by traversal.
-
-## Gotcha: the derived associations return duplicates
-
-`repositories` and `projects` on `DistroRelease` are conveniences reached *through* the join. If a release links three architectures of the same repository, that repository appears **three times**:
-
-```ruby
-release.repositories.count          # => 3, for one repository
-release.repositories.distinct.count # => 1
-```
-
-The same applies to `projects`, compounded — a project with two repositories at three arches each yields six rows. Always add `.distinct` when you want the set rather than the multiset, and treat both associations as read-only views; writes belong on `repository_architectures`.
-
 ---
 
 # Data integrity
