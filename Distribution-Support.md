@@ -1,5 +1,3 @@
-Distribution Support gives OBS a first-class way to describe the Linux distributions an instance knows about, replacing a flat admin-curated list with a hierarchy that distribution maintainers own themselves. The hierarchy has three levels — **Vendor**, **Distro**, **DistroRelease** — anchored to a `Project` at the top and terminating in the `RepositoryArchitecture` records that a release is actually built from.
-
 The whole feature sits behind the `:enhanced_distribution_support` feature toggle.
 
 ![Distribution Support architecture](assets/distribution-support-architecture.png)
