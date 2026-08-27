@@ -1,5 +1,7 @@
 The whole feature sits behind the `:enhanced_distribution_support` feature toggle.
 
+# Architectural overview
+
 ![Distribution Support architecture](assets/distribution-support-architecture.png)
 
 ---
