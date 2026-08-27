@@ -31,6 +31,7 @@
 * [[Search]]
 * [[Links]]
 * [[Distributions]]
+* [[Distribution Support]]
 * [[Repository]]
 * [[Data Migrations]]
 * [[Package Versions]]
