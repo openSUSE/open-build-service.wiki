@@ -6,23 +6,6 @@ The whole feature sits behind the `:enhanced_distribution_support` feature toggl
 
 ---
 
-# Why not the existing `Distribution` model?
-
-OBS already has a [`Distribution`](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/distribution.rb) model, and the new hierarchy deliberately does not reuse or extend it. The two solve different problems:
-
-| | `Distribution` (legacy) | Distribution Support |
-|---|---|---|
-| Shape | Flat — `vendor` is a `string` column on each row | Three linked models |
-| Ownership | Admin-only (`DistributionsController` restricts create/update/destroy) | Project maintainers, via the policy chain |
-| Scope | Instance-global catalog | Rooted in a `Project` |
-| Purpose | Populates the "Add repository" wizard | Describes what a vendor ships, and what it is built from |
-
-Because a legacy `Distribution` carries its vendor as a bare string, there is nowhere to hang releases, no identity for a vendor, and no way for anyone but an admin to curate it. The new models are additive — the legacy table and the repository wizard are untouched.
-
-Note the naming: the new model is `Distro`, not `Distribution`, precisely so the two can coexist. There is no namespace involved; the class names are distinct.
-
----
-
 # Components
 
 ## [Vendor](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/vendor.rb)
@@ -71,14 +54,29 @@ has_many :projects, through: :repositories
 The join model that says *what a release is actually made of*. A release links to many `RepositoryArchitecture`s, and one `RepositoryArchitecture` may serve many releases. A `UNIQUE` index on `(distro_release_id, repository_architecture_id)` keeps the pairing from being recorded twice.
 
 ---
+# Some design decisions
 
-# Why `RepositoryArchitecture` and not `Project` or `Repository`?
+## Why not the existing `Distribution` model?
 
-This is the central modelling decision, and it is easy to get wrong in either direction.
+OBS already has a [`Distribution`](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/distribution.rb) model, and the new hierarchy deliberately does not reuse or extend it. The two solve different problems:
 
-**Not projects.** The obvious framing — "a release is a set of projects" — cannot express reality, because projects are shared across releases. `openSUSE:Maintenance` feeds several Leap versions simultaneously. Given only a project, there is no way to say which release a given piece of content belongs to, so any per-release query built on projects returns answers that are silently wrong.
+| | `Distribution` (legacy) | Distribution Support |
+|---|---|---|
+| Shape | Flat — `vendor` is a `string` column on each row | Three linked models |
+| Ownership | Admin-only (`DistributionsController` restricts create/update/destroy) | Project maintainers, via the policy chain |
+| Purpose | Populates the "Add repository" wizard | Describes what a vendor ships, and what it is built from |
 
-**Not repositories alone.** Repository grain fixes that, but a repository is still a set of architectures, and a release does not necessarily ship all of them. A repository may build `x86_64`, `aarch64` and `ppc64le` while the release in question only ships the first two.
+Note the naming: the new model is `Distro`, not `Distribution`, precisely so the two can coexist. There is no namespace involved; the class names are distinct.
+
+---
+
+## Why `RepositoryArchitecture` and not `Project` or `Repository`?
+
+This is easy to get wrong in either direction.
+
+**Not projects.** The obvious framing is "a release is a set of projects". This cannot express reality, because projects are shared across releases. `openSUSE:Maintenance` feeds several Leap versions simultaneously. Given only a project, there is no way to say which release a given piece of content belongs to.
+
+**Not repositories alone.** Repository is still a set of architectures, and a release does not necessarily ship all of them. A repository may build `x86_64`, `aarch64` and `i586` while the release in question only ships the first two.
 
 `RepositoryArchitecture` is the finest grain that is still a real, existing OBS object — it is the row that a build actually targets. Anchoring there means the composition of a release is exact, and the coarser views come for free by traversal.
 
@@ -95,22 +93,6 @@ The same applies to `projects`, compounded — a project with two repositories a
 
 ---
 
-# Authorization
-
-Every policy delegates upward, so permission is decided once, at the project:
-
-```
-DistroReleasePolicy#create? → DistroPolicy#create? → VendorPolicy#create? → ProjectPolicy#update?
-```
-
-`new?`, `update?` and `destroy?` all alias `create?` at each level. The practical rule: **if you can modify the project, you can manage its entire distribution tree.** There is no separate vendor-maintainer role.
-
-Reads are public — [`VendorPolicy#show?`](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/policies/vendor_policy.rb) and `DistroPolicy#show?` both return `true`. `DistroReleasePolicy` has no `show?` because releases have no show action; they are rendered inside the distro page.
-
-All three controllers use `after_action :verify_authorized`, and `VendorsController#show` calls `skip_authorization` when the project has no vendor yet, since there is no record to authorize.
-
----
-
 # Data integrity
 
 Constraints are declared at both layers — model validation for usable error messages, database index for the actual guarantee.
@@ -122,4 +104,4 @@ Constraints are declared at both layers — model validation for usable error me
 | `distro_releases` | `(distro_id, name)` | → `distros` |
 | `distro_release_repository_architectures` | `(distro_release_id, repository_architecture_id)` | → `distro_releases`, `repository_architectures` |
 
-Deletion cascades through `dependent: :destroy` at every level, so destroying a vendor removes its distros, their releases, and the join rows — but never touches the `RepositoryArchitecture` records themselves, which belong to the repositories.
+Deletion cascades through `dependent: :destroy` at every level, so destroying a vendor removes its distros, their releases, and the join rows but never touches the `RepositoryArchitecture` records themselves, which belong to the repositories.
