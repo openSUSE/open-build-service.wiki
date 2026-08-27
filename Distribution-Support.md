@@ -82,8 +82,6 @@ This is easy to get wrong in either direction.
 
 # Data integrity
 
-Constraints are declared at both layers — model validation for usable error messages, database index for the actual guarantee.
-
 | Table | Unique index | Foreign keys |
 |---|---|---|
 | `vendors` | `(project_id)` | → `projects` |
