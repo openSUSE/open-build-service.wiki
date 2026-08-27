@@ -51,7 +51,7 @@ has_many :projects, through: :repositories
 
 ## [DistroReleaseRepositoryArchitecture](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/distro_release_repository_architecture.rb)
 
-The join model that says *what a release is actually made of*. A release links to many `RepositoryArchitecture`s, and one `RepositoryArchitecture` may serve many releases. A `UNIQUE` index on `(distro_release_id, repository_architecture_id)` keeps the pairing from being recorded twice.
+The join model that says *what a release is actually made of*. A release links to many `RepositoryArchitecture`s, and one `RepositoryArchitecture` may serve many releases.
 
 ---
 # Some design decisions
