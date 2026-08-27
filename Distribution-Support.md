@@ -23,7 +23,7 @@ has_many :distros, dependent: :destroy
 
 ## [Distro](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/distro.rb)
 
-A product line published by a vendor — Leap, Tumbleweed, SLES, Debian GNU/Linux.
+A product line published by a vendor — Leap, Tumbleweed, SLES, Debian.
 
 Names are unique per vendor, not globally, so two vendors may both ship something called "Micro". Enforced both in the model and by a composite `UNIQUE` index on `(vendor_id, name)`.
 
@@ -37,7 +37,7 @@ has_one :project, through: :vendor
 
 ## [DistroRelease](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/distro_release.rb)
 
-A specific shipped version of a distro — Leap 15.6, SLES 15 SP6, Debian 13 "Trixie".
+A specific shipped version of a distro — Leap 15.6, SLES 15 SP6, Debian 13.
 
 Names are unique per distro, via `(distro_id, name)`. Fields: `name`, `description`, `url`.
 
