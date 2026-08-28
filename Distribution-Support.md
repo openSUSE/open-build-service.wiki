@@ -12,46 +12,21 @@ The whole feature sits behind the `:enhanced_distribution_support` feature toggl
 
 The organisation that publishes distributions — openSUSE, SUSE, Debian.
 
-A `Vendor` **belongs to exactly one `Project`**, and a `Project` has at most one `Vendor` (`has_one :vendor, dependent: :destroy`). That project is the vendor's home in OBS and the source of all authorization for the subtree beneath it. The one-to-one is enforced by a `UNIQUE` index on `vendors.project_id`.
-
-Fields: `name`, `description`, `url`.
-
-```ruby
-belongs_to :project, optional: false
-has_many :distros, dependent: :destroy
-```
+A `Vendor` **belongs to exactly one `Project`**, and a `Project` has at most one `Vendor`. That project is the vendor's home in OBS and the source of all authorization for the subtree beneath it.
 
 ## [Distro](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/distro.rb)
 
-A product line published by a vendor — Leap, Tumbleweed, SLES, Debian.
+Distro is a product line published by a vendor. For example Leap, Tumbleweed, SLES, Debian.
 
-Names are unique per vendor, not globally, so two vendors may both ship something called "Micro". Enforced both in the model and by a composite `UNIQUE` index on `(vendor_id, name)`.
-
-Fields: `name`, `description`, `url`.
-
-```ruby
-belongs_to :vendor, optional: false
-has_many :distro_releases, dependent: :destroy
-has_one :project, through: :vendor
-```
+Names are unique per vendor, not globally, so two vendors may both ship something called "Micro".
 
 ## [DistroRelease](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/distro_release.rb)
 
-A specific shipped version of a distro — Leap 15.6, SLES 15 SP6, Debian 13.
-
-Names are unique per distro, via `(distro_id, name)`. Fields: `name`, `description`, `url`.
-
-```ruby
-belongs_to :distro, optional: false
-has_many :distro_release_repository_architectures, dependent: :destroy
-has_many :repository_architectures, through: :distro_release_repository_architectures
-has_many :repositories, through: :repository_architectures
-has_many :projects, through: :repositories
-```
+A distro release is a specific shipped version of a distro. For example Leap 15.6, SLES 15 SP6, Debian 13.
 
 ## [DistroReleaseRepositoryArchitecture](https://github.com/openSUSE/open-build-service/tree/master/src/api/app/models/distro_release_repository_architecture.rb)
 
-The join model that says *what a release is actually made of*. A release links to many `RepositoryArchitecture`s, and one `RepositoryArchitecture` may serve many releases.
+The join model that says *what a release is actually made of*. A release links to many `RepositoryArchitecture's`, and one `RepositoryArchitecture` may serve many releases.
 
 ---
 # Some design decisions
@@ -77,16 +52,3 @@ This is easy to get wrong in either direction.
 **Not projects.** The obvious framing is "a release is a set of projects". This cannot express reality, because projects are shared across releases. `openSUSE:Maintenance` feeds several Leap versions simultaneously. Given only a project, there is no way to say which release a given piece of content belongs to.
 
 **Not repositories alone.** Repository is still a set of architectures, and a release does not necessarily ship all of them. A repository may build `x86_64`, `aarch64` and `i586` while the release in question only ships the first two.
-
----
-
-# Data integrity
-
-| Table | Unique index | Foreign keys |
-|---|---|---|
-| `vendors` | `(project_id)` | → `projects` |
-| `distros` | `(vendor_id, name)` | → `vendors` |
-| `distro_releases` | `(distro_id, name)` | → `distros` |
-| `distro_release_repository_architectures` | `(distro_release_id, repository_architecture_id)` | → `distro_releases`, `repository_architectures` |
-
-Deletion cascades through `dependent: :destroy` at every level, so destroying a vendor removes its distros, their releases, and the join rows but never touches the `RepositoryArchitecture` records themselves, which belong to the repositories.
