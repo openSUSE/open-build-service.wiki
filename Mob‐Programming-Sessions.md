@@ -13,3 +13,9 @@ To give everyone a clear picture of how we run mob-programming sessions, here ar
 4. A 15-minute break is taken after every 60 minutes (after every second role switch).
 
 5. Code is shared via a branch on the upstream repository.
+
+### Experiments
+
+A list of of experiments we want to introduce into our mob sessions:
+
+* Devils Advocate (where a navigator deliberately takes a skeptical position to challenge the group's current design, expose hidden assumptions, and strengthen the final solution)
