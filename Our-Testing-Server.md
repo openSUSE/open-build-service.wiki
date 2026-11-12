@@ -27,7 +27,7 @@ This is defined in `/usr/lib/obs/server/BSConfig.pm` with the following code:
 
 ```perl
 our $publishedhook = {
-  'OBS:Server:Unstable/15.4' => '/usr/local/sbin/run_update.sh',
+  'OBS:Server:Unstable/16.0' => '/usr/local/sbin/run_update.sh',
 };
 ```
 
