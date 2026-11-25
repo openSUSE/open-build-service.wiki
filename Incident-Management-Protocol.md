@@ -62,10 +62,9 @@ For the time the incident is ongoing, we are updating an Incident State Document
 
 ### Hotwash
 
-> Hotwash
-> Informal debriefing after an emergency or drill to capture key insights and improve response.
+> Hotwash: Informal debriefing after an emergency or drill to capture key insights and improve response.
 
-The incident manager should organize a meeting (not more than 30 minutes) to discuss what happened, make sure everybody understood the issue and propose solutions to void it in the future.
+After the incident is resolved and the tensions have cooled down, the incident manager should organize a meeting (start with 30 minutes) to discuss what happened, make sure everyone understands the issue, and propose solutions to avoid it in the future.
 
 The information compiled during the meeting might help to improve the Post-Mortem blog post before you publish it.
 
