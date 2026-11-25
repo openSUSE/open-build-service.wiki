@@ -13,6 +13,7 @@ There are 3 things needed for effective incident management:
 
 - Everybody managing the incident knows their roles
 - The Incident State Document is kept up to date during the ongoing incident
+- Hotwash meeting after the incident is resolved
 - The Post Mortem Report is written after the incident is resolved
 
 You can probably guess from the amount of work: This is seldomly something you can do alone, incident management is a team sport!
@@ -58,6 +59,15 @@ We have collected the most common issues and proposed actions and solutions in [
 ### The Incident State Document
 
 For the time the incident is ongoing, we are updating an Incident State Document ([template](https://github.com/openSUSE/open-build-service/wiki/Incident-State-Template)) on https://etherpad.opensuse.org. We do this to build a timeline and to keep people, who are affected by the incident, updated on what is going on.
+
+### Hotwash
+
+> Hotwash
+> Informal debriefing after an emergency or drill to capture key insights and improve response.
+
+The incident manager should organize a meeting (not more than 30 minutes) to discuss what happened, make sure everybody understood the issue and propose solutions to void it in the future.
+
+The information compiled during the meeting might help to improve the Post-Mortem blog post before you publish it.
 
 ### The Post Mortem Report
 
