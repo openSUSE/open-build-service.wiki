@@ -43,6 +43,7 @@
 * [Monitoring](https://github.com/openSUSE/open-build-service/wiki/Better-SCM-CI-Integration-Monitoring)
 
 ### HOWTOs
+* [[How-to-Code-Review]]
 * [[Rails Update]]
 * [[Ruby Update]]
 * [[Updating-rake-or-rack]]
@@ -60,6 +61,7 @@
 * [[GitHub Actions]]
 * [[Setup an OBS Development Environment on macOS]]
 * [[Remote Pairing Setup Guide]]
+
 ## Software Design Patterns
 * [[How to Introduce Software Design Patterns]]
 * [[Query Objects]]
