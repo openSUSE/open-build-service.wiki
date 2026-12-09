@@ -14,7 +14,7 @@ We believe every code submission should be reviewed to determine its maintainabi
 
 ### Functional
 
-What makes contributions functional? If a UI is included, you should review it in your browser. Check out the changes and use your development environment. Or fire off a [review app](https://github.com/openSUSE/open-build-service/wiki/Review-apps). Is this new UI following UI patterns we already use in the app? Is it a big enough change to warrant to be in the [beta program](https://github.com/openSUSE/open-build-service/wiki/Feature-Toggles) somehow? Is it [responsive](https://github.com/openSUSE/open-build-service/wiki/Responsive-Guidelines)? [Performant](https://developer.mozilla.org/en-US/docs/Tools/Performance)? [Accessible](https://addons.mozilla.org/de/firefox/addon/wave-accessibility-tool/)? Is the micro copy spellchecked?
+What makes contributions functional? If a UI is included, you should review it in your browser. Check out the changes and use your development environment. Or fire off one of our [[ Review-apps]]. Is this new UI following UI patterns we already use in the app? Is it a big enough change to warrant to make use of our [[Feature Toggles]]? Is it following our [[Responsive-Guidelines]]? Is it [Performant](https://developer.mozilla.org/en-US/docs/Tools/Performance)? [Accessible](https://addons.mozilla.org/de/firefox/addon/wave-accessibility-tool/)? Is the micro copy spellchecked?
 
 If it includes an API, you should review this locally with osc api. How well is the API matching the already existing APIs style? Will we use this API together with others APIs in a workflow? Imagine you would have to code an osc command around this. Is there understandable API documentation included?
 
@@ -22,7 +22,7 @@ These are of course just some of the things you should review for UI/API changes
  
 ### Tested
 
-Of course the first thing you can look at is the [test coverage of the PR](https://qlty.sh/gh/openSUSE/projects/open-build-service). But that isn't the only thing you should check. Are the specs following what we [set out to test?](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/README.md) Are [data migrations](https://github.com/openSUSE/open-build-service/wiki/Data-Migrations) tested? Do VCR cassettes reflect what the backend would return outside of the spec? Does the spec really need to have the backend/VCR enabled?
+Of course the first thing you can look at is the [test coverage of the PR](https://qlty.sh/gh/openSUSE/projects/open-build-service). But that isn't the only thing you should check. Are the specs following what we [set out to test?](https://github.com/openSUSE/open-build-service/blob/master/src/api/spec/README.md) Are [[Data Migrations]] tested? Do VCR cassettes reflect what the backend would return outside of the spec? Does the spec really need to have the backend/VCR enabled?
 
 The test suite is an important part of our code base and you should apply the same considerations to things in the spec/ directory as you do things in the app/ directory!
  
