@@ -1,8 +1,8 @@
 ## rails-html-sanitizer
 | ID                                                                                                       | Version | Released   | Severity | Vulnerable?                                                                                                                                       |
 |----------------------------------------------------------------------------------------------------------|------------------|------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| [GHSA-cpgf-5mjf-73p7](https://github.com/rails/rails-html-sanitizer/security/advisories/GHSA-cpgf-5mjf-73p7) | 2.25.3          | 2026-11-01 | low      | ✅ yes. But this is DoS at most. 
-| [GHSA-h7wh-q2qr-458c](https://github.com/rails/rails-html-sanitizer/security/advisories/GHSA-h7wh-q2qr-458c) | 2.25.3          | 2026-11-01 | low      | ⛔ No. We don't use sanitize allowlist for user input.
+| [GHSA-cpgf-5mjf-73p7](https://github.com/rails/rails-html-sanitizer/security/advisories/GHSA-cpgf-5mjf-73p7) | 1.7.2          | 2026-11-02 | low      | ✅ yes. But this is DoS at most. 
+| [GHSA-h7wh-q2qr-458c](https://github.com/rails/rails-html-sanitizer/security/advisories/GHSA-h7wh-q2qr-458c) | 1.7.2          | 2026-11-02 | low      | ⛔ No. We don't use sanitize allowlist for user input.
 
 ## loofah
 | ID                                                                                                       | Version | Released   | Severity | Vulnerable?                                                                                                                                       |
