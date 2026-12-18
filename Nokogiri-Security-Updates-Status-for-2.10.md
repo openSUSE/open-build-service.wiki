@@ -1,4 +1,16 @@
-| ID                                                                                                       | Nokogiri Version | Released   | Severity | Vulnerable?                                                                                                                                       |
+## loofah
+| ID                                                                                                       | Version | Released   | Severity | Vulnerable?                                                                                                                                       |
+|----------------------------------------------------------------------------------------------------------|------------------|------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| [GHSA-p9wj-w8xq-vjx6](https://github.com/flavorjones/loofah/security/advisories/GHSA-p9wj-w8xq-vjx6) | 2.25.3          | 2026-11-01 | low      | ⛔ No. We do no use `allowed_uri?`
+| [GHSA-jcff-cj73-4w4f](https://github.com/flavorjones/loofah/security/advisories/GHSA-jcff-cj73-4w4f) | 2.25.3          | 2026-11-01 | low      | ⛔ No. We do no use `allowed_uri?`
+| [GHSA-m3x9-938q-5767](https://github.com/flavorjones/loofah/security/advisories/GHSA-m3x9-938q-5767) | 2.25.3          | 2026-11-01 | low      |  ⛔ No. Only exploitable when scrubbing user provided input, we don't do that.
+| [GHSA-345x-3rq2-jfrm](https://github.com/flavorjones/loofah/security/advisories/GHSA-345x-3rq2-jfrm) | 2.25.3          | 2026-11-01 | low      |  ⛔ No. Only exploitable when sanitizing SVGs, we don't do that.
+| [GHSA-mf2j-8f84-cc9q](https://github.com/flavorjones/loofah/security/advisories/GHSA-mf2j-8f84-cc9q) | 2.25.3          | 2026-11-01 | low      |  ⛔ No. Only exploitable when scrubbing user provided input, we don't do that.
+| [GHSA-h6v6-rg66-fqj4](https://github.com/flavorjones/loofah/security/advisories/GHSA-h6v6-rg66-fqj4) | 2.25.3          | 2026-11-01 | low      |  ⛔ No. This is only bumping the nokogiri version requirement to 1.19.5, see below.
+
+## nokogiri
+
+| ID                                                                                                       | Version | Released   | Severity | Vulnerable?                                                                                                                                       |
 |----------------------------------------------------------------------------------------------------------|------------------|------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------|
 | [GHSA-3w22-6jfg-527w](https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-3w22-6jfg-527w) | v1.19.5          | 2026-11-01 | low      | ⛔ No. Exploitation requires an application that allows noscript in sanitized HTML which we don't do.                                                                                                                                         |
 | [GHSA-4p39-36wj-23h4](https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-4p39-36wj-23h4) | v1.19.5          | 2026-11-01 | low      | ⛔ No. Exploitation requires an application that allows noscript in sanitized HTML which we don't do.                                                                                                                                       |
